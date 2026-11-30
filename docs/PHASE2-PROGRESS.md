@@ -35,7 +35,7 @@ The public site (`eureka-and-beyond.pages.dev`) is still the original version: 1
 
 ## Blockers
 
-- **The Cloudflare API token is invalid** (`wrangler whoami`: "Invalid access token [code: 9109]", 2026-11-29). Staging deploys, staging database reads and exports are blocked until the owner provides a new token with Pages: Edit and D1: Edit. All other work continues locally and in git.
+- None open. (Resolved 2026-11-29: the owner supplied a new Cloudflare token; staging deploys and staging database access work again. The token is never written to files or commits.)
 
 ## Phases
 
@@ -43,6 +43,7 @@ The public site (`eureka-and-beyond.pages.dev`) is still the original version: 1
 | --- | --- | --- |
 | 1 | Checkpoint and baseline | Done (2026-11-29) |
 | 2 | Remove standalone apps | Done (2026-11-29) |
+| 2b | Owner requests: homepage fixes, formula library expansion | Homepage done; formulas in progress |
 | 3 | Hints for every question | Not started |
 | 4 | Fresh academic audit | Not started |
 | 5 | Simulation audit | Not started |
@@ -77,3 +78,6 @@ The public site (`eureka-and-beyond.pages.dev`) is still the original version: 1
 
 - 2026-11-29: Baseline verified; checkpoint branch pushed. The Cloudflare token was found to be invalid.
 - 2026-11-29: Phase 2 done: the standalone apps were removed.
+- 2026-11-29: New Cloudflare token received and verified on staging. An Owner password reset script was added (`scripts/reset-owner-password.mjs`).
+- 2026-11-29: Homepage fixes requested by the owner, deployed to staging: signed-in visitors see "Go to your dashboard" instead of "Create a free account"; the algebra-to-calculus strip was removed; the empty band above the footer was closed.
+- 2026-11-29: Formula library expansion started (owner request). Groundwork is committed: 63 topics (`shared/formula-topics.ts`), migration 0033 adds `formulas.topic`, the builder loads topic files from `content/formulas/` and validates slugs and topics, and the formula page groups by subject and topic with search. Eight helpers are writing about 750 new formulas, each in its own file; each formula is checked numerically and KaTeX-rendered before import.
