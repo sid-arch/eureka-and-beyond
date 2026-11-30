@@ -144,17 +144,15 @@ Parabola explorer, slope and intercept, equation balance, unit circle, secant to
 
 ## 7. Continuation checkpoint
 
+> **Phase II (production readiness) began on 2026-11-29. Its live status is in `docs/PHASE2-PROGRESS.md`, which supersedes the session notes below where they conflict.**
+
 - Content workflow: `docs/AUTHORING.md`. Sessions 1–10 completed 15 math courses (Algebra Readiness through AP Calculus BC: every mathematics course); session 11 completed Physics (36/36); session 12 completed Physics Honors (49/49); session 13 completed AP Physics 1 (44/44) and AP Physics 2 (48/48); session 14 completed AP Physics C: Mechanics (40/40); session 15 completed AP Physics C: E&M (29/29) and Chemistry (35/35); session 16 completed Chemistry Honors (46/46) and AP Chemistry Units 1–7 (70/86); session 17 completed AP Chemistry (86/86). **All curriculum content is written: 1,156/1,156 placements, 634 distinct lessons.** Session 18 ran a review sweep (all 196 numeric answers in the session 15–17 lessons recomputed with Python: no errors found), added lesson videos, 8 simulations, the homepage and course-page changes and the mobile pass. Migration 0030 is deployed to staging and frozen; `TARGET` is `0031_lessons_batch_26.sql` (not yet created; the builder writes it when content next changes).
 - **Session 20 (owner's request: "check every lesson… remove videos… then begin the dmg, exe and apk").**
   - Full accuracy review of all 634 lessons: 76 corrections. Details are in `docs/review-2026-11/`.
   - Watch mode (the generated lesson video) removed. Lessons now have Learn, Experiment and Practice; older walkthrough blocks show under Experiment.
   - The content builder now also ships guarded updates for lesson titles and summaries, not just blocks, questions and objectives.
   - Migration 0032 is deployed to staging and frozen; `TARGET` is `0033_lessons_batch_28.sql`.
-  - Apps: see `docs/APPS.md`.
-    - An Android APK and a Windows installer were built and signed here.
-    - The Windows installer is unsigned.
-    - The .dmg needs a Mac and is built by `.github/workflows/apps.yml` once the code is on GitHub.
-  - **Next:** push the project to GitHub and run the "Build apps" workflow for the .dmg; point `apps/app-config.json` at production when production is switched over; write hints for the remaining 1,333 questions.
+  - Standalone desktop and Android apps were built in sessions 20–21. **They were discontinued in Phase II (2026-11-29)**: Eureka and Beyond is web-only. The app code remains recoverable on the `checkpoint/pre-phase2` branch.
 - **Session 19 (the last scheduled session)** did three things:
   - Wrote hints for 493 practice questions: all of AP Chemistry (177), AP Physics 1 (72), AP Physics C: E&M (96) and AP Physics C: Mechanics (148).
   - Added 4 sims (Lewis structures and formal charge, series RLC circuits, compass constructions, u-substitution) and put them in 6 lessons.
@@ -163,14 +161,12 @@ Parabola explorer, slope and intercept, equation balance, unit circle, secant to
   Migration 0031 is deployed to staging and frozen; `TARGET` is `0032_lessons_batch_27.sql`.
 - **Next:**
   - Hints for the remaining 1,333 questions (`python3 scripts/hints.py dump <course>`). The largest courses are AP Calculus AB (248), AP Physics 2 (120), Physics (128), Chemistry (120) and AP Calculus BC (100).
-  - App packaging waits for the owner's go-ahead.
 - Tests: `tests/api.test.ts` and `tests/rbac-admin.test.ts` now create their own fully planned fixture course (`tests/helpers/fixtures.ts`) and remove it afterwards, so they keep checking planned outlines, draft visibility and the planned → in_development transition however much real content exists.
 - Physics sims still needed: magnetic force on moving charges and induction, thermodynamic PV diagrams. Session 11 also fixed lesson pages overflowing at 390 px when a key formula was wide (the sidebar grid column now has `min-w-0`).
 - The session 7 report gave 619 placements; the right number was 653, because AP Calculus BC extends AB and inherits every AB lesson. Totals now come straight from the outline count script.
 - Session 6 also fixed the content builder: when a lesson changes again after an earlier correction has shipped, the guarded `UPDATE` now targets the latest shipped value (replaying earlier corrections the way D1 applied them), instead of the original insert.
 - **Planned after all curriculum content is written (owner's order):**
   1. A heavy mobile optimization pass: **done in session 18** for public pages, lessons, sims and the video player; admin pages were checked and fixed in session 19.
-  2. Packaging the site as desktop and Android apps (.dmg, .exe, .apk) released through GitHub, likely Tauri for desktop and Capacitor for Android. Prepare for it by keeping the API base URL in one config value, supporting app-client auth, avoiding hover-only controls, and keeping lesson content cacheable for offline use.
-  App packaging waits for the owner's go-ahead.
+  2. Desktop and Android apps: built, then **discontinued in Phase II**. The platform is web-only, and there is no PWA unless requested.
 - Fixed in session 6: `scripts/bootstrap-owner.mjs` targeted the production database even with `--env preview`. It now maps `--env preview` to `eureka-db-staging` and prints the target first. The failed attempts against production errored on a missing `users` table, so nothing was written. The staging Owner account exists.
 - Everything is reproducible from the ZIP: `npm install`, `npm test`, `npm run db:migrate:local`, `npm run dev`.

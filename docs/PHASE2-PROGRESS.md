@@ -1,0 +1,79 @@
+# Phase II: production readiness progress
+
+This is the persistent record of Phase II work, so any session can resume. Update it at the end of every phase or session.
+
+**Rules in force:**
+- Deploy to staging only.
+- Production is not switched without the owner's explicit approval.
+- No irreversible changes to production, user data, credentials or repository history.
+
+## Checkpoint
+
+- Git branch `checkpoint/pre-phase2` at commit `fe379d6` (pushed to GitHub), and local tag `checkpoint-pre-phase2`. The session can't push tags (HTTP 403), so the branch is the remote checkpoint.
+- Restore with `git checkout checkpoint/pre-phase2` or `git revert` the Phase II commits.
+- The latest staging database export is `backups/eureka-db-staging-20261122-181617.sql`. It is local only and gitignored. It was taken before migrations 0030–0032 were applied. A fresh export needs a valid Cloudflare token (see Blockers).
+
+## Baseline, verified 2026-11-29
+
+Verified from the repository, a local D1 database built from all 32 migrations, and the live staging API (`/api/stats`):
+
+| Item | Previously reported | Verified | Notes |
+| --- | --- | --- | --- |
+| Subjects | 3 | 3 | |
+| Courses | 24 | 24 | All 24 have content (staging `coursesWithContent: 24`) |
+| Curriculum lesson slots | 1,156 | 1,156 | All 1,156 `lesson_plans` are linked to a lesson |
+| Distinct lessons | 634 | 634 | 634 files in `content/lessons`; 634 published rows |
+| Interactive simulations | 81 | 81 | Entries in `shared/activities.ts` |
+| Formula references | 108 | 108 | 102 from `content/formulas.ts` plus 6 seeded by an early migration (ideal-gas-law, newtons-second-law, pythagorean-theorem, quadratic-formula, slope, velocity-constant-acceleration) |
+| Practice questions | 2,616 | **2,944** | The earlier count missed the `short(...)` question type |
+| With hints | 1,283 | **1,611** | |
+| Without hints | 1,333 | 1,333 | Same in the source and the database |
+| Automated tests | 87 passing | 87 | One was timing out on 2026-11-29 (see the test notes below) |
+| Migrations | 32 | 32 | `0001`–`0032` |
+
+The public site (`eureka-and-beyond.pages.dev`) is still the original version: 1 lesson, 6 formulas.
+
+## Blockers
+
+- **The Cloudflare API token is invalid** (`wrangler whoami`: "Invalid access token [code: 9109]", 2026-11-29). Staging deploys, staging database reads and exports are blocked until the owner provides a new token with Pages: Edit and D1: Edit. All other work continues locally and in git.
+
+## Phases
+
+| # | Phase | Status |
+| --- | --- | --- |
+| 1 | Checkpoint and baseline | Done (2026-11-29) |
+| 2 | Remove standalone apps | Done (2026-11-29) |
+| 3 | Hints for every question | Not started |
+| 4 | Fresh academic audit | Not started |
+| 5 | Simulation audit | Not started |
+| 6 | UI/UX refinement | Not started |
+| 7 | Responsive design | Not started |
+| 8 | Accessibility | Not started |
+| 9 | Student workflows | Not started |
+| 10 | Security and privacy | Not started |
+| 11 | Performance | Not started |
+| 12 | SEO | Not started |
+| 13 | Test expansion | Not started |
+| 14 | Cleanup and documentation | Not started |
+| 15 | Staging deployment and readiness report | Not started |
+
+## Phase 2: standalone apps removed
+
+- **Removed from the repository:**
+  - `apps/` (120 files: the Tauri desktop project, the Capacitor Android project including the generated native Android project, shared launcher assets and icons, `app-config.json`, `prepare-web.mjs`)
+  - `.github/workflows/apps.yml` (the only workflow)
+  - `docs/APPS.md`
+  - the app entries in `.gitignore`
+- The site never had app download buttons or app references in its UI or code. A search of `src/`, `worker/`, `shared/` and `content/` found none. The root `package.json` never depended on app packages.
+- **Preserved:**
+  - All app code, in git history and on the `checkpoint/pre-phase2` branch.
+  - The Android signing key, outside the repository at `/home/claude/app-signing/`. It was not deleted and was already given to the owner.
+  - The GitHub Actions run history and artifacts. The repository has no GitHub Releases.
+  - Untracked local build output, moved to `/home/claude/archive/` rather than deleted.
+- No developer certificates were bought, and no PWA was added.
+- Verified afterwards: `npm run typecheck`, `npm run build` and `content:check` all pass.
+
+## Log
+
+- 2026-11-29: Baseline verified; checkpoint branch pushed. The Cloudflare token was found to be invalid.
+- 2026-11-29: Phase 2 done: the standalone apps were removed.

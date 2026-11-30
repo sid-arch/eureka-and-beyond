@@ -6,9 +6,5 @@ backups/
 coverage/
 *.log
 .DS_Store
-# App builds (see docs/APPS.md)
-apps/desktop/src-tauri/target/
-apps/desktop/src-tauri/gen/
-apps/*/www/
 *.jks
 *.keystore
