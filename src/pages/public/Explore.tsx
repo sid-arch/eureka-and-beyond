@@ -1,5 +1,5 @@
 import { Bookmark, BookmarkCheck, ChevronDown, Search as SearchIcon, SearchX } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { memo, useDeferredValue, useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { ACTIVITY_DEFS } from "../../../shared/activities";
 import { FORMULA_TOPICS, type FormulaTopic } from "../../../shared/formula-topics";
@@ -85,7 +85,7 @@ const SUBJECT_SLUG: Record<FormulaTopic["subject"], string> = { subj_math: "math
 const TOPIC_BY_ID = new Map(FORMULA_TOPICS.map((t) => [t.id, t]));
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
 
-function FormulaCard({ f, highlighted, saved, onToggle }: { f: Formula; highlighted: boolean; saved?: boolean; onToggle?: () => void }) {
+const FormulaCard = memo(function FormulaCard({ f, highlighted, saved, onToggle }: { f: Formula; highlighted: boolean; saved?: boolean; onToggle?: () => void }) {
   return (
     <li id={f.slug} className={cx("card scroll-mt-24 flex min-w-0 flex-col p-5", highlighted && "ring-2 ring-primary")}>
       <div className="flex items-start justify-between gap-2">
@@ -114,7 +114,9 @@ function FormulaCard({ f, highlighted, saved, onToggle }: { f: Formula; highligh
       )}
     </li>
   );
-}
+});
+
+const SEARCH_PAGE = 40;
 
 export function FormulasPage() {
   useTitle("Formula library");
@@ -122,6 +124,9 @@ export function FormulasPage() {
   const [params, setParams] = useSearchParams();
   const subject = params.get("subject") ?? "";
   const [q, setQ] = useState("");
+  const dq = useDeferredValue(q);
+  const [limit, setLimit] = useState(SEARCH_PAGE);
+  useEffect(() => setLimit(SEARCH_PAGE), [dq, subject]);
   const [open, setOpen] = useState<Set<string>>(new Set());
   const formulas = useApi<Formula[]>("/formulas");
   const saved = useApi<{ formulas: { id: string }[] }>(user?.emailVerified ? "/me/bookmarks" : null);
@@ -141,7 +146,7 @@ export function FormulasPage() {
     else await api.put("/me/bookmarks", { kind: "formula", targetId: f.id });
     saved.reload();
   };
-  const terms = norm(q.trim()).split(/\s+/).filter(Boolean);
+  const terms = norm(dq.trim()).split(/\s+/).filter(Boolean);
   const searching = terms.length > 0;
   const list = all.filter((f) => {
     if (subject && f.subject.slug !== subject) return false;
@@ -149,19 +154,19 @@ export function FormulasPage() {
     const hay = norm(`${f.name} ${f.description} ${TOPIC_BY_ID.get(f.topic)?.name ?? ""} ${f.variables.map((v) => v.meaning).join(" ")}`);
     return terms.every((t) => hay.includes(t));
   });
+  // Rendering hundreds of equations at once is slow, so search results come in pages.
+  const shown = searching ? list.slice(0, limit) : list;
   const groups = new Map<string, Formula[]>();
-  for (const f of list) {
+  for (const f of shown) {
     const k = TOPIC_BY_ID.has(f.topic) ? f.topic : "other";
     groups.set(k, [...(groups.get(k) ?? []), f]);
   }
   const order = [...FORMULA_TOPICS.filter((t) => !subject || t.subject === SUBJECT_OF_SLUG[subject]).map((t) => t.id), "other"].filter((id) => groups.has(id));
-  const allOpen = order.every((id) => open.has(id));
-  const setAll = (v: boolean) => setOpen(v ? new Set(order) : new Set());
   const flip = (id: string) => setOpen((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   let lastSubject = "";
   return (
     <Container>
-      <PageHeader title="Formula library" lead={`${all.length || "Hundreds of"} formulas across mathematics, physics and chemistry. Every symbol and unit spelled out, with the conditions under which each formula holds.`} />
+      <PageHeader title="Formula library" lead={`${all.length ? all.length.toLocaleString("en-US") : "Hundreds of"} formulas across mathematics, physics and chemistry. Every symbol and unit spelled out, with the conditions under which each formula holds.`} />
       <div className="card mb-6 flex flex-wrap items-center gap-3 p-4">
         <input type="search" aria-label="Search formulas" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search, e.g. “kinetic energy” or “half-life”" className="h-10 min-w-0 flex-1 basis-56 rounded-md border border-line bg-surface px-3 text-sm" />
         <Select aria-label="Subject" value={subject} onChange={(e) => setParams(e.target.value ? { subject: e.target.value } : {}, { replace: true })} className="w-full sm:w-48">
@@ -170,14 +175,11 @@ export function FormulasPage() {
           <option value="physics">Physics</option>
           <option value="chemistry">Chemistry</option>
         </Select>
-        {!searching && order.length > 0 && (
-          <Button variant="secondary" size="sm" onClick={() => setAll(!allOpen)}>{allOpen ? "Collapse all" : "Expand all"}</Button>
-        )}
       </div>
       {formulas.status === "loading" && <Loading rows={4} />}
       {formulas.status === "error" && <ErrorState error={formulas.error} onRetry={formulas.retry} />}
       {formulas.status === "success" && list.length === 0 && <EmptyState icon={<SearchX />} title="No formulas match">Try fewer words, or search for a quantity such as “pressure” or “derivative”.</EmptyState>}
-      {searching && list.length > 0 && <p className="mb-4 text-sm text-muted" aria-live="polite">{list.length} {list.length === 1 ? "formula matches" : "formulas match"}.</p>}
+      {searching && list.length > 0 && <p className="mb-4 text-sm text-muted" aria-live="polite">{list.length} {list.length === 1 ? "formula matches" : "formulas match"}{list.length > shown.length ? `; showing the first ${shown.length}` : ""}.</p>}
       <div className="space-y-3">
         {order.map((id) => {
           const topic = TOPIC_BY_ID.get(id);
@@ -210,6 +212,11 @@ export function FormulasPage() {
           );
         })}
       </div>
+      {searching && list.length > shown.length && (
+        <div className="mt-6 text-center">
+          <Button variant="secondary" onClick={() => setLimit((n) => n + SEARCH_PAGE)}>Show {Math.min(SEARCH_PAGE, list.length - shown.length)} more</Button>
+        </div>
+      )}
     </Container>
   );
 }

@@ -43,7 +43,7 @@ The public site (`eureka-and-beyond.pages.dev`) is still the original version: 1
 | --- | --- | --- |
 | 1 | Checkpoint and baseline | Done (2026-11-29) |
 | 2 | Remove standalone apps | Done (2026-11-29) |
-| 2b | Owner requests: homepage fixes, formula library expansion | Homepage done; formulas in progress |
+| 2b | Owner requests: homepage fixes, formula library expansion | Done (2026-11-30), on staging |
 | 3 | Hints for every question | Not started |
 | 4 | Fresh academic audit | Not started |
 | 5 | Simulation audit | Not started |
@@ -81,3 +81,6 @@ The public site (`eureka-and-beyond.pages.dev`) is still the original version: 1
 - 2026-11-29: New Cloudflare token received and verified on staging. An Owner password reset script was added (`scripts/reset-owner-password.mjs`).
 - 2026-11-29: Homepage fixes requested by the owner, deployed to staging: signed-in visitors see "Go to your dashboard" instead of "Create a free account"; the algebra-to-calculus strip was removed; the empty band above the footer was closed.
 - 2026-11-29: Formula library expansion started (owner request). Groundwork is committed: 63 topics (`shared/formula-topics.ts`), migration 0033 adds `formulas.topic`, the builder loads topic files from `content/formulas/` and validates slugs and topics, and the formula page groups by subject and topic with search. Eight helpers are writing about 750 new formulas, each in its own file; each formula is checked numerically and KaTeX-rendered before import.
+- 2026-11-30: Formula library expansion finished and deployed to staging. 1,041 new formulas in eight topic files (`content/formulas/`), for 1,149 in total across 63 topics (math 556, physics 420, chemistry 173 including the existing entries). Every LaTeX string and all 2,814 variable symbols render in KaTeX. Each helper checked its formulas numerically (sympy/scipy/numpy scripts and reports in /home/claude/formula-work/, outside the repo); definitions and rule statements were checked by derivation, not numerically. 18 same-subject duplicates were removed when merging; deliberate physics/chemistry pairs (e.g. Avogadro, decay law, density) are kept so each subject's reference is complete. Staging check: `/api/formulas` returns 1,149, none without a topic.
+- 2026-11-30: Formula page performance: "Expand all" was removed after it measured 8.6 s to render every formula at once; topics open in ≤0.31 s (largest topic, 375 px) and search shows 40 results at a time (0.21 s for a one-letter query). No horizontal overflow at 320, 375, 390 or 1440 px.
+- 2026-11-30: Test fix: the migration idempotency test re-ran migration 0033 (an ALTER TABLE, not re-runnable by design). It now re-runs exactly the generated content migrations and also counts formulas. Its run time grew past the 30 s default because batch 0034 adds ~2,200 statements; it has a 180 s budget with the reason in a comment. 88/88 tests pass.
