@@ -7,9 +7,9 @@ export default lesson({
   summary: "Apply τ = Iα to rigid bodies, combine it with F = ma for systems with massive pulleys, and use the parallel-axis theorem.",
   minutes: 35,
   objectives: [
-    "Apply τ_net = Iα to rotating objects.",
+    "Apply τnet = Iα to rotating objects.",
     "Solve systems combining linear and rotational motion (massive pulleys).",
-    "Use the parallel-axis theorem, I = I_cm + Md².",
+    "Use the parallel-axis theorem, I = Icm + Md².",
   ],
   concepts: [
     { slug: "rotation", name: "Rotational motion", description: "Angular kinematics, torque, rotational inertia and angular momentum.", subject: "subj_phys" },

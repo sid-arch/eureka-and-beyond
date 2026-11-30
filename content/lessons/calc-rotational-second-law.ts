@@ -7,7 +7,7 @@ export default lesson({
   summary: "Apply τ = Iα to extended objects using calculated rotational inertias, including rods pivoted at one end and massive pulleys.",
   minutes: 35,
   objectives: [
-    "Apply τ_net = Iα with I about the actual axis.",
+    "Apply Στ = Iα with I about the actual axis.",
     "Find the angular acceleration of a rod released from horizontal.",
     "Combine linear and rotational equations for pulley systems.",
   ],

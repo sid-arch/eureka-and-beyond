@@ -28,8 +28,8 @@ export default lesson({
   ],
   questions: [
     num(1, r`Find ω for a 2 kg mass on a 50 N/m spring.`, 5, { unit: "rad/s" }, ["Spring–mass angular frequency: ω = √(k/m).", "ω = √(50/2)."], r`$\sqrt{25}$.`),
-    num(2, r`x(t) = 0.2cos(3t). Find the maximum acceleration.`, 1.8, { unit: "m/s²" }, ["Compare with x = A cos(ωt) to read off A and ω; a_max = Aω².", "A = 0.2 m and ω = 3 rad/s, so a_max = 0.2(3²)."], r`$A\omega^2 = 0.2(9)$.`),
-    num(3, r`ω = 4 rad/s, released from x₀ = 0 with v₀ = 2 m/s. Find the amplitude.`, 0.5, { unit: "m" }, ["Starting at x = 0, all the energy is kinetic, so v₀ = v_max = Aω.", "A = v₀/ω = 2/4."], r`$A = \frac{v_0}{\omega}$.`),
+    num(2, r`x(t) = 0.2cos(3t). Find the maximum acceleration.`, 1.8, { unit: "m/s²" }, ["Compare with x = A cos(ωt) to read off A and ω; $a_{max}$ = Aω².", "A = 0.2 m and ω = 3 rad/s, so $a_{max}$ = 0.2(3²)."], r`$A\omega^2 = 0.2(9)$.`),
+    num(3, r`ω = 4 rad/s, released from x₀ = 0 with v₀ = 2 m/s. Find the amplitude.`, 0.5, { unit: "m" }, ["Starting at x = 0, all the energy is kinetic, so v₀ = $v_{max}$ = Aω.", "A = v₀/ω = 2/4."], r`$A = \frac{v_0}{\omega}$.`),
     mc(3, r`Which equation describes SHM?`, ["d²x/dt² = −9x", "d²x/dt² = −9", "dx/dt = −9x", "d²x/dt² = 9x"], 0, ["SHM has a restoring acceleration: it always points back toward x = 0.", "For each option, ask: is it an acceleration (d²x/dt²), and when x > 0 does it point back toward 0?"], r`Acceleration proportional to minus displacement.`, "review"),
   ],
 });

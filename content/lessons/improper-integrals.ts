@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Rewrite an improper integral as a limit of proper integrals.",
     "Evaluate the limit to decide convergence.",
-    "Know the p-integral results for ∫₁^∞ 1/xᵖ dx and ∫₀¹ 1/xᵖ dx.",
+    "Know the p-integral results for ∫ 1/xᵖ dx over [1, ∞) and over (0, 1].",
   ],
   concepts: [
     { slug: "integrals", name: "Definite integrals", description: "The accumulated (signed) change of a quantity over an interval: area under a rate curve.", subject: "subj_math" },

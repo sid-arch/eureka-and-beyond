@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Describe a pulse as a disturbance carrying energy without carrying the medium.",
-    "Use v = √(F_T/μ) for waves on a string.",
+    "Use v = √(Fₜ/μ), with Fₜ the tension, for waves on a string.",
     "Apply superposition: overlapping pulses add, then pass through each other unchanged.",
   ],
   concepts: [

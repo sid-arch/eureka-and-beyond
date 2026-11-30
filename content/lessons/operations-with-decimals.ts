@@ -33,7 +33,7 @@ export default lesson({
       [r`768 \div 24`, "Move both decimal points two places right."],
       [r`= 32`, "24 × 32 = 768."],
     ], r`Check: $0.24 \times 32 = 7.68$.`),
-    callout("warning", "Dividing by a decimal less than 1", r`Dividing by a number between 0 and 1 makes the result larger, and multiplying by one makes it smaller. $6 \div 0.5 = 12$ but $6 \times 0.5 = 3$. If your answer goes the wrong way, recheck the decimal point.`),
+    callout("warning", "Dividing by a decimal less than 1", r`Dividing a positive number by a number between 0 and 1 makes the result larger, and multiplying by one makes it smaller. $6 \div 0.5 = 12$ but $6 \times 0.5 = 3$. If your answer goes the wrong way, recheck the decimal point.`),
     callout("application", "Where this shows up", r`Gas costs 3.49 dollars per gallon and you buy 11.2 gallons: $3.49 \times 11.2 = 39.088$, about 39.09 dollars. A 2.5-liter bottle poured into 0.25-liter cups fills $2.5 \div 0.25 = 10$ cups.`),
   ],
   questions: [

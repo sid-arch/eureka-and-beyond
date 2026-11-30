@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Build Pascal's triangle and connect its entries to combinations.",
-    "Expand (a + b)^n with the Binomial Theorem.",
+    "Expand (a + b)ⁿ with the Binomial Theorem.",
     "Find a specific term or coefficient of an expansion.",
   ],
   concepts: [

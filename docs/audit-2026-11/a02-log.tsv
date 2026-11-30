@@ -1,0 +1,54 @@
+slug	questions	solved_independently	numeric_recomputed	data_values_checked	sources	issues_found	fixes	needs_human
+classifying-real-numbers	7	7	3	none	n/a	none	none	no
+properties-real-numbers	7	7	3	none	n/a	none	none	floating-point sentence wording
+simplifying-expressions	8	8	4	none	n/a	none	none	accepted 3/10x ambiguous
+literal-equations	8	8	5	none	n/a	none	none	no
+solving-linear-inequalities	7	7	3	none	n/a	none	none	reversed forms like 5<x not accepted
+compound-inequalities	8	8	3	body temp 36.1-37.2 C	knowledge	none	none	no
+absolute-value-equations-inequalities	8	8	4	none	n/a	none	none	no
+relations-and-functions	6	6	3	none	n/a	none	none	"x = y^2 a function of x" phrasing
+function-notation	8	8	8	none	n/a	none	none	no
+domain-and-range	7	7	3	none	n/a	none	none	no
+graphs-tables-equations	7	7	5	none	n/a	none	none	no
+arithmetic-sequences	8	8	8	none	n/a	none	none	raw a_n in typing format; hint 1 near-giveaway
+slope-intercept-form	5	5	4	none	n/a	none	none	no
+point-slope-form	6	6	2	none	n/a	prompt format string gave exact answer; solution used m for slope while m = months	format -> "like y-2=5(x+3)"; solution -> "The slope is 120/4 = 30"	no
+standard-form-line	7	7	7	none	n/a	none	none	no
+parallel-perpendicular-lines	7	7	4	none	n/a	none	none	hints near-giveaway
+scatter-plots-lines-of-fit	7	7	4	none	n/a	none	none	no
+interpreting-linear-models	7	7	6	none	n/a	none	none	no
+systems-by-graphing	6	6	2	none	n/a	none	none	no
+systems-by-substitution	6	6	3	none	n/a	none	none	no
+systems-by-elimination	6	6	3	none	n/a	none	none	no
+modeling-with-systems	6	6	8	none	n/a	none	none	no
+systems-of-inequalities	6	6	2	none	n/a	none	none	no
+properties-of-exponents	8	8	5	speed of light 3e8 m/s; Sun-Earth ~1.5e11 m	https://physics.nist.gov/cuu/Constants/Value/c.html (c); knowledge (rest)	none	none	no
+zero-negative-exponents	8	8	7	red blood cell ~8e-6 m; H atom ~1e-10 m	knowledge	two prompts format strings were the exact answers	format examples replaced with a^3/b^2 and a^3/(5b^2)	accepted m^6/4n^4 ambiguous
+rational-exponents-radicals	8	8	9	Kepler T~a^(3/2); Kleiber 3/4; semitone 2^(1/12)	knowledge	objective used a^(1/n) in plain text	reworded to "a to the power 1/n"	accepted a^5/6 ambiguous
+exponential-growth-decay	7	7	10	growth/decay factors, compound interest (A)	knowledge	none	none	no
+comparing-linear-exponential	6	6	5	none	n/a	none	none	B-value rounding inconsistent
+adding-subtracting-polynomials	7	7	3	none	n/a	none	none	no
+multiplying-polynomials	7	7	3	none	n/a	none	none	no
+greatest-common-factor	7	7	4	none	n/a	none	none	no
+factoring-trinomials	7	7	4	none	n/a	none	none	no
+special-products-factoring	8	8	4	none	n/a	none	none	no
+quadratic-functions-vertex-form	6	6	3	none	n/a	none	none	no
+key-features-quadratics	7	7	6	16 ft/s^2 coefficient	knowledge	none	none	no
+solving-quadratics-factoring	7	7	3	none	n/a	none	none	no
+solving-quadratics-square-roots	7	7	5	16 ft/s^2 coefficient	knowledge	none	none	no
+completing-the-square	6	6	6	none	n/a	none	none	format y=(x+h)^2+k sign vs vertex form
+quadratic-formula	6	6	7	g=9.8 m/s^2 (4.9 coefficient)	knowledge	none	none	no
+measures-center-spread	7	7	6	1.5xIQR rule	knowledge	none	none	no
+box-plots-histograms	6	6	5	1.5xIQR rule	knowledge	none	none	no
+two-way-frequency-tables	6	6	7	none	n/a	none	none	hint gives 54/200
+fundamental-theorem-algebra	4	4	2	none	n/a	none	none	no
+binomial-theorem	4	4	5	none	n/a	objective used (a + b)^n	-> (a + b)ⁿ	no
+slant-asymptotes-holes	4	4	2	none	n/a	prompt format "y=x+2" was the answer	format -> y=mx+b	no
+log-scales-modeling	4	4	6	Richter 10x amplitude/~32x energy; dB formula; pH def; lemon pH 2, milk 6.5	https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity (Richter); knowledge (rest)	none	none	"step of 1 = x10" not literal for dB
+infinite-geometric-series	4	4	4	none	n/a	none	none	no
+mathematical-induction	4	4	2	none	n/a	none	none	no
+pythagorean-identity	4	4	2	none	n/a	none	none	2.4 not accepted for 12/5
+tangent-reciprocal-graphs	4	4	1	none	n/a	none	none	no
+matrix-operations	4	4	3	none	n/a	none	none	no
+determinants-inverses	4	4	4	none	n/a	none	none	no
+matrix-systems	4	4	2	none	n/a	none	none	hints use Cramer rule not taught

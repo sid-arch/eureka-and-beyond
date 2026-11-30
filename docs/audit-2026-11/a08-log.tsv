@@ -1,0 +1,69 @@
+slug	questions	solved_independently	numeric_recomputed	data_values_checked	sources	issues_found	fixes	needs_human
+kinetic-theory	4	4	3	kB=1.38e-23 J/K; N2 mass 4.65e-26 kg	knowledge	plain-text/raw-math notation	notation only	no
+ideal-gas-law	6	6	6	R=0.08206 L·atm/(mol·K), 8.314 J/(mol·K); 273.15	knowledge	none	none	no
+thermal-conductivity	4	4	4	c Cu 385, water 4186; k Cu~400, glass 0.8, wood 0.1, fiberglass 0.04, air 0.025	knowledge	none	none	no
+entropy-second-law	4	4	4	Lf ice 334 kJ/kg	knowledge	none	none	no
+charging-processes	4	4	2	none	knowledge	none	none	no
+electric-potential-energy	4	4	4	k=8.99e9; e=1.602e-19; me=9.11e-31	knowledge	none	none	no
+electric-potential	4	4	4	k=8.99e9	knowledge	none	none	no
+capacitors	4	4	4	eps0=8.85e-12	knowledge	none	none	no
+conservation-electric-energy	4	4	4	mp=1.67e-27; mp/me=1836	knowledge	plain-text/raw-math notation	notation only	no
+simple-circuits-emf	4	4	3	none	knowledge	plain-text/raw-math notation	notation only	no
+compound-circuits	4	4	4	none	knowledge	none	none	no
+kirchhoff-loop-rule	4	4	3	none	knowledge	none	none	no
+kirchhoff-junction-rule	4	4	3	none	knowledge	none	none	no
+rc-circuits	4	4	3	none	knowledge	plain-text/raw-math notation	notation only	no
+magnetic-systems	4	4	3	Earth field ~5e-5 T	knowledge	none	none	no
+magnetic-permeability	4	4	2	mu0=4pi e-7; Fe saturation ~2 T; para/diamagnetic classifications	knowledge	plain-text/raw-math notation	notation only	no
+magnetic-fields-moving-charges	4	4	4	mp, me, alpha mass 6.64e-27	knowledge	none	none	no
+magnetic-flux	4	4	4	none	knowledge	none	none	no
+law-of-reflection	4	4	4	none	knowledge	plain-text/raw-math notation	notation only	see report
+snells-law-refraction	4	4	3	n water 1.33, glass 1.5, diamond 2.42 (theta_c 24.4)	knowledge	plain-text/raw-math notation	notation only	no
+wave-pulses	4	4	3	none	knowledge	plain-text/raw-math notation	notation only	no
+boundary-behavior-polarization	4	4	2	Brewster water ~53 deg	knowledge	none	none	see report
+diffraction-double-slit	4	4	4	none	knowledge	none	none	no
+thin-film-interference	4	4	4	n soap 1.33, MgF2 1.38, oil 1.45	knowledge	none	none	no
+wave-particle-duality	4	4	3	h=6.626e-34; Davisson-Germer 1927; de Broglie 1924	knowledge	none	none	no
+atomic-energy-levels	4	4	4	13.6 eV; hc=1240 eV·nm; H-alpha 656 nm	knowledge	plain-text/raw-math notation	notation only	no
+mass-energy-equivalence	4	4	4	1 u=931.5 MeV/c2=1.6605e-27 kg; mp 1.007276, mn 1.008665, He-4 nucleus 4.001506 u; Sun mass loss ~4 Mt/s	knowledge	none	none	no
+atomic-nuclei	4	4	3	r0=1.2 fm; nuclear density 2e17 kg/m3	knowledge	plain-text/raw-math notation	notation only	no
+types-radioactive-decay	4	4	4	decay series U-238->Pb-206, Th-232->Pb-208; neutrino 1956	knowledge	none	none	no
+compton-scattering	4	4	3	h/mec=2.426 pm; Compton 1923; Mo 71 pm	knowledge	plain-text/raw-math notation	notation only	see report
+fission-fusion	4	4	2	~200 MeV/fission; D-T 17.6 MeV; Sun 600 Mt H/s; nuclear ~10% world electricity	knowledge	none	none	no
+calc-vectors-1d	4	4	4	none	n/a	none	none	no
+calc-kinematics-derivatives	4	4	4	none	n/a	none	none	no
+calc-kinematics-integrals	4	4	5	none	n/a	none	none	no
+calc-motion-2d	4	4	4	none	n/a	plain-text/raw-math notation	notation only	no
+calc-center-of-mass	4	4	4	none	n/a	plain-text/raw-math notation	notation only	no
+calc-first-third-laws	4	4	2	none	n/a	none	none	no
+calc-newtons-second-law	4	4	3	none	n/a	plain-text/raw-math notation	notation only	no
+calc-gravitational-force	4	4	3	G=6.674e-11; g 9.8	knowledge	plain-text/raw-math notation	notation only	see report
+calc-friction	4	4	3	g=9.8	knowledge	plain-text/raw-math notation	notation only	see report
+calc-spring-forces	4	4	5	none	n/a	none	none	no
+resistive-forces-terminal-velocity	4	4	4	none	n/a	plain-text/raw-math notation	notation only	see report
+calc-circular-motion	4	4	4	none	n/a	none	none	no
+calc-work-energy-theorem	4	4	3	none	n/a	plain-text/raw-math notation	notation only	no
+calc-work-variable-forces	4	4	5	none	n/a	none	none	no
+calc-potential-energy	4	4	4	none	n/a	none	none	no
+calc-conservation-energy	4	4	4	none	n/a	plain-text/raw-math notation	notation only	no
+calc-power	4	4	5	none	n/a	none	none	no
+calc-linear-momentum	4	4	5	none	n/a	plain-text/raw-math notation	notation only	no
+calc-impulse	4	4	4	none	n/a	plain-text/raw-math notation	notation only	no
+calc-momentum-conservation	4	4	4	none	n/a	none	none	no
+calc-collisions	4	4	4	none	n/a	none	none	no
+calc-rotational-kinematics	4	4	5	none	n/a	none	none	no
+calc-connecting-linear-rotational	4	4	3	none	n/a	plain-text/raw-math notation	notation only	no
+torque-cross-product	4	4	4	none	n/a	plain-text/raw-math notation	notation only	no
+rotational-inertia-integration	4	4	6	none	n/a	plain-text/raw-math notation	notation only	no
+calc-rotational-second-law	4	4	3	none	n/a	plain-text/raw-math notation	notation only	no
+calc-rotational-energy	4	4	3	none	n/a	plain-text/raw-math notation	notation only	no
+calc-torque-work	4	4	3	none	n/a	none	none	no
+calc-angular-momentum	4	4	4	none	n/a	plain-text/raw-math notation	notation only	no
+calc-angular-momentum-conservation	4	4	3	none	n/a	none	none	no
+calc-rolling	4	4	4	none	n/a	plain-text/raw-math notation	notation only	no
+calc-orbits-escape	4	4	3	G; Moon M 7.35e22, R 1.74e6; Earth vesc 11.2 km/s; GMm/R 6.25e10 J	knowledge	plain-text/raw-math notation	notation only	no
+shm-differential-equation	4	4	4	none	n/a	plain-text/raw-math notation	notation only	no
+calc-shm-period	4	4	3	none	n/a	none	none	no
+calc-shm-representing	4	4	3	none	n/a	plain-text/raw-math notation	notation only	no
+calc-shm-energy	4	4	3	none	n/a	none	none	no
+physical-pendulum	4	4	4	none	n/a	none	none	no

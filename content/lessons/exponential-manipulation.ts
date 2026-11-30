@@ -7,7 +7,7 @@ export default lesson({
   summary: "Rewrite exponential expressions to reveal horizontal shifts, vertical stretches and different time units, using the properties of exponents.",
   minutes: 25,
   objectives: [
-    "Show that a horizontal shift of an exponential is a vertical dilation: b^(x + k) = b^k · b^x.",
+    "Show that a horizontal shift of an exponential is a vertical dilation: bˣ⁺ᵏ = bᵏ · bˣ.",
     "Rewrite growth rates for different time units, such as yearly to monthly.",
     "Use negative and rational exponents to rewrite exponential expressions.",
   ],

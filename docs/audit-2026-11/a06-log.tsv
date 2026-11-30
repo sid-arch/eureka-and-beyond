@@ -1,0 +1,74 @@
+slug	questions	solved_independently	numeric_recomputed	data_values_checked	sources	issues_found	fixes	needs_human
+limit-definition-notation	4	4	1	none	sympy recompute	none	none	no
+selecting-limit-procedures	5	5	4	none	sympy recompute	none	none	no
+squeeze-theorem	4	4	3	none	sympy recompute	none	none	no
+continuity-intervals	4	4	1	none	sympy recompute	none	none	no
+removing-discontinuities	4	4	2	none	sympy recompute	none	none	no
+infinite-limits	4	4	0	none	sympy recompute	none	none	no
+limits-at-infinity	5	5	4	none	sympy recompute	none	none	no
+intermediate-value-theorem	4	4	1	none	sympy recompute	none	none	no
+average-instantaneous-rates	4	4	4	s=16t^2 ft (g=32 ft/s^2)	knowledge; sympy recompute	none	none	no
+derivative-definition	4	4	3	none	sympy recompute	none	none	no
+estimating-derivatives	4	4	2	none	sympy recompute	none	none	no
+differentiability-continuity	4	4	2	none	sympy recompute	none	none	no
+power-rule	4	4	3	none	sympy recompute	none	none	no
+basic-derivative-rules	4	4	3	none	sympy recompute	none	none	no
+derivatives-sin-cos-exp-ln	4	4	2	e=2.71828	knowledge; sympy recompute	none	none	no
+product-rule	4	4	3	none	sympy recompute	none	none	no
+quotient-rule	4	4	3	none	sympy recompute	none	none	no
+trig-derivatives-tan-sec	4	4	3	none	sympy recompute	none	none	no
+chain-rule	4	4	3	none	sympy recompute	none	none	no
+implicit-differentiation	4	4	2	none	sympy recompute	none	none	no
+inverse-function-derivatives	4	4	3	none	sympy recompute	none	none	no
+inverse-trig-derivatives	4	4	3	none	sympy recompute	none	none	no
+selecting-derivative-procedures	4	4	3	none	sympy recompute	none	none	no
+higher-order-derivatives	4	4	3	none	sympy recompute	none	none	no
+derivative-in-context	4	4	0	none	sympy recompute	none	none	no
+straight-line-motion	4	4	3	g=32 ft/s^2	knowledge; sympy recompute	mc t=2.5 question not self-contained (no s(t) given)	added s(t) = t^3 - 6t^2 + 9t to prompt	no
+applied-rates-of-change	4	4	3	none	sympy recompute	none	none	no
+related-rates-intro	4	4	3	none	sympy recompute	none	none	no
+solving-related-rates	4	4	3	none	sympy recompute	none	none	no
+linearization	4	4	3	none	sympy recompute	none	none	no
+lhospitals-rule	4	4	3	none	sympy recompute	none	none	no
+mean-value-theorem	4	4	2	none	sympy recompute	none	none	no
+extreme-value-critical-points	4	4	0	none	sympy recompute	none	none	no
+increasing-decreasing-intervals	4	4	1	none	sympy recompute	none	none	no
+first-derivative-test	4	4	1	none	sympy recompute	none	none	no
+candidates-test	4	4	3	none	sympy recompute	none	none	no
+concavity-inflection	4	4	1	none	sympy recompute	none	none	no
+second-derivative-test	4	4	1	none	sympy recompute	none	none	no
+sketching-f-and-derivative	4	4	0	none	sympy recompute	none	none	no
+connecting-f-derivatives	4	4	0	none	sympy recompute	none	none	no
+optimization-intro	4	4	4	none	sympy recompute	Q4 box question did not define x or the box construction	prompt now describes cutting x-by-x corner squares	no
+solving-optimization	4	4	3	none	sympy recompute	can callout overstated single cause for tall cans	"because" -> "partly because"	no
+implicit-relations-behavior	4	4	2	none	sympy recompute	none	none	no
+accumulation-of-change	4	4	3	none	sympy recompute	none	none	no
+riemann-sums	5	5	4	none	sympy recompute	none	none	no
+riemann-sums-notation	4	4	2	none	sympy recompute	none	none	no
+ftc-accumulation-functions	4	4	3	none	sympy recompute	none	none	no
+interpreting-accumulation	4	4	2	none	sympy recompute	none	none	no
+definite-integral-properties	4	4	3	none	sympy recompute	none	none	no
+ftc-definite-integrals	5	5	4	e	knowledge; sympy recompute	none	none	no
+antiderivatives-basic	4	4	2	g=9.8 m/s^2	knowledge; sympy recompute	none	none	no
+u-substitution	4	4	3	none	sympy recompute	none	none	no
+integration-division-completing-square	4	4	2	none	sympy recompute	none	none	no
+selecting-antidifferentiation	4	4	0	none	sympy recompute	none	none	no
+modeling-differential-equations	4	4	0	none	sympy recompute	none	none	no
+verifying-de-solutions	4	4	0	none	sympy recompute	none	none	no
+sketching-slope-fields	4	4	2	none	sympy recompute	none	none	no
+reasoning-slope-fields	4	4	0	none	sympy recompute	none	none	no
+separation-of-variables	4	4	0	none	sympy recompute	none	none	no
+particular-solutions	4	4	3	none	sympy recompute	none	none	no
+exponential-models-de	4	4	4	C-14 half-life 5730 y; ln 2	https://nvlpubs.nist.gov/nistpubs/jres/109/2/j92cur.pdf (C-14 5730 y); sympy recompute	none	none	no
+average-value	4	4	3	none	sympy recompute	objective used LaTeX-style f_avg in plain text	reworded to "the average value"	no
+motion-with-integrals	4	4	3	none	sympy recompute	none	none	no
+accumulation-applied	4	4	3	none	sympy recompute	none	none	no
+area-between-curves-x	4	4	3	none	sympy recompute	none	none	no
+area-between-curves-y	4	4	2	none	sympy recompute	none	none	no
+area-multiple-intersections	4	4	3	none	sympy recompute	none	none	no
+cross-sections-squares	4	4	3	none	sympy recompute	none	none	no
+cross-sections-triangles	4	4	3	none	sympy recompute	none	none	no
+disc-method	4	4	3	none	sympy recompute	none	none	no
+disc-method-other-axes	4	4	2	none	sympy recompute	none	none	no
+washer-method	4	4	2	none	sympy recompute	none	none	no
+washer-method-other-axes	4	4	2	none	sympy recompute	none	none	no

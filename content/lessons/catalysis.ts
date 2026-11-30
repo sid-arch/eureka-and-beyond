@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Explain that a catalyst provides a new mechanism with lower Eₐ and is regenerated.",
     "Distinguish homogeneous, heterogeneous (surface) and enzyme catalysis.",
-    "Estimate the rate increase from a lower Eₐ: k₂/k₁ = e^(ΔEₐ/RT).",
+    "Estimate the rate increase from a lower Eₐ: k₂/k₁ = exp(ΔEₐ/RT).",
   ],
   concepts: [
     { slug: "kinetics", name: "Chemical kinetics", description: "Reaction rates, rate laws and what controls how fast reactions go.", subject: "subj_chem" },
@@ -24,7 +24,7 @@ export default lesson({
     callout("application", "Where this shows up", r`Catalytic converters, the Haber process (iron catalyst), enzymes in laundry detergents and nearly every reaction in your cells.`),
   ],
   questions: [
-    num(3, r`A catalyst lowers Eₐ by 10 kJ/mol at 300 K. By what factor does k increase, to one decimal place?`, 55.1, { tolerance: 0.2 }, ["k is proportional to e^(−Eₐ/RT). Find the ratio of k after to k before.", "The ratio is e^(ΔEₐ/RT), with ΔEₐ in J/mol."], r`$e^{10{,}000/(8.314\cdot300)} \approx 55$.`),
+    num(3, r`A catalyst lowers Eₐ by 10 kJ/mol at 300 K. By what factor does k increase, to one decimal place?`, 55.1, { tolerance: 0.2 }, ["k is proportional to $e^{-E_a/RT}$. Find the ratio of k after to k before.", "The ratio is $e^{\\Delta E_a/RT}$, with ΔEₐ in J/mol."], r`$e^{10{,}000/(8.314\cdot300)} \approx 55$.`),
     mc(2, r`A catalyst changes…`, ["ΔH", "the equilibrium constant", "the activation energy", "the products"], 2, ["A catalyst provides a new route between the same reactants and products.", "If reactants and products are unchanged, so are their energy levels. Which part of the path can change?"], r`Only the pathway.`),
     mc(2, r`Platinum in a catalytic converter is…`, ["homogeneous", "heterogeneous", "an enzyme", "a reactant"], 1, ["Is the platinum in the same phase as the exhaust gases?", "Homogeneous means the same phase as the reactants; heterogeneous means a different phase."], r`A solid surface with gas reactants.`),
     mc(3, r`In a mechanism, a catalyst appears…`, ["only as a reactant", "first as a reactant, later as a product", "only as a product", "as an intermediate"], 1, ["A catalyst isn't used up overall. Where must it show up in the steps?", "Compare with an intermediate, which is made in one step and used up in a later one."], r`It's regenerated.`, "review"),

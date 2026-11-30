@@ -38,6 +38,6 @@ export default lesson({
     short(2, r`Dilate $(5, 7)$ about $(1, 3)$ with $k = 2$. Enter as (x,y).`, ["(9,11)"], ["Dilate about a center by scaling the vector from the center: image $=$ center $+ k(P - \\text{center})$.", "The vector from $(1, 3)$ to $(5, 7)$ is $(4, 4)$. Double it and add it to $(1, 3)$."], r`$(1, 3) + 2(4, 4) = (9, 11)$.`),
     num(2, r`A rectangle with area 20 m² is dilated by scale factor 3. What is the image's area, in m²?`, 180, { unit: "m²" }, ["Lengths scale by $k$, but area scales by $k^2$.", "Compute $3^2 \\times 20$."], r`$3^2 \cdot 20 = 180$ m².`),
     mc(2, r`Which is preserved by every dilation?`, ["Side lengths", "Angle measures", "Area", "Perimeter"], 1, ["A dilation produces a similar figure: same shape, possibly different size.", "Which listed measurement stays the same no matter how big or small the figure becomes?"], r`Angles are preserved; lengths, perimeter and area change unless $k = 1$.`),
-    num(3, r`A segment of length 12 is dilated to length 8. What is the scale factor? Enter a fraction or decimal.`, 2 / 3, { tolerance: 1e-3 }, ["The scale factor is image length ÷ original length.", "Compute $\\frac{8}{12}$ and simplify."], r`$8 \div 12 = \frac{2}{3}$, a reduction.`, "review"),
+    num(3, r`A segment of length 12 is dilated to length 8. What is the scale factor? Enter a fraction or decimal.`, 2 / 3, { tolerance: 0.005 }, ["The scale factor is image length ÷ original length.", "Compute $\\frac{8}{12}$ and simplify."], r`$8 \div 12 = \frac{2}{3}$, a reduction.`, "review"),
   ],
 });

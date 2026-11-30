@@ -34,7 +34,7 @@ export default lesson({
   ],
   questions: [
     mc(1, r`Which expression means "7 less than a number $x$"?`, [r`$7 - x$`, r`$x - 7$`, r`$7x$`, r`$x + 7$`], 1,
-      ["\\\"Less than\\\" reverses the order in which the words appear.", "You start with the number $x$ and take 7 away from it."],
+      ["\"Less than\" reverses the order in which the words appear.", "You start with the number $x$ and take 7 away from it."],
       r`Start with $x$ and take 7 away: $x - 7$.`),
     num(1, r`Evaluate $5x + 3$ when $x = 4$.`, 23, {}, ["Replace x with 4, then multiply before adding.", "$5(4) = 20$. Now add 3."], r`$5(4) + 3 = 20 + 3 = 23$.`),
     num(2, r`Evaluate $3a^2 - 2b$ when $a = -2$ and $b = 5$.`, 2, {}, [r`Square $-2$ first: $(-2)^2 = 4$.`, "Then 3 · 4 = 12 and 2 · 5 = 10."], r`$3(-2)^2 - 2(5) = 3(4) - 10 = 12 - 10 = 2$.`),

@@ -29,7 +29,7 @@ export default lesson({
       [r`\text{center } (3, -5),\ r = 5`, ""],
     ]),
     callout("warning", "Signs and the radius", r`$(x + 3)^2$ means $h = -3$. And the right side is $r^2$: $(x - 1)^2 + y^2 = 49$ has radius 7, not 49.`),
-    callout("application", "Where this shows up", r`GPS locates you by intersecting circles (spheres in 3D) of known radius around satellites. Phone towers' coverage areas and earthquake epicenters are found the same way.`),
+    callout("application", "Where this shows up", r`GPS locates you by intersecting circles (spheres in 3D) of known radius around satellites. Seismologists locate an earthquake's epicenter the same way, from its distance to three stations.`),
   ],
   questions: [
     short(1, r`Write the equation of the circle with center $(0, 0)$ and radius 6.`, ["x^2+y^2=36"], ["A circle centered at the origin with radius $r$ has equation $x^2 + y^2 = r^2$.", "Substitute $r = 6$ and square it."], r`$x^2 + y^2 = 36$.`),

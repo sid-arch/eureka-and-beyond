@@ -26,7 +26,7 @@ export default lesson({
       [r`|\vec F| \approx 0.070\ \text{N at}\ 21.9°`, "Above the +x axis."],
     ]),
     activity("electric-field", { title: "Superposition of two charges", params: { q1: 2, q2: -3, separation: 4 } }),
-    callout("application", "Where this shows up", r`Every molecular-dynamics simulation of proteins sums Coulomb forces from thousands of charges, exactly like this.`),
+    callout("application", "Where this shows up", r`Every molecular-dynamics simulation of proteins adds up Coulomb forces from thousands of charges using this same superposition principle.`),
   ],
   questions: [
     num(2, r`Two +3 μC charges sit at (±0.1, 0) m. Find the size of the net force on a +1 μC charge at (0, 0.1) m, to two decimal places.`, 1.91, { tolerance: 0.01, unit: "N" }, ["Each +3 μC charge is √0.02 m away; find the size of each force with Coulomb's law.", "By symmetry the x-components cancel; add the y-components."], r`Each pair is $\frac{k(3\times10^{-12})}{0.02} \approx 1.35$ N at 45°; x components cancel, so $2(1.35)(0.707)$.`),

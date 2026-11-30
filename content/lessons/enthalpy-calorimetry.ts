@@ -8,7 +8,7 @@ export default lesson({
   minutes: 40,
   objectives: [
     "Interpret ΔH and its sign in thermochemical equations.",
-    "Calculate ΔH from calorimetry data: q_rxn = −q_solution.",
+    "Calculate ΔH from calorimetry data: q(rxn) = −q(solution).",
     "Use Hess's law to add reactions and their ΔH values.",
   ],
   concepts: [

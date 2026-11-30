@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Use Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25 °C.",
     "Compute pH = −log[H⁺], pOH = −log[OH⁻] and pH + pOH = 14.",
-    "Convert pH back to [H⁺] = 10^(−pH), and interpret factor-of-10 changes.",
+    "Convert pH back to [H⁺] = 10⁻ᵖᴴ, and interpret factor-of-10 changes.",
   ],
   concepts: [
     { slug: "acids-bases", name: "Acids and bases", description: "Proton donors and acceptors, pH and neutralization.", subject: "subj_chem" },

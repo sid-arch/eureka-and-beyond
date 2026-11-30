@@ -7,7 +7,7 @@ export default lesson({
   summary: "Apply energy conservation with conservative and nonconservative forces, and use potential-energy graphs to find turning points and allowed regions.",
   minutes: 35,
   objectives: [
-    "Use K_i + U_i + W_nc = K_f + U_f.",
+    "Use Ki + Ui + Wnc = Kf + Uf.",
     "Find turning points where E = U(x), and allowed regions where E ≥ U(x).",
     "Account for friction as nonconservative work.",
   ],

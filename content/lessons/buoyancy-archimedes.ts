@@ -7,7 +7,7 @@ export default lesson({
   summary: "Explain the buoyant force, use Archimedes' principle to decide whether objects float or sink, and find the fraction submerged and apparent weight.",
   minutes: 30,
   objectives: [
-    "State Archimedes' principle: F_b equals the weight of the fluid displaced.",
+    "State Archimedes' principle: the buoyant force equals the weight of the fluid displaced.",
     "Predict floating or sinking by comparing densities.",
     "Compute the fraction submerged and the apparent weight.",
   ],

@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "State the zeroth, first and second laws of thermodynamics.",
     "Apply ΔU = Q − W with correct signs.",
-    "Compute engine efficiency and the Carnot limit 1 − T_c/T_h.",
+    "Compute engine efficiency and the Carnot limit 1 − Tc/Th.",
   ],
   concepts: [
     { slug: "thermal-physics", name: "Thermal physics", description: "Temperature, heat, phase changes and the laws of thermodynamics.", subject: "subj_phys" },

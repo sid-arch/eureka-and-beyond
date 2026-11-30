@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Derive U(r) = kq₁q₂/r from W = ∫F·dr with U(∞) = 0.",
     "Find the potential energy of a configuration by summing over pairs.",
-    "Use W_field = −ΔU and energy conservation.",
+    "Use W(field) = −ΔU and energy conservation.",
   ],
   concepts: [
     { slug: "electrostatics", name: "Electrostatics", description: "Forces and fields produced by electric charges at rest.", subject: "subj_phys" },

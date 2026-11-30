@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Calculate molality, m = mol solute / kg solvent.",
     "Use the van 't Hoff factor i for ionic solutes.",
-    "Compute ΔT_f = iK_fm, ΔT_b = iK_bm and Π = iMRT.",
+    "Compute ΔTf = iKf·m, ΔTb = iKb·m and Π = iMRT.",
   ],
   concepts: [
     { slug: "solutions", name: "Solutions", description: "Homogeneous mixtures, their concentrations and properties.", subject: "subj_chem" },

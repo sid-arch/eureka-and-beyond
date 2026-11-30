@@ -27,7 +27,7 @@ export default lesson({
       [r`\text{pH} = 14 - 2.87 = 11.13`, ""],
     ]),
     activity("titration", { title: "Weak acid at the start of a titration", params: { acid: "weak", acidConc: 0.1, baseConc: 0.1, baseVolume: 0 } }),
-    callout("application", "Where this shows up", r`Vinegar, citric acid and the carbonic acid in blood are weak acids; aspirin's pKa decides where in your digestive tract it's absorbed.`),
+    callout("application", "Where this shows up", r`Vinegar, citric acid and the carbonic acid in blood are weak acids; aspirin's pKa affects where in your digestive tract it's absorbed.`),
   ],
   questions: [
     num(2, r`Find the pH of 0.050 M HF (Ka = 6.8 × 10⁻⁴), solving exactly. Two decimal places.`, 2.26, { tolerance: 0.01 }, ["Set up $K_a = \\frac{x^2}{0.050 - x}$ with x = [H⁺], and solve the quadratic without the approximation.", "Rearranged: $x^2 + 6.8\\times10^{-4}x - 3.4\\times10^{-5} = 0$. Use the quadratic formula and keep the positive root.", "Then pH = −log x."], r`$x^2 + 6.8\times10^{-4}x - 3.4\times10^{-5} = 0$ gives $x \approx 5.5\times10^{-3}$.`),

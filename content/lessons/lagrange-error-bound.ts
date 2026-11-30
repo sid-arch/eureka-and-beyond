@@ -18,7 +18,7 @@ export default lesson({
   blocks: [
     def("Lagrange error bound", r`If $|f^{(n+1)}(t)| \le M$ for all $t$ between $a$ and $x$, then $|f(x) - P_n(x)| \le \frac{M}{(n + 1)!}|x - a|^{n+1}$.`),
     example(r`Bound the error of $P_2(0.5)$ for $e^x$ about 0`, [
-      [r`f'''(t) = e^t \le e^{0.5} \text{ on } [0, 0.5]`, "Use M = e^0.5 < 2."],
+      [r`f'''(t) = e^t \le e^{0.5} \text{ on } [0, 0.5]`, "Use $M = e^{0.5} < 2$."],
       [r`|R_2| \le \frac{2}{3!}(0.5)^3 = \frac{1}{24} \approx 0.042`, "Actual error ≈ 0.024."],
     ]),
     example(r`What degree makes $P_n(1)$ for $e^x$ accurate to 0.001?`, [
@@ -28,7 +28,7 @@ export default lesson({
     ]),
     activity("taylor", { title: "Error at x = 1", params: { fn: "exp", n: 6, x: 1 } }),
     callout("tip", "For sine and cosine", r`Every derivative of $\sin x$ or $\cos x$ is at most 1 in size, so $M = 1$ always works.`),
-    callout("application", "Where this shows up", r`Numerical libraries choose how many series terms to use with bounds like this, guaranteeing results to the last displayed digit.`),
+    callout("application", "Where this shows up", r`Numerical software uses error bounds like this to decide how many terms of an approximation are needed for a required accuracy.`),
   ],
   questions: [
     num(2, r`$P_3(x) = x - \frac{x^3}{6}$ for $\sin x$. Bound the error at $x = 0.2$ with the Lagrange bound for $n = 3$ and $M = 1$. Give the bound to six decimal places.`, 0.000067, { tolerance: 0.000001 }, ["The Lagrange bound for $P_n$ is $\\frac{M}{(n + 1)!}|x - a|^{n+1}$.", "With n = 3, M = 1, a = 0 and x = 0.2, compute $\\frac{(0.2)^4}{4!}$ and round to six decimals."], r`$\frac{(0.2)^4}{24} \approx 0.0000667$. (Since the $x^4$ coefficient is 0, a sharper bound $\frac{(0.2)^5}{120}$ also holds.)`),

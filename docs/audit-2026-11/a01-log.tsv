@@ -1,0 +1,52 @@
+slug	questions	solved_independently	numeric_recomputed	data_values_checked	sources	issues_found	fixes	needs_human
+integers-number-line	9	9	5	Death Valley lowest point about -86 m; Denver about 1609 m	knowledge; Python	0	none	none
+adding-subtracting-integers	10	10	8	none	Python	0	none	none
+multiplying-dividing-integers	10	10	7	none	Python	0	none	none
+rational-numbers-decimals	8	8	3	none	Python	0	none	none
+operations-with-fractions	9	9	3	none	Python	0	none	none
+operations-with-decimals	9	9	8	none	Python	0	none	none
+fractions-decimals-percents	9	9	6	none	Python	0	none	none
+exponents-square-roots	9	9	7	sqrt(70)=8.3666; sqrt(50)=7.07; 2^10=1024	knowledge; Python	0	none	none
+order-of-operations	9	9	7	none	Python	0	none	none
+ratios-equivalent-ratios	8	8	4	none	Python	0	none	none
+unit-rates	8	8	7	none	Python	0	none	none
+solving-proportions	8	8	6	none	Python	0	none	none
+percent-problems	9	9	8	none	Python	0	none	none
+scale-drawings	7	7	6	unit conversions cm/m/km	knowledge; Python	0	none	none
+variables-and-expressions	6	6	3	none	Python	1	hint showed literal backslash-quote (\"Less than\") since text is not markdown; now plain quotes	none
+evaluating-expressions	8	8	6	none	Python	0	none	none
+distributive-property	8	8	0	none	Python	0	none	none
+combining-like-terms	8	8	0	none	Python	0	none	none
+one-step-equations	9	9	7	none	Python	0	none	none
+solving-two-step-equations	6	6	4	none	Python	0	none	none
+equations-variables-both-sides	6	6	4	none	Python	0	none	none
+writing-graphing-inequalities	7	7	0	none	Python	2	two hints showed literal backslash-quotes; now plain quotes	none
+solving-simple-inequalities	8	8	0	none	Python	0	none	none
+plotting-points-four-quadrants	8	8	2	none	Python	0	none	none
+tables-graphs-patterns	7	7	3	none	Python	0	none	none
+slope-and-rate-of-change	5	5	4	none	Python	0	none	none
+area-2d-shapes	8	8	7	pi	knowledge; Python	0	none	none
+volume-prisms-cylinders	8	8	7	pi; 1 cm3 = 1 mL; 1 L = 1000 cm3	knowledge; Python	0	none	none
+mean-median-mode-range	8	8	5	none	Python	0	none	none
+displaying-data	7	7	4	none	Python	0	none	none
+proof-with-properties	6	6	0	n^2+n+41 at n=40 equals 41^2	knowledge; Python	0	none	counterexample short() accepts only 2 + primes up to 47
+reasoning-solution-sets	7	7	0	none	Python	0	none	none
+transformations-linear-absolute-value	7	7	0	none	Python	0	none	none
+piecewise-step-functions	7	7	5	none	Python	0	none	none
+geometric-sequences	7	7	5	none	Python	1	short answer: added accepted forms a_n=3a_{n-1}, a_n=3*a_{n-1}	prompt shows typing format a_n=…a_(n-1) outside $…$ (left as input syntax)
+linear-quadratic-systems	6	6	0	none	Python	0	none	none
+deriving-quadratic-formula	6	6	3	none	Python	0	none	none
+simplifying-radicals	7	7	1	none	Python	1	cube-root short question gave the answer format only in a hint; format added to prompt	none
+operations-with-radicals	7	7	0	none	Python	0	none	none
+square-root-cube-root-functions	7	7	3	t = sqrt(d/4.9) (g = 9.8 m/s2)	knowledge; Python	0	none	none
+paragraph-flow-proofs	4	4	0	none	Python	0	none	none
+indirect-proof	4	4	0	none	Python	0	none	none
+points-of-concurrency	5	5	1	none	Python	0	none	none
+geometric-mean-right-triangles	4	4	4	none	Python	0	none	none
+law-of-sines	5	5	3	sine values (Python)	knowledge; Python	0	none	none
+law-of-cosines	5	5	4	cosine values (Python)	knowledge; Python	0	none	none
+coordinate-proofs	4	4	0	none	Python	0	none	none
+partitioning-segment	4	4	0	none	Python	0	none	none
+parabola-focus-directrix	5	5	2	none	Python	0	none	prompt shows typing format x^2=…y outside $…$ (left as input syntax)
+conditional-probability	5	5	4	none	Python	0	none	none
+geometric-probability	4	4	4	Earth land fraction about 29%; pi	knowledge; Python	0	none	none

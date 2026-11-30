@@ -7,9 +7,9 @@ export default lesson({
   summary: "Use molar enthalpies of fusion and vaporization, read heating curves, and compute the total energy to take a substance through several phases.",
   minutes: 35,
   objectives: [
-    "Use ΔH_fus and ΔH_vap per mole.",
+    "Use ΔHfus and ΔHvap per mole.",
     "Interpret flat (phase change) and sloped (warming) regions of a heating curve.",
-    "Add up the energy for multi-step heating, and relate ΔH_vap to IMF strength.",
+    "Add up the energy for multi-step heating, and relate ΔHvap to IMF strength.",
   ],
   concepts: [
     { slug: "thermochemistry", name: "Thermochemistry", description: "Heat changes in reactions and physical processes.", subject: "subj_chem" },
@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Sweating cools you by evaporation; steam burns are worse than boiling-water burns; refrigerators move heat by evaporating and condensing a refrigerant.`),
   ],
   questions: [
-    num(2, r`How much energy melts 36.0 g of ice at 0 °C, in kJ?`, 12.01, { tolerance: 0.02, unit: "kJ" }, ["Convert grams to moles (18.02 g/mol), then multiply by ΔH_fus = 6.01 kJ/mol.", "Compute $\\frac{36.0}{18.02} \\times 6.01$."], r`2.00 mol × 6.01 ≈ 12.0.`),
-    num(2, r`How much energy vaporizes 9.0 g of water at 100 °C, in kJ, to one decimal place?`, 20.3, { tolerance: 0.1, unit: "kJ" }, ["Convert grams to moles, then multiply by ΔH_vap = 40.7 kJ/mol.", "Compute $\\frac{9.0}{18.02} \\times 40.7$ and round to one decimal place."], r`0.50 mol × 40.7 = 20.35.`),
+    num(2, r`How much energy melts 36.0 g of ice at 0 °C, in kJ?`, 12.01, { tolerance: 0.02, unit: "kJ" }, ["Convert grams to moles (18.02 g/mol), then multiply by $\\Delta H_{fus} = 6.01$ kJ/mol.", "Compute $\\frac{36.0}{18.02} \\times 6.01$."], r`2.00 mol × 6.01 ≈ 12.0.`),
+    num(2, r`How much energy vaporizes 9.0 g of water at 100 °C, in kJ, to one decimal place?`, 20.3, { tolerance: 0.1, unit: "kJ" }, ["Convert grams to moles, then multiply by $\\Delta H_{vap} = 40.7$ kJ/mol.", "Compute $\\frac{9.0}{18.02} \\times 40.7$ and round to one decimal place."], r`0.499 mol × 40.7 ≈ 20.3.`),
     mc(2, r`On a heating curve, a flat segment means…`, ["no heat is added", "a phase change is happening", "the substance is cooling", "the temperature is rising fast"], 1, ["During a flat segment the temperature isn't changing. Where is the added energy going?", "Added energy can speed particles up (raising temperature) or pull them apart against their attractions."], r`Energy goes into separating particles.`),
-    mc(3, r`Which has the highest ΔH_vap?`, ["CH₄", "H₂O", "Ne", "N₂"], 1, ["Vaporizing means overcoming intermolecular forces. Which substance has the strongest?", "Rank IMFs: London dispersion < dipole–dipole < hydrogen bonding. Find the strongest IMF in each choice."], r`Hydrogen bonding.`, "review"),
+    mc(3, r`Which has the highest $\Delta H_{vap}$?`, ["CH₄", "H₂O", "Ne", "N₂"], 1, ["Vaporizing means overcoming intermolecular forces. Which substance has the strongest?", "Rank IMFs: London dispersion < dipole–dipole < hydrogen bonding. Find the strongest IMF in each choice."], r`Hydrogen bonding.`, "review"),
   ],
 });

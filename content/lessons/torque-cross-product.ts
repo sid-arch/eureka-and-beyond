@@ -27,8 +27,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Gyroscopes, bicycle wheels and spinning tops respond to torque vectors in surprising directions; robotics software computes joint torques with cross products.`),
   ],
   questions: [
-    num(2, r`r = (3, 0) m, F = (4, 5) N. Find τ_z.`, 15, { unit: "N·m" }, ["τ_z = xF_y − yF_x.", "Here x = 3, y = 0, F_x = 4, F_y = 5. Substitute into xF_y − yF_x."], r`$3(5) - 0(4)$.`),
-    num(2, r`r = (0, 2) m, F = (6, 0) N. Find τ_z.`, -12, { unit: "N·m" }, ["τ_z = xF_y − yF_x; watch the sign.", "Here x = 0, y = 2, F_x = 6, F_y = 0. Substitute into xF_y − yF_x."], r`$0(0) - 2(6)$.`),
+    num(2, r`r = (3, 0) m, F = (4, 5) N. Find $\tau_z$.`, 15, { unit: "N·m" }, ["$\\tau_z = xF_y - yF_x$.", "Here x = 3, y = 0, $F_x = 4$, $F_y = 5$. Substitute into $xF_y - yF_x$."], r`$3(5) - 0(4)$.`),
+    num(2, r`r = (0, 2) m, F = (6, 0) N. Find $\tau_z$.`, -12, { unit: "N·m" }, ["$\\tau_z = xF_y - yF_x$; watch the sign.", "Here x = 0, y = 2, $F_x = 6$, $F_y = 0$. Substitute into $xF_y - yF_x$."], r`$0(0) - 2(6)$.`),
     mc(2, r`A force acting along the line through the pivot produces…`, ["maximum torque", "zero torque", "negative torque", "torque equal to F"], 1, ["|τ| = rF sin θ, where θ is the angle between r and F.", "A force along the line to the pivot has θ = 0° or 180°. What is sin θ?"], r`$\sin 0° = 0$.`),
     mc(3, r`A torque pointing in the +z direction causes rotation in the xy-plane that is…`, ["clockwise seen from +z", "counterclockwise seen from +z", "along z", "none"], 1, ["Right-hand rule: curl your fingers with the rotation; your thumb gives τ's direction.", "Point your thumb along +z, toward you. Which way do your fingers curl as you look at them?"], r`Right-hand rule.`, "review"),
   ],

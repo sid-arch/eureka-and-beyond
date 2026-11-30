@@ -8,7 +8,7 @@ export default lesson({
   minutes: 25,
   objectives: [
     "Write explicit and recursive rules for arithmetic sequences.",
-    "Derive and use S_n = n(a₁ + aₙ)/2.",
+    "Derive and use Sₙ = n(a₁ + aₙ)/2.",
     "Solve problems about totals that grow by a constant amount.",
   ],
   concepts: [

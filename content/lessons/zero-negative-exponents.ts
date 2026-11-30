@@ -39,10 +39,10 @@ export default lesson({
     num(1, r`Evaluate $7^0$.`, 1, {}, ["Any nonzero number to the zero power."], r`$7^0 = 1$.`),
     num(1, r`Evaluate $2^{-3}$. Enter a fraction or decimal.`, 0.125, {}, ["A negative exponent means the reciprocal.", "$2^{-3} = \\frac{1}{2^3}$."], r`$\frac{1}{8} = 0.125$.`),
     num(2, r`Evaluate $\left(\frac{1}{5}\right)^{-2}$.`, 25, {}, ["A negative exponent means take the reciprocal of the base.", "Flip the base: $\\left(\\frac{1}{5}\\right)^{-2} = 5^2$."], r`$5^2 = 25$.`),
-    short(2, r`Write $x^{-4}y^2$ with positive exponents. Use the format y^2/x^4.`, ["y^2/x^4"], ["A factor with a negative exponent moves across the fraction bar and its exponent becomes positive.", "Only $x^{-4}$ moves."], r`$\frac{y^2}{x^4}$.`),
+    short(2, r`Write $x^{-4}y^2$ with positive exponents. Use a format like a^3/b^2.`, ["y^2/x^4"], ["A factor with a negative exponent moves across the fraction bar and its exponent becomes positive.", "Only $x^{-4}$ moves."], r`$\frac{y^2}{x^4}$.`),
     short(2, r`Simplify $\dfrac{a^3}{a^{-2}}$.`, ["a^5"], ["Use the quotient rule: subtract the exponents.", "$3 - (-2) = 5$."], r`$a^5$.`),
     mc(2, r`Which is equal to $5x^{-3}$?`, [r`$\frac{1}{5x^3}$`, r`$\frac{5}{x^3}$`, r`$-5x^3$`, r`$-15x$`], 1, ["Only x has the negative exponent.", "$5x^{-3} = 5 \\cdot x^{-3}$. Rewrite $x^{-3}$ as a reciprocal and keep the 5."], r`$\frac{5}{x^3}$.`),
     num(2, r`Write $3.7 \times 10^{-4}$ in standard form.`, 0.00037, { relative: true, tolerance: 1e-9 }, ["A negative power of 10 makes the number smaller than 1.", "Move the decimal 4 places left, filling with zeros."], r`$0.00037$.`),
-    short(3, r`Simplify $(2m^{-3}n^2)^{-2}$ with positive exponents. Use the format m^6/(4n^4).`, ["m^6/(4n^4)", "m^6/4n^4"], ["Raise each factor to the −2 power by multiplying exponents.", "Multiply each exponent by −2: $2^{-2}m^6n^{-4}$.", "Rewrite $2^{-2}$ and $n^{-4}$ as reciprocals."], r`$\frac{m^6}{4n^4}$.`, "review"),
+    short(3, r`Simplify $(2m^{-3}n^2)^{-2}$ with positive exponents. Use a format like a^3/(5b^2).`, ["m^6/(4n^4)", "m^6/4n^4"], ["Raise each factor to the −2 power by multiplying exponents.", "Multiply each exponent by −2: $2^{-2}m^6n^{-4}$.", "Rewrite $2^{-2}$ and $n^{-4}$ as reciprocals."], r`$\frac{m^6}{4n^4}$.`, "review"),
   ],
 });

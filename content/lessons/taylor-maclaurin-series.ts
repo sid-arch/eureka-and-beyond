@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Recall the four core Maclaurin series and their intervals of convergence.",
-    "Build new series by substitution (e.g. e^(−x²)) and multiplication.",
+    "Build new series by substitution (e.g. e⁻ˣ²) and multiplication.",
     "Find Taylor series about a center other than 0.",
   ],
   concepts: [

@@ -7,7 +7,7 @@ export default lesson({
   summary: "Use conservation of energy, ΔK = −qΔV, to find speeds of charged particles accelerated through potential differences.",
   minutes: 30,
   objectives: [
-    "Apply K_i + qV_i = K_f + qV_f to charged particles.",
+    "Apply Ki + qVi = Kf + qVf to charged particles.",
     "Find final speeds after acceleration through a potential difference.",
     "Compare protons, electrons and alpha particles accelerated through the same voltage.",
   ],

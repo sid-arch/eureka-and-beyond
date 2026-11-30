@@ -8,8 +8,8 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Explain pressure as the result of molecules colliding with container walls.",
-    "Use average kinetic energy K_avg = (3/2)k_BT.",
-    "Compute rms speed v_rms = √(3k_BT/m) and predict how it changes with temperature and mass.",
+    "Use the average kinetic energy per molecule, (3/2)kBT.",
+    "Compute rms speed vrms = √(3kBT/m) and predict how it changes with temperature and mass.",
   ],
   concepts: [
     { slug: "thermal-physics", name: "Thermal physics", description: "Temperature, heat, phase changes and the laws of thermodynamics.", subject: "subj_phys" },
@@ -28,7 +28,7 @@ export default lesson({
     callout("application", "Where this shows up", r`Hydrogen and helium escape Earth's atmosphere because their light molecules reach escape speed more often; tire pressure rises on a hot day.`),
   ],
   questions: [
-    num(2, r`The absolute temperature of a gas doubles. By what factor does v_rms change? Give a decimal to three places.`, 1.414, { tolerance: 0.002 }, ["How does $v_{rms}$ depend on absolute temperature? Look at $v_{rms} = \\sqrt{\\frac{3k_BT}{m}}$.", "Since $v_{rms} \\propto \\sqrt{T}$, the speed factor is the square root of the temperature factor. Take the square root of 2."], r`$v_{rms} \propto \sqrt T$.`),
+    num(2, r`The absolute temperature of a gas doubles. By what factor does $v_{rms}$ change? Give a decimal to three places.`, 1.414, { tolerance: 0.002 }, ["How does $v_{rms}$ depend on absolute temperature? Look at $v_{rms} = \\sqrt{\\frac{3k_BT}{m}}$.", "Since $v_{rms} \\propto \\sqrt{T}$, the speed factor is the square root of the temperature factor. Take the square root of 2."], r`$v_{rms} \propto \sqrt T$.`),
     num(2, r`Find the average kinetic energy per molecule at 600 K, in units of $10^{-21}$ J.`, 12.42, { tolerance: 0.02 }, ["Average translational KE per molecule depends only on temperature: $K_{avg} = \\frac{3}{2}k_BT$.", "Substitute $k_B = 1.38\\times10^{-23}$ J/K and T = 600 K, then express the result in units of $10^{-21}$ J."], r`$\frac32(1.38\times10^{-23})(600)$.`),
     mc(2, r`Helium and oxygen are at the same temperature. Compared with oxygen molecules, helium atoms have…`, ["the same average KE and higher rms speed", "higher average KE", "lower rms speed", "the same rms speed"], 0, ["Average kinetic energy per molecule depends only on temperature, $\\frac32 k_BT$. What does equal temperature tell you?", "With equal KE, $\\frac12 mv^2$ is the same for both. A helium atom is much lighter than an O₂ molecule, so how must its speed compare?"], r`Same T, same $K_{avg}$; lighter mass, faster.`),
     mc(3, r`Gas in a rigid container is heated. Pressure rises because molecules…`, ["get bigger", "hit the walls harder and more often", "attract each other more", "multiply"], 1, ["Pressure comes from molecules colliding with the walls. Heating raises the molecules' average speed.", "Think about two effects of faster molecules: the momentum change per collision and the number of collisions each second."], r`Higher speed means a larger impulse per collision and more collisions per second.`, "review"),

@@ -28,4 +28,22 @@ describe("checkAnswer", () => {
     expect(checkAnswer("short_text", { accept: ["(4,-5)"] }, "( 4 , -5 )").correct).toBe(true);
     expect(checkAnswer("short_text", { accept: ["(4,-5)"] }, "(4,5)").correct).toBe(false);
   });
+
+  it("short text: equivalent inequality and exponent forms", () => {
+    const ok = (accept: string, typed: string) => checkAnswer("short_text", { accept: [accept] }, typed).correct;
+    expect(ok("x>5", "5<x")).toBe(true);
+    expect(ok("x<=-4", "-4>=x")).toBe(true);
+    expect(ok("x<=-4", "x ≤ −4")).toBe(true);
+    expect(ok("x>=2", "2 ≤ x")).toBe(true);
+    expect(ok("x^2+y^2=36", "x²+y²=36")).toBe(true);
+    expect(ok("a^-2", "a⁻²")).toBe(true);
+    // still wrong
+    expect(ok("x>5", "x<5")).toBe(false);
+    expect(ok("x>5", "5>x")).toBe(false);
+    expect(ok("x<=-4", "x<-4")).toBe(false);
+    expect(ok("x^2+y^2=36", "x2+y2=36")).toBe(false);
+    expect(ok("-2<x<5", "5>x>-2")).toBe(false); // chains are not rewritten
+    expect(checkAnswer("short_text", { accept: ["x>=-7"], exactForm: true }, "-7<=x").correct).toBe(false);
+    expect(checkAnswer("short_text", { accept: ["x>=-7"], exactForm: true }, "x ≥ −7").correct).toBe(true);
+  });
 });

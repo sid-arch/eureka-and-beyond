@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Define elementary reactions and molecularity (uni-, bi-, termolecular).",
     "Write the rate law of an elementary step from its coefficients.",
-    "Explain the energy and orientation requirements of the collision model, including the fraction e^(−Eₐ/RT).",
+    "Explain the energy and orientation requirements of the collision model, including the fraction exp(−Eₐ/RT).",
   ],
   concepts: [
     { slug: "kinetics", name: "Chemical kinetics", description: "Reaction rates, rate laws and what controls how fast reactions go.", subject: "subj_chem" },
@@ -27,7 +27,7 @@ export default lesson({
   questions: [
     mc(2, r`What is the rate law for the elementary step NO + O₃ → NO₂ + O₂?`, ["k[NO]", "k[NO][O₃]", "k[NO]²[O₃]", "k[NO₂][O₂]"], 1, ["For an elementary step, each reactant's coefficient becomes its exponent in the rate law.", "NO and O₃ each have coefficient 1, and products never appear in a rate law."], r`Bimolecular.`),
     mc(2, r`Why can't you write an overall reaction's rate law from its coefficients?`, ["coefficients are wrong", "the overall reaction may involve several steps", "rates are constant", "it's always first order"], 1, ["The balanced overall equation may hide several steps. Which steps' coefficients actually set the rate law?"], r`Only elementary steps work that way.`),
-    num(3, r`What fraction of collisions exceed Eₐ = 75 kJ/mol at 298 K? Give it in units of $10^{-14}$, to one decimal place.`, 7.1, { tolerance: 0.1 }, ["The fraction of collisions with at least Eₐ is e^(−Eₐ/RT). Use Eₐ in J/mol.", "Compute $\\frac{E_a}{RT} = \\frac{75{,}000}{(8.314)(298)}$.", "Raise e to the negative of that value, then express the result in units of $10^{-14}$."], r`$e^{-75{,}000/(8.314\cdot298)} \approx 7.1\times10^{-14}$.`),
+    num(3, r`What fraction of collisions exceed Eₐ = 75 kJ/mol at 298 K? Give it in units of $10^{-14}$, to one decimal place.`, 7.1, { tolerance: 0.1 }, ["The fraction of collisions with at least Eₐ is $e^{-E_a/RT}$. Use Eₐ in J/mol.", "Compute $\\frac{E_a}{RT} = \\frac{75{,}000}{(8.314)(298)}$.", "Raise e to the negative of that value, then express the result in units of $10^{-14}$."], r`$e^{-75{,}000/(8.314\cdot298)} \approx 7.1\times10^{-14}$.`),
     mc(3, r`A collision with enough energy but the wrong orientation…`, ["always reacts", "doesn't react", "reacts slowly", "reverses"], 1, ["A successful collision needs two things: enough energy and the right…?"], r`Both requirements must be met.`, "review"),
   ],
 });

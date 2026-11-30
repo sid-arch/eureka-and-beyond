@@ -7,7 +7,7 @@ export default lesson({
   summary: "Classify materials as ferromagnetic, paramagnetic or diamagnetic, use permeability to describe how they change a field, and compute fields inside solenoids with and without cores.",
   minutes: 30,
   objectives: [
-    "Define permeability μ and relative permeability μ_r = μ/μ₀.",
+    "Define permeability μ and relative permeability μᵣ = μ/μ₀.",
     "Classify ferro-, para- and diamagnetic materials.",
     "Compute a solenoid's field, B = μnI, with and without an iron core.",
   ],
@@ -21,7 +21,7 @@ export default lesson({
     def("Solenoids", r`A long coil with $n$ turns per meter carrying current $I$ has a nearly uniform field inside: $B = \mu_0 nI$ in air, or $B = \mu_r\mu_0 nI$ with a core.`),
     example(r`1000 turns/m carrying 2 A`, [
       [r`B = (4\pi\times10^{-7})(1000)(2) \approx 2.5\times10^{-3}\ \text{T}`, "Air core."],
-      [r`\text{iron core}\ (\mu_r = 200):\ B \approx 0.50\ \text{T}`, "Iron saturates near 2 T, so μ_r falls at high fields."],
+      [r`\text{iron core}\ (\mu_r = 200):\ B \approx 0.50\ \text{T}`, "Iron saturates near 2 T, so $\\mu_r$ falls at high fields."],
     ]),
     callout("application", "Where this shows up", r`Electromagnets in scrapyards, transformer cores and magnetic shielding all use high-permeability metals; a strong enough magnet can levitate a frog, because water is diamagnetic.`),
   ],

@@ -7,7 +7,7 @@ export default lesson({
   summary: "Define logarithms as exponents, convert between exponential and logarithmic form, evaluate logs, and graph log functions as inverses of exponentials.",
   minutes: 30,
   objectives: [
-    "Convert between y = log_b x and b^y = x.",
+    "Convert between logarithmic form (y = log base b of x) and exponential form (bʸ = x).",
     "Evaluate logarithms, including common (log) and natural (ln) logs.",
     "Graph logarithmic functions and state their domain, range and asymptote.",
   ],

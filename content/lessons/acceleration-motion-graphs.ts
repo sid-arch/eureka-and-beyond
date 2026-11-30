@@ -26,7 +26,7 @@ export default lesson({
     ]),
     activity("motion-graphs", { title: "Throw the cart forward against a backward push", params: { v0: 8, a: -2, x0: 0, t: 4 } }),
     callout("tip", "Try this", r`At $t = 4$ s the velocity graph crosses zero: the cart stops and turns around, and the position graph peaks.`, "experiment"),
-    callout("application", "Where this shows up", r`Car reviews quote 0–100 km/h times, which are average accelerations; crash investigators read skid marks to work backward to initial speeds.`),
+    callout("application", "Where this shows up", r`Car reviews quote 0–100 km/h times, which give average accelerations; crash investigators read skid marks to work backward to initial speeds.`),
   ],
   questions: [
     num(1, r`A bike slows from 12 m/s to 4 m/s in 2 s. Find its acceleration.`, -4, { unit: "m/s²" }, ["Acceleration is the change in velocity divided by the time: $a = \\frac{v_f - v_i}{t}$.", "Substitute: $a = \\frac{4 - 12}{2}$. Watch the sign, since the bike is slowing."], r`$\frac{4 - 12}{2}$.`),

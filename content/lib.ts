@@ -63,6 +63,7 @@ export const mc = (difficulty: 1 | 2 | 3, prompt: string, choices: string[], ans
 export const num = (difficulty: 1 | 2 | 3, prompt: string, answer: number, opts: { tolerance?: number; relative?: boolean; unit?: string }, hints: string[], solution: string, purpose: "practice" | "review" = "practice"): Question => ({
   kind: "numeric", difficulty, prompt, data: { answer, ...opts }, hints, solution, purpose,
 });
-export const short = (difficulty: 1 | 2 | 3, prompt: string, accept: string[], hints: string[], solution: string, purpose: "practice" | "review" = "practice"): Question => ({
-  kind: "short_text", difficulty, prompt, data: { accept }, hints, solution, purpose,
+/** exactForm: only the listed forms count (no "5<x" for "x>5"); use when the form itself is being tested. */
+export const short = (difficulty: 1 | 2 | 3, prompt: string, accept: string[], hints: string[], solution: string, purpose: "practice" | "review" = "practice", opts: { exactForm?: boolean } = {}): Question => ({
+  kind: "short_text", difficulty, prompt, data: opts.exactForm ? { accept, exactForm: true } : { accept }, hints, solution, purpose,
 });

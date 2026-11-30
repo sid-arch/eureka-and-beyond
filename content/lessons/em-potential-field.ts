@@ -29,8 +29,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Topographic maps work the same way: contour lines are equipotentials, and water flows downhill perpendicular to them.`),
   ],
   questions: [
-    num(2, r`V(x) = 50/x volts. Find E_x at x = 2 m.`, 12.5, { unit: "V/m" }, ["E_x = −dV/dx.", "Differentiate: $\\frac{d}{dx}\\frac{50}{x} = -\\frac{50}{x^2}$. Apply the minus sign and substitute x = 2 m."], r`$-\frac{d}{dx}\frac{50}{x} = \frac{50}{x^2}$.`),
-    num(2, r`A uniform field E = 300 î V/m. Find V_B − V_A from x = 0 to x = 0.5 m.`, -150, { unit: "V" }, ["In a uniform field, ΔV = −E·Δx.", "Substitute E = 300 V/m and Δx = 0.5 m, keeping the minus sign."], r`$-300(0.5)$.`),
+    num(2, r`V(x) = 50/x volts. Find $E_x$ at x = 2 m.`, 12.5, { unit: "V/m" }, ["$E_x = -dV/dx$.", "Differentiate: $\\frac{d}{dx}\\frac{50}{x} = -\\frac{50}{x^2}$. Apply the minus sign and substitute x = 2 m."], r`$-\frac{d}{dx}\frac{50}{x} = \frac{50}{x^2}$.`),
+    num(2, r`A uniform field E = 300 î V/m. Find $V_B - V_A$ from x = 0 to x = 0.5 m.`, -150, { unit: "V" }, ["In a uniform field, ΔV = −E·Δx.", "Substitute E = 300 V/m and Δx = 0.5 m, keeping the minus sign."], r`$-300(0.5)$.`),
     mc(2, r`Where equipotential lines are closest together, the field is…`, ["weakest", "strongest", "zero", "parallel to them"], 1, ["The field size is how fast V changes with distance: |E| = |ΔV/Δx|.", "Adjacent equipotential lines differ by the same ΔV. Where they're close together, is Δx small or large?"], r`Large $\frac{dV}{dx}$.`),
     mc(3, r`A positive charge released from rest moves toward…`, ["higher potential", "lower potential", "constant potential", "higher field"], 1, ["A positive charge feels a force along E.", "E points from high to low potential. So which way does a released positive charge move in V?"], r`It accelerates along E, downhill in V.`, "review"),
   ],

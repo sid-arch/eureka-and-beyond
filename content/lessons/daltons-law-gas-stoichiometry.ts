@@ -7,7 +7,7 @@ export default lesson({
   summary: "Use partial pressures and mole fractions, correct for water vapor when collecting gas over water, and combine PV = nRT with stoichiometry.",
   minutes: 40,
   objectives: [
-    "Use Dalton's law, P_total = ΣP_i, and P_i = X_iP_total.",
+    "Use Dalton's law, P(total) = ΣPᵢ, and Pᵢ = XᵢP(total).",
     "Correct for water vapor when a gas is collected over water.",
     "Find gas volumes from reaction stoichiometry with PV = nRT.",
   ],
@@ -22,7 +22,7 @@ export default lesson({
       [r`n_{\text{H}_2} = \tfrac{2.00}{65.38} = 0.0306\ \text{mol}`, "1 : 1 ratio."],
       [r`P_{\text{H}_2} = 745 - 23.8 = 721\ \text{torr} = 0.949\ \text{atm}`, ""],
       [r`V = \tfrac{nRT}{P} = \tfrac{0.0306(0.08206)(298)}{0.949}`, ""],
-      [r`V \approx 0.789\ \text{L}`, ""],
+      [r`V \approx 0.788\ \text{L}`, ""],
     ]),
     activity("ideal-gas", { title: "PV = nRT for the collected gas" }),
     callout("application", "Where this shows up", r`Scuba divers track the partial pressure of O₂ (too high is toxic at depth); airbags are sized with gas stoichiometry.`),

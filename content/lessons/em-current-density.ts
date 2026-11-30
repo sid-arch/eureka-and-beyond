@@ -4,11 +4,11 @@ const r = String.raw;
 export default lesson({
   slug: "em-current-density",
   title: "Electric current",
-  summary: "Define current as I = dQ/dt, relate it to current density and drift velocity, J = nqv_d, and find charge from a current function by integration.",
+  summary: "Define current as I = dQ/dt, relate it to current density and drift velocity (J = nqv, with v the drift speed), and find charge from a current function by integration.",
   minutes: 30,
   objectives: [
     "Use I = dQ/dt and Q = ∫I dt.",
-    "Define current density J = I/A and relate it to drift velocity: J = nqv_d.",
+    "Define current density J = I/A and relate it to drift velocity: J = nqv, where v is the drift speed.",
     "Estimate drift speeds in metals.",
   ],
   concepts: [
@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Wire gauges limit current density to prevent overheating; electroplating deposits mass in proportion to ∫I dt.`),
   ],
   questions: [
-    num(2, r`I(t) = 4e^{−t} A. How much charge passes from t = 0 to ∞?`, 4, { unit: "C" }, ["Charge is the integral of current over time: Q = ∫I dt.", "Evaluate $\\int_0^\\infty 4e^{-t}\\,dt = \\left[-4e^{-t}\\right]_0^\\infty$."], r`$\int_0^\infty 4e^{-t}\,dt$.`),
+    num(2, r`$I(t) = 4e^{-t}$ A. How much charge passes from t = 0 to ∞?`, 4, { unit: "C" }, ["Charge is the integral of current over time: Q = ∫I dt.", "Evaluate $\\int_0^\\infty 4e^{-t}\\,dt = \\left[-4e^{-t}\\right]_0^\\infty$."], r`$\int_0^\infty 4e^{-t}\,dt$.`),
     num(2, r`Find the current density for 2 A through a 0.5 mm² wire, in units of $10^6$ A/m².`, 4, {}, ["J = I/A; convert mm² to m² (1 mm² = 10⁻⁶ m²).", "A = $5\\times10^{-7}$ m². Divide 2 A by it, then express in units of $10^6$ A/m²."], r`$\frac{2}{5\times10^{-7}}$.`),
-    mc(2, r`Doubling the current in the same wire doubles the…`, ["number of electrons per m³", "drift speed", "wire's resistance", "speed of the field"], 1, ["I = nqAv_d. In the same wire, which quantity must change?", "In the same wire, n, q and A are fixed. Which factor must double to double I?"], r`$v_d \propto I$.`),
-    mc(3, r`A wire narrows to half its cross-section. The same current there has…`, ["half the drift speed", "twice the drift speed", "the same drift speed", "zero drift"], 1, ["The same current through half the area: v_d = I/(nqA).", "I, n and q are unchanged and A is halved. What happens to v_d?"], r`$v_d = \frac{I}{nqA}$.`, "review"),
+    mc(2, r`Doubling the current in the same wire doubles the…`, ["number of electrons per m³", "drift speed", "wire's resistance", "speed of the field"], 1, ["$I = nqAv_d$. In the same wire, which quantity must change?", "In the same wire, n, q and A are fixed. Which factor must double to double I?"], r`$v_d \propto I$.`),
+    mc(3, r`A wire narrows to half its cross-section. The same current there has…`, ["half the drift speed", "twice the drift speed", "the same drift speed", "zero drift"], 1, ["The same current through half the area: $v_d = I/(nqA)$.", "I, n and q are unchanged and A is halved. What happens to $v_d$?"], r`$v_d = \frac{I}{nqA}$.`, "review"),
   ],
 });

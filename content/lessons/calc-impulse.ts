@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Compute J = ∫F dt and use J = Δp.",
-    "Find average force F_avg = J/Δt and peak force from a force function.",
+    "Find average force Favg = J/Δt and peak force from a force function.",
     "Read impulse as area under an F–t graph.",
   ],
   concepts: [
@@ -30,6 +30,6 @@ export default lesson({
     num(2, r`F(t) = 4t² N acts from t = 0 to 3 s. Find the impulse.`, 36, { unit: "N·s" }, ["Impulse J = ∫F dt.", "The antiderivative of 4t² is (4/3)t³. Evaluate from 0 to 3."], r`$\frac43t^3$ from 0 to 3.`),
     num(2, r`A force–time graph is a triangle with peak 200 N lasting 0.05 s. Find the impulse.`, 5, { unit: "N·s" }, ["Impulse is the area under the F–t graph; this one is a triangle.", "Triangle area = ½ × base × height = ½(0.05 s)(200 N)."], r`$\frac12(0.05)(200)$.`),
     num(3, r`A 0.5 kg ball moving at 8 m/s receives F(t) = −120t N for 0 ≤ t ≤ 0.5 s. Find its final velocity.`, -22, { unit: "m/s" }, ["Find J = ∫F dt over 0.5 s, then Δv = J/m.", "J = ∫−120t dt from 0 to 0.5 = −60(0.5)² = −15 N·s.", "Δv = −15/0.5. Add it to the initial 8 m/s."], r`$J = -60(0.25) = -15$, so $v = 8 - 30$.`),
-    mc(3, r`Two collisions deliver the same impulse, one lasting twice as long. Its average force is…`, ["twice as large", "half as large", "the same", "four times as large"], 1, ["Impulse J = F_avg Δt.", "Keep J fixed and double Δt. What must happen to F_avg?"], r`$F_{avg} = \frac{J}{\Delta t}$.`, "review"),
+    mc(3, r`Two collisions deliver the same impulse, one lasting twice as long. Its average force is…`, ["twice as large", "half as large", "the same", "four times as large"], 1, ["Impulse J = $F_{avg}$ Δt.", "Keep J fixed and double Δt. What must happen to $F_{avg}$?"], r`$F_{avg} = \frac{J}{\Delta t}$.`, "review"),
   ],
 });

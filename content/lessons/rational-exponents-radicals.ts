@@ -7,7 +7,7 @@ export default lesson({
   summary: "Interpret fractional exponents as roots, convert between radical and exponent form, and evaluate and simplify expressions with rational exponents.",
   minutes: 25,
   objectives: [
-    "Explain why a^(1/n) is the nth root of a using the power-of-a-power rule.",
+    "Explain why a to the power 1/n is the nth root of a, using the power-of-a-power rule.",
     "Convert between radical form and rational exponent form.",
     "Evaluate and simplify expressions with rational exponents, including negative ones.",
   ],

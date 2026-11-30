@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Measure angles in radians, and convert rpm to rad/s.",
     "Use ω = ω₀ + αt and θ = ω₀t + ½αt².",
-    "Relate linear and angular quantities: s = rθ, v = rω, a_t = rα, a_c = rω².",
+    "Relate linear and angular quantities: s = rθ, v = rω, aₜ = rα, centripetal a = rω².",
   ],
   concepts: [
     { slug: "rotation", name: "Rotational motion", description: "Angular kinematics, torque, rotational inertia and angular momentum.", subject: "subj_phys" },

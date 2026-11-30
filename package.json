@@ -9,7 +9,7 @@
     "dev:api": "mkdir -p dist && wrangler pages dev --port 8787",
     "build": "npm run typecheck && vite build",
     "preview": "npm run build && wrangler pages dev --port 8787",
-    "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.node.json",
+    "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.node.json && tsc -p tsconfig.content.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "db:migrate:local": "wrangler d1 migrations apply eureka-db --local",

@@ -23,7 +23,7 @@ export default lesson({
       [r`= 1.34\times10^{-3} \Rightarrow \text{pH } 2.87`, ""],
       [r`\text{12.5 mL: pH} = \text{p}K_a = 4.74`, "Half the acid is converted to A⁻."],
       [r`\text{25.0 mL: } [\text{A}^-] = \tfrac{0.00250}{0.0500}`, "= 0.0500 M in 50.0 mL."],
-      [r`[\text{OH}^-] = \sqrt{K_b(0.0500)}`, "K_b = 5.6 × 10⁻¹⁰."],
+      [r`[\text{OH}^-] = \sqrt{K_b(0.0500)}`, "Kb = 5.6 × 10⁻¹⁰."],
       [r`\Rightarrow \text{pH } 8.72`, "Basic at equivalence."],
       [r`\text{35.0 mL: excess OH}^- = 0.00100\ \text{mol}`, ""],
       [r`[\text{OH}^-] = \tfrac{0.00100}{0.0600} \Rightarrow \text{pH } 12.22`, ""],

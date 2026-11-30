@@ -7,7 +7,7 @@ export default lesson({
   summary: "Apply Ampère's law with symmetric loops to find fields inside and outside thick wires, solenoids and toroids.",
   minutes: 40,
   objectives: [
-    "State Ampère's law, ∮B·dℓ = μ₀I_enc.",
+    "State Ampère's law, ∮B·dℓ = μ₀I(enc).",
     "Find B inside and outside a thick wire with uniform current.",
     "Derive B = μ₀nI for a solenoid and B = μ₀NI/(2πr) for a toroid.",
   ],
@@ -30,6 +30,6 @@ export default lesson({
     num(2, r`A solenoid with 2000 turns/m carries 3 A. Find B inside, in mT, to two decimal places.`, 7.54, { tolerance: 0.01, unit: "mT" }, ["Inside an ideal solenoid, B = μ₀nI.", "Evaluate $(4\\pi\\times10^{-7})(2000)(3)$ T, then convert to mT."], r`$4\pi\times10^{-7}(2000)(3)$.`),
     num(2, r`A toroid with 500 turns carries 2 A. Find B at r = 0.1 m, in mT.`, 2, { tolerance: 0.001, unit: "mT" }, ["Ampère's law around a circle in the toroid: B(2πr) = μ₀NI.", "Solve for B: $B = \\frac{(4\\pi\\times10^{-7})(500)(2)}{2\\pi(0.1)}$ T, then convert to mT."], r`$\frac{4\pi\times10^{-7}(1000)}{2\pi(0.1)}$.`),
     mc(2, r`A thick wire carries a current spread uniformly over its cross-section. Its magnetic field B is largest at…`, ["the center", "the surface", "far away", "it's constant"], 1, ["Inside, B = μ₀Ir/(2πR²) grows like r; outside, B = μ₀I/(2πr) falls like 1/r.", "B rises until the inside formula stops applying, then only falls. At what r does that happen?"], r`It grows linearly inside, then falls as 1/r.`),
-    mc(3, r`A loop around a wire carrying 5 A up and another carrying 5 A down has ∮B·dℓ equal to…`, ["10μ₀", "5μ₀", "0", "−5μ₀"], 2, ["∮B·dℓ = μ₀I_enclosed. Add the enclosed currents with their directions.", "Take up as positive: I_enclosed = (+5 A) + (−5 A)."], r`The net enclosed current is zero.`, "review"),
+    mc(3, r`A loop around a wire carrying 5 A up and another carrying 5 A down has ∮B·dℓ equal to…`, ["10μ₀", "5μ₀", "0", "−5μ₀"], 2, ["$\\oint\\vec B\\cdot d\\vec\\ell = \\mu_0I_{enc}$. Add the enclosed currents with their directions.", "Take up as positive: $I_{enc}$ = (+5 A) + (−5 A)."], r`The net enclosed current is zero.`, "review"),
   ],
 });

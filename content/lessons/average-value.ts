@@ -7,7 +7,7 @@ export default lesson({
   summary: "Compute the average value of a continuous function with an integral, interpret it as the height of an equal-area rectangle, and use the Mean Value Theorem for integrals.",
   minutes: 25,
   objectives: [
-    "Compute f_avg = (1/(b − a)) ∫ₐᵇ f(x) dx.",
+    "Compute the average value (1/(b − a)) ∫ₐᵇ f(x) dx.",
     "Interpret the average value geometrically and in context.",
     "Find where f equals its average value.",
   ],

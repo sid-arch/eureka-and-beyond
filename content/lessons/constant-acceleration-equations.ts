@@ -16,7 +16,7 @@ export default lesson({
   ],
   formulas: ["kinematic-equations", "displacement-constant-acceleration"],
   blocks: [
-    def("The four equations", r`$v = v_0 + at$; $\Delta x = v_0t + \frac{1}{2}at^2$; $v^2 = v_0^2 + 2a\Delta x$; $\Delta x = \frac{v_0 + v}{2}t$. Each leaves out one of $v$, $\Delta x$, $t$, $v_0$ (or $a$).`),
+    def("The four equations", r`$v = v_0 + at$; $\Delta x = v_0t + \frac{1}{2}at^2$; $v^2 = v_0^2 + 2a\Delta x$; $\Delta x = \frac{v_0 + v}{2}t$. Each leaves out one of $\Delta x$, $v$, $t$, $a$.`),
     example(r`A car at 20 m/s brakes at −5 m/s². How far does it go before stopping?`, [
       [r`v_0 = 20,\ v = 0,\ a = -5,\ \Delta x = ?`, "Time isn't asked: use v² = v₀² + 2aΔx."],
       [r`0 = 400 - 10\Delta x \Rightarrow \Delta x = 40\ \text{m}`, ""],

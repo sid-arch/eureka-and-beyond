@@ -25,7 +25,7 @@ export default lesson({
     ]),
     def("Orbital energy", r`$K = \frac{GMm}{2r}$ and $U = -\frac{GMm}{r}$, so $E = -\frac{GMm}{2r}$. A lower orbit has less total energy but more kinetic energy: drag makes a satellite spiral down and speed up. To escape completely, $E \ge 0$: $v_{esc} = \sqrt{\frac{2GM}{R}} \approx 11.2$ km/s from Earth's surface.`),
     def("Elliptical orbits", r`In an ellipse, energy and angular momentum about the central body are both conserved. The satellite is fastest at closest approach, where $U$ is most negative.`),
-    callout("application", "Where this shows up", r`GPS satellites orbit at about 20,200 km with 12-hour periods; geostationary satellites at r ≈ 42,200 km take 24 hours and appear fixed in the sky.`),
+    callout("application", "Where this shows up", r`GPS satellites orbit at about 20,200 km with 12-hour periods; geostationary satellites at r ≈ 42,200 km take one sidereal day (about 23 h 56 min) and appear fixed in the sky.`),
   ],
   questions: [
     num(2, r`A satellite's orbital radius is multiplied by 4. By what factor does its period change?`, 8, {}, ["Kepler's third law: T² ∝ r³, so T ∝ r^(3/2).", "Evaluate $4^{3/2}$: take the square root of 4, then cube it."], r`$T \propto r^{3/2} = 4^{1.5}$.`),

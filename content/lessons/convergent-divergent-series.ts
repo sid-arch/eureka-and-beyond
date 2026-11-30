@@ -23,7 +23,7 @@ export default lesson({
     ]),
     activity("series", { title: "Partial sums settle or grow", params: { series: "harmonic", n: 20 } }),
     callout("tip", "Try this", r`The harmonic series' terms shrink toward 0, yet its partial sums keep climbing (slowly, like $\ln n$). Switch to $\sum \frac{1}{n^2}$ and the sums level off.`, "experiment"),
-    callout("application", "Where this shows up", r`Repeating decimals, compound-interest annuities and the total distance of a bouncing ball are infinite series; calculators evaluate $e^x$ and $\sin x$ with series.`),
+    callout("application", "Where this shows up", r`Repeating decimals, compound-interest annuities and the total distance of a bouncing ball are infinite series; calculators and computers evaluate $e^x$ and $\sin x$ with series-based approximations.`),
   ],
   questions: [
     num(1, r`Find $S_3$ for $\sum_{n=1}^{\infty} \frac{1}{2^n}$.`, 0.875, { tolerance: 0.001 }, ["$S_3$ is the sum of the first three terms.", "Add $\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8}$ and write it as a decimal."], r`$\frac{1}{2} + \frac{1}{4} + \frac{1}{8}$.`),

@@ -4,7 +4,7 @@ const r = String.raw;
 export default lesson({
   slug: "ellipses",
   title: "Ellipses",
-  summary: "Define an ellipse by its foci, write and graph its standard equation, find vertices, foci and eccentricity, and convert from general form.",
+  summary: "Define an ellipse by its foci, write and graph its standard equation, and find its vertices, foci and eccentricity.",
   minutes: 30,
   objectives: [
     "Define an ellipse as the set of points whose distances to two foci sum to a constant.",

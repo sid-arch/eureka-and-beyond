@@ -1,0 +1,57 @@
+slug	questions	solved_independently	numeric_recomputed	data_values_checked	sources	issues_found	fixes	needs_human
+mass-spectroscopy	4	4	1 num + 1 worked examples	Mg isotope masses/abundances; B-10/B-11; Br/Cl isotope ratios	knowledge	none	0	no
+composition-mixtures	4	4	2 num + 2 worked examples	molar masses CaCO3 100.09, CO2 44.01, NaCl 58.44, KCl 74.55, AgCl 143.32	knowledge	none	0	no
+photoelectron-spectroscopy	4	4	0 num + 1 worked examples	O PES binding energies 52.6/3.04/1.31 MJ/mol	knowledge	none	0	no
+types-chemical-bonds	4	4	1 num + 1 worked examples	Pauling EN: O 3.44, H 2.20, C 2.55, Na 0.93, Cl 3.16	knowledge	none	0	no
+bond-potential-energy	4	4	1 num + 1 worked examples	H2 74 pm/436 kJ; C–C/C=C/C≡C lengths and energies	knowledge	none	0	no
+ionic-solids-structure	4	4	0 num + 1 worked examples	mp MgO 2852, NaF 993, NaCl 801 °C	knowledge	none	0	no
+metals-alloys	4	4	0 num + 1 worked examples	none	n/a	none	0	no
+formal-charge	4	4	2 num + 1 worked examples	none	n/a	none	0	no
+properties-of-solids	4	4	0 num + 1 worked examples	mp SiO2 1713 °C, CO2 sublimation −78 °C	knowledge	none	0	no
+states-phase-diagrams	4	4	0 num + 1 worked examples	CO2 triple point 5.1 atm; Everest bp ~70 °C	knowledge	none	0	no
+real-gases	4	4	1 num + 1 worked examples	vdW a,b for CO2 and N2; R 0.08206	knowledge	prompt notation P_vdW	1	no
+representations-solutions	4	4	2 num + 1 worked examples	none	n/a	none	0	no
+chromatography-separation	4	4	1 num + 1 worked examples	none	n/a	none	0	no
+spectroscopy-em	4	4	1 num + 1 worked examples	h, c, NA; C–C 347 kJ/mol	knowledge	hint notation hcN_A	1	UV sterilization via C–C bond breaking simplification
+beer-lambert-law	4	4	2 num + 1 worked examples	none	n/a	hint notation 10^(−A)	1	no
+reactions-particulate	4	4	2 num + 1 worked examples	none	n/a	none	0	no
+net-ionic-equations	4	4	1 num + 2 worked examples	AgCl 143.32, PbI2 461.0 g/mol	knowledge	none	0	no
+concentration-over-time	4	4	2 num + 2 worked examples	none	n/a	none	0	no
+elementary-reactions	4	4	1 num + 1 worked examples	R 8.314	knowledge	objective/hint caret notation	2	no
+reaction-energy-profile	4	4	2 num + 1 worked examples	R 8.314	knowledge	hint caret notation	1	no
+reaction-mechanisms	4	4	0 num + 1 worked examples	none	n/a	none	0	no
+multistep-energy-profile	4	4	0 num + 1 worked examples	none	n/a	none	0	no
+catalysis	4	4	1 num + 1 worked examples	R 8.314	knowledge	objective/hint caret notation	2	no
+energy-diagrams	4	4	1 num + 1 worked examples	none	n/a	none	0	no
+thermal-equilibrium-chem	4	4	2 num + 1 worked examples	c(Al) 0.897, c(water) 4.184	knowledge	objective q_lost notation	1	no
+phase-change-energy	4	4	2 num + 1 worked examples	ΔHfus 6.01, ΔHvap 40.7 kJ/mol; c ice 2.09, steam 2.01	knowledge	objectives/hints/prompt ΔH_ notation; q2 solution 20.35 vs key 20.3	4	q1/q2 prompts rely on ΔH values given only in hints
+enthalpy-of-reaction	4	4	2 num + 1 worked examples	ΔH comb H2 −572/2 mol; CH4 −890; NH3 −92; H2 ~142 kJ/g vs gasoline ~46	knowledge	summary ΔH_rxn	1	q1 sign convention (heat "comes from" = −445)
+bond-enthalpies	4	4	2 num + 1 worked examples	bond enthalpies C–H 413, O=O 498, C=O 799, O–H 463, H–H 436, Cl–Cl 243, H–Cl 431; CH4 comb −802	knowledge	summary notation; q2 not self-contained	2	no
+enthalpy-of-formation	4	4	1 num + 1 worked examples	ΔHf NH3 −46.1, C2H5OH −277.7, CO2 −393.5, H2O(l) −285.8, CaCO3 −1207, CaO −635	knowledge	ΔH°_f notation in summary/objectives/def/example title/prompts/hints	2	1 atm (def) vs 1 bar (hint)
+intro-equilibrium	4	4	0 num + 1 worked examples	none	n/a	none	0	no
+direction-reversible	4	4	0 num + 1 worked examples	none	n/a	none	0	no
+reaction-quotient	4	4	1 num + 1 worked examples	none	n/a	none	0	no
+calculating-k	4	4	2 num + 2 worked examples	R 0.08206	knowledge	objective/hint caret notation	2	no
+magnitude-of-k	4	4	0 num + 1 worked examples	K(N2+O2→2NO) ~1e-30; 1/Kw = 1e14	knowledge	none	0	"only because" NO callout
+properties-of-k	4	4	3 num + 1 worked examples	none	n/a	none	0	no
+q-le-chatelier	4	4	0 num + 1 worked examples	none	n/a	none	0	no
+solubility-equilibria	4	4	2 num + 1 worked examples	Ksp AgCl 1.8e-10, CaF2 3.9e-11, Ag2CrO4 1.1e-12, PbI2 9.8e-9; BaSO4 s 1.05e-5	knowledge	none	0	no
+common-ion-effect	4	4	1 num + 1 worked examples	Ksp AgCl, CaF2	knowledge	none	0	no
+ph-solubility	4	4	1 num + 1 worked examples	Ksp Mg(OH)2 5.6e-12	knowledge	q1 not self-contained (Ksp missing)	1	enamel called a hydroxide mineral
+free-energy-dissolution	4	4	2 num + 1 worked examples	NH4NO3 ΔHsoln +25.7, ΔSsoln +108.7	knowledge	none	0	no
+strong-acid-base-ph	5	5	3 num + 3 worked examples	Kw 1.0e-14 (25 °C), 5.5e-14 (50 °C)	knowledge	objectives/solution K_w notation	2	no
+ap-acid-base-titrations	5	5	3 num + 1 worked examples	Ka acetic 1.8e-5, pKa 4.74; indicator ranges phenolphthalein, methyl red, thymol blue, alizarin yellow	knowledge	note K_b notation	1	no
+acid-strength-structure	5	5	1 num + 1 worked examples	pKa HF 3.2, HClO/HClO2/HClO3/HClO4, acetic 4.74, chloroacetic 2.85, trichloroacetic 0.7	knowledge	note K_a notation	1	no
+ph-and-pka	5	5	2 num + 2 worked examples	pKa acetic 4.74, aspirin 3.5, phenol red 7.9	knowledge	none	0	no
+buffer-properties	5	5	2 num + 1 worked examples	pKa acetic 4.74, NH4+ 9.25, phosphate 7.2	knowledge	none	0	no
+henderson-hasselbalch	5	5	3 num + 2 worked examples	pKa 4.74, 9.25, carbonic 6.10; NaCH3COO 82.03	knowledge	none	0	no
+buffer-capacity	5	5	2 num + 2 worked examples	pKa 4.74	knowledge	none	0	no
+intro-entropy	5	5	1 num + 2 worked examples	k 1.38e-23	knowledge	none	0	no
+absolute-entropy	5	5	2 num + 1 worked examples	S° NH3 192.5, N2 191.6, H2 130.7, CaCO3 92.9, CaO 38.1, CO2 213.8, O2 205.2, H2O(l) 69.9	knowledge	none	0	no
+gibbs-free-energy	5	5	2 num + 1 worked examples	Haber ΔH −92.2, ΔS −198.7; CaCO3 ΔH +178.3, ΔS +159.0	knowledge	none	0	no
+thermo-kinetic-control	5	5	1 num + 1 worked examples	diamond→graphite ΔH −1.9, ΔS +3.3	knowledge	none	0	no
+free-energy-equilibrium	5	5	3 num + 3 worked examples	R 8.314	knowledge	hint caret notation	1	no
+coupled-reactions	5	5	2 num + 2 worked examples	ΔG° Cu2S decomposition +86.2, S→SO2 −300.1, Glu→Gln +14.2, ATP −30.5	knowledge	none	0	no
+cell-potential-free-energy	5	5	2 num + 1 worked examples	F 96485; E° Zn/Cu 1.10, Cu/Ag 0.46	knowledge	none	0	no
+nernst-equation	5	5	3 num + 2 worked examples	0.0592 V; resting potential ~−70 mV	knowledge	q2 not self-contained (E° missing)	1	no
+electrolysis-faraday	5	5	2 num + 2 worked examples	F 96485; molar masses Cu, Al, Ag, Zn; E° Na+ −2.71, H2O −0.83	knowledge	none	0	no

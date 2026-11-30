@@ -68,7 +68,7 @@ const renderers: Renderers = {
                   seg.kind === "math" ? <Tex key={k} latex={`\\displaystyle ${seg.value}`} /> : <span key={k}>{seg.value}</span>,
                 )}
               </div>
-              {s.explanation && <p className="mt-1 text-sm text-muted">{s.explanation}</p>}
+              {s.explanation && <p className="mt-1 text-sm text-muted"><RichText text={s.explanation} /></p>}
             </div>
           </li>
         ))}

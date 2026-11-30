@@ -4,11 +4,11 @@ const r = String.raw;
 export default lesson({
   slug: "slope-t-test",
   title: "Carrying out a test for the slope of a regression model",
-  summary: "Test whether there is a linear relationship between two quantitative variables in a population with t = b / SE_b and n − 2 degrees of freedom.",
+  summary: "Test whether there is a linear relationship between two quantitative variables in a population with t = b / SEb and n − 2 degrees of freedom.",
   minutes: 30,
   objectives: [
     "State hypotheses H₀: β = 0 and an appropriate alternative.",
-    "Compute t = (b − 0)/SE_b and its P-value, or read them from computer output.",
+    "Compute t = (b − 0)/SEb and its P-value, or read them from computer output.",
     "Conclude in context about the linear relationship.",
   ],
   concepts: [

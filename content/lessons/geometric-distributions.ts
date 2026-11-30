@@ -8,7 +8,7 @@ export default lesson({
   minutes: 25,
   objectives: [
     "Recognize geometric settings: independent trials with the same p, counting trials until the first success.",
-    "Compute P(X = k) = (1 − p)^(k − 1)·p and P(X > k) = (1 − p)^k.",
+    "Compute P(X = k) = (1 − p)ᵏ⁻¹·p and P(X > k) = (1 − p)ᵏ.",
     "Interpret the mean 1/p.",
   ],
   concepts: [

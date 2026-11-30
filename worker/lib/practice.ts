@@ -2,7 +2,7 @@
 
 export interface MultipleChoiceKey { choices: string[]; answer: number; explanations?: string[] }
 export interface NumericKey { answer: number; tolerance?: number; relative?: boolean; unit?: string; sigFigs?: number }
-export interface ShortTextKey { accept: string[]; caseSensitive?: boolean }
+export interface ShortTextKey { accept: string[]; caseSensitive?: boolean; /** Only the listed forms count. */ exactForm?: boolean }
 
 export type AnswerKey = MultipleChoiceKey | NumericKey | ShortTextKey;
 
@@ -21,10 +21,22 @@ export function parseNumber(input: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+const SUPERSCRIPT: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+
 export function normalizeText(s: string, caseSensitive = false) {
-  let t = s.normalize("NFKC").replace(/[−–]/g, "-").replace(/\s+/g, "");
+  // Superscripts become ^ notation before NFKC, which would otherwise turn "x²" into "x2".
+  let t = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (run) => "^" + [...run].map((c) => SUPERSCRIPT[c]).join(""));
+  t = t.normalize("NFKC").replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/≤/g, "<=").replace(/≥/g, ">=");
   if (!caseSensitive) t = t.toLowerCase();
   return t;
+}
+
+const FLIP: Record<string, string> = { "<": ">", ">": "<", "<=": ">=", ">=": "<=" };
+
+/** Forms of a normalized answer that mean the same thing: "x>5" also matches "5<x". */
+export function equivalentForms(t: string): string[] {
+  const m = /^([^<>=]+)(<=|>=|<|>)([^<>=]+)$/.exec(t);
+  return m ? [t, m[3] + FLIP[m[2]] + m[1]] : [t];
 }
 
 export function formatNumber(n: number) {
@@ -77,6 +89,6 @@ export function checkAnswer(
   const k = key as ShortTextKey;
   const norm = normalizeText(submitted, k.caseSensitive);
   if (!norm) return { correct: false, valid: false, feedback: "Enter an answer.", answerDisplay: k.accept[0] };
-  const correct = k.accept.some((a) => normalizeText(a, k.caseSensitive) === norm);
+  const correct = k.accept.some((a) => { const t = normalizeText(a, k.caseSensitive); return k.exactForm ? t === norm : equivalentForms(t).includes(norm); });
   return { correct, valid: true, feedback: correct ? "Correct." : "Not quite.", answerDisplay: k.accept[0] };
 }

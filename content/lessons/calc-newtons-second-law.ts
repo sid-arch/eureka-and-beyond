@@ -7,7 +7,7 @@ export default lesson({
   summary: "Write Newton's second law as F = dp/dt, and solve for motion under forces that depend on time by integrating.",
   minutes: 35,
   objectives: [
-    "State Newton's second law in momentum form, F_net = dp/dt.",
+    "State Newton's second law in momentum form, Fnet = dp/dt.",
     "Find v(t) and x(t) when the net force varies with time.",
     "Set up the differential equation m dv/dt = F for a given force.",
   ],

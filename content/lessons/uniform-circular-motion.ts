@@ -7,7 +7,7 @@ export default lesson({
   summary: "Explain why motion in a circle at constant speed is accelerated, compute centripetal acceleration and force, and identify which real force provides it.",
   minutes: 30,
   objectives: [
-    "Compute v = 2πr/T and a_c = v²/r.",
+    "Compute v = 2πr/T and centripetal acceleration a = v²/r.",
     "Explain that the net force points toward the center.",
     "Identify the force supplying the centripetal force (tension, friction, gravity, normal force).",
   ],

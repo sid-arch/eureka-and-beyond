@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Interpret circuit symbols and tell open circuits from closed and short circuits.",
     "Connect ammeters in series and voltmeters in parallel.",
-    "Use emf and internal resistance: I = ε/(R + r) and V_T = ε − Ir.",
+    "Use emf and internal resistance: I = ε/(R + r) and terminal voltage V = ε − Ir.",
   ],
   concepts: [
     { slug: "circuits", name: "Electric circuits", description: "Current, voltage and resistance in series and parallel circuits.", subject: "subj_phys" },

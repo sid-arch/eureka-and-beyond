@@ -27,7 +27,7 @@ export default lesson({
       [r`n = 10 \text{ terms}`, ""],
     ]),
     activity("series", { title: "Watch the error shrink", params: { series: "alternating", n: 8 } }),
-    callout("application", "Where this shows up", r`Calculators decide when to stop adding series terms with error bounds like this one, guaranteeing the digits they display are correct.`),
+    callout("application", "Where this shows up", r`Numerical programs that sum alternating series can decide when to stop adding terms with error bounds like this one, guaranteeing the accuracy they need.`),
   ],
   questions: [
     num(1, r`Bound the error of $S_3$ for $\sum \frac{(-1)^{n+1}}{n^2}$.`, 0.0625, { tolerance: 0.0001 }, ["For a convergent alternating series, the error of $S_n$ is at most the first omitted term, $b_{n+1}$.", "For $S_3$ the first omitted term is $b_4 = \\frac{1}{4^2}$. Write it as a decimal."], r`$b_4 = \frac{1}{16}$.`),

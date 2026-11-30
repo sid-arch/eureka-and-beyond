@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Write rules for geometric sequences.",
-    "Derive S_n = a₁(1 − rⁿ)/(1 − r) by multiplying and subtracting.",
+    "Derive Sₙ = a₁(1 − rⁿ)/(1 − r) by multiplying and subtracting.",
     "Apply geometric series to savings, loans and repeated doubling.",
   ],
   concepts: [

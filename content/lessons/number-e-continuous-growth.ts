@@ -4,11 +4,11 @@ const r = String.raw;
 export default lesson({
   slug: "number-e-continuous-growth",
   title: "The number e and continuous growth",
-  summary: "See e emerge from compounding more and more often, use A = Pe^{rt} for continuous growth and decay, and compare compounding frequencies.",
+  summary: "See e emerge from compounding more and more often, use A = Peʳᵗ for continuous growth and decay, and compare compounding frequencies.",
   minutes: 25,
   objectives: [
-    "Explain e as the limit of (1 + 1/n)^n as n grows.",
-    "Use A = P(1 + r/n)^{nt} and A = Pe^{rt}.",
+    "Explain e as the limit of (1 + 1/n)ⁿ as n grows.",
+    "Use A = P(1 + r/n)ⁿᵗ and A = Peʳᵗ.",
     "Model continuous growth and decay and compare with discrete compounding.",
   ],
   concepts: [

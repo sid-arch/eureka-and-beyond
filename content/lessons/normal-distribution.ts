@@ -27,7 +27,7 @@ export default lesson({
       [r`z = \frac{650 - 500}{100} = 1.5`, "650 is 1.5 standard deviations above the mean."],
       [r`P(Z < 1.5) \approx 0.9332`, "From a standard normal table or calculator."],
       [r`P(Z > 1.5) \approx 1 - 0.9332 = 0.0668`, "The area to the right is 1 minus the area to the left."],
-    ], r`About 6.7% score above 650. That's a little less than the 16% above $1\sigma$, which makes sense since 650 is further out.`),
+    ], r`About 6.7% score above 650. That's less than half of the 16% above $1\sigma$, which makes sense since 650 is further out.`),
     example(r`Heights of a population are $N(170, 8)$ cm. What proportion are between 162 and 186 cm?`, [
       [r`z_1 = \frac{162 - 170}{8} = -1,\quad z_2 = \frac{186 - 170}{8} = 2`, "Standardize both endpoints."],
       [r`P(-1 < Z < 2) = 0.9772 - 0.1587`, "Subtract the left areas."],

@@ -23,7 +23,7 @@ export default lesson({
     example(r`Why chloroacetic acid is stronger than acetic acid`, [
       [r`\text{CH}_3\text{COOH: p}K_a = 4.74`, ""],
       [r`\text{ClCH}_2\text{COOH: p}K_a = 2.85`, ""],
-      [r`\Delta\text{p}K_a \approx 1.9`, "About 80 times larger K_a."],
+      [r`\Delta\text{p}K_a \approx 1.9`, "About 80 times larger Ka."],
       [r`\text{Cl pulls charge from COO}^-`, "Inductive effect stabilizes the base."],
     ]),
     callout("note", "Bases mirror acids", r`A strong acid has a negligibly weak conjugate base. Amines are bases because the N lone pair can accept H⁺; electron-withdrawing groups near nitrogen make that lone pair less available and the base weaker.`),

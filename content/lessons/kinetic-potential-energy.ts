@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Compute KE, gravitational PE and elastic PE with units.",
-    "Apply the work–energy theorem W_net = ΔKE.",
+    "Apply the work–energy theorem Wₙₑₜ = ΔKE.",
     "Explain that potential energy depends on a chosen reference level.",
   ],
   concepts: [

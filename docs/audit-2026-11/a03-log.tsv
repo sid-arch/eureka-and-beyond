@@ -1,0 +1,56 @@
+slug	questions	solved_independently	numeric_recomputed	data_values_checked	sources	issues_found	fixes	needs_human
+points-lines-planes	7	7	1	none	knowledge (independent calculation)	none	none	none
+measuring-segments-angles	6	6	5	none	knowledge (independent calculation)	none	none	none
+midpoint-distance	7	7	4	none	knowledge (independent calculation)	none	none	none
+compass-straightedge-constructions	5	5	0	impossibility proofs 1800s (Wantzel 1837, Lindemann 1882)	Python (A) + knowledge	none	none	none
+inductive-deductive-reasoning	6	6	2	none	knowledge (independent calculation)	none	none	none
+conditional-statements	5	5	0	none	knowledge (independent calculation)	none	none	none
+angle-pair-relationships	6	6	5	none	knowledge (independent calculation)	none	none	none
+two-column-proofs	5	5	0	none	knowledge (independent calculation)	none	none	none
+parallel-lines-transversals	6	6	4	none	knowledge (independent calculation)	none	none	none
+proving-lines-parallel	5	5	2	none	knowledge (independent calculation)	none	none	none
+slopes-parallel-perpendicular-geometry	5	5	0	none	Python (A) + knowledge	Q4 short answer rejected the common correct form y=-3/2x	added accepted form "y=-3/2x"	none
+translations	5	5	0	none	knowledge (independent calculation)	none	none	none
+reflections	6	6	0	none	knowledge (independent calculation)	none	none	none
+rotations	5	5	0	none	knowledge (independent calculation)	rotational-symmetry definition allowed a 0 degree rotation (every figure would qualify)	now "more than 0° and less than 360°"	Q5 hint 2 nearly gives the answer
+compositions-transformations	5	5	0	none	knowledge (independent calculation)	none	none	Q2 hints nearly give the answer
+dilations	6	6	3	none	Python (A) + knowledge	none	none	none
+triangle-angle-sum	6	6	5	none	knowledge (independent calculation)	none	none	none
+isosceles-equilateral-triangles	5	5	4	none	knowledge (independent calculation)	none	none	none
+sss-sas-congruence	5	5	0	none	knowledge (independent calculation)	none	none	none
+asa-aas-hl-congruence	5	5	0	none	knowledge (independent calculation)	none	none	none
+cpctc	5	5	2	none	knowledge (independent calculation)	none	none	none
+bisectors-medians-altitudes	6	6	4	none	knowledge (independent calculation)	none	none	none
+triangle-inequalities	5	5	0	none	knowledge (independent calculation)	none	none	none
+polygon-angle-sums	7	7	6	none	knowledge (independent calculation)	none	none	none
+properties-of-parallelograms	5	5	3	none	knowledge (independent calculation)	none	none	none
+rectangles-rhombuses-squares	5	5	3	none	knowledge (independent calculation)	none	none	none
+trapezoids-kites	5	5	4	none	knowledge (independent calculation)	none	none	none
+similar-polygons	5	5	4	none	knowledge (independent calculation)	Q2 hint 1 said scale factor "from the smaller figure to the larger" but WX/PQ = 8/12 goes larger to smaller	hint reworded: scale factor from PQRS to WXYZ, WX over PQ	none
+proving-triangles-similar	5	5	2	none	knowledge (independent calculation)	none	none	Thales/Great Pyramid is traditional attribution (legend)
+proportions-in-triangles	5	5	4	none	knowledge (independent calculation)	none	none	none
+pythagorean-theorem	6	6	4	TV diagonal √3033	Python (A) + knowledge	none	none	none
+special-right-triangles	6	6	3	none	Python (A) + knowledge	none	none	none
+trig-ratios	6	6	3	sin12°, cos40°, tan28°, sin70°, sin25° (Python)	Python (A) + knowledge	none	none	none
+solving-right-triangles	5	5	5	tan⁻¹/cos⁻¹ values, tan64° (Python)	Python (A) + knowledge	none	none	none
+angles-elevation-depression	5	5	4	tan52°, tan8°, tan35°, tan50°, tan6°, sin40°, tan33° (Python)	Python (A) + knowledge	none	none	none
+arcs-central-angles	5	5	4	none	knowledge (independent calculation)	none	none	none
+inscribed-angles	5	5	4	none	knowledge (independent calculation)	none	none	none
+tangents-chords	5	5	4	none	knowledge (independent calculation)	none	none	none
+arc-length-radians	5	5	4	1 rad≈57.3° (Python 180/π)	Python (A) + knowledge	none	none	none
+sector-area	5	5	5	none	Python (A) + knowledge	none	none	Q5 hints give sector and triangle areas (only subtraction left)
+equations-of-circles	5	5	1	none	knowledge (independent calculation)	none	none	application callout: "phone towers' coverage areas ... found the same way" is loose; Q1/Q2 accept only ^ notation
+areas-of-polygons	6	6	5	none	Python (A) + knowledge	none	none	none
+composite-figures-area	5	5	5	none	Python (A) + knowledge	none	none	none
+surface-area-solids	5	5	5	none	Python (A) + knowledge	none	none	none
+volume-of-solids	5	5	5	none	Python (A) + knowledge	none	none	none
+cross-sections-revolution	5	5	1	none	Python (A) + knowledge	none	none	none
+sample-spaces-probability	6	6	5	52-card deck composition	Python (A) + knowledge	none	none	none
+permutations-combinations	6	6	5	13C5=1287, 52C5=2598960 (Python)	Python (A) + knowledge	none	none	none
+independent-dependent-events	5	5	4	deck: 4 aces	Python (A) + knowledge	none	none	none
+complex-polar-form	4	4	2	none	knowledge (independent calculation)	Q2 short answer rejected 2(cos(π/2)+isin(π/2))	added that accepted form	none
+de-moivres-theorem	4	4	2	none	knowledge (independent calculation)	none	none	none
+polar-equation-graphs	4	4	3	none	knowledge (independent calculation)	none	none	none
+matrices-transformations	4	4	0	none	knowledge (independent calculation)	none	none	summary mentions shears but lesson never covers them
+evaluating-limits-algebraically	5	5	4	none	knowledge (independent calculation)	none	none	none
+continuity	4	4	1	none	knowledge (independent calculation)	none	none	none

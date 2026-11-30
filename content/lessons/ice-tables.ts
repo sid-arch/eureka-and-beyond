@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Set up Initial, Change and Equilibrium rows using stoichiometry.",
     "Solve for x exactly, or with the small-x approximation when it's valid (the 5% rule).",
-    "Calculate K from equilibrium data, and Kp from Kc.",
+    "Calculate K from equilibrium data.",
   ],
   concepts: [
     { slug: "equilibrium", name: "Chemical equilibrium", description: "The balance of forward and reverse reactions and how it responds to change.", subject: "subj_chem" },

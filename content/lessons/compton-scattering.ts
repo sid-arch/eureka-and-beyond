@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Describe Compton scattering as an elastic collision between a photon and an electron.",
-    "Compute Δλ = (h/m_ec)(1 − cos θ).",
+    "Compute Δλ = (h/mₑc)(1 − cos θ).",
     "Explain how the result supports photons carrying momentum p = h/λ.",
   ],
   concepts: [
@@ -27,7 +27,7 @@ export default lesson({
   ],
   questions: [
     num(2, r`Find the Compton shift at 180°, in pm, to two decimal places.`, 4.85, { tolerance: 0.02, unit: "pm" }, ["The Compton shift is $\\Delta\\lambda = \\frac{h}{m_ec}(1 - \\cos\\theta)$, where $\\frac{h}{m_ec}$ ≈ 2.426 pm (use the extra digit for two-decimal accuracy).", "At 180°, $\\cos\\theta = -1$, so $1 - \\cos\\theta = 2$. Multiply by 2.426 pm."], r`$2.426 \times 2 = 4.852 \approx 4.85$ pm. (Using the rounded 2.43 gives 4.86, which is also accepted.)`),
-    num(2, r`Find the shift at 60°, in pm, to two decimal places.`, 1.21, { tolerance: 0.01, unit: "pm" }, ["Use $\\Delta\\lambda = \\frac{h}{m_ec}(1 - \\cos\\theta)$ with $\\frac{h}{m_ec}$ ≈ 2.43 pm.", "At 60°, $\\cos\\theta = 0.5$. Evaluate $2.43(1 - 0.5)$."], r`$2.43(1 - 0.5)$.`),
+    num(2, r`Find the shift at 60°, in pm, to two decimal places.`, 1.215, { tolerance: 0.011, unit: "pm" }, ["Use $\\Delta\\lambda = \\frac{h}{m_ec}(1 - \\cos\\theta)$ with $\\frac{h}{m_ec}$ ≈ 2.43 pm.", "At 60°, $\\cos\\theta = 0.5$. Evaluate $2.43(1 - 0.5)$."], r`$2.43(1 - 0.5)$.`),
     mc(2, r`After Compton scattering, the photon's energy is…`, ["greater", "smaller", "unchanged", "zero"], 1, ["In Compton scattering the photon gives some energy to the electron it hits, and its wavelength increases.", "A photon's energy is $E = \\frac{hc}{\\lambda}$. What happens to E when λ gets longer?"], r`Longer wavelength means less energy.`),
     mc(3, r`Compton scattering is strong evidence that photons…`, ["have mass", "carry momentum", "are waves only", "travel slower than c"], 1, ["Compton explained the wavelength shift by treating the photon and electron as colliding particles.", "His analysis conserved energy and one other quantity in the collision. Which property must photons have for that to work?"], r`Momentum conservation in the collision explains the shift.`, "review"),
   ],

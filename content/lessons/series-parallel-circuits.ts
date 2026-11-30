@@ -31,7 +31,7 @@ export default lesson({
     example(r`The same resistors in parallel across 12 V.`, [
       [r`\frac{1}{R_p} = \frac{1}{4} + \frac{1}{8} = \frac{3}{8} \Rightarrow R_p \approx 2.67\ \Omega`, "Reciprocals add."],
       [r`I_1 = \frac{12}{4} = 3\ \text{A},\quad I_2 = \frac{12}{8} = 1.5\ \text{A}`, "Each branch has the full 12 V."],
-      [r`I_{\text{total}} = 4.5\ \text{A} = \frac{12}{2.67}`, "Branch currents add, matching V/R_p."],
+      [r`I_{\text{total}} = 4.5\ \text{A} = \frac{12}{2.67}`, "Branch currents add, matching $V/R_p$."],
     ], r`Power from the battery is $P = IV = 4.5 \times 12 = 54$ W in parallel, versus $12$ W in series: parallel loads draw more power.`),
     callout("warning", "Model limits", r`The simulator treats the battery and wires as ideal (no internal resistance) and the resistors as ohmic. Real batteries' terminal voltage drops as current increases, and bulbs' resistance rises as they heat up.`),
     callout("application", "Where this shows up", r`Household outlets are wired in parallel so each device gets the full voltage and one switch doesn't turn off the whole house. Old holiday lights were wired in series, which is why one dead bulb darkened the whole string.`),

@@ -8,7 +8,7 @@ export default lesson({
   minutes: 35,
   objectives: [
     "Use n = c/v and n₁ sin θ₁ = n₂ sin θ₂ between any two media.",
-    "Explain why frequency stays fixed while wavelength changes: λ_n = λ/n.",
+    "Explain why frequency stays fixed while wavelength changes: λₙ = λ/n.",
     "Compute apparent depth and critical angles, and explain dispersion.",
   ],
   concepts: [

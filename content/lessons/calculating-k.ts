@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Calculate K by substituting equilibrium concentrations.",
     "Use an ICE table when only one equilibrium concentration is known.",
-    "Convert Kp = Kc(RT)^Δn.",
+    "Convert between Kc and Kp: Kp = Kc·(RT) raised to the power Δn.",
   ],
   concepts: [
     { slug: "equilibrium", name: "Chemical equilibrium", description: "The balance of forward and reverse reactions and how it responds to change.", subject: "subj_chem" },
@@ -31,7 +31,7 @@ export default lesson({
   questions: [
     num(2, r`For PCl₅ ⇌ PCl₃ + Cl₂ at equilibrium, [PCl₅] = 0.20 M and [PCl₃] = [Cl₂] = 0.10 M. Find K.`, 0.05, { tolerance: 0.0001 }, ["K = [PCl₃][Cl₂] / [PCl₅], with the equilibrium concentrations.", "Compute $\\frac{(0.10)(0.10)}{0.20}$."], r`$\frac{0.01}{0.20}$.`),
     num(3, r`A + B ⇌ C starts with 1.0 M A and B; at equilibrium [C] = 0.40 M. Find K, to two decimal places.`, 1.11, { tolerance: 0.01 }, ["Make an ICE table: A and B each drop by 0.40 M.", "K = [C] / ([A][B]) at equilibrium."], r`$\frac{0.40}{0.60^2}$.`),
-    mc(2, r`When Δn = 0 for a gas reaction,…`, ["Kp = Kc", "Kp = 0", "Kp = 1/Kc", "Kp = RT"], 0, ["Kp = Kc(RT)^Δn. What is anything raised to the power 0?"], r`$(RT)^0 = 1$.`),
+    mc(2, r`When Δn = 0 for a gas reaction,…`, ["Kp = Kc", "Kp = 0", "Kp = 1/Kc", "Kp = RT"], 0, ["$K_p = K_c(RT)^{\\Delta n}$. What is anything raised to the power 0?"], r`$(RT)^0 = 1$.`),
     mc(3, r`A K value depends on…`, ["starting concentrations", "temperature", "catalysts", "container shape"], 1, ["Changing concentrations shifts the position but not K. What does change K?", "Tables of K values always state one condition next to each value. Which one?"], r`Only temperature changes K.`, "review"),
   ],
 });

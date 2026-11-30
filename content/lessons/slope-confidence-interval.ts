@@ -4,12 +4,12 @@ const r = String.raw;
 export default lesson({
   slug: "slope-confidence-interval",
   title: "Confidence intervals for the slope of a regression model",
-  summary: "Construct and interpret a t interval for the true slope β of a population regression line, using b ± t*·SE_b with n − 2 degrees of freedom, and check the LINER conditions.",
+  summary: "Construct and interpret a t interval for the true slope β of a population regression line, using b ± t*·SEb with n − 2 degrees of freedom, and check the LINER conditions.",
   minutes: 30,
   objectives: [
     "Distinguish the sample slope b from the population slope β.",
     "Check the conditions: Linear, Independent, Normal, Equal SD, Random.",
-    "Compute and interpret b ± t*·SE_b with df = n − 2.",
+    "Compute and interpret b ± t*·SEb with df = n − 2.",
   ],
   concepts: [
     { slug: "regression", name: "Linear regression", description: "Fitting the least-squares line ŷ = a + bx to predict a response variable from an explanatory variable.", subject: "subj_math" },

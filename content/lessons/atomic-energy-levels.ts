@@ -8,7 +8,7 @@ export default lesson({
   minutes: 35,
   objectives: [
     "Explain discrete atomic energy levels and line spectra.",
-    "Use E_n = −13.6 eV/n² for hydrogen and ΔE = hf for transitions.",
+    "Use Eₙ = −13.6 eV/n² for hydrogen and ΔE = hf for transitions.",
     "Distinguish emission from absorption, and find ionization energy.",
   ],
   concepts: [

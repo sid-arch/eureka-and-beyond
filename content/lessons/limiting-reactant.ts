@@ -29,7 +29,7 @@ export default lesson({
     ], r`Mass is conserved: H₂ used $= 4.00$ mol $\times 2.016 = 8.06$ g, so $8.06 + 64.0 = 72.1$ g of water, with $10.0 - 8.06 = 1.94$ g of H₂ left over.`),
     callout("tip", "A quick test", r`Divide each reactant's moles by its coefficient. The smallest result is the limiting reactant. Here H₂: $\frac{4.96}{2} = 2.48$; O₂: $\frac{2.00}{1} = 2.00$, so O₂ limits.`),
     formula(r`\text{percent yield} = \frac{\text{actual}}{\text{theoretical}} \times 100\%`, "Percent yield", r`Real reactions lose product to side reactions, incomplete reaction and handling, so the actual yield is usually less than theoretical.`),
-    callout("application", "Where this shows up", r`Pharmaceutical manufacturers add the cheaper reagent in excess so the expensive one is fully converted. Rocket engines are tuned to a fuel-oxidizer ratio for the same reason.`),
+    callout("application", "Where this shows up", r`Pharmaceutical manufacturers add the cheaper reagent in excess so the expensive one is fully converted. Rocket engines are also tuned to a deliberate fuel-oxidizer ratio, usually with some fuel in excess.`),
     activity("stoichiometry", { title: "Mix hydrogen and oxygen" }),
     callout("tip", "Investigate", r`Find the exact amounts of H₂ and O₂ (in moles) that leave nothing over. What ratio do they always have? Then give 3 mol H₂ and 3 mol O₂: which is limiting and how much is left?`, "experiment"),
   ],

@@ -8,8 +8,8 @@ export default lesson({
   minutes: 35,
   objectives: [
     "Treat strong acids and bases as 100% ionized and find [H₃O⁺] or [OH⁻] directly.",
-    "Use pH + pOH = pK_w and account for bases such as Ba(OH)₂ that give 2 OH⁻.",
-    "Recognize when water's own ionization matters and how K_w changes with temperature.",
+    "Use pH + pOH = pKw and account for bases such as Ba(OH)₂ that give 2 OH⁻.",
+    "Recognize when water's own ionization matters and how Kw changes with temperature.",
   ],
   concepts: [
     { slug: "acids-bases", name: "Acids and bases", description: "Proton donors and acceptors, pH and neutralization.", subject: "subj_chem" },
@@ -41,6 +41,6 @@ export default lesson({
     num(2, r`Find the pH of 0.015 M KOH, to two decimal places.`, 12.18, { tolerance: 0.01 }, ["KOH is a strong base, so [OH⁻] = 0.015 M. Find pOH first.", "pOH = $-\\log(0.015)$; then pH = 14.00 − pOH."], r`pOH $= -\log 0.015 = 1.82$; pH $= 14.00 - 1.82 = 12.18$.`),
     num(3, r`You mix 25.0 mL of 0.100 M HCl with 15.0 mL of 0.100 M NaOH. Find the pH, to two decimal places.`, 1.60, { tolerance: 0.01 }, ["Count moles and neutralize first.", "Divide the excess by the total volume."], r`H⁺ 0.00250 mol, OH⁻ 0.00150 mol; excess H⁺ 0.00100 mol in 0.0400 L = 0.0250 M; pH 1.60.`),
     mc(2, r`A 0.010 M solution of which base has pH 12.30?`, ["NaOH", "KOH", "Ca(OH)₂", "NH₃"], 2, ["Find pOH = 14.00 − 12.30, then [OH⁻] = $10^{-\\text{pOH}}$.", "[OH⁻] comes out twice the base's 0.010 M concentration. Which base releases that many OH⁻ per formula unit?"], r`Two OH⁻ per formula unit: [OH⁻] = 0.020 M.`),
-    mc(3, r`At 50 °C pure water has pH 6.63. It is…`, ["acidic", "neutral", "basic", "impossible to classify"], 1, ["pH 7 marks neutral only at 25 °C, because $K_w$ changes with temperature.", "In pure water each ionization makes one H₃O⁺ and one OH⁻. Compare their concentrations."], r`Neutral means equal concentrations, which still holds; only K_w changed.`, "review"),
+    mc(3, r`At 50 °C pure water has pH 6.63. It is…`, ["acidic", "neutral", "basic", "impossible to classify"], 1, ["pH 7 marks neutral only at 25 °C, because $K_w$ changes with temperature.", "In pure water each ionization makes one H₃O⁺ and one OH⁻. Compare their concentrations."], r`Neutral means equal concentrations, which still holds; only $K_w$ changed.`, "review"),
   ],
 });

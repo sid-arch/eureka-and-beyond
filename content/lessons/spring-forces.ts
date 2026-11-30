@@ -29,8 +29,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`A 300 N/m spring is compressed 0.1 m. Find the size of its force.`, 30, { unit: "N" }, ["Hooke's law: the size of the force is kx.", "Substitute k = 300 N/m and x = 0.1 m."], r`$kx$.`),
-    num(2, r`Two 100 N/m springs are connected end to end. Find the effective spring constant.`, 50, { unit: "N/m" }, ["Springs in series stretch more: 1/k_eff = 1/k₁ + 1/k₂.", "Substitute: $\\frac{1}{k_{eff}} = \\frac{1}{100} + \\frac{1}{100}$, then take the reciprocal."], r`$\frac{1}{k} = \frac{1}{100} + \frac{1}{100}$.`),
-    num(3, r`A 2 kg mass hangs from two identical parallel springs and stretches them 0.049 m. Find each spring's constant.`, 200, { unit: "N/m" }, ["Parallel springs share the load: k_eff = k₁ + k₂.", "Find k_eff from mg = k_eff·x first."], r`$k_{eff} = \frac{19.6}{0.049} = 400$, split between two springs.`),
+    num(2, r`Two 100 N/m springs are connected end to end. Find the effective spring constant.`, 50, { unit: "N/m" }, ["Springs in series stretch more: $\\frac{1}{k_{eff}} = \\frac{1}{k_1} + \\frac{1}{k_2}$.", "Substitute: $\\frac{1}{k_{eff}} = \\frac{1}{100} + \\frac{1}{100}$, then take the reciprocal."], r`$\frac{1}{k} = \frac{1}{100} + \frac{1}{100}$.`),
+    num(3, r`A 2 kg mass hangs from two identical parallel springs and stretches them 0.049 m. Find each spring's constant.`, 200, { unit: "N/m" }, ["Parallel springs share the load: $k_{eff} = k_1 + k_2$.", "Find $k_{eff}$ from $mg = k_{eff}x$ first."], r`$k_{eff} = \frac{19.6}{0.049} = 400$, split between two springs.`),
     mc(3, r`A spring is cut in half. Each half's spring constant is…`, ["half the original", "the same", "twice the original", "four times the original"], 2, ["Think of the original spring as two identical halves in series.", "In series, $\\frac{1}{k} = \\frac{1}{k_{half}} + \\frac{1}{k_{half}}$. Solve for $k_{half}$ in terms of k."], r`The original is two halves in series: $\frac1k = \frac{2}{k_{half}}$.`, "review"),
   ],
 });

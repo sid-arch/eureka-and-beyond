@@ -30,7 +30,7 @@ export default lesson({
       [r`0`, "Whole, integer and rational, but not natural."],
     ]),
     example(r`Order from least to greatest: $\sqrt{10},\ 3.1,\ \pi,\ \tfrac{19}{6}$`, [
-      [r`\sqrt{10} \approx 3.162`, "Estimate: between 3 and 4, and $3.16^2 \approx 9.99$."],
+      [r`\sqrt{10} \approx 3.162`, r`Estimate: between 3 and 4, and $3.16^2 \approx 9.99$.`],
       [r`\pi \approx 3.1416,\quad \tfrac{19}{6} = 3.1\overline{6}`, ""],
       [r`3.1 < \pi < \sqrt{10} < \tfrac{19}{6}`, "Compare decimals place by place."],
     ]),

@@ -7,9 +7,9 @@ export default lesson({
   summary: "Compute rotational kinetic energy, the work done by a torque, and apply the work–energy theorem to spinning objects.",
   minutes: 30,
   objectives: [
-    "Compute K_rot = ½Iω².",
+    "Compute Krot = ½Iω².",
     "Compute the work done by a constant torque, W = τΔθ.",
-    "Apply the rotational work–energy theorem, W_net = ΔK_rot.",
+    "Apply the rotational work–energy theorem, Wnet = ΔKrot.",
   ],
   concepts: [
     { slug: "rotation", name: "Rotational motion", description: "Angular kinematics, torque, rotational inertia and angular momentum.", subject: "subj_phys" },

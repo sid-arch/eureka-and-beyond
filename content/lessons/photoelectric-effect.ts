@@ -7,7 +7,7 @@ export default lesson({
   summary: "Connect blackbody radiation to quantized energy, explain the photoelectric effect with photons, compute photon energies, and use Kₘₐₓ = hf − φ and the threshold frequency.",
   minutes: 30,
   objectives: [
-    "Describe blackbody radiation and use Wien's law, λ_max T = 2.898 × 10⁻³ m·K.",
+    "Describe blackbody radiation and use Wien's law, λₘₐₓT = 2.898 × 10⁻³ m·K.",
     "Describe the photoelectric experiment and why the wave model fails to explain it.",
     "Compute photon energy E = hf = hc/λ in joules and electron-volts.",
     "Use Kₘₐₓ = hf − φ and find the threshold frequency.",

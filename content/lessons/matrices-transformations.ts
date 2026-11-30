@@ -4,7 +4,7 @@ const r = String.raw;
 export default lesson({
   slug: "matrices-transformations",
   title: "Matrices as transformations of the plane",
-  summary: "Represent reflections, rotations, dilations and shears as 2 × 2 matrices, compose them by multiplication, and interpret the determinant as an area factor.",
+  summary: "Represent reflections, rotations and dilations as 2 × 2 matrices, compose them by multiplication, and interpret the determinant as an area factor.",
   minutes: 30,
   objectives: [
     "Apply a 2 × 2 matrix to points and figures.",

@@ -7,7 +7,7 @@ export default lesson({
   summary: "Compute magnetic flux as ∫B·dA, including through a rectangle near a long wire where B varies, and explain why net flux through any closed surface is zero.",
   minutes: 35,
   objectives: [
-    "Compute Φ_B = ∫B·dA for uniform and non-uniform fields.",
+    "Compute the magnetic flux Φ = ∫B·dA for uniform and non-uniform fields.",
     "Find the flux through a rectangular loop beside a long straight wire.",
     "State Gauss's law for magnetism: ∮B·dA = 0.",
   ],
@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Transformer cores are shaped to guide flux through both coils; current clamps measure the flux around a wire without touching it.`),
   ],
   questions: [
-    num(2, r`B = 0.3x T (perpendicular to a square loop from x = 0 to 2 m, height 1 m). Find the flux.`, 0.6, { unit: "Wb" }, ["Φ = ∫B dA with dA = (1 m) dx; integrate from 0 to 2.", "Evaluate $\\int_0^2 0.3x\\,dx = \\left[0.15x^2\\right]_0^2$."], r`$\int_0^2 0.3x\,dx$.`),
+    num(2, r`B = 0.3x T (perpendicular to a rectangular loop from x = 0 to 2 m, height 1 m). Find the flux.`, 0.6, { unit: "Wb" }, ["Φ = ∫B dA with dA = (1 m) dx; integrate from 0 to 2.", "Evaluate $\\int_0^2 0.3x\\,dx = \\left[0.15x^2\\right]_0^2$."], r`$\int_0^2 0.3x\,dx$.`),
     num(3, r`A rectangular loop has side b = 0.2 m parallel to a long wire carrying 10 A and spans 0.1 m to 0.3 m from the wire. Find Φ, in units of $10^{-7}$ Wb, to two decimal places.`, 4.39, { tolerance: 0.01 }, ["For a loop beside a long wire, $\\Phi = \\frac{\\mu_0Ib}{2\\pi}\\ln\\frac{r_{far}}{r_{near}}$; the flux depends only on that ratio.", "Here the ratio is 0.3/0.1 = 3. Compute $\\frac{\\mu_0 I b}{2\\pi} = 2\\times10^{-7}(10)(0.2)$ and multiply by $\\ln 3$."], r`The ratio is still 3: same flux.`),
     mc(2, r`The net magnetic flux through a closed surface around a bar magnet is…`, ["positive", "negative", "zero", "depends on the magnet"], 2, ["Field lines of a magnet are closed loops. Are there magnetic monopoles?", "Every field line that leaves the closed surface must come back in. What is the net flux, then?"], r`No monopoles.`),
-    mc(3, r`A rectangular loop lies beside a long straight current-carrying wire. Doubling the loop's distance from the wire (same ratio of far to near edge) changes the flux through it by…`, ["half", "nothing", "a quarter", "double"], 1, ["The flux ∝ ln(r_far/r_near). What happens to it if both distances double?", "Write the new ratio as 2r_far/(2r_near) and simplify."], r`It depends only on the ratio of distances.`, "review"),
+    mc(3, r`A rectangular loop lies beside a long straight current-carrying wire. Doubling the loop's distance from the wire (same ratio of far to near edge) changes the flux through it by…`, ["half", "nothing", "a quarter", "double"], 1, ["The flux ∝ $\\ln(r_{far}/r_{near})$. What happens to it if both distances double?", "Write the new ratio as $2r_{far}/(2r_{near})$ and simplify."], r`It depends only on the ratio of distances.`, "review"),
   ],
 });

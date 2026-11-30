@@ -7,8 +7,8 @@ export default lesson({
   summary: "Solve the differential equations for current rising and decaying in LR circuits, with time constant τ = L/R, and analyze circuits just after and long after switching.",
   minutes: 40,
   objectives: [
-    "Write ε − IR − L dI/dt = 0 and solve: I = (ε/R)(1 − e^(−t/τ)), τ = L/R.",
-    "Solve the decay I = I₀e^(−t/τ).",
+    "Write ε − IR − L dI/dt = 0 and solve: I = (ε/R)(1 − exp(−t/τ)), τ = L/R.",
+    "Solve the decay I = I₀exp(−t/τ).",
     "Use the rules: inductors keep their current at the instant of switching, and act as wires at steady state.",
   ],
   concepts: [

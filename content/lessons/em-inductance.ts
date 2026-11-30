@@ -7,7 +7,7 @@ export default lesson({
   summary: "Define self-inductance, derive the inductance of a solenoid, use ε = −L dI/dt, and find energy stored in magnetic fields.",
   minutes: 35,
   objectives: [
-    "Define L = NΦ_B/I and use ε_L = −L dI/dt.",
+    "Define L = NΦ/I (Φ the flux through one turn) and use ε = −L dI/dt for the back emf.",
     "Derive L = μ₀N²A/ℓ for a solenoid.",
     "Compute stored energy ½LI² and magnetic energy density B²/(2μ₀).",
   ],

@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Find force from a momentum function, F = dp/dt.",
     "Handle mass flow: the force needed to bring added mass up to speed is v dm/dt.",
-    "Use p_total = M v_cm = M dx_cm/dt.",
+    "Use ptotal = Mvcm = M dxcm/dt.",
   ],
   concepts: [
     { slug: "momentum", name: "Momentum", description: "Mass times velocity; conserved in isolated systems.", subject: "subj_phys" },
@@ -31,7 +31,7 @@ export default lesson({
   questions: [
     num(2, r`p(t) = 4t − t² kg·m/s. Find the force at t = 1 s.`, 2, { unit: "N" }, ["F = dp/dt.", "dp/dt = 4 − 2t. Evaluate at t = 1 s."], r`$4 - 2t$.`),
     num(2, r`Gravel drops at 8 kg/s onto a belt moving at 1.5 m/s. Find the extra force needed.`, 12, { unit: "N" }, ["The belt must bring each kilogram of gravel up to belt speed: F = v (dm/dt).", "F = (1.5 m/s)(8 kg/s)."], r`$1.5 \times 8$.`),
-    num(2, r`A 2 kg mass at 3 m/s and a 4 kg mass at −1.5 m/s. Find v_cm.`, 0, { unit: "m/s" }, ["v_cm = total momentum / total mass.", "Total momentum = 2(3) + 4(−1.5). Divide by 6 kg."], r`$\frac{6 - 6}{6}$.`),
-    mc(3, r`If a system's total momentum is constant, the net external force is…`, ["constant", "zero", "increasing", "equal to Mg"], 1, ["F_ext = dp/dt for the whole system.", "If p is constant, what is its time derivative?"], r`$F = \frac{dp}{dt} = 0$.`, "review"),
+    num(2, r`A 2 kg mass at 3 m/s and a 4 kg mass at −1.5 m/s. Find $v_{cm}$.`, 0, { unit: "m/s" }, ["$v_{cm}$ = total momentum / total mass.", "Total momentum = 2(3) + 4(−1.5). Divide by 6 kg."], r`$\frac{6 - 6}{6}$.`),
+    mc(3, r`If a system's total momentum is constant, the net external force is…`, ["constant", "zero", "increasing", "equal to Mg"], 1, ["$F_{ext}$ = dp/dt for the whole system.", "If p is constant, what is its time derivative?"], r`$F = \frac{dp}{dt} = 0$.`, "review"),
   ],
 });

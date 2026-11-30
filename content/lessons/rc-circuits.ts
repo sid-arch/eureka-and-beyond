@@ -8,7 +8,7 @@ export default lesson({
   minutes: 35,
   objectives: [
     "Describe charging and discharging curves and the time constant τ = RC.",
-    "Use V_C = V₀(1 − e^(−t/τ)) and V_C = V₀e^(−t/τ).",
+    "Use the capacitor voltage V = V₀(1 − exp(−t/τ)) when charging and V = V₀exp(−t/τ) when discharging.",
     "Treat an uncharged capacitor as a wire and a fully charged one as a break.",
   ],
   concepts: [

@@ -7,7 +7,7 @@ export default lesson({
   summary: "Find inverses of transformed exponential functions, which are logarithmic functions, and compare their domains, ranges, asymptotes and rates of change.",
   minutes: 25,
   objectives: [
-    "Find the inverse of f(x) = a·b^x + k algebraically.",
+    "Find the inverse of f(x) = a·bˣ + k algebraically.",
     "Relate the domain, range and asymptote of an exponential to those of its inverse logarithm.",
     "Compare how exponentials and logarithms change over equal-length intervals.",
   ],

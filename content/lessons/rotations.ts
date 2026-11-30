@@ -28,7 +28,7 @@ export default lesson({
       [r`(3, 2) \to (-3, -2)`, "Rotate 180° about the origin."],
       [r`A' = (2 - 3,\ 1 - 2) = (-1, -1)`, "Translate back."],
     ]),
-    text(r`A figure has rotational symmetry if a rotation of less than $360^\circ$ maps it onto itself. A regular $n$-gon has rotational symmetry of order $n$: it maps onto itself after rotations of $\frac{360^\circ}{n}$, $2 \cdot \frac{360^\circ}{n}$, and so on. Rotations preserve orientation.`),
+    text(r`A figure has rotational symmetry if a rotation of more than $0^\circ$ and less than $360^\circ$ maps it onto itself. A regular $n$-gon has rotational symmetry of order $n$: it maps onto itself after rotations of $\frac{360^\circ}{n}$, $2 \cdot \frac{360^\circ}{n}$, and so on. Rotations preserve orientation.`),
     callout("application", "Where this shows up", r`Gears, wheels, fan blades and many logos have rotational symmetry. Computer graphics rotate objects with the same formulas, using $\cos\theta$ and $\sin\theta$ for angles that aren't multiples of $90^\circ$.`),
   ],
   questions: [

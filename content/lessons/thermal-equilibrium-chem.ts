@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Explain heat flow as transfer of kinetic energy in particle collisions, from hot to cold.",
-    "Use q_lost = −q_gained to find a final temperature.",
+    "Use q(lost) = −q(gained) to find a final temperature.",
     "Find an unknown specific heat from mixing data.",
   ],
   concepts: [

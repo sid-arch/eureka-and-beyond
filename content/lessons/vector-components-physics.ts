@@ -7,7 +7,7 @@ export default lesson({
   summary: "Resolve vectors into perpendicular components with sine and cosine, and rebuild a resultant from components to find its magnitude and direction.",
   minutes: 30,
   objectives: [
-    "Resolve a vector: Aₓ = A cos θ, A_y = A sin θ.",
+    "Resolve a vector: Ax = A cos θ, Ay = A sin θ.",
     "Add vectors by adding components.",
     "Find magnitude and direction from components.",
   ],

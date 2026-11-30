@@ -7,7 +7,7 @@ export default lesson({
   summary: "Apply Gauss's law with spherical, cylindrical and planar symmetry to find fields of spheres, lines and sheets, inside and outside.",
   minutes: 45,
   objectives: [
-    "State Gauss's law, ∮E·dA = Q_enc/ε₀.",
+    "State Gauss's law, ∮E·dA = Q(enc)/ε₀.",
     "Choose Gaussian surfaces that match the symmetry so E can be pulled out of the integral.",
     "Find E inside and outside uniformly charged spheres and cylinders, and near infinite planes, σ/(2ε₀).",
   ],

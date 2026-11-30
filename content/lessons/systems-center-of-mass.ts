@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Define a system and tell internal forces from external ones.",
-    "Compute the center of mass of point masses: x_cm = Σmx/Σm.",
+    "Compute the center of mass of point masses: xcm = Σmx/Σm.",
     "Explain why the center of mass moves as if all external forces acted on a single particle.",
   ],
   concepts: [
@@ -30,7 +30,7 @@ export default lesson({
   ],
   questions: [
     num(1, r`1 kg sits at x = 0 and 4 kg at x = 10 m. Find the center of mass.`, 8, { unit: "m" }, ["$x_{cm} = \\frac{m_1x_1 + m_2x_2}{m_1 + m_2}$.", "Substitute: $x_{cm} = \\frac{1(0) + 4(10)}{1 + 4}$ m."], r`$\frac{4(10)}{5}$.`),
-    num(2, r`Masses of 2 kg at (0, 0), 2 kg at (4, 0) and 4 kg at (2, 3). Find $y_{cm}$.`, 1.5, { unit: "m" }, ["Only the y-coordinates matter: y_cm = Σmy/Σm.", "Two of the masses sit at y = 0."], r`$\frac{4(3)}{8}$.`),
+    num(2, r`Masses of 2 kg at (0, 0), 2 kg at (4, 0) and 4 kg at (2, 3). Find $y_{cm}$.`, 1.5, { unit: "m" }, ["Only the y-coordinates matter: $y_{cm} = \\frac{\\sum my}{\\sum m}$.", "Two of the masses sit at y = 0."], r`$\frac{4(3)}{8}$.`),
     mc(2, r`Two skaters push off each other on frictionless ice. Their center of mass…`, ["moves toward the heavier skater", "stays at rest", "moves toward the lighter skater", "accelerates"], 1, ["With no external horizontal force, what happens to the velocity of the center of mass?", "The pushes between the skaters are internal forces. How was the center of mass moving before the push?"], r`Only internal forces act horizontally.`),
     mc(3, r`Choosing "both carts" as the system in a collision means the collision forces are…`, ["external", "internal, so they don't change the total momentum", "zero", "unbalanced"], 1, ["Are the collision forces exerted by something inside or outside the chosen system?", "Both carts are in the system, so the forces form a third-law pair. What does an equal-and-opposite pair do to the total momentum?"], r`Internal forces cancel in pairs.`, "review"),
   ],

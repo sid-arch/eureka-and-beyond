@@ -1,0 +1,68 @@
+slug	questions	solved_independently	numeric_recomputed	data_values_checked	sources	issues_found	fixes	needs_human
+parent-functions	5	5	1	none	knowledge	none	none	none
+function-transformations	5	5	2	none	knowledge	none	none	none
+operations-on-functions	5	5	5	none	knowledge	none	none	none
+composition-of-functions	5	5	4	none	knowledge	none	none	none
+inverse-functions	5	5	3	none	knowledge	none	none	none
+quadratic-forms	5	5	2	none	knowledge	none	none	none
+modeling-quadratics	4	4	7	none	knowledge	none	none	none
+complex-numbers	5	5	3	none	knowledge	none	none	none
+quadratics-complex-solutions	4	4	2	none	knowledge	none	none	none
+polynomial-graphs	5	5	5	none	knowledge	none	none	none
+end-behavior-turning-points	5	5	2	none	knowledge	none	none	none
+dividing-polynomials	4	4	4	none	knowledge	none	none	none
+remainder-factor-theorems	4	4	4	none	knowledge	none	none	none
+finding-polynomial-zeros	4	4	2	none	knowledge	none	none	Q4 accepts -3,1/2,2 only (not 0.5); Q4 hints very direct
+simplifying-rational-expressions	5	5	2	none	knowledge	none	none	none
+rational-expression-operations	4	4	3	none	knowledge	none	none	none
+rational-function-graphs	5	5	1	none	knowledge	none	none	none
+solving-rational-equations	5	5	7	none	knowledge	none	none	none
+solving-radical-equations	5	5	7	none	knowledge	none	none	none
+number-e-continuous-growth	4	4	6	e≈2.71828 (Python math.e)	knowledge; Python computation	LaTeX caret notation in plain-text summary/objectives	summary+objective use Unicode (Peʳᵗ, (1+1/n)ⁿ, P(1+r/n)ⁿᵗ)	none
+logarithms-as-inverses	5	5	5	none	knowledge	LaTeX log_b, b^y in objective	objective reworded with Unicode bʸ	concept description uses log_b x (shared with log-scales-modeling, not edited)
+properties-of-logarithms	5	5	5	10^1.5≈31.6 energy per magnitude; 10log2≈3.01 dB	knowledge; Python computation	none	none	concept description log_b x (shared)
+exponential-log-equations	6	6	9	ln2≈0.6931	knowledge; Python computation	none	none	concept description log_b x (shared)
+arithmetic-series	4	4	6	none	knowledge	S_n in objective	Sₙ	none
+geometric-series	4	4	6	none	knowledge	S_n in objective	Sₙ	none
+sigma-notation	4	4	5	none	knowledge	none	none	none
+unit-circle	7	7	6	exact special-angle values	knowledge; Python computation	none	none	none
+sine-cosine-graphs	4	4	3	none	knowledge	none	none	none
+amplitude-period-phase	5	5	5	none	knowledge	none	none	none
+normal-distribution	5	5	6	Φ(1.5)=0.9332, Φ(-1.2)=0.1151, Φ(2)-Φ(-1)=0.8186, z(0.90)=1.2816, 68-95-99.7 (Python NormalDist)	knowledge; Python computation	note said 6.7% is 'a little less than' 16%	'less than half of' 16%	none
+sampling-surveys	4	4	1	none	knowledge	none	none	none
+margin-of-error	4	4	3	z*=1.96 (Python NormalDist), 1/√1000≈0.032	knowledge; Python computation	none	none	none
+analyzing-functions	4	4	2	none	knowledge	none	none	none
+even-odd-functions	4	4	1	none	knowledge	none	none	none
+polynomial-rational-inequalities	4	4	2	none	knowledge	none	none	none
+inverse-trig-functions	5	5	3	exact special-angle values	knowledge; Python computation	none	none	none
+fundamental-identities	4	4	2	none	knowledge	none	none	none
+sum-difference-formulas	4	4	2	exact special-angle values	knowledge; Python computation	none	none	none
+double-angle-formulas	4	4	1	none	knowledge	none	none	none
+solving-trig-equations	4	4	3	none	knowledge	none	none	none
+oblique-triangles	4	4	5	none	knowledge	none	none	none
+vectors-in-plane	4	4	3	none	knowledge	none	none	none
+dot-product	4	4	4	none	knowledge	none	none	none
+ellipses	4	4	3	Earth orbital eccentricity ≈0.017	knowledge; Python computation	none	none	summary promises converting from general form but lesson has no such content
+hyperbolas	4	4	3	none	knowledge	none	none	none
+polar-coordinates	4	4	3	none	knowledge	none	none	none
+parametric-equations	4	4	5	none	knowledge	none	none	none
+limits-graphs-tables	4	4	4	none	knowledge	none	none	none
+secant-to-tangent	5	5	6	none	knowledge	none	none	none
+change-in-tandem	4	4	2	none	knowledge	none	none	none
+rates-change-linear-quadratic	4	4	4	none	knowledge	none	none	none
+polynomial-rates-of-change	4	4	1	none	knowledge	none	none	none
+rational-end-behavior	5	5	6	none	knowledge	none	none	none
+rational-zeros-sign	4	4	3	none	knowledge	none	none	none
+equivalent-representations	4	4	5	none	knowledge	none	none	none
+function-model-selection	4	4	2	none	knowledge	none	none	none
+function-model-construction	5	5	7	none	knowledge	none	none	none
+exponential-manipulation	4	4	2	none	knowledge	b^(x + k) = b^k · b^x in objective	bˣ⁺ᵏ = bᵏ · bˣ	none
+exponential-data-modeling	5	5	5	none	knowledge	none	none	none
+inverses-exponential-functions	4	4	1	none	knowledge	a·b^x + k in objective	a·bˣ + k	concept description log_b x (shared)
+log-data-modeling	4	4	5	pH def, Richter amplitude ×10/step, 10 dB = ×10 intensity	knowledge; Python computation	none	none	concept description log_b x (shared)
+periodic-phenomena	5	5	6	none	knowledge	none	none	none
+sine-cosine-tangent	5	5	4	exact special-angle values	knowledge; Python computation	none	none	none
+sinusoidal-functions	4	4	1	none	knowledge	none	none	none
+sinusoidal-data-modeling	4	4	5	none	knowledge	none	none	none
+secant-cosecant-cotangent	5	5	4	exact special-angle values	knowledge; Python computation	none	none	none
+polar-rates-of-change	4	4	3	none	knowledge	none	none	none

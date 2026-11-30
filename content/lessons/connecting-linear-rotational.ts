@@ -7,7 +7,7 @@ export default lesson({
   summary: "Relate a point's linear motion to the rotation of the body it rides on, combine tangential and centripetal acceleration, and analyze belts, gears and unwinding strings.",
   minutes: 30,
   objectives: [
-    "Use s = rθ, v = rω and a_t = rα for points on a rotating body.",
+    "Use s = rθ, v = rω and aₜ = rα for points on a rotating body.",
     "Combine tangential and centripetal acceleration into total acceleration.",
     "Analyze belts, chains, gears and strings that don't slip.",
   ],

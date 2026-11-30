@@ -1,0 +1,78 @@
+slug	questions	solved_independently	numeric_recomputed	data_values_checked	sources	issues_found	fixes	needs_human
+types-of-data	4	4	0	none	knowledge	none	none	no
+describing-distributions	4	4	0	none	knowledge	none	none	no
+comparing-distributions	4	4	1	none	knowledge	none	none	no
+z-scores-percentiles	5	5	3	empirical rule 68/95/99.7; z=1->84th pct, z=-2->2.5th pct	knowledge; scipy/Python computation (no web source opened)	none	none	no
+correlation	4	4	1	none	knowledge	none	none	no
+least-squares-regression	4	4	3	none	knowledge	objective used LaTeX s_y/s_x in plain text; example note raw s_y outside $	objective -> sy/sx; note -> $r \cdot s_y / s_x$	no
+residuals	4	4	3	none	knowledge	none	none	no
+sampling-methods	4	4	0	none	knowledge	none	none	no
+observational-studies-experiments	4	4	0	none	knowledge	none	none	no
+designing-experiments	4	4	0	none	knowledge	none	none	no
+law-of-large-numbers	5	5	3	binomial P(X>=4|5,0.7)=0.528	knowledge; scipy/Python computation (no web source opened)	none	none	no
+probability-rules	5	5	4	none	knowledge	none	none	no
+expected-value-random-variables	4	4	3	none	knowledge	objectives used μ_X, σ_X in plain text	-> μX, σX	no
+binomial-distributions	5	5	4	none	knowledge	none	none	no
+sampling-distributions	4	4	1	none	knowledge	none	none	no
+confidence-intervals-proportion	5	5	2	z*=1.645,1.96,2.576	knowledge; scipy/Python computation (no web source opened)	none	none	no
+significance-test-idea	4	4	1	P(Z>=2.2)=0.014	knowledge; scipy/Python computation (no web source opened)	none	none	no
+combining-random-variables	4	4	3	none	knowledge	none	none	no
+geometric-distributions	4	4	3	none	knowledge	objective used ^ notation in plain text	-> (1 − p)ᵏ⁻¹·p, (1 − p)ᵏ	no
+confidence-intervals-mean	4	4	2	t*(df15)=2.131; t*(df24)=2.064	knowledge; scipy/Python computation (no web source opened)	none	none	no
+significance-tests-proportion	4	4	2	P(Z>=2)=0.0228; 2P(Z>=1.85)=0.064	knowledge; scipy/Python computation (no web source opened)	none	none	no
+errors-and-power	4	4	0	none	knowledge	none	none	no
+comparing-two-proportions	4	4	2	z*=1.96	knowledge; scipy/Python computation (no web source opened)	none	none	no
+comparing-two-means	4	4	2	P-value df29 t=2.20 (0.036)	knowledge; scipy/Python computation (no web source opened)	none	none	no
+categorical-data-displays	4	4	1	none	knowledge	none	none	no
+categorical-association	4	4	1	none	knowledge	none	none	no
+departures-from-linearity	4	4	1	none	knowledge	none	none	no
+sampling-bias	4	4	0	none	knowledge	none	none	no
+experimental-design-selection	4	4	0	none	knowledge	none	none	no
+inference-and-experiments	4	4	0	none	knowledge	none	none	no
+random-variable-distributions	4	4	3	none	knowledge	none	none	no
+binomial-parameters	4	4	2	P(Z>=2.02)=0.022	knowledge; scipy/Python computation (no web source opened)	none	none	no
+central-limit-theorem	4	4	2	P(Z>1.2)=0.115; P(Z<-2)=0.023	knowledge; scipy/Python computation (no web source opened)	none	none	no
+point-estimates-bias	4	4	0	none	knowledge	none	none	no
+sampling-dist-diff-proportions	4	4	2	P(Z<-1.57)=0.058	knowledge; scipy/Python computation (no web source opened)	none	none	no
+sampling-distribution-means	4	4	2	P(Z>1.5)=0.067; P(Z>0.3)=0.38	knowledge; scipy/Python computation (no web source opened)	none	none	no
+sampling-dist-diff-means	4	4	2	P(Z<-1.41)=0.079	knowledge; scipy/Python computation (no web source opened)	none	none	no
+justifying-claims-intervals	4	4	1	z*=1.96	knowledge; scipy/Python computation (no web source opened)	none	none	no
+two-proportion-z-test	4	4	2	P(Z>3.00)=0.0013; P(Z>1.75)=0.040	knowledge; scipy/Python computation (no web source opened)	none	none	no
+t-distributions	4	4	1	t*(df5)=2.571, t*(df10)=2.228, t*(df30)=2.042, z*=1.960	knowledge; scipy/Python computation (no web source opened)	none	none	no
+t-test-mean	4	4	1	2P(t24<=-2.2)=0.038; P(t35>=2)=0.027	knowledge; scipy/Python computation (no web source opened)	none	none	no
+two-sample-t-test	4	4	1	Welch df 35.2, P=0.057; df19 P=0.064	knowledge; scipy/Python computation (no web source opened)	none	none	no
+chi-square-goodness-of-fit	4	4	3	chi2 crit(df3,0.05)=7.81; P(chi2_5>4.2)=0.52; P(chi2_3>10.5)=0.015	knowledge; scipy/Python computation (no web source opened)	none	none	no
+expected-counts-two-way	4	4	3	none	knowledge	none	none	no
+chi-square-homogeneity	4	4	2	P(chi2_1>8)=0.005	knowledge; scipy/Python computation (no web source opened)	none	none	no
+chi-square-independence	4	4	1	P(chi2_1>8.33)=0.004	knowledge; scipy/Python computation (no web source opened)	none	none	no
+slope-confidence-interval	4	4	2	t*(df10)=2.228; t*(df14)=2.145	knowledge; scipy/Python computation (no web source opened)	summary/objective used SE_b in plain text	-> SEb	no
+slope-t-test	4	4	2	2P(t10>=3)=0.013; 2P(t14>=2.5)=0.025	knowledge; scipy/Python computation (no web source opened)	summary/objective used SE_b in plain text	-> SEb	no
+integration-by-parts	4	4	3	none	knowledge	none	none	no
+partial-fractions	4	4	2	none	knowledge	none	none	no
+improper-integrals	4	4	3	none	knowledge	objective used ∫₁^∞ caret notation in plain text	-> over [1, ∞) and over (0, 1]	no
+eulers-method	4	4	3	exact 2e-2=3.44	knowledge; scipy/Python computation (no web source opened)	none	none	Q2 hint writes f'(1) where f is undefined (means dy/dx at x=1)
+logistic-models	4	4	3	none	knowledge	none	none	no
+arc-length	4	4	3	none	knowledge	none	none	no
+parametric-derivatives	4	4	3	none	knowledge	none	none	no
+parametric-second-derivatives	4	4	3	none	knowledge	none	none	no
+parametric-arc-length	4	4	3	none	knowledge	none	none	no
+vector-valued-derivatives	4	4	2	none	knowledge	none	none	no
+vector-valued-integrals	4	4	3	none	knowledge	none	none	no
+parametric-vector-motion	4	4	2	none	knowledge	none	none	no
+polar-differentiation	4	4	2	none	knowledge	none	none	no
+polar-area	4	4	3	none	knowledge	none	none	no
+polar-area-two-curves	4	4	2	none	knowledge	none	none	no
+convergent-divergent-series	4	4	2	none	knowledge	none	none	callout: calculators evaluate e^x, sin x with series (many use CORDIC/minimax)
+nth-term-test	4	4	0	none	knowledge	none	none	no
+integral-test	4	4	1	pi^2/6=1.645	knowledge; scipy/Python computation (no web source opened)	none	none	no
+p-series-harmonic	4	4	1	none	knowledge	none	none	no
+comparison-tests	4	4	0	none	knowledge	example note raw b_n = 1/n² outside $	-> $b_n = 1/n^2$	no
+alternating-series-test	4	4	0	ln 2=0.693	knowledge; scipy/Python computation (no web source opened)	mc options raw b_n outside $	-> $b_n > 0$, $b_n \to 0$, $b_n$ decreasing	no
+ratio-test	4	4	2	sum 2^n/n! = e^2-1	knowledge; scipy/Python computation (no web source opened)	none	none	no
+absolute-conditional-convergence	4	4	0	none	knowledge	none	none	no
+alternating-error-bound	4	4	2	ln 2 - 7/12 = 0.110	knowledge; scipy/Python computation (no web source opened)	application callout overstated: calculators stop summing by this bound and guarantee displayed digits	softened to numerical programs that sum alternating series	no
+taylor-polynomial-approximations	4	4	3	e^0.5=1.6487; ln1.1=0.0953	knowledge; scipy/Python computation (no web source opened)	none	none	no
+lagrange-error-bound	4	4	2	e^0.5-1.625=0.024	knowledge; scipy/Python computation (no web source opened)	example note raw e^0.5 outside $	-> $M = e^{0.5} < 2$	callout: libraries guarantee results to last displayed digit (overstated?)
+radius-interval-convergence	4	4	1	none	knowledge	none	none	no
+taylor-maclaurin-series	4	4	2	none	knowledge	objective used e^(−x²) in plain text	-> e⁻ˣ²	no
+power-series-representations	4	4	3	arctan0.5=0.4636	knowledge; scipy/Python computation (no web source opened)	none	none	no

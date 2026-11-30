@@ -31,7 +31,7 @@ export default lesson({
     callout("application", "Where this shows up", r`Game engines and flight software update position vectors this way many times per second.`),
   ],
   questions: [
-    num(2, r`r(t) = t² î + 2t ĵ. Find the speed at t = 2 s, to two decimal places.`, 4.47, { tolerance: 0.01, unit: "m/s" }, ["Differentiate each component to get v, then take its magnitude.", "v = (2t, 2). At t = 2 s that is (4, 2) m/s.", "Speed = √(vₓ² + v_y²) = √(4² + 2²)."], r`$\vec v = (2t, 2) = (4, 2)$.`),
+    num(2, r`r(t) = t² î + 2t ĵ. Find the speed at t = 2 s, to two decimal places.`, 4.47, { tolerance: 0.01, unit: "m/s" }, ["Differentiate each component to get v, then take its magnitude.", "v = (2t, 2). At t = 2 s that is (4, 2) m/s.", "Speed = $\\sqrt{v_x^2 + v_y^2}$ = √(4² + 2²)."], r`$\vec v = (2t, 2) = (4, 2)$.`),
     num(2, r`For r(t) = 5cos(2t) î + 5sin(2t) ĵ, find the magnitude of the acceleration.`, 20, { unit: "m/s²" }, ["This is a circle of radius 5 m with ω = 2 rad/s. Centripetal acceleration is Rω².", "Substitute R = 5 m and ω = 2 rad/s into Rω²."], r`$R\omega^2 = 5(4)$.`),
     mc(2, r`For a projectile (no air resistance), which component of velocity stays constant?`, ["vertical", "horizontal", "both", "neither"], 1, ["Gravity acts only vertically. Which acceleration component is zero?", "A velocity component with zero acceleration never changes."], r`$a_x = 0$.`),
     mc(3, r`In uniform circular motion, v and a are…`, ["parallel", "perpendicular", "opposite", "both zero"], 1, ["At constant speed the acceleration has no component along v.", "In uniform circular motion, v is tangent to the circle and a points toward the center. What angle is between them?"], r`$\vec v \cdot \vec a = 0$ for constant speed.`, "review"),

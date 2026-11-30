@@ -18,7 +18,7 @@ export default lesson({
     def("Types of decay", r`Alpha ($^4_2\text{He}$): mass number −4, atomic number −2; stopped by paper. Beta-minus ($^0_{-1}e$): a neutron becomes a proton, so atomic number +1; stopped by aluminum. Gamma: a high-energy photon; reduced by thick lead or concrete.`),
     example(r`Balance the decays of uranium-238 (alpha) and carbon-14 (beta)`, [
       [r`^{238}_{92}\text{U} \to\, ^{234}_{90}\text{Th} + ^4_2\text{He}`, "Top numbers and bottom numbers each balance."],
-      [r`^{14}_{6}\text{C} \to\, ^{14}_{7}\text{N} + ^0_{-1}e`, ""],
+      [r`^{14}_{6}\text{C} \to\, ^{14}_{7}\text{N} + ^0_{-1}e + \bar{\nu}_e`, "An antineutrino is also emitted."],
     ]),
     def("Half-life", r`Each nucleus decays at random, but a large sample halves in a fixed time $T$, its half-life: $N = N_0\left(\frac12\right)^{t/T}$.`),
     example(r`80 g of iodine-131 (half-life 8 days) after 24 days`, [

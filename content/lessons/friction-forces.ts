@@ -7,7 +7,7 @@ export default lesson({
   summary: "Model static and kinetic friction with coefficients, decide whether an object starts sliding, and find accelerations with friction.",
   minutes: 30,
   objectives: [
-    "Distinguish static friction (up to μₛF_N) from kinetic friction (μₖF_N).",
+    "Distinguish static friction (up to μₛFₙ) from kinetic friction (μₖFₙ).",
     "Decide whether an applied force overcomes static friction.",
     "Find acceleration when kinetic friction acts.",
   ],

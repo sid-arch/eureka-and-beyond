@@ -7,7 +7,7 @@ export default lesson({
   summary: "Derive the work–energy theorem from Newton's second law with calculus, and use it to find speeds after variable forces act.",
   minutes: 30,
   objectives: [
-    "Derive W_net = ΔK from F = m dv/dt using a = v dv/dx.",
+    "Derive Wnet = ΔK from F = m dv/dt using a = v dv/dx.",
     "Use the theorem to find speeds after variable forces act.",
     "Explain why kinetic energy is always nonnegative and frame-dependent.",
   ],

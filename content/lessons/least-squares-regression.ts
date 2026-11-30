@@ -8,7 +8,7 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Explain what 'least squares' means.",
-    "Compute b = r·s_y/s_x and a = ȳ − b·x̄.",
+    "Compute b = r·sy/sx and a = ȳ − b·x̄.",
     "Interpret slope and y-intercept in context, and avoid extrapolation.",
   ],
   concepts: [
@@ -20,7 +20,7 @@ export default lesson({
     def("Least squares", r`Of all lines, the least-squares regression line makes the sum of squared vertical distances (residuals) from the points to the line as small as possible. It's written $\hat{y} = a + bx$, where $\hat{y}$ is the predicted response.`),
     formula(r`b = r\frac{s_y}{s_x}, \qquad a = \bar{y} - b\bar{x}`, "Slope and intercept from summary statistics", "The line always passes through the point (x̄, ȳ)."),
     example(r`Data $x$: 1, 2, 3, 4, 5 and $y$: 2, 4, 5, 4, 5 (from the correlation lesson)`, [
-      [r`b = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2} = \frac{6}{10} = 0.6`, "Same as r · s_y / s_x."],
+      [r`b = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2} = \frac{6}{10} = 0.6`, "Same as $r \\cdot s_y / s_x$."],
       [r`a = 4 - 0.6(3) = 2.2`, ""],
       [r`\hat{y} = 2.2 + 0.6x`, ""],
     ]),

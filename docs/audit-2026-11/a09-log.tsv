@@ -1,0 +1,68 @@
+slug	questions	solved_independently	numeric_recomputed	data_values_checked	sources	issues_found	fixes	needs_human
+em-coulomb-vectors	4	4	2 questions + 1 examples	k=8.99e9; ε₀=8.85e-12	knowledge	1	callout overstatement	no
+em-continuous-distributions	4	4	2 questions + 2 examples	k	knowledge	1	hint notation	no
+em-electric-flux	4	4	2 questions + 2 examples	ε₀=8.854e-12	knowledge	1	hint notation	no
+em-gauss-law	4	4	2 questions + 2 examples	k; ε₀	knowledge	1	objective notation	car-lightning claim
+em-potential-energy	4	4	2 questions + 1 examples	k	knowledge	1	objective notation	no
+em-potential-integral	4	4	2 questions + 2 examples	k	knowledge	0	none	no
+em-potential-field	4	4	2 questions + 2 examples	k	knowledge	1	prompt/hint notation	no
+em-energy-conservation	4	4	2 questions + 1 examples	e=1.6e-19; m_p=1.67e-27; 5 MeV=8.0e-13 J	knowledge	1	answer key 5.88→5.87; objective/note/hint notation	no
+em-conductors	4	4	2 questions + 1 examples	ε₀	knowledge	0	none	lightning-rod sharpness claim
+em-charge-redistribution	4	4	2 questions + 1 examples	k	knowledge	1	hint notation	no
+em-capacitance-calculus	4	4	2 questions + 2 examples	ε₀	knowledge	0	none	no
+em-dielectrics	4	4	2 questions + 1 examples	κ glass≈5, water≈80	knowledge	0	none	no
+em-current-density	4	4	2 questions + 2 examples	n(Cu)=8.5e28 m⁻³	knowledge	1	summary/objective/prompt/hint notation	no
+em-resistivity	4	4	2 questions + 2 examples	ρ Cu 1.68e-8, glass ~1e12, nichrome 1.1e-6; α(Cu)=0.0039/°C	knowledge	0	none	no
+em-rc-calculus	4	4	2 questions + 1 examples	none	none	1	objective/hint notation	no
+em-magnetic-force-vectors	4	4	2 questions + 1 examples	e; m_p	knowledge	1	hint notation	no
+em-biot-savart	4	4	2 questions + 1 examples	μ₀=4π×10⁻⁷	knowledge	0	none	no
+em-ampere-law	4	4	2 questions + 1 examples	μ₀	knowledge	1	objective/hint notation	no
+em-magnetic-flux-calculus	4	4	2 questions + 1 examples	μ₀	knowledge	1	'square' loop that is 2×1 m → rectangular; objective/hint notation	no
+em-faraday-lenz	4	4	2 questions + 2 examples	none	none	1	overstated callout; objective/prompt notation	no
+em-induced-forces	4	4	2 questions + 1 examples	none	none	1	hint notation	no
+em-inductance	4	4	2 questions + 2 examples	μ₀	knowledge	1	objective notation	no
+em-lr-circuits	4	4	2 questions + 1 examples	none	none	1	objective notation	no
+em-lc-circuits	4	4	2 questions + 1 examples	none	none	1	hint notation	'Every radio tuner' wording
+classifying-matter	4	4	1 questions + 1 examples	bp ethanol 78 °C	knowledge	0	none	no
+physical-chemical-changes	4	4	1 questions + 1 examples	none	none	0	none	no
+chem-measurement	4	4	3 questions + 2 examples	d(Hg)=13.6 g/mL; 1 mi=1609 m	knowledge	0	none	no
+atomic-theory	4	4	2 questions + 1 examples	me/mp≈1/1836; dates 1803/1897/1911/1913	knowledge	0	none	no
+isotopes-atomic-mass	4	4	2 questions + 2 examples	Cl, B, Cu, Ga isotope masses/abundances	knowledge	0	none	no
+emission-spectra-chem	4	4	2 questions + 1 examples	c, h=6.626e-34; H 656 nm; Na 589 nm	knowledge	0	none	no
+electron-configurations	4	4	2 questions + 1 examples	none	none	0	none	no
+periodic-table-organization	4	4	1 questions + 0 examples	metalloid list	knowledge	0	none	no
+periodic-trends	5	5	0 questions + 1 examples	χ(F)=3.98; IE order Ba<Mg<S	knowledge	0	none	no
+ionic-bonding	4	4	1 questions + 1 examples	mp NaCl 801 °C	knowledge	0	none	no
+covalent-lewis	4	4	2 questions + 1 examples	none	none	0	none	no
+molecular-geometry-vsepr	4	4	0 questions + 1 examples	bond angles 109.5/107/104.5/120	knowledge	0	none	no
+polarity-imfs	4	4	1 questions + 1 examples	χ O 3.44, H 2.20, C 2.55, Cl 3.16; bp CH₄ −162 °C	knowledge	0	none	no
+naming-ionic-compounds	4	4	0 questions + 1 examples	none	none	0	none	no
+naming-molecular-acids	4	4	0 questions + 1 examples	none	none	0	none	no
+balancing-equations	4	4	3 questions + 2 examples	none	none	0	none	no
+reaction-types	4	4	0 questions + 1 examples	activity series; solubility rules	knowledge	0	none	no
+mole-molar-mass	4	4	3 questions + 2 examples	N_A=6.022e23; atomic masses	knowledge	0	none	no
+percent-composition-empirical	4	4	2 questions + 1 examples	atomic masses	knowledge	0	none	no
+mole-ratio-stoichiometry	4	4	3 questions + 1 examples	molar masses	knowledge	0	none	no
+limiting-reactant	5	5	4 questions + 1 examples	molar masses	knowledge	1	rocket callout inaccurate	no
+kmt-chemistry	4	4	1 questions + 1 examples	molar masses	knowledge	0	none	no
+pressure-gas-laws	4	4	3 questions + 1 examples	1 atm=760 mmHg=101.325 kPa	knowledge	0	none	no
+solubility-dissolving	4	4	1 questions + 1 examples	KNO₃ 64 g/100 g at 40 °C	knowledge	0	none	no
+molarity-dilution	4	4	3 questions + 2 examples	NaCl 58.44; saline 0.154 M	knowledge	0	none	no
+energy-heat-chem	4	4	2 questions + 1 examples	c(water)=4.184; c(Fe)≈0.45; 1 cal=4.184 J	knowledge	0	none	no
+enthalpy-calorimetry	4	4	2 questions + 1 examples	ΔH comb CH₄ −890; ΔH neut ≈ −56; NH₄NO₃ +25.6	knowledge	1	objective notation	no
+collision-theory-rates	4	4	1 questions + 1 examples	Arrhenius ratio 298→308 K at 50 kJ/mol	knowledge	0	none	no
+equilibrium-le-chatelier	4	4	1 questions + 1 examples	none	none	0	none	no
+acids-bases-definitions	4	4	0 questions + 1 examples	strong acid list	knowledge	0	none	no
+ph-poh	4	4	3 questions + 2 examples	Kw=1.0e-14; blood 7.4; pools 7.2–7.8; rain 5.6	knowledge	1	objective notation	no
+neutralization-titration	4	4	2 questions + 1 examples	indicator ranges	knowledge	0	none	no
+quantum-numbers-orbitals	4	4	2 questions + 2 examples	none	none	1	objective/note/title/solution/option notation	no
+hybridization-resonance	4	4	2 questions + 2 examples	bond orders	knowledge	0	none	no
+daltons-law-gas-stoichiometry	4	4	2 questions + 1 examples	P(H₂O,25 °C)=23.8 torr; R=0.08206; M(Zn)=65.38	knowledge	1	objective notation	no
+colligative-properties	4	4	2 questions + 2 examples	Kf=1.86, Kb=0.512; R	knowledge	1	objective notation	no
+hess-law-formation	4	4	2 questions + 2 examples	ΔH°f CH₄ −74.8, CO₂ −393.5, H₂O(l) −285.8, CO −110.5, C₂H₄ +52.3, C₂H₆ −84.7	knowledge	1	objective/def/title/prompt/hint notation	no
+rate-laws	4	4	2 questions + 2 examples	ln2=0.693	knowledge	0	none	no
+ice-tables	4	4	2 questions + 2 examples	none	none	0	none	objective mentions Kp from Kc, not taught
+weak-acids-ka	4	4	3 questions + 2 examples	Ka acetic 1.8e-5, Kb NH₃ 1.8e-5, Ka HF 6.8e-4, Kw	knowledge	1	overstated callout	no
+buffers	4	4	2 questions + 1 examples	pKa acetic 4.74, NH₄⁺ 9.25	knowledge	0	none	no
+oxidation-numbers-redox	4	4	2 questions + 2 examples	none	none	0	none	no
+galvanic-cells	4	4	2 questions + 1 examples	E° Cu²⁺ +0.34, Zn²⁺ −0.76, Ag⁺ +0.80; F=96485	knowledge	0	none	no

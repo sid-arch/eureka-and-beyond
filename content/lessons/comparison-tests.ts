@@ -22,7 +22,7 @@ export default lesson({
       [r`\sum \tfrac{1}{n^2} \text{ converges} \Rightarrow \text{converges}`, "Direct comparison."],
     ]),
     example(r`$\sum \dfrac{3n + 1}{n^3 - 2}$`, [
-      [r`\text{dominant terms: } \tfrac{3n}{n^3} \sim \tfrac{1}{n^2}`, "Choose b_n = 1/n²."],
+      [r`\text{dominant terms: } \tfrac{3n}{n^3} \sim \tfrac{1}{n^2}`, "Choose $b_n = 1/n^2$."],
       [r`\lim \frac{(3n + 1)/(n^3 - 2)}{1/n^2} = 3`, "Finite and positive."],
       [r`\text{converges}`, "Limit comparison with a p-series, p = 2."],
     ]),

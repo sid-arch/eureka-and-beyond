@@ -8,8 +8,8 @@ export default lesson({
   minutes: 30,
   objectives: [
     "Write a valid probability distribution for a discrete random variable.",
-    "Compute and interpret the expected value μ_X.",
-    "Compute and interpret the standard deviation σ_X.",
+    "Compute and interpret the expected value μX.",
+    "Compute and interpret the standard deviation σX.",
   ],
   concepts: [
     { slug: "random-variables", name: "Random variables", description: "Numerical outcomes of random processes, described by probability distributions with a mean and standard deviation.", subject: "subj_math" },

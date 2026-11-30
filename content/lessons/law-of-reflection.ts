@@ -7,7 +7,7 @@ export default lesson({
   summary: "Apply the law of reflection with ray diagrams, distinguish specular from diffuse reflection, and solve plane-mirror problems including mirror height and multiple images.",
   minutes: 30,
   objectives: [
-    "Apply θ_r = θ_i using normals and ray diagrams.",
+    "Apply θᵣ = θᵢ using normals and ray diagrams.",
     "Distinguish specular and diffuse reflection.",
     "Locate plane-mirror images, find the minimum mirror height and count images between two mirrors.",
   ],

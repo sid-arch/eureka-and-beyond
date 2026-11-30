@@ -9,7 +9,7 @@ export default lesson({
   objectives: [
     "Use nuclear notation to find protons, neutrons and nucleons.",
     "Describe isotopes and the strong nuclear force that binds nucleons.",
-    "Estimate nuclear radius R ≈ (1.2 fm)A^(1/3), and explain why nuclear density is nearly constant.",
+    "Estimate nuclear radius R ≈ (1.2 fm)∛A, and explain why nuclear density is nearly constant.",
   ],
   concepts: [
     { slug: "modern-physics", name: "Modern physics", description: "Quantum and nuclear phenomena: photons, atoms and radioactivity.", subject: "subj_phys" },

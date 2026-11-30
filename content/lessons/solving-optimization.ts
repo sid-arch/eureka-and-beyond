@@ -29,7 +29,7 @@ export default lesson({
     def("Justifying a global optimum", r`On a closed interval, use the Candidates Test. On an open interval, if there is only one critical point and it's a relative minimum (or maximum), it's the absolute one.`),
     activity("optimization-box", { title: "A rectangular sheet", params: { length: 16, width: 10, x: 1 } }),
     callout("tip", "Try this", r`For a 16 × 10 sheet the best cut is exactly 2, giving volume $2 \cdot 12 \cdot 6 = 144$. Change the sheet and watch the best cut move.`, "experiment"),
-    callout("application", "Where this shows up", r`Real cans are taller than the "optimal" 2r because the top and bottom use thicker metal, a reminder to check a model's assumptions.`),
+    callout("application", "Where this shows up", r`Real cans are taller than the "optimal" 2r, partly because the top and bottom use thicker metal, a reminder to check a model's assumptions.`),
   ],
   questions: [
     num(2, r`A closed cylindrical can must hold 1000 cm³ using the least metal (surface area). What is the optimal height-to-radius ratio $h/r$?`, 2, {}, ["Minimizing $S = 2\\pi r^2 + \\frac{2000}{r}$ gives $\\pi r^3 = 500$. Use it with the constraint $h = \\frac{1000}{\\pi r^2}$.", "Write $1000 = 2 \\cdot 500 = 2\\pi r^3$, so $h = \\frac{2\\pi r^3}{\\pi r^2}$. Simplify and divide by $r$."], r`At the optimum, $h = \frac{1000}{\pi r^2}$ and $\pi r^3 = 500$ give $h = 2r$.`),
