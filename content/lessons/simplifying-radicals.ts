@@ -37,12 +37,12 @@ export default lesson({
     callout("application", "Where this shows up", r`Exact answers in geometry are often radicals: a square with side 5 has diagonal $5\sqrt{2}$, and an equilateral triangle with side 6 has height $3\sqrt{3}$. Simplified radicals make such answers comparable and easy to estimate.`),
   ],
   questions: [
-    short(1, r`Simplify $\sqrt{48}$. Use the format 2sqrt(7).`, ["4sqrt(3)", "4√3", "4sqrt3"], ["48 = 16 · 3."], r`$4\sqrt{3}$.`),
-    short(2, r`Simplify $\sqrt{180}$.`, ["6sqrt(5)", "6√5", "6sqrt5"], ["180 = 36 · 5."], r`$6\sqrt{5}$.`),
+    short(1, r`Simplify $\sqrt{48}$. Use the format 2sqrt(7).`, ["4sqrt(3)", "4√3", "4sqrt3"], ["Find the largest perfect square that divides 48.", "48 = 16 · 3, so $\\sqrt{48} = \\sqrt{16} \\cdot \\sqrt{3}$."], r`$4\sqrt{3}$.`),
+    short(2, r`Simplify $\sqrt{180}$.`, ["6sqrt(5)", "6√5", "6sqrt5"], ["Find the largest perfect square that divides 180.", "180 = 36 · 5, so $\\sqrt{180} = \\sqrt{36} \\cdot \\sqrt{5}$."], r`$6\sqrt{5}$.`),
     short(2, r`Simplify $\sqrt[3]{-40}$.`, ["-2cbrt(5)", "-2∛5", "-2*cbrt(5)"], ["−40 = −8 · 5.", "Use the format -3cbrt(2)."], r`$\sqrt[3]{-8}\sqrt[3]{5} = -2\sqrt[3]{5}$.`),
-    short(2, r`Rationalize $\dfrac{10}{\sqrt{5}}$. Use the format 3sqrt(2).`, ["2sqrt(5)", "2√5", "2sqrt5"], [r`Multiply by $\frac{\sqrt{5}}{\sqrt{5}}$.`], r`$\frac{10\sqrt{5}}{5} = 2\sqrt{5}$.`),
-    short(3, r`Simplify $\sqrt{98a^5b^2}$ for $a, b \ge 0$. Use the format 5a^3bsqrt(3b).`, ["7a^2bsqrt(2a)", "7a^2b√(2a)", "7a^2b√2a"], ["98 = 49 · 2 and a⁵ = a⁴ · a."], r`$7a^2b\sqrt{2a}$.`),
-    mc(2, r`Which is NOT in simplest form?`, [r`$3\sqrt{7}$`, r`$\sqrt{30}$`, r`$2\sqrt{12}$`, r`$\frac{\sqrt{6}}{3}$`], 2, ["Look for a perfect-square factor under a root."], r`$\sqrt{12} = 2\sqrt{3}$, so $2\sqrt{12} = 4\sqrt{3}$.`),
-    num(3, r`A square has area 75 cm². Its side is $a\sqrt{3}$ cm. Find $a$.`, 5, {}, [r`$\sqrt{75} = \sqrt{25 \cdot 3}$.`], r`$\sqrt{75} = 5\sqrt{3}$, so $a = 5$.`, "review"),
+    short(2, r`Rationalize $\dfrac{10}{\sqrt{5}}$. Use the format 3sqrt(2).`, ["2sqrt(5)", "2√5", "2sqrt5"], ["Multiply by $\\frac{\\sqrt{5}}{\\sqrt{5}}$.", "The denominator becomes $\\sqrt{5} \\cdot \\sqrt{5} = 5$. Then simplify the fraction."], r`$\frac{10\sqrt{5}}{5} = 2\sqrt{5}$.`),
+    short(3, r`Simplify $\sqrt{98a^5b^2}$ for $a, b \ge 0$. Use the format 5a^3bsqrt(3b).`, ["7a^2bsqrt(2a)", "7a^2b√(2a)", "7a^2b√2a"], ["Split each factor into a perfect square times what's left, and take the perfect squares out.", "98 = 49 · 2 and a⁵ = a⁴ · a; $b^2$ is already a perfect square."], r`$7a^2b\sqrt{2a}$.`),
+    mc(2, r`Which is NOT in simplest form?`, [r`$3\sqrt{7}$`, r`$\sqrt{30}$`, r`$2\sqrt{12}$`, r`$\frac{\sqrt{6}}{3}$`], 2, ["A radical is in simplest form when no perfect-square factor other than 1 is under the root.", "Look for a perfect-square factor (4, 9, 16, …) under each root."], r`$\sqrt{12} = 2\sqrt{3}$, so $2\sqrt{12} = 4\sqrt{3}$.`),
+    num(3, r`A square has area 75 cm². Its side is $a\sqrt{3}$ cm. Find $a$.`, 5, {}, ["The side of a square is the square root of its area.", "$\\sqrt{75} = \\sqrt{25 \\cdot 3}$."], r`$\sqrt{75} = 5\sqrt{3}$, so $a = 5$.`, "review"),
   ],
 });

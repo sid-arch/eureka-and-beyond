@@ -30,10 +30,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Drug designers tune pKa with substituents so a molecule is charged or neutral at the pH of blood or the stomach, controlling absorption.`),
   ],
   questions: [
-    num(2, r`Chloroacetic acid has Ka = 1.4 × 10⁻³. Find its pKa, to two decimal places.`, 2.85, { tolerance: 0.01 }, ["pKa = −log Ka."], r`$-\log(1.4\times10^{-3}) = 2.85$.`),
-    mc(2, r`Which is the strongest acid?`, ["HF", "HCl", "HBr", "HI"], 3, ["Down a group, bond strength decides."], r`The H–I bond is longest and weakest.`),
-    mc(2, r`Which is the strongest acid?`, ["HOCl", "HClO₂", "HClO₃", "HClO₄"], 3, ["Count the oxygens."], r`Four oxygens spread the conjugate base's charge most.`),
-    mc(3, r`HOCl is stronger than HOBr because…`, ["Cl is larger", "Cl is more electronegative and pulls density from O–H", "HOBr has more oxygens", "Br⁻ is more stable"], 1, ["Same structure; compare the central atom."], r`Greater pull weakens the O–H bond and stabilizes OCl⁻.`),
-    mc(3, r`Trichloroacetic acid (pKa 0.7) vs acetic acid (4.74): the trend shows that…`, ["more Cl weakens the acid", "electron-withdrawing groups strengthen acids", "Cl donates electrons", "size controls acidity"], 1, ["Each Cl pulls charge."], r`Three Cl atoms stabilize the carboxylate strongly.`, "review"),
+    num(2, r`Chloroacetic acid has Ka = 1.4 × 10⁻³. Find its pKa, to two decimal places.`, 2.85, { tolerance: 0.01 }, ["pKa = −log Ka.", "Compute $-\\log(1.4\\times10^{-3})$."], r`$-\log(1.4\times10^{-3}) = 2.85$.`),
+    mc(2, r`Which is the strongest acid?`, ["HF", "HCl", "HBr", "HI"], 3, ["Down group 17, H–X acid strength is controlled by bond strength, not electronegativity.", "Bonds get longer and weaker as the halogen gets larger. Which H–X bond breaks most easily?"], r`The H–I bond is longest and weakest.`),
+    mc(2, r`Which is the strongest acid?`, ["HOCl", "HClO₂", "HClO₃", "HClO₄"], 3, ["All four have Cl as the central atom; count the oxygens on each.", "Extra O atoms pull electron density away and spread the conjugate base's negative charge."], r`Four oxygens spread the conjugate base's charge most.`),
+    mc(3, r`HOCl is stronger than HOBr because…`, ["Cl is larger", "Cl is more electronegative and pulls density from O–H", "HOBr has more oxygens", "Br⁻ is more stable"], 1, ["The two acids have the same H–O–X structure, so the difference must come from the halogen X.", "A halogen that pulls electron density from O weakens the O–H bond. Compare Cl and Br on that property."], r`Greater pull weakens the O–H bond and stabilizes OCl⁻.`),
+    mc(3, r`Trichloroacetic acid (pKa 0.7) vs acetic acid (4.74): the trend shows that…`, ["more Cl weakens the acid", "electron-withdrawing groups strengthen acids", "Cl donates electrons", "size controls acidity"], 1, ["Lower pKa means a stronger acid. What changed in the structure between the two acids?", "Chlorine is highly electronegative. Which way do Cl atoms pull electron density in the molecule?"], r`Three Cl atoms stabilize the carboxylate strongly.`, "review"),
   ],
 });

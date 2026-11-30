@@ -25,8 +25,8 @@ export default lesson({
   ],
   questions: [
     num(3, r`Find the solubility of Mg(OH)₂ in a solution buffered at pH 9, in units of $10^{-2}$ M.`, 5.6, { tolerance: 0.01 }, ["At pH 9, pOH = 5, so [OH⁻] = 10⁻⁵ M is fixed by the buffer.", "Ksp = [Mg²⁺][OH⁻]²; solve for [Mg²⁺]."], r`$[\text{OH}^-] = 10^{-5}$; $\frac{5.6\times10^{-12}}{10^{-10}}$.`),
-    mc(2, r`Which salt is more soluble in acidic solution than in pure water?`, ["AgCl", "CaCO₃", "NaNO₃", "KCl"], 1, ["Acid dissolves a salt better if its anion is a base that grabs H⁺. Which anion is basic?"], r`Carbonate is a base.`),
-    mc(2, r`Lowering the pH of a saturated Mg(OH)₂ solution…`, ["decreases solubility", "increases solubility", "has no effect", "precipitates MgCl₂"], 1, ["H⁺ reacts with OH⁻. What does removing OH⁻ do to Mg(OH)₂ ⇌ Mg²⁺ + 2OH⁻?"], r`H⁺ removes OH⁻.`),
-    mc(3, r`AgCl's solubility barely changes with pH because Cl⁻…`, ["is very basic", "is the conjugate base of a strong acid", "is insoluble", "is a cation"], 1, ["Does Cl⁻ react with H⁺ to any real extent? Think about what HCl does in water."], r`It has essentially no affinity for H⁺.`, "review"),
+    mc(2, r`Which salt is more soluble in acidic solution than in pure water?`, ["AgCl", "CaCO₃", "NaNO₃", "KCl"], 1, ["Acid dissolves a salt better if its anion is a base that grabs H⁺. Which anion is basic?", "An anion is basic if its conjugate acid is weak. Name the conjugate acid of each anion."], r`Carbonate is a base.`),
+    mc(2, r`Lowering the pH of a saturated Mg(OH)₂ solution…`, ["decreases solubility", "increases solubility", "has no effect", "precipitates MgCl₂"], 1, ["H⁺ reacts with OH⁻. What does removing OH⁻ do to Mg(OH)₂ ⇌ Mg²⁺ + 2OH⁻?", "By Le Châtelier, removing a product shifts the equilibrium which way?"], r`H⁺ removes OH⁻.`),
+    mc(3, r`AgCl's solubility barely changes with pH because Cl⁻…`, ["is very basic", "is the conjugate base of a strong acid", "is insoluble", "is a cation"], 1, ["Does Cl⁻ react with H⁺ to any real extent? Think about what HCl does in water.", "HCl is a strong acid. What does that say about how strongly its conjugate base holds H⁺?"], r`It has essentially no affinity for H⁺.`, "review"),
   ],
 });

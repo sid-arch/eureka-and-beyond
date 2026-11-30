@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Phone accelerometers and car crash sensors measure a; navigation software integrates and differentiates to track motion between GPS fixes.`),
   ],
   questions: [
-    num(2, r`For x(t) = 4t² − t³, find v at t = 1 s.`, 5, { unit: "m/s" }, ["v = dx/dt."], r`$v = 8t - 3t^2$.`),
-    num(2, r`For the same motion, find a at t = 1 s.`, 2, { unit: "m/s²" }, ["a = dv/dt = d²x/dt²."], r`$a = 8 - 6t$.`),
-    num(3, r`For x(t) = 4t² − t³, at what positive time is the object momentarily at rest? Give two decimal places.`, 2.67, { tolerance: 0.01, unit: "s" }, ["At rest means v = 0. Solve dx/dt = 0 for t > 0."], r`$8t - 3t^2 = 0$ gives $t = \frac83$.`),
-    mc(3, r`At an instant, v = −2 m/s and a = +3 m/s². The object is…`, ["speeding up", "slowing down", "at rest", "moving at constant speed"], 1, ["Compare the signs of v and a. Is the acceleration with the motion or against it?"], r`Opposite signs: slowing down.`, "review"),
+    num(2, r`For x(t) = 4t² − t³, find v at t = 1 s.`, 5, { unit: "m/s" }, ["v = dx/dt.", "Differentiate term by term: d(4t²)/dt = 8t and d(t³)/dt = 3t². Then put in t = 1."], r`$v = 8t - 3t^2$.`),
+    num(2, r`For x(t) = 4t² − t³, find a at t = 1 s.`, 2, { unit: "m/s²" }, ["a = dv/dt = d²x/dt².", "From x = 4t² − t³, v = 8t − 3t². Differentiate once more, then put in t = 1."], r`$a = 8 - 6t$.`),
+    num(3, r`For x(t) = 4t² − t³, at what positive time is the object momentarily at rest? Give two decimal places.`, 2.67, { tolerance: 0.01, unit: "s" }, ["At rest means v = 0. Solve dx/dt = 0 for t > 0.", "v = 8t − 3t² = t(8 − 3t). Set the factor 8 − 3t equal to zero."], r`$8t - 3t^2 = 0$ gives $t = \frac83$.`),
+    mc(3, r`At an instant, v = −2 m/s and a = +3 m/s². The object is…`, ["speeding up", "slowing down", "at rest", "moving at constant speed"], 1, ["Compare the signs of v and a. Is the acceleration with the motion or against it?", "Speed grows when a and v have the same sign and shrinks when the signs differ."], r`Opposite signs: slowing down.`, "review"),
   ],
 });

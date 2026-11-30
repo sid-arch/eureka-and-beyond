@@ -25,8 +25,8 @@ export default lesson({
   ],
   questions: [
     num(3, r`A 30.0 g metal at 95.0 °C is put in 50.0 g of water at 22.0 °C; the final temperature is 25.0 °C. Find the metal's specific heat, to three decimal places.`, 0.299, { tolerance: 0.002, unit: "J/(g·°C)" }, ["Heat lost by the metal = heat gained by the water: m c ΔT for each.", "The metal cools by 70.0 °C; the water warms by 3.0 °C."], r`$c = \frac{50.0(4.184)(3.0)}{30.0(70.0)} \approx 0.299$.`),
-    num(2, r`100 g of water at 80 °C mixes with 100 g at 20 °C. Find the final temperature.`, 50, { unit: "°C" }, ["Heat lost by the hot water = heat gained by the cold water. Same mass, same c."], r`Equal masses, same c: the average.`),
-    mc(2, r`Heat flows from A to B until…`, ["A is empty of energy", "both reach the same temperature", "both have the same heat", "B is hotter"], 1, ["What stops heat flowing between two objects in contact?"], r`Thermal equilibrium.`),
-    mc(3, r`At thermal equilibrium, which is equal for both objects?`, ["total thermal energy", "average kinetic energy of particles", "mass", "specific heat"], 1, ["Temperature is a measure of something about the particles. What is it?"], r`Temperature measures it.`, "review"),
+    num(2, r`100 g of water at 80 °C mixes with 100 g at 20 °C. Find the final temperature.`, 50, { unit: "°C" }, ["Heat lost by the hot water = heat gained by the cold water. Same mass, same c.", "Set $100(T - 20) = 100(80 - T)$ and solve for T."], r`Equal masses, same c: the average.`),
+    mc(2, r`Heat flows from A to B until…`, ["A is empty of energy", "both reach the same temperature", "both have the same heat", "B is hotter"], 1, ["What stops heat flowing between two objects in contact?", "Heat flows from hotter to colder. When does that difference disappear?"], r`Thermal equilibrium.`),
+    mc(3, r`At thermal equilibrium, which is equal for both objects?`, ["total thermal energy", "average kinetic energy of particles", "mass", "specific heat"], 1, ["Temperature is a measure of something about the particles. What is it?", "Two objects can share a temperature yet hold different total energy if their masses differ."], r`Temperature measures it.`, "review"),
   ],
 });

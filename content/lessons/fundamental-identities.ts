@@ -32,6 +32,6 @@ export default lesson({
     mc(1, r`Simplify $\tan\theta\cos\theta$.`, [r`$\sin\theta$`, r`$\cos\theta$`, r`$1$`, r`$\sec\theta$`], 0, ["Rewrite $\\tan\\theta$ using sine and cosine.", "Multiply $\\frac{\\sin\\theta}{\\cos\\theta}$ by $\\cos\\theta$. What cancels?"], r`$\frac{\sin\theta}{\cos\theta}\cos\theta = \sin\theta$.`),
     mc(2, r`Simplify $\sec^2 x - \tan^2 x$.`, ["0", "1", r`$\sec x$`, r`$-1$`], 1, ["Recall the Pythagorean identity that connects $\\tan^2 x$ and $\\sec^2 x$.", "From $1 + \\tan^2 x = \\sec^2 x$, subtract $\\tan^2 x$ from both sides."], r`From $1 + \tan^2 x = \sec^2 x$.`),
     short(2, r`Simplify $\sin(-x)\csc x$. Enter a number.`, ["-1"], ["Sine is odd, so $\\sin(-x) = -\\sin x$. Also, $\\csc x = \\frac{1}{\\sin x}$.", "Multiply $-\\sin x \\cdot \\frac{1}{\\sin x}$ and simplify."], r`$-\sin x \cdot \frac{1}{\sin x} = -1$.`),
-    mc(3, r`Simplify $\frac{\cos^2 x}{1 - \sin x}$.`, [r`$1 - \sin x$`, r`$1 + \sin x$`, r`$\cos x$`, r`$\sin x$`], 1, [r`$\cos^2 x = (1 - \sin x)(1 + \sin x)$.`], r`$1 + \sin x$.`, "review"),
+    mc(3, r`Simplify $\frac{\cos^2 x}{1 - \sin x}$.`, [r`$1 - \sin x$`, r`$1 + \sin x$`, r`$\cos x$`, r`$\sin x$`], 1, ["Rewrite $\\cos^2 x$ using $\\sin^2 x + \\cos^2 x = 1$.", "$\\cos^2 x = 1 - \\sin^2 x = (1 - \\sin x)(1 + \\sin x)$; cancel with the denominator."], r`$1 + \sin x$.`, "review"),
   ],
 });

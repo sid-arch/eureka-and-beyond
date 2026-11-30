@@ -25,8 +25,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`N₂ + 3H₂ → 2NH₃. A diagram has 4 N₂ and 9 H₂. How many NH₃ can form?`, 6, {}, ["Find the limiting reactant: 3 H₂ are needed for every N₂.", "How many NH₃ can 9 H₂ make?"], r`9 H₂ make 6 NH₃ (using 3 N₂); H₂ is limiting.`),
-    num(2, r`In that reaction, how many N₂ molecules are left over?`, 1, {}, ["How many N₂ molecules did the reaction actually use? Subtract from 4."], r`$4 - 3$.`),
-    mc(2, r`Which observation alone proves a chemical reaction occurred?`, ["bubbles", "a temperature change", "a new substance with different properties", "a color change"], 2, ["Bubbles, heat and color can come from physical changes too. What can only a reaction produce?"], r`The others can happen physically.`),
-    mc(3, r`In every chemical reaction, which is conserved?`, ["molecules", "atoms", "moles of substance", "volume"], 1, ["Molecules break apart and recombine. What doesn't change identity?"], r`Atoms rearrange; molecules change.`, "review"),
+    num(2, r`N₂ + 3H₂ → 2NH₃. A diagram has 4 N₂ and 9 H₂. After the reaction, how many N₂ molecules are left over?`, 1, {}, ["In N₂ + 3H₂ → 2NH₃, H₂ is limiting: 9 H₂ react with $\\frac{9}{3}$ N₂ molecules.", "How many N₂ molecules did the reaction actually use? Subtract from 4."], r`$4 - 3$.`),
+    mc(2, r`Which observation alone proves a chemical reaction occurred?`, ["bubbles", "a temperature change", "a new substance with different properties", "a color change"], 2, ["Bubbles, heat and color can come from physical changes too. What can only a reaction produce?", "A chemical change makes particles with a different composition from the ones you started with."], r`The others can happen physically.`),
+    mc(3, r`In every chemical reaction, which is conserved?`, ["molecules", "atoms", "moles of substance", "volume"], 1, ["Molecules break apart and recombine. What doesn't change identity?", "Count each element on both sides of a balanced equation, such as 2H₂ + O₂ → 2H₂O."], r`Atoms rearrange; molecules change.`, "review"),
   ],
 });

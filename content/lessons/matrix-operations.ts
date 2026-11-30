@@ -28,6 +28,6 @@ export default lesson({
     mc(1, r`A matrix has 3 rows and 4 columns. Its dimensions are…`, ["4 × 3", "3 × 4", "7", "12 × 1"], 1, ["Matrix dimensions are always written as rows × columns, in that order."], r`Rows × columns: 3 × 4.`),
     num(2, r`$A$ is 2 × 3 and $B$ is 3 × 5. How many entries does $AB$ have?`, 10, {}, ["For $AB$, an $m \\times n$ times an $n \\times p$ gives an $m \\times p$ matrix.", "Here $AB$ is 2 × 5. How many entries does a 2 × 5 matrix have?"], r`$AB$ is 2 × 5: 10 entries.`),
     mc(2, r`$A$ is 2 × 3 and $B$ is 2 × 3. Which is defined?`, ["AB", "A + B", "BA", "All of these"], 1, ["Addition needs equal dimensions; a product needs inner dimensions that match.", "For AB, compare A's columns (3) with B's rows (2). For BA, compare B's columns with A's rows."], r`Same dimensions allow addition; neither product is defined.`),
-    num(3, r`Find the entry in row 2, column 1 of $\begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}\begin{bmatrix} 4 & 1 \\ 5 & -2 \end{bmatrix}$.`, 15, {}, ["Row 2 of the first times column 1 of the second."], r`$0 \cdot 4 + 3 \cdot 5 = 15$.`, "review"),
+    num(3, r`Find the entry in row 2, column 1 of $\begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}\begin{bmatrix} 4 & 1 \\ 5 & -2 \end{bmatrix}$.`, 15, {}, ["Entry (i, j) of a product is row i of the first matrix times column j of the second.", "Row 2 is (0, 3) and column 1 is (4, 5). Multiply matching entries and add."], r`$0 \cdot 4 + 3 \cdot 5 = 15$.`, "review"),
   ],
 });

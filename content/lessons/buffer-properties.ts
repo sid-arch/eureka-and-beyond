@@ -30,10 +30,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Phosphate buffers (pKa 7.2) hold cell-culture media and biochemistry experiments near pH 7; blood relies on H₂CO₃/HCO₃⁻.`),
   ],
   questions: [
-    num(2, r`Find the pH of the buffer made from 0.30 mol acetic acid and 0.10 mol NaOH in 1.0 L, to two decimal places.`, 4.44, { tolerance: 0.01 }, ["React first, then use the ratio."], r`$4.74 + \log 0.5 = 4.44$.`),
+    num(2, r`Find the pH of the buffer made from 0.30 mol acetic acid (pKa 4.74) and 0.10 mol NaOH in 1.0 L, to two decimal places.`, 4.44, { tolerance: 0.01 }, ["React first: OH⁻ converts some acetic acid into acetate. Find the moles of each left.", "After reaction: 0.30 − 0.10 mol acetic acid and 0.10 mol acetate.", "With pKa = 4.74 for acetic acid, compute $4.74 + \\log\\frac{0.10}{0.20}$."], r`$4.74 + \log 0.5 = 4.44$.`),
     num(3, r`0.20 mol NH₃ is mixed with 0.050 mol HCl in 500 mL. Find the pH (NH₄⁺ pKa 9.25), to two decimal places.`, 9.73, { tolerance: 0.01 }, ["HCl converts NH₃ to NH₄⁺.", "Base is NH₃, acid is NH₄⁺."], r`NH₃ 0.15, NH₄⁺ 0.050: $9.25 + \log 3 = 9.73$.`),
-    mc(2, r`Which mixture is a buffer?`, ["HNO₃ + KNO₃", "NH₃ + NH₄Cl", "NaOH + NaCl", "HCl + KCl"], 1, ["Look for a weak conjugate pair."], r`NH₄⁺ and NH₃ are a weak acid–base pair.`),
-    mc(2, r`A buffer is diluted to ten times its volume with water. Its pH…`, ["rises by 1", "falls by 1", "stays about the same", "becomes 7"], 2, ["What happens to the ratio?"], r`The ratio is unchanged.`),
-    mc(3, r`Which added amount of NaOH turns 0.10 mol HF into a buffer?`, ["0.050 mol", "0.10 mol", "0.15 mol", "0.20 mol"], 0, ["You need both HF and F⁻ left."], r`Only less than 0.10 mol leaves both forms.`, "review"),
+    mc(2, r`Which mixture is a buffer?`, ["HNO₃ + KNO₃", "NH₃ + NH₄Cl", "NaOH + NaCl", "HCl + KCl"], 1, ["A buffer needs a weak acid and its conjugate base, or a weak base and its conjugate acid.", "Check each mixture for a weak acid or weak base. Strong acids and bases don't form buffers."], r`NH₄⁺ and NH₃ are a weak acid–base pair.`),
+    mc(2, r`A buffer is diluted to ten times its volume with water. Its pH…`, ["rises by 1", "falls by 1", "stays about the same", "becomes 7"], 2, ["Buffer pH depends on the ratio [A⁻]/[HA], not on the amounts.", "Dilution divides both [A⁻] and [HA] by 10. What happens to their ratio?"], r`The ratio is unchanged.`),
+    mc(3, r`Which added amount of NaOH turns 0.10 mol HF into a buffer?`, ["0.050 mol", "0.10 mol", "0.15 mol", "0.20 mol"], 0, ["A buffer needs both HF and F⁻ left after the reaction.", "OH⁻ converts HF to F⁻ one for one. For each choice, find the moles of HF and F⁻ remaining."], r`Only less than 0.10 mol leaves both forms.`, "review"),
   ],
 });

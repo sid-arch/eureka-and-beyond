@@ -26,8 +26,8 @@ export default lesson({
   ],
   questions: [
     mc(1, r`Which function is even?`, [r`$x^5$`, r`$x^2 + 7$`, r`$x^3 - x$`, r`$2x + 1$`], 1, ["An even function satisfies $f(-x) = f(x)$, so its graph is symmetric about the y-axis.", "Replace x with −x in each option. Which one stays exactly the same?"], r`Only even powers.`),
-    mc(2, r`Classify $f(x) = \frac{x}{x^2 + 1}$.`, ["Even", "Odd", "Neither", "Both"], 1, [r`Compute $f(-x)$.`], r`$f(-x) = \frac{-x}{x^2 + 1} = -f(x)$.`),
+    mc(2, r`Classify $f(x) = \frac{x}{x^2 + 1}$.`, ["Even", "Odd", "Neither", "Both"], 1, ["Compute $f(-x)$ and compare it with $f(x)$ and $-f(x)$.", "$f(-x) = \\frac{-x}{(-x)^2 + 1}$; simplify the denominator."], r`$f(-x) = \frac{-x}{x^2 + 1} = -f(x)$.`),
     mc(2, r`An odd function has $f(3) = 7$. What is $f(-3)$?`, ["7", "−7", "3", "Cannot tell"], 1, ["An odd function satisfies $f(-x) = -f(x)$.", "Apply that rule with x = 3, using $f(3) = 7$."], r`$f(-3) = -f(3) = -7$.`),
-    mc(3, r`Which is true of every odd function defined at 0?`, [r`$f(0) = 1$`, r`$f(0) = 0$`, "f(0) is undefined", "Nothing"], 1, [r`$f(0) = -f(0)$.`], r`Only 0 equals its own negative.`, "review"),
+    mc(3, r`Which is true of every odd function defined at 0?`, [r`$f(0) = 1$`, r`$f(0) = 0$`, "f(0) is undefined", "Nothing"], 1, ["Odd means $f(-x) = -f(x)$; substitute $x = 0$.", "That gives $f(0) = -f(0)$. Which number equals its own negative?"], r`Only 0 equals its own negative.`, "review"),
   ],
 });

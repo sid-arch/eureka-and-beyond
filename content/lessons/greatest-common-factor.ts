@@ -37,12 +37,12 @@ export default lesson({
     callout("application", "Where this shows up", r`Factoring out a GCF simplifies formulas, such as $A = 2\pi r^2 + 2\pi rh = 2\pi r(r + h)$ for a cylinder's surface area, and it is the first step in solving many polynomial equations.`),
   ],
   questions: [
-    mc(1, r`What is the GCF of $14a^3$ and $21a^2$?`, [r`$7a^3$`, r`$7a^2$`, r`$42a^3$`, r`$7a$`], 1, ["gcd(14, 21) and the smaller power of a."], r`$7a^2$.`),
-    short(1, r`Factor $6x + 15$.`, ["3(2x+5)"], ["GCF of 6 and 15."], r`$3(2x + 5)$.`),
-    short(2, r`Factor $10m^3 - 25m^2$.`, ["5m^2(2m-5)"], ["GCF is 5m²."], r`$5m^2(2m - 5)$.`),
+    mc(1, r`What is the GCF of $14a^3$ and $21a^2$?`, [r`$7a^3$`, r`$7a^2$`, r`$42a^3$`, r`$7a$`], 1, ["Take the GCF of the coefficients and the smaller power of a.", "gcd(14, 21): what is the largest number dividing both? The smaller power of a is $a^2$."], r`$7a^2$.`),
+    short(1, r`Factor $6x + 15$.`, ["3(2x+5)"], ["GCF of 6 and 15.", "Divide each term by the GCF and write it outside the parentheses: $6x + 15 = 3(\\ ?\\ + \\ ?\\ )$."], r`$3(2x + 5)$.`),
+    short(2, r`Factor $10m^3 - 25m^2$.`, ["5m^2(2m-5)"], ["Find the GCF of the coefficients and the lower power of m.", "GCF is 5m². Divide each term by it: $\\frac{10m^3}{5m^2}$ and $\\frac{25m^2}{5m^2}$."], r`$5m^2(2m - 5)$.`),
     short(2, r`Factor $9x^2y + 12xy^2 - 3xy$.`, ["3xy(3x+4y-1)"], ["GCF is 3xy.", "Don't forget the −1."], r`$3xy(3x + 4y - 1)$.`),
-    short(2, r`Factor $2x(x + 7) - 5(x + 7)$.`, ["(x+7)(2x-5)", "(2x-5)(x+7)"], ["(x + 7) is common to both terms."], r`$(x + 7)(2x - 5)$.`),
-    short(3, r`Factor by grouping: $x^3 - 2x^2 + 5x - 10$.`, ["(x-2)(x^2+5)", "(x^2+5)(x-2)"], [r`$x^2(x - 2) + 5(x - 2)$.`], r`$(x - 2)(x^2 + 5)$.`, "review"),
-    short(3, r`Factor by grouping: $6x^2 + 9x - 4x - 6$.`, ["(2x+3)(3x-2)", "(3x-2)(2x+3)"], [r`$3x(2x + 3) - 2(2x + 3)$.`], r`$(2x + 3)(3x - 2)$.`, "review"),
+    short(2, r`Factor $2x(x + 7) - 5(x + 7)$.`, ["(x+7)(2x-5)", "(2x-5)(x+7)"], ["(x + 7) is common to both terms.", "Factor out (x + 7); what is left from each term is 2x and −5."], r`$(x + 7)(2x - 5)$.`),
+    short(3, r`Factor by grouping: $x^3 - 2x^2 + 5x - 10$.`, ["(x-2)(x^2+5)", "(x^2+5)(x-2)"], ["Group the first two terms and the last two, and factor each pair.", "$x^2(x - 2) + 5(x - 2)$.", "Now factor out the common binomial (x − 2)."], r`$(x - 2)(x^2 + 5)$.`, "review"),
+    short(3, r`Factor by grouping: $6x^2 + 9x - 4x - 6$.`, ["(2x+3)(3x-2)", "(3x-2)(2x+3)"], ["Group the first two terms and the last two, and factor each pair.", "$3x(2x + 3) - 2(2x + 3)$.", "Factor out the common binomial (2x + 3)."], r`$(2x + 3)(3x - 2)$.`, "review"),
   ],
 });

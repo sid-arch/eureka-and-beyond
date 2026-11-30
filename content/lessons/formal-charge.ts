@@ -29,6 +29,6 @@ export default lesson({
     num(2, r`Find the formal charge on N in NH₄⁺.`, 1, {}, ["Formal charge = valence electrons − nonbonding electrons − ½(bonding electrons).", "N in NH₄⁺ has four bonds and no lone pairs."], r`$5 - 0 - \frac82$.`),
     num(2, r`Find the formal charge on the single-bonded O (three lone pairs) in NO₃⁻.`, -1, {}, ["Formal charge = valence electrons − nonbonding electrons − ½(bonding electrons).", "Count: O has 6 valence electrons, 3 lone pairs and one single bond."], r`$6 - 6 - 1$.`),
     mc(2, r`Which atom can have an expanded octet?`, ["C", "N", "O", "S"], 3, ["Expanded octets are seen only for larger atoms, from period 3 on."], r`Period 3.`),
-    mc(3, r`In the best Lewis structure, negative formal charge should be on…`, ["the least electronegative atom", "the most electronegative atom", "the central atom", "hydrogen"], 1, ["Which kind of atom is best at holding extra electron density?"], r`It can best hold extra electron density.`, "review"),
+    mc(3, r`In the best Lewis structure, negative formal charge should be on…`, ["the least electronegative atom", "the most electronegative atom", "the central atom", "hydrogen"], 1, ["Which kind of atom is best at holding extra electron density?", "Electronegativity measures how strongly an atom attracts electrons toward itself."], r`It can best hold extra electron density.`, "review"),
   ],
 });

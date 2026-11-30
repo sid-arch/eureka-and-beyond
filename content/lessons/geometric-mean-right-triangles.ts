@@ -30,7 +30,7 @@ export default lesson({
   questions: [
     num(1, r`Find the geometric mean of 3 and 27.`, 9, {}, ["The geometric mean of $a$ and $b$ is $\\sqrt{ab}$.", "Multiply 3 × 27, then take the square root."], r`$\sqrt{81} = 9$.`),
     num(2, r`The altitude to the hypotenuse divides it into segments 2 and 8. Find the altitude.`, 4, {}, ["The altitude to the hypotenuse is the geometric mean of the two segments it creates.", "Compute $\\sqrt{2 \\times 8}$."], r`$\sqrt{16} = 4$.`),
-    num(2, r`The hypotenuse is 25 and the altitude divides it into 9 and 16. Find the leg adjacent to the segment of length 9.`, 15, {}, [r`$\sqrt{9 \cdot 25}$.`], r`$15$.`),
-    num(3, r`The altitude to the hypotenuse is 12 and one segment of the hypotenuse is 9. Find the other segment.`, 16, {}, [r`$12^2 = 9x$.`], r`$x = 16$.`, "review"),
+    num(2, r`The hypotenuse is 25 and the altitude divides it into 9 and 16. Find the leg adjacent to the segment of length 9.`, 15, {}, ["Each leg is the geometric mean of the whole hypotenuse and the segment adjacent to that leg.", "Leg $= \\sqrt{9 \\cdot 25}$."], r`$15$.`),
+    num(3, r`The altitude to the hypotenuse is 12 and one segment of the hypotenuse is 9. Find the other segment.`, 16, {}, ["The altitude to the hypotenuse is the geometric mean of the two segments.", "$12^2 = 9x$. Solve for x."], r`$x = 16$.`, "review"),
   ],
 });

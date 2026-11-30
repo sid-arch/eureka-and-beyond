@@ -23,9 +23,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Stainless steel (Cr and Ni added), bronze, solder, and gold jewelry alloyed with copper so it doesn't bend.`),
   ],
   questions: [
-    mc(2, r`Brass (copper and zinc of similar size) is…`, ["interstitial", "substitutional", "ionic", "a compound"], 1, ["Similar-sized atoms can replace each other in the lattice; small atoms fit in the gaps."], r`Zn takes Cu's places.`),
-    mc(2, r`Metals conduct electricity because…`, ["ions move", "valence electrons are delocalized", "they're polar", "of hydrogen bonding"], 1, ["What in a metal is free to move through the whole lattice?"], r`Electron sea.`),
-    mc(2, r`Adding carbon to iron makes it…`, ["softer", "harder and less malleable", "a better conductor", "ionic"], 1, ["Small carbon atoms sit in the gaps between iron atoms. What does that do to layers sliding past each other?"], r`Interstitial atoms block slipping.`),
-    mc(3, r`Which property is NOT explained by the electron-sea model?`, ["conductivity", "malleability", "luster", "brittleness"], 3, ["Three of these are typical metal properties. Which is not a metal property at all?"], r`Metals aren't brittle.`, "review"),
+    mc(2, r`Brass (copper and zinc of similar size) is…`, ["interstitial", "substitutional", "ionic", "a compound"], 1, ["Similar-sized atoms can replace each other in the lattice; small atoms fit in the gaps.", "Cu and Zn atoms are about the same size. Does zinc replace copper atoms or squeeze between them?"], r`Zn takes Cu's places.`),
+    mc(2, r`Metals conduct electricity because…`, ["ions move", "valence electrons are delocalized", "they're polar", "of hydrogen bonding"], 1, ["What in a metal is free to move through the whole lattice?", "In the electron-sea model the cations stay in fixed positions. So what carries charge through the metal?"], r`Electron sea.`),
+    mc(2, r`Adding carbon to iron makes it…`, ["softer", "harder and less malleable", "a better conductor", "ionic"], 1, ["Small carbon atoms sit in the gaps between iron atoms. What does that do to layers sliding past each other?", "Malleability depends on layers of atoms slipping past each other. If slipping is harder, how does the metal behave?"], r`Interstitial atoms block slipping.`),
+    mc(3, r`Which property is NOT explained by the electron-sea model?`, ["conductivity", "malleability", "luster", "brittleness"], 3, ["The electron-sea model explains properties of metals: delocalized electrons and layers that can slide.", "Check each choice: is it a property metals actually show? A model can't explain a property metals don't have."], r`Metals aren't brittle.`, "review"),
   ],
 });

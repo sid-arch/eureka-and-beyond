@@ -37,13 +37,13 @@ export default lesson({
   ],
   questions: [
     num(1, r`What is the common difference of 12, 9, 6, 3, …?`, -3, {}, ["Subtract a term from the next one."], r`$9 - 12 = -3$.`),
-    num(1, r`Find the next term of 2.5, 4, 5.5, 7, …`, 8.5, {}, ["The common difference is 1.5."], r`$7 + 1.5 = 8.5$.`),
-    num(2, r`Find $a_{25}$ for $a_n = 3 + (n - 1)6$.`, 147, {}, ["Substitute n = 25."], r`$3 + 24 \cdot 6 = 147$.`),
+    num(1, r`Find the next term of 2.5, 4, 5.5, 7, …`, 8.5, {}, ["Find the common difference by subtracting consecutive terms.", "The common difference is $4 - 2.5 = 1.5$. Add it to the last term."], r`$7 + 1.5 = 8.5$.`),
+    num(2, r`Find $a_{25}$ for $a_n = 3 + (n - 1)6$.`, 147, {}, ["Substitute n = 25.", "$a_{25} = 3 + (25 - 1)6 = 3 + 24 \\cdot 6$."], r`$3 + 24 \cdot 6 = 147$.`),
     short(2, r`Write an explicit rule for 8, 13, 18, 23, … in the form a_n=…n+…`, ["a_n=5n+3", "an=5n+3", "a_n=3+5n"], [r`$a_n = 8 + (n - 1)5$.`, "Simplify."], r`$a_n = 8 + 5n - 5 = 5n + 3$.`),
     mc(2, r`Which sequence is arithmetic?`, ["1, 2, 4, 8, …", "3, 6, 9, 15, …", "−4, −1, 2, 5, …", "1, 4, 9, 16, …"], 2,
-      ["Check that the differences are all equal."], r`$-4, -1, 2, 5$ has a constant difference of 3.`),
-    num(2, r`Stadium rows: row 1 has 22 seats and each row has 3 more than the one before. How many seats are in row 15?`, 64, {}, [r`$a_{15} = 22 + 14 \cdot 3$.`], r`$22 + 42 = 64$ seats.`),
+      ["An arithmetic sequence has the same difference between every pair of consecutive terms.", "Find the differences in each sequence, e.g. 2 − 1 and 4 − 2 for the first."], r`$-4, -1, 2, 5$ has a constant difference of 3.`),
+    num(2, r`Stadium rows: row 1 has 22 seats and each row has 3 more than the one before. How many seats are in row 15?`, 64, {}, ["Use $a_n = a_1 + (n - 1)d$ with $a_1 = 22$ and $d = 3$.", "$a_{15} = 22 + 14 \\cdot 3$."], r`$22 + 42 = 64$ seats.`),
     num(3, r`In an arithmetic sequence, $a_4 = 10$ and $a_{10} = -8$. Find $a_1$.`, 19, {}, ["Six steps from term 4 to term 10.", r`$6d = -18$.`], r`$d = -3$ and $a_1 = a_4 - 3d = 10 + 9 = 19$.`, "review"),
-    num(3, r`Which term of 5, 12, 19, 26, … equals 201?`, 29, {}, [r`Solve $5 + (n - 1)7 = 201$.`], r`$(n - 1)7 = 196$, so $n - 1 = 28$ and $n = 29$.`, "review"),
+    num(3, r`Which term of 5, 12, 19, 26, … equals 201?`, 29, {}, ["Find the common difference, then write $a_n = 5 + (n - 1)d$.", "d = 7, so solve $5 + (n - 1)7 = 201$.", "Subtract 5, divide by 7, then add 1."], r`$(n - 1)7 = 196$, so $n - 1 = 28$ and $n = 29$.`, "review"),
   ],
 });

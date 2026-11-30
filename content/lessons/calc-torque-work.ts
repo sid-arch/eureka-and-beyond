@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Mousetraps, clothespins and mechanical watch balance springs are torsion springs; Cavendish measured G with a torsion balance.`),
   ],
   questions: [
-    num(2, r`A torsion spring (κ = 0.8 N·m/rad) is twisted through 1.5 rad. Find the stored energy.`, 0.9, { unit: "J" }, ["Torsion spring: U = ½κθ², like ½kx² for a linear spring."], r`$\frac12(0.8)(2.25)$.`),
-    num(3, r`τ(θ) = 3θ² N·m acts on a wheel (I = 0.5 kg·m²) from rest, from θ = 0 to 2 rad. Find ω.`, 5.66, { tolerance: 0.01, unit: "rad/s" }, ["W = ∫τ dθ from 0 to 2, and W = ½Iω²."], r`$W = \theta^3 = 8$ J $= \frac12(0.5)\omega^2$, so $\omega = \sqrt{32}$.`),
-    mc(2, r`A torque opposes a wheel's rotation. The work it does is…`, ["positive", "negative", "zero", "infinite"], 1, ["W = ∫τ dθ. If τ and the rotation are opposite, what is the sign?"], r`$\tau$ and $d\theta$ have opposite signs.`),
-    mc(3, r`On a τ–θ graph, the work done is…`, ["the slope", "the area under the curve", "the maximum torque", "τ times ω"], 1, ["W = ∫τ dθ. Geometrically, that's what on the graph?"], r`$W = \int\tau\,d\theta$.`, "review"),
+    num(2, r`A torsion spring (κ = 0.8 N·m/rad) is twisted through 1.5 rad. Find the stored energy.`, 0.9, { unit: "J" }, ["Torsion spring: U = ½κθ², like ½kx² for a linear spring.", "U = ½(0.8)(1.5²), with 1.5² = 2.25."], r`$\frac12(0.8)(2.25)$.`),
+    num(3, r`τ(θ) = 3θ² N·m acts on a wheel (I = 0.5 kg·m²) from rest, from θ = 0 to 2 rad. Find ω.`, 5.66, { tolerance: 0.01, unit: "rad/s" }, ["W = ∫τ dθ from 0 to 2, and W = ½Iω².", "∫3θ² dθ = θ³, so W = 8 J.", "Solve 8 = ½(0.5)ω² for ω."], r`$W = \theta^3 = 8$ J $= \frac12(0.5)\omega^2$, so $\omega = \sqrt{32}$.`),
+    mc(2, r`A torque opposes a wheel's rotation. The work it does is…`, ["positive", "negative", "zero", "infinite"], 1, ["W = ∫τ dθ.", "If τ and dθ point opposite ways, what is the sign of their product?"], r`$\tau$ and $d\theta$ have opposite signs.`),
+    mc(3, r`On a τ–θ graph, the work done is…`, ["the slope", "the area under the curve", "the maximum torque", "τ times ω"], 1, ["W = ∫τ dθ.", "Geometrically, what does an integral of a function over an interval represent on its graph?"], r`$W = \int\tau\,d\theta$.`, "review"),
   ],
 });

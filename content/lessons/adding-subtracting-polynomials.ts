@@ -34,11 +34,11 @@ export default lesson({
   ],
   questions: [
     num(1, r`What is the degree of $6x^4 - x^2 + 9$?`, 4, {}, ["The highest exponent."], r`4.`),
-    mc(1, r`Classify $-3x^2 + 8$.`, ["Linear binomial", "Quadratic binomial", "Quadratic trinomial", "Cubic monomial"], 1, ["Degree 2, two terms."], r`Degree 2 with two terms: a quadratic binomial.`),
-    short(2, r`Add $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$.`, ["3x^2-2x+3"], ["Combine x², x and constant terms."], r`$3x^2 - 2x + 3$.`),
-    short(2, r`Subtract $(5y^2 - 2y + 3) - (2y^2 + 4y - 1)$.`, ["3y^2-6y+4"], ["Change every sign in the second polynomial."], r`$5y^2 - 2y + 3 - 2y^2 - 4y + 1 = 3y^2 - 6y + 4$.`),
-    short(2, r`Write $7 - 2x^3 + x - 4x^2$ in standard form.`, ["-2x^3-4x^2+x+7"], ["Order from highest degree to lowest."], r`$-2x^3 - 4x^2 + x + 7$.`),
-    short(3, r`A triangle has sides $2x^2 + 1$, $x^2 - 3x$ and $4x + 5$. Write its perimeter in standard form.`, ["3x^2+x+6"], ["Add all three."], r`$3x^2 + x + 6$.`, "review"),
-    short(3, r`What polynomial added to $x^2 - 4x + 2$ gives $3x^2 + x - 5$?`, ["2x^2+5x-7"], ["Subtract: (3x² + x − 5) − (x² − 4x + 2)."], r`$2x^2 + 5x - 7$.`, "review"),
+    mc(1, r`Classify $-3x^2 + 8$.`, ["Linear binomial", "Quadratic binomial", "Quadratic trinomial", "Cubic monomial"], 1, ["Name the degree (highest exponent), then count the terms.", "Degree 2 is quadratic; two terms make a binomial."], r`Degree 2 with two terms: a quadratic binomial.`),
+    short(2, r`Add $(2x^2 + 3x - 1) + (x^2 - 5x + 4)$.`, ["3x^2-2x+3"], ["Remove the parentheses and group like terms.", "Combine x² terms (2 + 1), x terms (3 − 5) and constants (−1 + 4)."], r`$3x^2 - 2x + 3$.`),
+    short(2, r`Subtract $(5y^2 - 2y + 3) - (2y^2 + 4y - 1)$.`, ["3y^2-6y+4"], ["Change every sign in the second polynomial.", "$5y^2 - 2y + 3 - 2y^2 - 4y + 1$. Combine like terms."], r`$5y^2 - 2y + 3 - 2y^2 - 4y + 1 = 3y^2 - 6y + 4$.`),
+    short(2, r`Write $7 - 2x^3 + x - 4x^2$ in standard form.`, ["-2x^3-4x^2+x+7"], ["Order from highest degree to lowest.", "Start with the $x^3$ term, then $x^2$, x and the constant. Keep each term's sign."], r`$-2x^3 - 4x^2 + x + 7$.`),
+    short(3, r`A triangle has sides $2x^2 + 1$, $x^2 - 3x$ and $4x + 5$. Write its perimeter in standard form.`, ["3x^2+x+6"], ["Perimeter is the sum of all three sides.", "Group like terms: $(2x^2 + x^2) + (-3x + 4x) + (1 + 5)$."], r`$3x^2 + x + 6$.`, "review"),
+    short(3, r`What polynomial added to $x^2 - 4x + 2$ gives $3x^2 + x - 5$?`, ["2x^2+5x-7"], ["Find the difference between the target and the given polynomial.", "Subtract: (3x² + x − 5) − (x² − 4x + 2). Change every sign in the second."], r`$2x^2 + 5x - 7$.`, "review"),
   ],
 });

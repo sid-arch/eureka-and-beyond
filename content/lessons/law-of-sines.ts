@@ -33,10 +33,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Surveyors and navigators find distances to points they can't reach by measuring two angles and one baseline (triangulation). GPS and astronomy use the same idea on a larger scale.`),
   ],
   questions: [
-    num(2, r`In $\triangle ABC$, $A = 50^\circ$, $B = 60^\circ$, $a = 10$. Find $b$ to the nearest hundredth.`, 11.31, { tolerance: 0.006 }, [r`$b = \frac{10\sin 60^\circ}{\sin 50^\circ}$.`], r`$\frac{8.660}{0.7660} \approx 11.31$.`),
-    num(2, r`Find the area of a triangle with sides 8 and 11 and included angle $35^\circ$, to the nearest tenth.`, 25.2, { tolerance: 0.06 }, [r`$\frac{1}{2}(8)(11)\sin 35^\circ$.`], r`$44(0.5736) \approx 25.2$.`),
-    mc(2, r`$A = 40^\circ$, $a = 5$, $b = 10$. How many triangles are possible?`, ["0", "1", "2", "Infinitely many"], 0, [r`$h = 10\sin 40^\circ \approx 6.43$.`], r`$a = 5 < h \approx 6.43$, so the side is too short: no triangle.`),
-    mc(3, r`$A = 35^\circ$, $a = 8$, $b = 12$. How many triangles?`, ["0", "1", "2", "3"], 2, [r`$h = 12\sin 35^\circ \approx 6.88$.`], r`$6.88 < 8 < 12$: two triangles.`, "review"),
+    num(2, r`In $\triangle ABC$, $A = 50^\circ$, $B = 60^\circ$, $a = 10$. Find $b$ to the nearest hundredth.`, 11.31, { tolerance: 0.006 }, ["Law of sines: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$.", "$b = \\frac{10\\sin 60^\\circ}{\\sin 50^\\circ}$."], r`$\frac{8.660}{0.7660} \approx 11.31$.`),
+    num(2, r`Find the area of a triangle with sides 8 and 11 and included angle $35^\circ$, to the nearest tenth.`, 25.2, { tolerance: 0.06 }, ["Area $= \\frac{1}{2}ab\\sin C$, where C is the angle between sides a and b.", "$\\frac{1}{2}(8)(11)\\sin 35^\\circ$."], r`$44(0.5736) \approx 25.2$.`),
+    mc(2, r`$A = 40^\circ$, $a = 5$, $b = 10$. How many triangles are possible?`, ["0", "1", "2", "Infinitely many"], 0, ["SSA with acute A: compare side a with the height $h = b\\sin A$.", "$h = 10\\sin 40^\\circ \\approx 6.43$. Is a = 5 shorter or longer than h?"], r`$a = 5 < h \approx 6.43$, so the side is too short: no triangle.`),
+    mc(3, r`$A = 35^\circ$, $a = 8$, $b = 12$. How many triangles?`, ["0", "1", "2", "3"], 2, ["SSA with acute A: compare side a with the height $h = b\\sin A$ and with b.", "$h = 12\\sin 35^\\circ \\approx 6.88$. Where does a = 8 fall relative to h and b = 12?"], r`$6.88 < 8 < 12$: two triangles.`, "review"),
     num(3, r`Two observers 500 m apart see a balloon at angles of $62^\circ$ and $71^\circ$ (measured inside the triangle from the baseline). How far is the balloon from the first observer (whose angle is 62°)? Round to the nearest meter.`, 646, { unit: "m", tolerance: 1 }, ["The angle at the balloon is 47°.", "The side from observer 1 is opposite the 71° angle."], r`$\frac{500\sin 71^\circ}{\sin 47^\circ} \approx \frac{472.8}{0.7314} \approx 646$ m.`, "review"),
   ],
 });

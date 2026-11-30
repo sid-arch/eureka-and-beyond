@@ -27,8 +27,8 @@ export default lesson({
   ],
   questions: [
     mc(2, r`A PES spectrum has peaks with relative heights 2, 2, 6, 1. The element is…`, ["Ne", "Na", "Mg", "F"], 1, ["Peak heights count electrons in each subshell.", "Add them up to get the number of electrons."], r`1s² 2s² 2p⁶ 3s¹.`),
-    mc(2, r`Why is Ne's 1s peak at higher energy than F's?`, ["more electrons", "a greater nuclear charge", "a larger radius", "more shielding"], 1, ["Both 1s electrons are close to the nucleus. What differs between the two nuclei?"], r`10 protons vs 9.`),
-    mc(2, r`In a spectrum, which peak sits at the lowest binding energy?`, ["1s", "the core electrons", "the valence electrons", "they're all equal"], 2, ["Binding energy is how tightly the nucleus holds an electron. Which electrons are farthest away and most shielded?"], r`Farthest out and most shielded.`),
-    mc(3, r`Two peaks with a height ratio of 1 : 3 in the same shell would be…`, ["1s² and 2s²", "2s² and 2p⁶", "2p⁶ and 3s²", "impossible"], 1, ["An s subshell holds up to 2 electrons, a p subshell up to 6."], r`2 : 6 = 1 : 3.`, "review"),
+    mc(2, r`Why is Ne's 1s peak at higher energy than F's?`, ["more electrons", "a greater nuclear charge", "a larger radius", "more shielding"], 1, ["Both 1s electrons are close to the nucleus. What differs between the two nuclei?", "Compare atomic numbers: Ne is 10, F is 9. How does more positive charge affect the energy needed to remove a 1s electron?"], r`10 protons vs 9.`),
+    mc(2, r`In a spectrum, which peak sits at the lowest binding energy?`, ["1s", "the core electrons", "the valence electrons", "they're all equal"], 2, ["Binding energy is how tightly the nucleus holds an electron. Which electrons are farthest away and most shielded?", "Lower binding energy means easier to remove. Which electrons does the first ionization take away?"], r`Farthest out and most shielded.`),
+    mc(3, r`Two peaks with a height ratio of 1 : 3 in the same shell would be…`, ["1s² and 2s²", "2s² and 2p⁶", "2p⁶ and 3s²", "impossible"], 1, ["An s subshell holds up to 2 electrons, a p subshell up to 6.", "Peak height is proportional to the number of electrons. Which pair of filled subshells in one shell gives 2 : 6?"], r`2 : 6 = 1 : 3.`, "review"),
   ],
 });

@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Chemical bonds sit at the minimum of an interatomic potential, molecular models compute forces as $-\nabla U$, and a ball balanced on a hill is an unstable equilibrium.`),
   ],
   questions: [
-    num(2, r`U(x) = x⁴ − 2x². Find F at x = 0.5 m, to two decimal places.`, 1.5, { tolerance: 0.01, unit: "N" }, ["F = −dU/dx; evaluate at x = 0.5."], r`$F = -4x^3 + 4x = -0.5 + 2$.`),
-    num(3, r`For U(x) = x⁴ − 2x², how many stable equilibrium points are there?`, 2, {}, ["Equilibria are where dU/dx = 0; stable ones are minima of U."], r`$x = \pm1$ are minima ($U'' = 8$); $x = 0$ is a maximum.`),
-    mc(2, r`Which force is NOT conservative?`, ["gravity", "spring force", "kinetic friction", "electric force"], 2, ["A conservative force's work doesn't depend on the path. Which force's work grows with the path length?"], r`Friction's work depends on the path.`),
-    mc(3, r`At a point where U(x) has positive slope, the force points…`, ["+x", "−x", "nowhere", "up"], 1, ["F = −dU/dx: the force points downhill on U."], r`$F = -\frac{dU}{dx}$.`, "review"),
+    num(2, r`U(x) = x⁴ − 2x². Find F at x = 0.5 m, to two decimal places.`, 1.5, { tolerance: 0.01, unit: "N" }, ["F = −dU/dx; evaluate at x = 0.5.", "dU/dx = 4x³ − 4x, so F = −4x³ + 4x. Substitute x = 0.5."], r`$F = -4x^3 + 4x = -0.5 + 2$.`),
+    num(3, r`For U(x) = x⁴ − 2x², how many stable equilibrium points are there?`, 2, {}, ["Equilibria are where dU/dx = 0; stable ones are minima of U.", "dU/dx = 4x³ − 4x = 4x(x² − 1) = 0 gives x = 0 and x = ±1.", "Check U″ = 12x² − 4 at each. Count the points where U″ > 0."], r`$x = \pm1$ are minima ($U'' = 8$); $x = 0$ is a maximum.`),
+    mc(2, r`Which force is NOT conservative?`, ["gravity", "spring force", "kinetic friction", "electric force"], 2, ["A conservative force's work doesn't depend on the path.", "Which force always opposes motion, so a longer path means more work done against it?"], r`Friction's work depends on the path.`),
+    mc(3, r`At a point where U(x) has positive slope, the force points…`, ["+x", "−x", "nowhere", "up"], 1, ["F = −dU/dx: the force points downhill on U.", "Positive slope means dU/dx > 0. What sign does −dU/dx have?"], r`$F = -\frac{dU}{dx}$.`, "review"),
   ],
 });

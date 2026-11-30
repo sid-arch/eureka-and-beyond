@@ -36,10 +36,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Biochemists quote ΔG° for metabolic steps, but cells keep Q far from K so even steps with positive ΔG° run forward.`),
   ],
   questions: [
-    num(2, r`Find K at 298 K for ΔG° = −5.0 kJ, to one decimal place.`, 7.5, { tolerance: 0.1 }, ["K = e^(−ΔG°/RT); RT = 2478 J."], r`$e^{5000/2478} = e^{2.02} = 7.5$.`),
-    num(3, r`A reaction has K = 1.0 × 10⁻⁵ at 298 K. Find ΔG° in kJ, to one decimal place.`, 28.5, { tolerance: 0.1, unit: "kJ" }, ["ΔG° = −RT ln K."], r`$-(8.314)(298)\ln(10^{-5}) = +28.5$ kJ.`),
-    num(3, r`For the Haber process (ΔG° = −33.0 kJ), find ΔG at 298 K when Q = 100, to one decimal place.`, -21.6, { tolerance: 0.1, unit: "kJ" }, ["Add RT ln Q in kJ."], r`$-33.0 + 2.478(4.605) = -21.6$ kJ.`),
-    mc(2, r`If ΔG° > 0, then…`, ["K > 1", "K < 1", "K = 1", "K = 0"], 1, ["ΔG° = −RT ln K. If ΔG° is positive, what sign is ln K?"], r`$\ln K < 0$.`),
-    mc(3, r`At equilibrium…`, ["ΔG° = 0", "ΔG = 0", "Q = 0", "K = 1 always"], 1, ["ΔG° is a fixed property of the reaction."], r`ΔG = 0 at Q = K; ΔG° keeps its value.`, "review"),
+    num(2, r`Find K at 298 K for ΔG° = −5.0 kJ, to one decimal place.`, 7.5, { tolerance: 0.1 }, ["K = e^(−ΔG°/RT) with ΔG° in J/mol; RT = (8.314)(298) ≈ 2478 J/mol.", "Compute $e^{5000/2478}$."], r`$e^{5000/2478} = e^{2.02} = 7.5$.`),
+    num(3, r`A reaction has K = 1.0 × 10⁻⁵ at 298 K. Find ΔG° in kJ, to one decimal place.`, 28.5, { tolerance: 0.1, unit: "kJ" }, ["ΔG° = −RT ln K, with R = 8.314 J/(mol·K).", "Compute $-(8.314)(298)\\ln(1.0\\times10^{-5})$ J, then convert to kJ."], r`$-(8.314)(298)\ln(10^{-5}) = +28.5$ kJ.`),
+    num(3, r`For the Haber process (ΔG° = −33.0 kJ), find ΔG at 298 K when Q = 100, to one decimal place.`, -21.6, { tolerance: 0.1, unit: "kJ" }, ["ΔG = ΔG° + RT ln Q, with RT in kJ: (0.008314)(298) ≈ 2.478 kJ/mol.", "Compute $-33.0 + 2.478\\ln(100)$."], r`$-33.0 + 2.478(4.605) = -21.6$ kJ.`),
+    mc(2, r`If ΔG° > 0, then…`, ["K > 1", "K < 1", "K = 1", "K = 0"], 1, ["ΔG° = −RT ln K. If ΔG° is positive, what sign is ln K?", "If ln K is negative, is K above or below 1?"], r`$\ln K < 0$.`),
+    mc(3, r`At equilibrium…`, ["ΔG° = 0", "ΔG = 0", "Q = 0", "K = 1 always"], 1, ["ΔG° is a fixed property of the reaction.", "ΔG = ΔG° + RT ln Q. At equilibrium Q = K; how much driving force is left?"], r`ΔG = 0 at Q = K; ΔG° keeps its value.`, "review"),
   ],
 });

@@ -34,9 +34,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Engineers compute I for turbine blades, flywheels and figure skaters' body positions; rims are made light because $r^2$ weights them heavily.`),
   ],
   questions: [
-    num(2, r`Find I of a 4 kg, 3 m uniform rod about its center.`, 3, { unit: "kg·m²" }, ["A rod about its center: I = (1/12)ML²."], r`$\frac{1}{12}(4)(9)$.`),
-    num(3, r`A 1 m rod has λ = 6x kg/m. Find I about x = 0.`, 1.5, { unit: "kg·m²" }, ["I = ∫x² dm = ∫x²λ dx from 0 to 1."], r`$\int_0^1 6x^3\,dx = 1.5$.`),
-    num(2, r`A 2 kg disk of radius 0.5 m rotates about a parallel axis through its rim. Find I.`, 0.75, { unit: "kg·m²" }, ["Parallel-axis theorem: I = I_cm + Md², with d = R here."], r`$\frac12(2)(0.25) + 2(0.25)$.`),
-    mc(3, r`Of these 1 kg, 1 m radius objects, which has the largest I about its central axis?`, ["solid sphere", "solid disk", "thin hoop", "thin rod along a diameter"], 2, ["I sums mr². Which object has all of its mass at the greatest distance?"], r`All of a hoop's mass is at r = R.`, "review"),
+    num(2, r`Find I of a 4 kg, 3 m uniform rod about its center.`, 3, { unit: "kg·m²" }, ["A rod about its center: I = (1/12)ML².", "I = (1/12)(4)(3²)."], r`$\frac{1}{12}(4)(9)$.`),
+    num(3, r`A 1 m rod has λ = 6x kg/m. Find I about x = 0.`, 1.5, { unit: "kg·m²" }, ["I = ∫x² dm = ∫x²λ dx from 0 to 1.", "x²λ = 6x³. Its antiderivative is 1.5x⁴; evaluate from 0 to 1."], r`$\int_0^1 6x^3\,dx = 1.5$.`),
+    num(2, r`A 2 kg disk of radius 0.5 m rotates about a parallel axis through its rim. Find I.`, 0.75, { unit: "kg·m²" }, ["Parallel-axis theorem: I = I_cm + Md², with d = R here.", "I_cm = ½MR² = ½(2)(0.5²) for the disk. Add Md² = 2(0.5²)."], r`$\frac12(2)(0.25) + 2(0.25)$.`),
+    mc(3, r`Of these 1 kg, 1 m radius objects, which has the largest I about its central axis?`, ["solid sphere", "solid disk", "thin hoop", "thin rod along a diameter"], 2, ["I sums mr². Mass farther from the axis counts more.", "For each object, ask how much of its mass sits at the full distance R from the axis."], r`All of a hoop's mass is at r = R.`, "review"),
   ],
 });

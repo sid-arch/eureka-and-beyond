@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`A runner who finishes a 400 m lap where they started has zero displacement and zero average velocity, but a very nonzero average speed.`),
   ],
   questions: [
-    num(1, r`An object moves from x = −3 m to x = 5 m in 4 s. Find its average velocity.`, 2, { unit: "m/s" }, ["Average velocity = displacement ÷ time; displacement is final minus initial position."], r`$\frac{8}{4}$.`),
-    num(2, r`v(t) = 3 − t from 0 to 6 s. Find the displacement.`, 0, { unit: "m" }, ["Displacement is the integral of v(t) over the interval."], r`$3t - \frac{t^2}{2}$ at 6 is $18 - 18$.`),
-    num(2, r`For the same motion, find the distance traveled.`, 9, { unit: "m" }, ["Find when v changes sign, then add the size of each piece's displacement."], r`4.5 m forward (0–3 s), then 4.5 m back.`),
-    mc(3, r`Which can be negative?`, ["speed", "distance", "displacement", "mass"], 2, ["Which of these is a vector quantity along a line?"], r`Displacement has a direction.`, "review"),
+    num(1, r`An object moves from x = −3 m to x = 5 m in 4 s. Find its average velocity.`, 2, { unit: "m/s" }, ["Average velocity = displacement ÷ time; displacement is final minus initial position.", "Displacement is 5 − (−3) m. Divide it by 4 s."], r`$\frac{8}{4}$.`),
+    num(2, r`v(t) = 3 − t from 0 to 6 s. Find the displacement.`, 0, { unit: "m" }, ["Displacement is the integral of v(t) over the interval.", "An antiderivative of 3 − t is 3t − t²/2. Evaluate it from 0 to 6."], r`$3t - \frac{t^2}{2}$ at 6 is $18 - 18$.`),
+    num(2, r`v(t) = 3 − t from 0 to 6 s. Find the distance traveled.`, 9, { unit: "m" }, ["Distance counts every metre moved, forward or back. Find when v changes sign.", "v = 0 at t = 3 s. Integrate v on 0–3 s and on 3–6 s separately.", "Add the sizes of the two displacements, ignoring their signs."], r`4.5 m forward (0–3 s), then 4.5 m back.`),
+    mc(3, r`Which can be negative?`, ["speed", "distance", "displacement", "mass"], 2, ["Which of these is a vector quantity along a line?", "Scalars like size or amount are never below zero; a vector's component can point in the negative direction."], r`Displacement has a direction.`, "review"),
   ],
 });

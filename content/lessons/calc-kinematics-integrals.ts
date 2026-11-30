@@ -32,9 +32,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Inertial navigation in aircraft and submarines integrates measured accelerations twice to track position when GPS isn't available.`),
   ],
   questions: [
-    num(2, r`a(t) = 4 − 2t from rest at the origin. Find v at t = 3 s.`, 3, { unit: "m/s" }, ["v(t) = ∫a dt with v(0) = 0."], r`$v = 4t - t^2$.`),
-    num(2, r`For the same motion, find x at t = 3 s.`, 9, { unit: "m" }, ["x(t) = ∫v dt with x(0) = 0."], r`$x = 2t^2 - \frac{t^3}{3} = 18 - 9$.`),
-    num(3, r`v(t) = 2t − 4 from 0 to 4 s. Find the total distance traveled.`, 8, { unit: "m" }, ["Find where v = 0, then add the absolute displacement on each side."], r`Each half (0–2 s and 2–4 s) covers 4 m.`),
-    mc(3, r`The area under an a–t graph from t₁ to t₂ equals…`, ["displacement", "change in velocity", "average acceleration", "jerk"], 1, ["Integrating a over time gives what?"], r`$\int a\,dt = \Delta v$.`, "review"),
+    num(2, r`a(t) = 4 − 2t from rest at the origin. Find v at t = 3 s.`, 3, { unit: "m/s" }, ["v(t) = ∫a dt with v(0) = 0.", "Integrating 4 − 2t gives v = 4t − t² (the constant is 0). Evaluate at t = 3."], r`$v = 4t - t^2$.`),
+    num(2, r`a(t) = 4 − 2t from rest at the origin. Find x at t = 3 s.`, 9, { unit: "m" }, ["x(t) = ∫v dt with x(0) = 0.", "With v = 4t − t², x = 2t² − t³/3. Evaluate at t = 3."], r`$x = 2t^2 - \frac{t^3}{3} = 18 - 9$.`),
+    num(3, r`v(t) = 2t − 4 from 0 to 4 s. Find the total distance traveled.`, 8, { unit: "m" }, ["Find where v = 0, then add the absolute displacement on each side.", "2t − 4 = 0 at t = 2 s. Integrate v on 0–2 s and on 2–4 s.", "Each piece is a triangle on the v–t graph. Add their areas as positive numbers."], r`Each half (0–2 s and 2–4 s) covers 4 m.`),
+    mc(3, r`The area under an a–t graph from t₁ to t₂ equals…`, ["displacement", "change in velocity", "average acceleration", "jerk"], 1, ["Integrating a over time gives what?", "a = dv/dt, so ∫a dt from t₁ to t₂ is the change in which quantity?"], r`$\int a\,dt = \Delta v$.`, "review"),
   ],
 });

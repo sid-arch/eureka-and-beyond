@@ -35,9 +35,9 @@ export default lesson({
   ],
   questions: [
     num(1, r`Solve $\dfrac{12}{x} = 4$.`, 3, {}, ["Multiply both sides by x to clear the fraction.", "That gives $12 = 4x$. Divide to find x."], r`$x = 3$.`),
-    num(2, r`Solve $\dfrac{x + 1}{x - 2} = 4$.`, 3, {}, [r`$x + 1 = 4x - 8$.`], r`$3x = 9$, $x = 3$.`),
-    short(2, r`Solve $\dfrac{x^2}{x - 1} = \dfrac{1}{x - 1}$. Enter the solution, or "none".`, ["-1", "x=-1"], [r`$x^2 = 1$, but $x = 1$ is excluded.`], r`$x = \pm 1$; $x = 1$ is extraneous, so $x = -1$.`),
-    num(2, r`Ana paints a room in 4 hours; Ben in 12 hours. How many hours together?`, 3, { unit: "h" }, [r`$\frac{t}{4} + \frac{t}{12} = 1$.`], r`$3t + t = 12$, $t = 3$ hours.`),
-    num(3, r`A boat goes 24 km downstream and 24 km back in 5 hours total. The current is 2 km/h. What is the boat's speed in still water?`, 10, { unit: "km/h" }, [r`$\frac{24}{b + 2} + \frac{24}{b - 2} = 5$.`], r`$48b = 5(b^2 - 4)$, so $5b^2 - 48b - 20 = 0$ and $b = 10$ (the other root is negative).`, "review"),
+    num(2, r`Solve $\dfrac{x + 1}{x - 2} = 4$.`, 3, {}, ["Multiply both sides by $x - 2$ to clear the fraction ($x \\ne 2$).", "Solve $x + 1 = 4(x - 2) = 4x - 8$, then check it isn't 2."], r`$3x = 9$, $x = 3$.`),
+    short(2, r`Solve $\dfrac{x^2}{x - 1} = \dfrac{1}{x - 1}$. Enter the solution, or "none".`, ["-1", "x=-1"], ["Multiply both sides by $x - 1$, but remember $x = 1$ makes the denominators zero.", "You get $x^2 = 1$, so $x = \\pm 1$. Which of these must be rejected as extraneous?"], r`$x = \pm 1$; $x = 1$ is extraneous, so $x = -1$.`),
+    num(2, r`Ana paints a room in 4 hours; Ben in 12 hours. How many hours together?`, 3, { unit: "h" }, ["Work rates add: Ana does $\\frac{1}{4}$ of the room per hour and Ben $\\frac{1}{12}$.", "Solve $\\frac{t}{4} + \\frac{t}{12} = 1$; multiply through by 12 first."], r`$3t + t = 12$, $t = 3$ hours.`),
+    num(3, r`A boat goes 24 km downstream and 24 km back in 5 hours total. The current is 2 km/h. What is the boat's speed in still water?`, 10, { unit: "km/h" }, ["Time = distance ÷ speed. Downstream speed is $b + 2$; upstream is $b - 2$.", "Set up $\\frac{24}{b + 2} + \\frac{24}{b - 2} = 5$ and multiply by $(b + 2)(b - 2)$.", "You get $5b^2 - 48b - 20 = 0$. Solve and keep the root that makes sense as a speed."], r`$48b = 5(b^2 - 4)$, so $5b^2 - 48b - 20 = 0$ and $b = 10$ (the other root is negative).`, "review"),
   ],
 });

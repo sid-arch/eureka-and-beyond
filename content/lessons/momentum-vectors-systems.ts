@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Air-traffic and ship-collision models track momenta as vectors, and accident reconstruction adds the momenta of cars that skid off at angles.`),
   ],
   questions: [
-    num(1, r`Find the momentum of a 0.15 kg ball moving at 40 m/s.`, 6, { unit: "kg·m/s" }, ["p = mv."], r`$0.15 \times 40$.`),
-    num(2, r`A 5 kg object moves at +2 m/s and a 2 kg object at −5 m/s. Find the total momentum.`, 0, { unit: "kg·m/s" }, ["Momentum is a vector: keep the signs and add."], r`$10 - 10$.`),
-    num(2, r`Find the center-of-mass velocity of a 4 kg cart at 3 m/s and a 2 kg cart at rest.`, 2, { unit: "m/s" }, ["v_cm = total momentum / total mass."], r`$\frac{12}{6}$.`),
-    mc(3, r`A ball bounces straight back off a wall with the same speed. Its momentum…`, ["is unchanged", "changes by 2mv", "changes by mv", "becomes zero"], 1, ["Δp = p_final − p_initial, and the direction reverses."], r`$\Delta p = mv - (-mv)$.`, "review"),
+    num(1, r`Find the momentum of a 0.15 kg ball moving at 40 m/s.`, 6, { unit: "kg·m/s" }, ["Momentum is p = mv.", "Multiply 0.15 kg by 40 m/s."], r`$0.15 \times 40$.`),
+    num(2, r`A 5 kg object moves at +2 m/s and a 2 kg object at −5 m/s. Find the total momentum.`, 0, { unit: "kg·m/s" }, ["Momentum is a vector: keep the signs and add.", "Find each momentum, 5(+2) and 2(−5) kg·m/s, then add them."], r`$10 - 10$.`),
+    num(2, r`Find the center-of-mass velocity of a 4 kg cart at 3 m/s and a 2 kg cart at rest.`, 2, { unit: "m/s" }, ["v_cm = total momentum / total mass.", "Total momentum is 4(3) + 2(0) kg·m/s; total mass is 6 kg."], r`$\frac{12}{6}$.`),
+    mc(3, r`A ball bounces straight back off a wall with the same speed. Its momentum…`, ["is unchanged", "changes by 2mv", "changes by mv", "becomes zero"], 1, ["Δp = p_final − p_initial, and the direction reverses.", "Call the initial momentum +mv, so the final momentum is −mv. Subtract carefully."], r`$\Delta p = mv - (-mv)$.`, "review"),
   ],
 });

@@ -26,7 +26,7 @@ export default lesson({
   ],
   questions: [
     num(1, r`$s = 12$, $n = 9$. Find the standard error of $\bar{x}$.`, 4, {}, ["The standard error of $\\bar{x}$ is $\\frac{s}{\\sqrt{n}}$.", "$\\sqrt{9} = 3$, so compute $\\frac{12}{3}$."], r`$\frac{12}{3} = 4$.`),
-    mc(1, r`How many degrees of freedom for a one-sample t procedure with $n = 20$?`, ["20", "19", "21", "18"], 1, ["For a one-sample t procedure, df = n − 1."], r`$n - 1$.`),
+    mc(1, r`How many degrees of freedom for a one-sample t procedure with $n = 20$?`, ["20", "19", "21", "18"], 1, ["Estimating the mean from the sample uses up one degree of freedom."], r`$n - 1$.`),
     mc(2, r`Compared with the standard normal, a t distribution with 4 df has…`, ["lighter tails", "heavier tails", "a different center", "no symmetry"], 1, ["A t distribution accounts for the extra uncertainty of estimating σ with s.", "With only 4 df, is more or less probability out in the tails than for the standard normal?"], r`More probability in the tails.`),
     mc(3, r`Margin of error accounts for…`, ["sampling variability only", "bias from nonresponse", "wording bias", "all errors"], 0, ["Margin of error comes from how much a statistic varies from one random sample to another.", "Would taking a different random sample fix nonresponse or bad wording? So does the margin of error cover those problems?"], r`It reflects random sampling variability, not bias.`, "review"),
   ],

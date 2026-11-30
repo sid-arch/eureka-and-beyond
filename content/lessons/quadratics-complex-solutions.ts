@@ -34,7 +34,7 @@ export default lesson({
   questions: [
     mc(1, r`What does a negative discriminant tell you?`, ["Two real solutions", "One real solution", "Two complex (non-real) solutions", "No solutions at all"], 2, ["The quadratic formula has $\\sqrt{b^2 - 4ac}$ in it. What happens when that number is negative?", "The square root of a negative number is imaginary, and the ± still gives two different values."], r`Two complex conjugate solutions.`),
     short(2, r`Solve $x^2 + 25 = 0$. Enter like ±5i.`, ["±5i", "+-5i", "5i,-5i", "-5i,5i"], ["Isolate $x^2$ first: $x^2 = -25$.", "Take the square root of both sides, remembering the ±, and use $\\sqrt{-1} = i$."], r`$x = \pm 5i$.`),
-    short(2, r`Solve $x^2 - 4x + 13 = 0$. Enter like 2±3i.`, ["2±3i", "2+-3i"], [r`$\frac{4 \pm \sqrt{16 - 52}}{2}$.`], r`$\frac{4 \pm 6i}{2} = 2 \pm 3i$.`),
-    short(3, r`Solve $(x + 2)^2 = -12$. Enter like -2±2sqrt(3)i.`, ["-2±2sqrt(3)i", "-2±2i√3", "-2±2√3i", "-2±2isqrt(3)"], [r`$\sqrt{-12} = 2i\sqrt{3}$.`], r`$x = -2 \pm 2i\sqrt{3}$.`, "review"),
+    short(2, r`Solve $x^2 - 4x + 13 = 0$. Enter like 2±3i.`, ["2±3i", "2+-3i"], ["Use the quadratic formula with $a = 1$, $b = -4$, $c = 13$.", "$x = \\frac{4 \\pm \\sqrt{16 - 52}}{2}$. The discriminant is negative, so write its square root using $i$."], r`$\frac{4 \pm 6i}{2} = 2 \pm 3i$.`),
+    short(3, r`Solve $(x + 2)^2 = -12$. Enter like -2±2sqrt(3)i.`, ["-2±2sqrt(3)i", "-2±2i√3", "-2±2√3i", "-2±2isqrt(3)"], ["Take the square root of both sides, remembering $\\pm$.", "$x + 2 = \\pm\\sqrt{-12}$, and $\\sqrt{-12} = i\\sqrt{12} = 2i\\sqrt{3}$. Then subtract 2."], r`$x = -2 \pm 2i\sqrt{3}$.`, "review"),
   ],
 });

@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Bungee jumps, guitar strings and atoms vibrating in a crystal all trade kinetic and potential energy back and forth.`),
   ],
   questions: [
-    num(2, r`A 200 N/m spring oscillates with amplitude 0.1 m. Find the total energy.`, 1, { unit: "J" }, ["Total energy = ½kA²."], r`$\frac12(200)(0.01)$.`),
-    num(2, r`At what fraction of the amplitude is the energy half kinetic and half potential? Give a decimal to three places.`, 0.707, { tolerance: 0.002 }, ["Set U = ½kx² equal to half the total ½kA², and solve for x/A."], r`$\frac12kx^2 = \frac14kA^2$, so $x = \frac{A}{\sqrt2}$.`),
-    num(3, r`A 0.5 kg mass on a spring has E = 4 J. Find v_max.`, 4, { unit: "m/s" }, ["At the equilibrium point all the energy is kinetic: ½mv_max² = E."], r`$\frac12(0.5)v^2 = 4$.`),
-    mc(3, r`Doubling the amplitude multiplies the total energy by…`, ["2", "4", "√2", "1"], 1, ["E = ½kA². How does E scale with A?"], r`$E \propto A^2$.`, "review"),
+    num(2, r`A 200 N/m spring oscillates with amplitude 0.1 m. Find the total energy.`, 1, { unit: "J" }, ["Total energy = ½kA².", "Substitute k = 200 N/m and A = 0.1 m."], r`$\frac12(200)(0.01)$.`),
+    num(2, r`At what fraction of the amplitude is the energy half kinetic and half potential? Give a decimal to three places.`, 0.707, { tolerance: 0.002 }, ["Set U = ½kx² equal to half the total ½kA², and solve for x/A.", "$\\frac12kx^2 = \\frac14kA^2$ gives $x^2 = \\frac{A^2}{2}$. Take the square root."], r`$\frac12kx^2 = \frac14kA^2$, so $x = \frac{A}{\sqrt2}$.`),
+    num(3, r`A 0.5 kg mass on a spring has E = 4 J. Find v_max.`, 4, { unit: "m/s" }, ["At the equilibrium point all the energy is kinetic: ½mv_max² = E.", "Solve $\\frac12(0.5)v^2 = 4$ for v."], r`$\frac12(0.5)v^2 = 4$.`),
+    mc(3, r`Doubling the amplitude multiplies the total energy by…`, ["2", "4", "√2", "1"], 1, ["E = ½kA². How does E scale with A?", "Replace A with 2A in $\\frac12kA^2$. What factor appears?"], r`$E \propto A^2$.`, "review"),
   ],
 });

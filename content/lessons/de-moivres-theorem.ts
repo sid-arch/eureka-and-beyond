@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Roots of unity are central to the Fast Fourier Transform, the algorithm behind audio compression, image processing and fast multiplication of huge numbers.`),
   ],
   questions: [
-    num(2, r`Compute the modulus of $(1 + i\sqrt{3})^5$.`, 32, {}, [r`$|1 + i\sqrt{3}| = 2$.`], r`$2^5 = 32$.`),
-    mc(2, r`What is $i^{100}$ by De Moivre?`, ["1", "i", "−1", "−i"], 0, [r`$\cos(50\pi) + i\sin(50\pi)$.`], r`$50\pi$ is a multiple of $2\pi$: 1.`),
+    num(2, r`Compute the modulus of $(1 + i\sqrt{3})^5$.`, 32, {}, ["The modulus of a power is the power of the modulus: $|z^n| = |z|^n$.", "$|1 + i\\sqrt{3}| = \\sqrt{1 + 3} = 2$. Raise it to the 5th power."], r`$2^5 = 32$.`),
+    mc(2, r`What is $i^{100}$ by De Moivre?`, ["1", "i", "−1", "−i"], 0, ["Write $i = \\cos\\frac{\\pi}{2} + i\\sin\\frac{\\pi}{2}$, then multiply the angle by 100.", "$\\cos(50\\pi) + i\\sin(50\\pi)$. Is $50\\pi$ a multiple of $2\\pi$?"], r`$50\pi$ is a multiple of $2\pi$: 1.`),
     num(2, r`How many distinct fifth roots does any nonzero complex number have?`, 5, {}, ["A nonzero complex number has exactly n distinct nth roots, spaced evenly around a circle.", "Apply that with n = 5."], r`5.`),
-    short(3, r`Find the square roots of $i$. Use the format ±(sqrt(3)/2+1/2i).`, ["±(sqrt(2)/2+sqrt(2)/2i)", "±(√2/2+√2/2i)"], [r`$i = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2}$; halve the angle.`], r`$\pm\left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i\right)$.`, "review"),
+    short(3, r`Find the square roots of $i$. Use the format ±(sqrt(3)/2+1/2i).`, ["±(sqrt(2)/2+sqrt(2)/2i)", "±(√2/2+√2/2i)"], ["$i = \\cos\\frac{\\pi}{2} + i\\sin\\frac{\\pi}{2}$; a square root halves the angle.", "One root has angle $\\frac{\\pi}{4}$ and the other is its negative. Write $\\cos\\frac{\\pi}{4} + i\\sin\\frac{\\pi}{4}$ as a + bi."], r`$\pm\left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i\right)$.`, "review"),
   ],
 });

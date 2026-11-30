@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Nearly every real capacitor uses a dielectric (ceramic, plastic film or oxide) to pack more capacitance in less space; dielectrics also raise the breakdown voltage.`),
   ],
   questions: [
-    num(2, r`A 50 pF capacitor connected to 12 V has a κ = 3 dielectric inserted. Find the new charge, in pC.`, 1800, { unit: "pC" }, ["Still connected, so V stays 12 V while C becomes κC. Then Q = CV."], r`$3(50)(12)$.`),
-    num(3, r`A 20 pF capacitor is filled side by side, half with κ = 5 and half with air (each over half the plate area). Find C.`, 60, { unit: "pF" }, ["Side by side, the two halves act as capacitors in parallel, each with half the area."], r`Parallel: $\frac12(20)(5) + \frac12(20)(1)$.`),
-    mc(2, r`An isolated charged capacitor gets a dielectric. Its voltage…`, ["increases", "decreases by κ", "stays the same", "becomes zero"], 1, ["Isolated: Q is fixed and C rises by κ. Use V = Q/C."], r`Q fixed, C up by κ.`),
-    mc(3, r`Why is a dielectric slab pulled into a charged isolated capacitor?`, ["magnetism", "the system's energy decreases as it enters", "gravity", "it isn't"], 1, ["Systems move toward lower energy. What happens to U = Q²/2C as the slab enters?"], r`$U = \frac{Q^2}{2C}$ falls as C rises.`, "review"),
+    num(2, r`A 50 pF capacitor connected to 12 V has a κ = 3 dielectric inserted. Find the new charge, in pC.`, 1800, { unit: "pC" }, ["Still connected, so V stays 12 V while C becomes κC. Then Q = CV.", "The new capacitance is 3 × 50 pF; multiply by 12 V to get Q in pC."], r`$3(50)(12)$.`),
+    num(3, r`A 20 pF capacitor is filled side by side, half with κ = 5 and half with air (each over half the plate area). Find C.`, 60, { unit: "pF" }, ["Side by side, the two halves act as capacitors in parallel, each with half the area.", "Each half of an air capacitor alone is 10 pF; the dielectric half is κ times that. Parallel capacitances add."], r`Parallel: $\frac12(20)(5) + \frac12(20)(1)$.`),
+    mc(2, r`An isolated charged capacitor gets a dielectric. Its voltage…`, ["increases", "decreases by κ", "stays the same", "becomes zero"], 1, ["Isolated: Q is fixed and C rises by κ. Use V = Q/C.", "Replace C with κC in V = Q/C. What factor does V change by?"], r`Q fixed, C up by κ.`),
+    mc(3, r`Why is a dielectric slab pulled into a charged isolated capacitor?`, ["magnetism", "the system's energy decreases as it enters", "gravity", "it isn't"], 1, ["Systems move toward lower energy. What happens to U = Q²/2C as the slab enters?", "Q is fixed and C grows as more dielectric goes in. So does U rise or fall as the slab moves in?"], r`$U = \frac{Q^2}{2C}$ falls as C rises.`, "review"),
   ],
 });

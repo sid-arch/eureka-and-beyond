@@ -27,7 +27,7 @@ export default lesson({
   questions: [
     num(2, r`Estimate ΔH for H₂ + Cl₂ → 2HCl.`, -183, { unit: "kJ" }, ["ΔH ≈ bonds broken − bonds formed. Break H–H and Cl–Cl; form two H–Cl.", "Bond enthalpies: H–H 436, Cl–Cl 243, H–Cl 431 kJ/mol."], r`$436 + 243 - 2(431)$.`),
     num(3, r`Estimate ΔH for 2H₂ + O₂ → 2H₂O(g).`, -482, { unit: "kJ" }, ["Break 2 H–H and 1 O=O; form 4 O–H (two per water).", "ΔH ≈ bonds broken − bonds formed."], r`$2(436) + 498 - 4(463)$.`),
-    mc(2, r`A reaction is exothermic when the bonds formed are…`, ["weaker than those broken", "stronger than those broken", "the same", "fewer"], 1, ["Breaking bonds absorbs energy; forming bonds releases it. Which must win for a net release?"], r`More energy released than absorbed.`),
-    mc(3, r`Bond-enthalpy estimates are least reliable because…`, ["bonds don't exist", "table values are averages across many compounds", "they ignore mass", "they're always zero"], 1, ["Where do table values for, say, a C–H bond come from? Is every C–H bond identical?"], r`Each bond's environment matters.`, "review"),
+    mc(2, r`A reaction is exothermic when the bonds formed are…`, ["weaker than those broken", "stronger than those broken", "the same", "fewer"], 1, ["Breaking bonds absorbs energy; forming bonds releases it. Which must win for a net release?", "ΔH ≈ Σ(bonds broken) − Σ(bonds formed). For ΔH < 0, compare the two sums."], r`More energy released than absorbed.`),
+    mc(3, r`Bond-enthalpy estimates are least reliable because…`, ["bonds don't exist", "table values are averages across many compounds", "they ignore mass", "they're always zero"], 1, ["Where do table values for, say, a C–H bond come from? Is every C–H bond identical?", "A C–H bond in CH₄ and one in CH₃OH have slightly different strengths."], r`Each bond's environment matters.`, "review"),
   ],
 });

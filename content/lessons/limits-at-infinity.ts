@@ -34,6 +34,6 @@ export default lesson({
     num(2, r`Find $\lim_{x \to \infty} \dfrac{4x + 5}{x^2 + 1}$.`, 0, {}, ["Compare degrees: the numerator is degree 1, the denominator degree 2.", "When the denominator has the higher degree, what happens to the fraction as $x$ grows?"], r`Lower degree on top.`),
     num(2, r`Find $\lim_{t \to \infty} \dfrac{100t}{t + 5}$.`, 100, {}, ["Divide numerator and denominator by $t$, the highest power.", "You get $\\frac{100}{1 + 5/t}$. What does $\\frac{5}{t}$ approach as $t \\to \\infty$?"], r`Divide by $t$: $\frac{100}{1 + 5/t} \to 100$.`),
     mc(2, r`$\lim_{x \to \infty} \dfrac{x^5}{e^x}$ equals…`, ["∞", "1", "0", "5"], 2, ["Compare growth rates: exponential functions eventually outgrow every polynomial.", "If the denominator $e^x$ grows far faster than $x^5$, what does the fraction approach?"], r`Exponentials outgrow polynomials.`),
-    num(3, r`Find $\lim_{x \to -\infty} \dfrac{3x}{\sqrt{4x^2 + 1}}$.`, -1.5, { tolerance: 0.001 }, [r`$\sqrt{4x^2} = 2|x| = -2x$ for $x < 0$.`], r`$\frac{3x}{-2x} = -1.5$.`, "review"),
+    num(3, r`Find $\lim_{x \to -\infty} \dfrac{3x}{\sqrt{4x^2 + 1}}$.`, -1.5, { tolerance: 0.001 }, ["Compare leading terms, remembering that x is negative.", "$\\sqrt{4x^2} = 2|x| = -2x$ for $x < 0$; compare with the numerator $3x$."], r`$\frac{3x}{-2x} = -1.5$.`, "review"),
   ],
 });

@@ -33,9 +33,9 @@ export default lesson({
   ],
   questions: [
     short(1, r`Rotate $(3, 4)$ by $180^\circ$ about the origin. Enter as (x,y).`, ["(-3,-4)"], ["A 180° rotation about the origin follows the rule $(x, y) \\to (-x, -y)$.", "Change the sign of each coordinate of $(3, 4)$."], r`$(-3, -4)$.`),
-    short(2, r`Rotate $(3, 4)$ by $90^\circ$ counterclockwise about the origin. Enter as (x,y).`, ["(-4,3)"], [r`$(x, y) \to (-y, x)$.`], r`$(-4, 3)$.`),
-    short(2, r`Rotate $(-2, 5)$ by $90^\circ$ clockwise about the origin. Enter as (x,y).`, ["(5,2)"], [r`$90^\circ$ clockwise is $270^\circ$ counterclockwise: $(x, y) \to (y, -x)$.`], r`$(5, 2)$.`),
-    mc(2, r`What is the smallest rotation that maps a regular pentagon onto itself?`, ["36°", "60°", "72°", "108°"], 2, [r`$360^\circ \div 5$.`], r`$72^\circ$.`),
+    short(2, r`Rotate $(3, 4)$ by $90^\circ$ counterclockwise about the origin. Enter as (x,y).`, ["(-4,3)"], ["A 90° counterclockwise rotation about the origin is $(x, y) \\to (-y, x)$.", "Here $x = 3$ and $y = 4$. Substitute into $(-y, x)$."], r`$(-4, 3)$.`),
+    short(2, r`Rotate $(-2, 5)$ by $90^\circ$ clockwise about the origin. Enter as (x,y).`, ["(5,2)"], ["$90^\\circ$ clockwise is $270^\\circ$ counterclockwise: $(x, y) \\to (y, -x)$.", "Here $x = -2$ and $y = 5$. Substitute into $(y, -x)$, watching the sign."], r`$(5, 2)$.`),
+    mc(2, r`What is the smallest rotation that maps a regular pentagon onto itself?`, ["36°", "60°", "72°", "108°"], 2, ["A regular polygon maps onto itself by turning one vertex onto the next.", "The full 360° is shared equally among 5 vertices: compute $360^\\circ \\div 5$."], r`$72^\circ$.`),
     short(3, r`Rotate $(4, 1)$ by $90^\circ$ counterclockwise about $(1, 1)$. Enter as (x,y).`, ["(1,4)"], ["Translate: (4, 1) − (1, 1) = (3, 0).", "Rotate: (0, 3). Translate back."], r`$(0 + 1, 3 + 1) = (1, 4)$.`, "review"),
   ],
 });

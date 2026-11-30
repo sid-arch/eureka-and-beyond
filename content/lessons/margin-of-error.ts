@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`News polls report "plus or minus 3 points," which corresponds to about 1,000 people (since $1/\sqrt{1000} \approx 0.032$). Quadrupling the sample size only halves the margin.`),
   ],
   questions: [
-    num(2, r`Estimate the worst-case 95% margin of error for a sample of 2,500, as a percent.`, 2, { unit: "%" }, [r`$1/\sqrt{2500}$.`], r`$0.02 = 2\%$.`),
-    num(2, r`A sample of 100 has $\hat{p} = 0.5$. Find the 95% margin of error, to three decimals.`, 0.098, { tolerance: 0.0006 }, [r`$1.96\sqrt{0.25/100}$.`], r`$1.96 \cdot 0.05 = 0.098$.`),
-    mc(2, r`To cut the margin of error in half, the sample size must be…`, ["doubled", "halved", "quadrupled", "unchanged"], 2, [r`ME is proportional to $1/\sqrt{n}$.`], r`$\sqrt{4} = 2$.`),
+    num(2, r`Estimate the worst-case 95% margin of error for a sample of 2,500, as a percent.`, 2, { unit: "%" }, ["A quick worst-case 95% margin of error is about $\\frac{1}{\\sqrt{n}}$.", "Compute $\\frac{1}{\\sqrt{2500}}$ and write it as a percent."], r`$0.02 = 2\%$.`),
+    num(2, r`A sample of 100 has $\hat{p} = 0.5$. Find the 95% margin of error, to three decimals.`, 0.098, { tolerance: 0.0006 }, ["The 95% margin of error for a proportion is $1.96\\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}}$.", "$\\hat{p}(1 - \\hat{p}) = 0.25$, so compute $1.96\\sqrt{\\frac{0.25}{100}}$."], r`$1.96 \cdot 0.05 = 0.098$.`),
+    mc(2, r`To cut the margin of error in half, the sample size must be…`, ["doubled", "halved", "quadrupled", "unchanged"], 2, ["The margin of error is proportional to $\\frac{1}{\\sqrt{n}}$.", "To make $\\frac{1}{\\sqrt{n}}$ half as big, $\\sqrt{n}$ must double. What happens to $n$ when $\\sqrt{n}$ doubles?"], r`$\sqrt{4} = 2$.`),
     mc(3, r`A poll says 48% ± 3%. Which conclusion is best?`, ["Exactly 48% agree", "The true value is likely between 45% and 51%", "A majority definitely disagrees", "The poll is wrong"], 1, ["The margin of error gives a range of likely values for the true percentage.", "Compute $48 - 3$ and $48 + 3$. Does that range lie entirely on one side of 50%?"], r`The interval includes values on both sides of 50%.`, "review"),
   ],
 });

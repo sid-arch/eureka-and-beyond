@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Bond polarity sets solubility, boiling points and how drugs bind to proteins.`),
   ],
   questions: [
-    num(2, r`Find Δχ for a C–O bond (C 2.55, O 3.44), to two decimal places.`, 0.89, { tolerance: 0.001 }, ["Δχ is the difference between the two electronegativities: larger minus smaller."], r`Polar covalent.`),
-    mc(2, r`Which bond is most polar?`, ["C–C", "C–N", "C–F", "C–H"], 2, ["Polarity grows with the electronegativity difference. Which partner of carbon is most electronegative?"], r`F is the most electronegative element.`),
-    mc(2, r`In H–Cl, the partial negative charge is on…`, ["H", "Cl", "both", "neither"], 1, ["Shared electrons spend more time near the more electronegative atom."], r`Cl is more electronegative.`),
-    mc(3, r`Which describes bonding in copper metal?`, ["shared pairs between two atoms", "transferred electrons", "cations in a sea of delocalized electrons", "hydrogen bonds"], 2, ["In a metal the valence electrons aren't tied to any one pair of atoms."], r`Metallic bonding.`, "review"),
+    num(2, r`Find Δχ for a C–O bond (C 2.55, O 3.44), to two decimal places.`, 0.89, { tolerance: 0.001 }, ["Δχ is the difference between the two electronegativities: larger minus smaller.", "Compute $3.44 - 2.55$."], r`Polar covalent.`),
+    mc(2, r`Which bond is most polar?`, ["C–C", "C–N", "C–F", "C–H"], 2, ["Bond polarity grows with the electronegativity difference between the two bonded atoms.", "Carbon is in every bond, so compare the electronegativities of its partners: C, N, F and H."], r`F is the most electronegative element.`),
+    mc(2, r`In H–Cl, the partial negative charge is on…`, ["H", "Cl", "both", "neither"], 1, ["Shared electrons spend more time near the more electronegative atom.", "Compare electronegativities: H is about 2.2 and Cl about 3.2."], r`Cl is more electronegative.`),
+    mc(3, r`Which describes bonding in copper metal?`, ["shared pairs between two atoms", "transferred electrons", "cations in a sea of delocalized electrons", "hydrogen bonds"], 2, ["In a metal the valence electrons aren't tied to any one pair of atoms.", "All copper atoms have the same electronegativity, so none pulls electrons off another. Where do the valence electrons go?"], r`Metallic bonding.`, "review"),
   ],
 });

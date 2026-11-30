@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Loan payment formulas, annuities, the total number of ancestors over generations and chain-letter growth all sum geometric series.`),
   ],
   questions: [
-    num(1, r`Find the 6th term of 2, 6, 18, …`, 486, {}, [r`$2 \cdot 3^5$.`], r`486.`),
-    num(2, r`Find $1 + 2 + 4 + \cdots + 512$.`, 1023, {}, ["10 terms, r = 2."], r`$\frac{1 - 2^{10}}{1 - 2} = 1023$.`),
-    num(2, r`Find the sum of the first 5 terms of 81, 27, 9, …`, 121, {}, [r`$r = \frac{1}{3}$.`], r`$81 + 27 + 9 + 3 + 1 = 121$.`),
-    num(3, r`A gift of 1 cent on day 1, doubling each day: what is the total after 20 days, in dollars?`, 10485.75, { tolerance: 0.01, unit: "dollars" }, [r`$0.01(2^{20} - 1)$.`], r`$0.01 \cdot 1{,}048{,}575 = 10{,}485.75$ dollars.`, "review"),
+    num(1, r`Find the 6th term of 2, 6, 18, …`, 486, {}, ["A geometric sequence has $a_n = a_1 r^{n-1}$. Find the ratio $r$ first.", "$r = 6 \\div 2 = 3$, so $a_6 = 2 \\cdot 3^5$."], r`486.`),
+    num(2, r`Find $1 + 2 + 4 + \cdots + 512$.`, 1023, {}, ["This is geometric with $a_1 = 1$ and $r = 2$. Use $S_n = a_1\\frac{1 - r^n}{1 - r}$.", "$512 = 2^9$, so there are 10 terms. Compute $\\frac{1 - 2^{10}}{1 - 2}$."], r`$\frac{1 - 2^{10}}{1 - 2} = 1023$.`),
+    num(2, r`Find the sum of the first 5 terms of 81, 27, 9, …`, 121, {}, ["Each term is one third of the previous, so $r = \\frac{1}{3}$.", "With only 5 terms, list them (81, 27, 9, and two more) and add, or use $S_5 = 81\\frac{1 - (1/3)^5}{1 - 1/3}$."], r`$81 + 27 + 9 + 3 + 1 = 121$.`),
+    num(3, r`A gift of 1 cent on day 1, doubling each day: what is the total after 20 days, in dollars?`, 10485.75, { tolerance: 0.01, unit: "dollars" }, ["This is a geometric series with $a_1 = 0.01$ dollars and $r = 2$, over 20 terms.", "Use $S_{20} = 0.01\\frac{2^{20} - 1}{2 - 1}$. Evaluate $2^{20}$ first."], r`$0.01 \cdot 1{,}048{,}575 = 10{,}485.75$ dollars.`, "review"),
   ],
 });

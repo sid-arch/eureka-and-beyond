@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Relay coils, motor windings and ignition coils are LR circuits; flyback diodes give the inductor's current somewhere to go when switched off.`),
   ],
   questions: [
-    num(2, r`Find τ for a 2 H inductor with a 50 Ω resistor, in ms.`, 40, { unit: "ms" }, ["τ = L/R."], r`$\frac{2}{50} = 0.04$ s.`),
-    num(3, r`In the example, find the energy stored in the inductor at t = τ, to two decimal places.`, 0.9, { tolerance: 0.01, unit: "J" }, ["At t = τ the current is 63.2% of its final value; then U = ½LI²."], r`$\frac12(0.5)(1.896^2) \approx 0.90$ J.`),
-    mc(2, r`Just after the switch closes in an LR circuit, the current is…`, ["ε/R", "zero", "maximum", "ε/L"], 1, ["An inductor opposes sudden changes in current. What was the current just before?"], r`It can't jump from zero.`),
-    mc(3, r`Doubling R in an LR circuit makes the current reach its (new) final value…`, ["faster", "slower", "at the same rate", "never"], 0, ["τ = L/R. What does doubling R do to τ?"], r`$\tau = \frac LR$ halves.`, "review"),
+    num(2, r`Find τ for a 2 H inductor with a 50 Ω resistor, in ms.`, 40, { unit: "ms" }, ["The LR time constant is τ = L/R.", "Divide 2 H by 50 Ω, then convert seconds to ms."], r`$\frac{2}{50} = 0.04$ s.`),
+    num(3, r`A 12 V battery is switched on across a 4 Ω resistor and a 0.5 H inductor in series. Find the energy stored in the inductor at t = τ, to two decimal places.`, 0.9, { tolerance: 0.01, unit: "J" }, ["At t = τ the current is 63.2% of its final value; then U = ½LI².", "The final current is 12/4 = 3 A, so I(τ) = 3(1 − e⁻¹) ≈ 1.90 A. Use L = 0.5 H."], r`$\frac12(0.5)(1.896^2) \approx 0.90$ J.`),
+    mc(2, r`Just after the switch closes in an LR circuit, the current is…`, ["ε/R", "zero", "maximum", "ε/L"], 1, ["An inductor opposes sudden changes in current. What was the current just before?", "Before the switch closed, no current flowed. Can the inductor's current jump instantly?"], r`It can't jump from zero.`),
+    mc(3, r`Doubling R in an LR circuit makes the current reach its (new) final value…`, ["faster", "slower", "at the same rate", "never"], 0, ["τ = L/R sets how fast the current approaches its final value.", "Doubling R changes τ = L/R by what factor? A smaller τ means a faster or slower approach?"], r`$\tau = \frac LR$ halves.`, "review"),
   ],
 });

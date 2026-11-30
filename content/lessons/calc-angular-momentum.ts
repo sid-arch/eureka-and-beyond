@@ -29,8 +29,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Reaction wheels in satellites trade angular momentum with the craft to point telescopes precisely.`),
   ],
   questions: [
-    num(2, r`A torque τ(t) = 3t² N·m acts on a wheel from rest (I = 0.5 kg·m²) for 2 s. Find ω afterward.`, 16, { unit: "rad/s" }, ["ΔL = ∫τ dt, then ω = L/I."], r`$\Delta L = t^3 = 8$, so $\omega = \frac{8}{0.5}$.`),
-    num(2, r`A 0.5 kg particle at r = (0, 2) m moves with v = (3, 0) m/s. Find L_z.`, -3, { unit: "kg·m²/s" }, ["L = r × p; for the z-component, L_z = m(xv_y − yv_x)."], r`$0.5[0 - (2)(3)]$.`),
+    num(2, r`A torque τ(t) = 3t² N·m acts on a wheel from rest (I = 0.5 kg·m²) for 2 s. Find ω afterward.`, 16, { unit: "rad/s" }, ["ΔL = ∫τ dt, then ω = L/I.", "∫3t² dt from 0 to 2 = t³ = 8 kg·m²/s.", "ω = L/I with I = 0.5 kg·m²."], r`$\Delta L = t^3 = 8$, so $\omega = \frac{8}{0.5}$.`),
+    num(2, r`A 0.5 kg particle at r = (0, 2) m moves with v = (3, 0) m/s. Find L_z.`, -3, { unit: "kg·m²/s" }, ["L = r × p; for the z-component, L_z = m(xv_y − yv_x).", "Here x = 0, y = 2, vₓ = 3, v_y = 0. Substitute and multiply by m = 0.5."], r`$0.5[0 - (2)(3)]$.`),
     mc(2, r`A particle moves in a straight line at constant velocity. Its angular momentum about a point off the line…`, ["is zero", "is constant and nonzero", "increases", "decreases"], 1, ["With no net force there's no torque, so L stays…?", "L = mv·r_⊥, and r_⊥ is the same at every point of the line."], r`No torque, so constant: $L = mvr_\perp$.`),
     mc(3, r`τ = dL/dt is the rotational analog of…`, ["W = Fd", "F = dp/dt", "p = mv", "K = ½mv²"], 1, ["Match L with p and τ with F."], r`Newton's second law in momentum form.`, "review"),
   ],

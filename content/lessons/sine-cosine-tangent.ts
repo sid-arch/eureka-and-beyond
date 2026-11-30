@@ -28,8 +28,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Navigation and robotics describe directions as angles from a reference axis and convert them to $x$ and $y$ components with cosine and sine.`),
   ],
   questions: [
-    num(2, r`The terminal ray passes through $(5, -12)$. Find $\sin\theta$ to three decimal places.`, -0.923, { tolerance: 0.001 }, [r`$r = 13$.`], r`$-\frac{12}{13} \approx -0.923$.`),
-    num(1, r`What is $\tan 135°$?`, -1, {}, ["Slope of the ray through (−1, 1)."], r`Slope $\frac{1}{-1} = -1$.`),
+    num(2, r`The terminal ray passes through $(5, -12)$. Find $\sin\theta$ to three decimal places.`, -0.923, { tolerance: 0.001 }, ["$\\sin\\theta = \\frac{y}{r}$, where $r = \\sqrt{x^2 + y^2}$.", "$r = \\sqrt{25 + 144} = 13$, and $y = -12$."], r`$-\frac{12}{13} \approx -0.923$.`),
+    num(1, r`What is $\tan 135°$?`, -1, {}, ["$\\tan\\theta$ is the slope of the terminal ray, $\\frac{y}{x}$.", "135° is in Quadrant II; the ray passes through $(-1, 1)$."], r`Slope $\frac{1}{-1} = -1$.`),
     mc(1, r`In which quadrant are both $\sin\theta < 0$ and $\tan\theta > 0$?`, ["I", "II", "III", "IV"], 2, ["Sine is the y-coordinate, and $\\tan\\theta = \\frac{y}{x}$.", "Sine negative means y < 0. For $\\frac{y}{x}$ to be positive, what sign must x have? Which quadrant is that?"], r`Quadrant III: $x$ and $y$ both negative, so $\frac{y}{x} > 0$.`),
     num(2, r`Find the angle between 0° and 360° that is coterminal with −150°.`, 210, { unit: "°" }, ["Coterminal angles differ by a multiple of 360°.", "Add 360° to −150° to land between 0° and 360°."], r`$-150 + 360 = 210$.`),
     mc(3, r`For which angle is $\tan\theta$ undefined?`, ["0", r`$\frac{\pi}{4}$`, r`$\frac{3\pi}{2}$`, r`$\pi$`], 2, ["$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$ is undefined where $\\cos\\theta = 0$.", "Cosine is the x-coordinate on the unit circle. For which option does the terminal ray point straight up or straight down?"], r`At $\frac{3\pi}{2}$ the ray is vertical, so $\cos\theta = 0$.`, "review"),

@@ -30,9 +30,9 @@ export default lesson({
   ],
   questions: [
     short(1, r`Find the vertical asymptote of $f(x) = \dfrac{3}{x + 4}$. Enter like x=….`, ["x=-4"], ["A vertical asymptote occurs where the denominator is zero (and the numerator isn't).", "Solve $x + 4 = 0$."], r`$x = -4$.`),
-    short(2, r`Find the horizontal asymptote of $f(x) = \dfrac{6x + 1}{2x - 5}$. Enter like y=….`, ["y=3"], ["Equal degrees."], r`$y = \frac{6}{2} = 3$.`),
+    short(2, r`Find the horizontal asymptote of $f(x) = \dfrac{6x + 1}{2x - 5}$. Enter like y=….`, ["y=3"], ["The numerator and denominator have equal degree, so the asymptote is the ratio of leading coefficients.", "The leading coefficients are 6 and 2. Write $y = \\frac{6}{2}$ simplified."], r`$y = \frac{6}{2} = 3$.`),
     short(2, r`Find the horizontal asymptote of $f(x) = \dfrac{x + 2}{x^2 - 1}$.`, ["y=0"], ["Compare the degree of the numerator with the degree of the denominator.", "The top has degree 1 and the bottom degree 2. What happens to the fraction as x gets huge?"], r`Numerator degree is lower: $y = 0$.`),
     mc(2, r`Where does $f(x) = \dfrac{x^2 - 9}{x - 3}$ have a hole?`, [r`$x = 3$`, r`$x = -3$`, r`$x = 9$`, "No hole"], 0, ["A hole appears where a factor cancels from top and bottom.", "Factor $x^2 - 9$ as a difference of squares and see which factor matches the denominator."], r`$x - 3$ cancels, leaving $x + 3$ with a hole at $x = 3$.`),
-    short(3, r`Find the vertical asymptote(s) of $f(x) = \dfrac{x - 1}{x^2 - x - 6}$, smaller first, like x=a,x=b.`, ["x=-2,x=3"], [r`$(x - 3)(x + 2)$.`], r`$x = -2$ and $x = 3$.`, "review"),
+    short(3, r`Find the vertical asymptote(s) of $f(x) = \dfrac{x - 1}{x^2 - x - 6}$, smaller first, like x=a,x=b.`, ["x=-2,x=3"], ["Vertical asymptotes are where the denominator is zero (and the numerator isn't).", "Factor the denominator: $x^2 - x - 6 = (x - 3)(x + 2)$. Set each factor to 0 and check the numerator there."], r`$x = -2$ and $x = 3$.`, "review"),
   ],
 });

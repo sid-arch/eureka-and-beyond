@@ -36,11 +36,11 @@ export default lesson({
     callout("application", "Where this shows up", r`Doctors compare patient groups with parallel box plots, quality engineers check machine output with histograms, and sports analysts compare players' scoring distributions.`),
   ],
   questions: [
-    num(2, r`Find $Q_1$ for 3, 5, 6, 8, 9, 11, 14, 15.`, 5.5, {}, ["Lower half: 3, 5, 6, 8."], r`$\frac{5 + 6}{2} = 5.5$.`),
-    num(2, r`For the same data, find $Q_3$.`, 12.5, {}, ["Upper half: 9, 11, 14, 15."], r`$\frac{11 + 14}{2} = 12.5$.`),
-    mc(2, r`In a box plot, the right whisker is much longer than the left and the median is near the left of the box. The distribution is…`, ["Symmetric", "Skewed left", "Skewed right", "Uniform"], 2, ["Which side has the long tail?"], r`The long tail is on the right, so it is skewed right.`),
+    num(2, r`Find $Q_1$ for 3, 5, 6, 8, 9, 11, 14, 15.`, 5.5, {}, ["$Q_1$ is the median of the lower half of the data.", "Lower half: 3, 5, 6, 8. Average the two middle values."], r`$\frac{5 + 6}{2} = 5.5$.`),
+    num(2, r`Find $Q_3$ for 3, 5, 6, 8, 9, 11, 14, 15.`, 12.5, {}, ["$Q_3$ is the median of the upper half of the data.", "Upper half: 9, 11, 14, 15. Average the two middle values."], r`$\frac{11 + 14}{2} = 12.5$.`),
+    mc(2, r`In a box plot, the right whisker is much longer than the left and the median is near the left of the box. The distribution is…`, ["Symmetric", "Skewed left", "Skewed right", "Uniform"], 2, ["Which side has the long tail?", "A distribution is skewed toward the side of its long tail."], r`The long tail is on the right, so it is skewed right.`),
     mc(2, r`What fraction of the data lies between $Q_1$ and the median?`, ["About 10%", "About 25%", "About 50%", "About 75%"], 1, ["Quartiles split the data into four equal parts."], r`About a quarter of the values.`),
     mc(2, r`Which display best shows that a data set has two peaks?`, ["Box plot", "Histogram", "Five-number summary", "Mean and standard deviation"], 1, ["Which display shows shape in detail?"], r`A histogram shows both peaks; a box plot can hide them.`),
-    num(3, r`Data have $Q_1 = 40$, median 46, $Q_3 = 52$, minimum 30 and maximum 75. What is the largest value the upper whisker could reach in a modified box plot?`, 70, {}, [r`Upper fence: $Q_3 + 1.5 \cdot \text{IQR}$.`], r`IQR = 12 and the fence is $52 + 18 = 70$. The maximum 75 is an outlier; the whisker extends to the largest value at most 70.`, "review"),
+    num(3, r`Data have $Q_1 = 40$, median 46, $Q_3 = 52$, minimum 30 and maximum 75. What is the largest value the upper whisker could reach in a modified box plot?`, 70, {}, ["In a modified box plot, the whisker stops at the largest value inside the upper fence.", "Upper fence: $Q_3 + 1.5 \\cdot \\text{IQR}$, with IQR = 52 − 40.", "Compute the fence and compare it with the maximum, 75."], r`IQR = 12 and the fence is $52 + 18 = 70$. The maximum 75 is an outlier; the whisker extends to the largest value at most 70.`, "review"),
   ],
 });

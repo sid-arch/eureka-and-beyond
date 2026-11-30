@@ -31,7 +31,7 @@ export default lesson({
   questions: [
     num(1, r`Find the derivative of $\arctan x$ at $x = 1$.`, 0.5, { tolerance: 0.001 }, ["$\\frac{d}{dx}\\arctan x = \\frac{1}{1 + x^2}$.", "Substitute $x = 1$: compute $\\frac{1}{1 + 1}$."], r`$\frac{1}{1 + 1} = 0.5$.`),
     num(1, r`Find the derivative of $\arccos x$ at $x = 0$.`, -1, {}, ["$\\frac{d}{dx}\\arccos x = -\\frac{1}{\\sqrt{1 - x^2}}$.", "Substitute $x = 0$, so the square root is $\\sqrt{1}$."], r`$-\frac{1}{\sqrt{1}} = -1$.`),
-    num(2, r`Find $\frac{d}{dx}\arcsin\frac{x}{2}$ at $x = 1$, to three decimal places.`, 0.577, { tolerance: 0.001 }, [r`Chain factor $\frac{1}{2}$.`], r`$\frac{1/2}{\sqrt{1 - 1/4}} = \frac{1}{\sqrt{3}} \approx 0.577$.`),
+    num(2, r`Find $\frac{d}{dx}\arcsin\frac{x}{2}$ at $x = 1$, to three decimal places.`, 0.577, { tolerance: 0.001 }, ["$\\frac{d}{dx}\\arcsin u = \\frac{u'}{\\sqrt{1 - u^2}}$, with $u = \\frac{x}{2}$.", "Chain factor $u' = \\frac{1}{2}$; at $x = 1$, $u^2 = \\frac{1}{4}$."], r`$\frac{1/2}{\sqrt{1 - 1/4}} = \frac{1}{\sqrt{3}} \approx 0.577$.`),
     mc(3, r`What is the domain of $(\arcsin x)'$?`, [r`$[-1, 1]$`, r`$(-1, 1)$`, "All reals", r`$x \ne 0$`], 1, ["$(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}$. Where is this expression defined?", "You need $1 - x^2 > 0$, strictly, because the square root is in the denominator. What happens at $x = \\pm 1$?"], r`At $x = \pm 1$ the denominator is 0.`, "review"),
   ],
 });

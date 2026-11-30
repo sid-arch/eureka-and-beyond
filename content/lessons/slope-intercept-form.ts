@@ -34,13 +34,13 @@ export default lesson({
   ],
   questions: [
     mc(1, r`What are the slope and y-intercept of $y = 4 - 3x$?`, ["m = 4, b = −3", "m = −3, b = 4", "m = 3, b = 4", "m = −3, b = −4"], 1,
-      [r`Rewrite as $y = -3x + 4$.`], r`$y = -3x + 4$, so $m = -3$ and $b = 4$.`),
-    num(1, r`The line $y = 2x - 7$ passes through $(5, y)$. Find $y$.`, 3, {}, ["Substitute x = 5."], r`$y = 2(5) - 7 = 3$.`),
+      ["Rewrite in the form y = mx + b.", "Rewrite as $y = -3x + 4$. m is the coefficient of x; b is the constant."], r`$y = -3x + 4$, so $m = -3$ and $b = 4$.`),
+    num(1, r`The line $y = 2x - 7$ passes through $(5, y)$. Find $y$.`, 3, {}, ["Substitute x = 5.", "$y = 2(5) - 7$."], r`$y = 2(5) - 7 = 3$.`),
     short(2, r`Write the equation of the line with slope 2 through $(3, 1)$, in the form y = mx + b.`, ["y=2x-5", "y=-5+2x"],
-      [r`Substitute: $1 = 2(3) + b$.`], r`$1 = 6 + b$, so $b = -5$ and $y = 2x - 5$.`),
+      ["Use y = mx + b with m = 2; the point (3, 1) lets you find b.", "Substitute: $1 = 2(3) + b$. Solve for b."], r`$1 = 6 + b$, so $b = -5$ and $y = 2x - 5$.`),
     short(2, r`Write the equation of the line through $(0, 4)$ and $(2, 0)$, in the form y = mx + b.`, ["y=-2x+4", "y=4-2x"],
       ["(0, 4) is the y-intercept.", "Slope = (0 − 4)/(2 − 0)."], r`$b = 4$ and $m = \frac{0 - 4}{2 - 0} = -2$, so $y = -2x + 4$.`),
     num(3, r`A candle is 30 cm tall and burns 1.5 cm per hour. After how many hours is it 12 cm tall?`, 12, { unit: "h" },
-      [r`Model: $h = -1.5t + 30$.`], r`$12 = -1.5t + 30 \Rightarrow 1.5t = 18 \Rightarrow t = 12$ hours.`, "review"),
+      ["Height = starting height − burn rate × hours.", "Model: $h = -1.5t + 30$. Set h = 12.", "Subtract 30 from both sides, then divide by −1.5."], r`$12 = -1.5t + 30 \Rightarrow 1.5t = 18 \Rightarrow t = 12$ hours.`, "review"),
   ],
 });

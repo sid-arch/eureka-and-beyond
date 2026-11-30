@@ -29,15 +29,15 @@ export default lesson({
   ],
   questions: [
     num(1, r`Two fair dice are rolled. What is the probability that the sum is 8? Give a decimal to three places.`, 0.139, { tolerance: 0.001 },
-      ["Count the ordered pairs that add to 8."], r`(2,6), (3,5), (4,4), (5,3), (6,2): 5 of 36, so $\frac{5}{36} \approx 0.139$.`),
+      ["Two dice have 36 equally likely ordered outcomes.", "Count the ordered pairs that add to 8; (2, 6) and (6, 2) count separately."], r`(2,6), (3,5), (4,4), (5,3), (6,2): 5 of 36, so $\frac{5}{36} \approx 0.139$.`),
     mc(1, r`A coin lands heads 7 times in 10 flips. What does the law of large numbers predict about the next 10,000 flips?`, [
       "Tails will come up more often to make up for it.",
       "The proportion of heads will likely be close to 0.5.",
       "Heads will continue at about 70%.",
       "Nothing can be said.",
-    ], 1, ["Each flip is independent."], r`Over many flips the relative frequency approaches the probability, 0.5. There is no "catching up"; the first 10 flips just matter less and less.`),
-    num(2, r`In a simulation, an event happened 412 times in 2,500 trials. What is the relative frequency?`, 0.1648, { tolerance: 0.0001 }, ["Divide the count by the number of trials."], r`$\frac{412}{2500} = 0.1648$.`),
-    mc(2, r`Which sum of two dice is most likely?`, ["2", "6", "7", "12"], 2, ["Which sum can be made in the most ways?"], r`7 can be made 6 ways, more than any other sum.`),
-    num(3, r`A spinner lands on red with probability 0.3. In 400 spins, about how many reds would you expect?`, 120, {}, ["Expected count = n · p."], r`$400 \times 0.3 = 120$.`, "review"),
+    ], 1, ["Each flip is independent; the coin has no memory of earlier flips.", "What does the law of large numbers say happens to a proportion over many trials?"], r`Over many flips the relative frequency approaches the probability, 0.5. There is no "catching up"; the first 10 flips just matter less and less.`),
+    num(2, r`In a simulation, an event happened 412 times in 2,500 trials. What is the relative frequency?`, 0.1648, { tolerance: 0.0001 }, ["Relative frequency = number of times it happened ÷ number of trials.", "Compute $\\frac{412}{2500}$ as a decimal."], r`$\frac{412}{2500} = 0.1648$.`),
+    mc(2, r`Which sum of two dice is most likely?`, ["2", "6", "7", "12"], 2, ["Which sum can be made in the most ways?", "For example, 2 is made only by (1, 1). Count the ordered pairs for 6 and for 7."], r`7 can be made 6 ways, more than any other sum.`),
+    num(3, r`A spinner lands on red with probability 0.3. In 400 spins, about how many reds would you expect?`, 120, {}, ["Expected count = n · p.", "Multiply the 400 spins by the probability 0.3."], r`$400 \times 0.3 = 120$.`, "review"),
   ],
 });

@@ -35,10 +35,10 @@ export default lesson({
     callout("application", "Where this shows up", r`A belt around two pulleys runs along tangent lines. The distance to the horizon from height $h$ above Earth (radius $R$) comes from the tangent-radius right triangle: $d = \sqrt{(R + h)^2 - R^2}$.`),
   ],
   questions: [
-    num(1, r`A tangent from $P$ touches circle $O$ at $T$. $OT = 8$ and $PT = 15$. Find $PO$.`, 17, {}, ["Right angle at T."], r`$\sqrt{64 + 225} = 17$.`),
+    num(1, r`A tangent from $P$ touches circle $O$ at $T$. $OT = 8$ and $PT = 15$. Find $PO$.`, 17, {}, ["A tangent is perpendicular to the radius at the point of tangency, so there is a right angle at T.", "$PO$ is the hypotenuse: compute $\\sqrt{8^2 + 15^2}$."], r`$\sqrt{64 + 225} = 17$.`),
     num(2, r`Two tangent segments from the same point have lengths $3x + 1$ and $5x - 7$. Find the length.`, 13, {}, ["Two tangent segments drawn to a circle from the same outside point are congruent.", "Solve $3x + 1 = 5x - 7$ for $x$.", "Substitute your $x$ into either expression to get the length."], r`$x = 4$, length 13.`),
     num(2, r`Chords meet inside a circle. One is split into 5 and 8; the other into 4 and $x$. Find $x$.`, 10, {}, ["When two chords intersect inside a circle, the products of their segments are equal.", "Set up $5 \\times 8 = 4 \\times x$ and solve for $x$."], r`$40 = 4x$, $x = 10$.`),
-    num(2, r`Two secants from point $P$: the first has outside part 3 and total length 12; the second has outside part 4. Find the second's total length.`, 9, {}, [r`$3 \cdot 12 = 4 \cdot w$.`], r`$w = 9$.`),
+    num(2, r`Two secants from point $P$: the first has outside part 3 and total length 12; the second has outside part 4. Find the second's total length.`, 9, {}, ["Secant-Secant Theorem: outside part × whole secant is the same for both secants.", "Solve $3 \\cdot 12 = 4 \\cdot w$ for the second secant's total length $w$."], r`$w = 9$.`),
     mc(3, r`A line is perpendicular to a radius at a point inside the circle (not on it). Is it a tangent?`, ["Yes", "No, it crosses the circle at two points", "Only if it's a diameter", "Only for small circles"], 1, ["A tangent touches the circle at exactly one point, and it is perpendicular to the radius at that point.", "Here the perpendicular is drawn at a point inside the circle. How many times would that line meet the circle?"], r`The perpendicular must be at the radius's endpoint on the circle. At an interior point, the line is a chord's line and meets the circle twice.`, "review"),
   ],
 });

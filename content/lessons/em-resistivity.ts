@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Strain gauges and thermistors measure force and temperature through resistance changes; power lines use thick aluminum to keep R low.`),
   ],
   questions: [
-    num(2, r`A 2 m nichrome wire (ρ = 1.1 × 10⁻⁶ Ω·m) has a cross-section of 0.5 mm². Find its resistance.`, 4.4, { unit: "Ω" }, ["R = ρL/A; convert mm² to m²."], r`$\frac{1.1\times10^{-6}(2)}{5\times10^{-7}}$.`),
+    num(2, r`A 2 m nichrome wire (ρ = 1.1 × 10⁻⁶ Ω·m) has a cross-section of 0.5 mm². Find its resistance.`, 4.4, { unit: "Ω" }, ["R = ρL/A; convert mm² to m².", "0.5 mm² = $5\\times10^{-7}$ m². Evaluate $\\frac{(1.1\\times10^{-6})(2)}{5\\times10^{-7}}$ Ω."], r`$\frac{1.1\times10^{-6}(2)}{5\times10^{-7}}$.`),
     num(3, r`A cone with a = 1 mm, b = 2 mm, L = 0.1 m and ρ = 1 × 10⁻⁵ Ω·m. Find R, to two decimal places.`, 0.16, { tolerance: 0.01, unit: "Ω" }, ["Integrate dR = ρ dx/A(x) for a radius growing linearly from a to b.", "The result is R = ρL/(πab)."], r`$\frac{10^{-5}(0.1)}{\pi(10^{-3})(2\times10^{-3})} \approx 0.159$.`),
-    mc(2, r`A wire is stretched to twice its length (same volume). Its resistance becomes…`, ["2R", "4R", "R/2", "R"], 1, ["Same volume: if L doubles, A halves. Then use R = ρL/A."], r`L doubles and A halves.`),
-    mc(3, r`In a wire carrying steady current, the field inside points…`, ["nowhere; it's zero", "along the current", "perpendicular to it", "against the current"], 1, ["Current needs a driving field. In a resistor, J = σE."], r`$\vec E = \rho\vec J$. Conductors only have E = 0 when no current flows.`, "review"),
+    mc(2, r`A wire is stretched to twice its length (same volume). Its resistance becomes…`, ["2R", "4R", "R/2", "R"], 1, ["Same volume: if L doubles, A halves. Then use R = ρL/A.", "Replace L with 2L and A with A/2 in ρL/A. What factor multiplies R?"], r`L doubles and A halves.`),
+    mc(3, r`In a wire carrying steady current, the field inside points…`, ["nowhere; it's zero", "along the current", "perpendicular to it", "against the current"], 1, ["Current needs a driving field. In a resistor, J = σE.", "Since J = σE with σ > 0, E points the same way as J. Which way does J point?"], r`$\vec E = \rho\vec J$. Conductors only have E = 0 when no current flows.`, "review"),
   ],
 });

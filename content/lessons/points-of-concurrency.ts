@@ -30,9 +30,9 @@ export default lesson({
   ],
   questions: [
     short(2, r`Find the centroid of $(2, 1)$, $(8, 1)$, $(5, 7)$. Enter as (x,y).`, ["(5,3)"], ["The centroid's coordinates are the averages of the three vertices' x-coordinates and y-coordinates.", "Compute $\\frac{2 + 8 + 5}{3}$ for x and $\\frac{1 + 1 + 7}{3}$ for y."], r`$\left(\frac{15}{3}, \frac{9}{3}\right) = (5, 3)$.`),
-    short(2, r`Find the circumcenter of the right triangle $(0, 0)$, $(10, 0)$, $(0, 4)$. Enter as (x,y).`, ["(5,2)"], ["Midpoint of the hypotenuse."], r`$(5, 2)$.`),
+    short(2, r`Find the circumcenter of the right triangle $(0, 0)$, $(10, 0)$, $(0, 4)$. Enter as (x,y).`, ["(5,2)"], ["In a right triangle, the circumcenter is the midpoint of the hypotenuse.", "The right angle is at (0, 0), so the hypotenuse joins (10, 0) and (0, 4). Average their coordinates."], r`$(5, 2)$.`),
     mc(2, r`Which center is always equidistant from the three sides?`, ["Centroid", "Circumcenter", "Incenter", "Orthocenter"], 2, ["Each center comes from a different set of lines: medians, perpendicular bisectors, angle bisectors or altitudes.", "Points on an angle bisector are equidistant from the angle's two sides. Which center is built from angle bisectors?"], r`The incenter.`),
     mc(2, r`For an obtuse triangle, which center lies outside?`, ["Centroid", "Incenter", "Circumcenter", "None"], 2, ["Some centers are always inside the triangle; the centroid and incenter are two of those.", "Which center is the meeting point of the perpendicular bisectors, and where does it sit for an obtuse triangle?"], r`The circumcenter (and the orthocenter) lie outside an obtuse triangle.`),
-    num(3, r`On an Euler line, the distance from the orthocenter to the circumcenter is 12. How far is the centroid from the circumcenter?`, 4, {}, [r`$HG = 2\,GO$ and $HG + GO = 12$.`], r`$3\,GO = 12$, so $GO = 4$.`, "review"),
+    num(3, r`On an Euler line, the distance from the orthocenter to the circumcenter is 12. How far is the centroid from the circumcenter?`, 4, {}, ["The centroid G lies on segment HO and divides it so that $HG = 2\\,GO$.", "$HG + GO = 12$. Substitute $HG = 2\\,GO$ and solve."], r`$3\,GO = 12$, so $GO = 4$.`, "review"),
   ],
 });

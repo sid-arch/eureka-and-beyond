@@ -36,13 +36,13 @@ export default lesson({
     callout("application", "Where this shows up", r`Maximizing area with fixed fencing, finding the best ticket price for revenue, and the peak height of a jump or a fountain all come from the vertex of a parabola.`),
   ],
   questions: [
-    num(1, r`What is the axis of symmetry of $y = x^2 - 6x + 2$? Enter the x-value.`, 3, {}, [r`$-\frac{b}{2a} = -\frac{-6}{2}$.`], r`$x = 3$.`),
+    num(1, r`What is the axis of symmetry of $y = x^2 - 6x + 2$? Enter the x-value.`, 3, {}, ["The axis of symmetry is $x = -\\frac{b}{2a}$.", "$-\\frac{b}{2a} = -\\frac{-6}{2(1)}$."], r`$x = 3$.`),
     short(2, r`Find the vertex of $y = x^2 + 4x - 1$. Enter as (x,y).`, ["(-2,-5)"], [r`Axis: $x = -2$.`, "Evaluate y at x = −2."], r`$x = -2$ and $y = 4 - 8 - 1 = -5$: $(-2, -5)$.`),
     mc(2, r`Does $y = -3x^2 + 12x + 1$ have a maximum or a minimum, and what is it?`, ["Minimum 13", "Maximum 13", "Maximum 2", "Minimum 1"], 1,
       [r`$a < 0$: opens down.`, r`Axis $x = 2$.`], r`$x = 2$ and $y = -12 + 24 + 1 = 13$: a maximum of 13.`),
     num(2, r`The parabola $y = x^2 - 8x + 7$ passes through $(1, 0)$. Use symmetry to find the other x-intercept.`, 7, {}, [r`The axis is $x = 4$.`, "1 is 3 units left of 4."], r`The mirror point is 3 units to the right: $x = 7$.`),
-    num(2, r`A rocket's height is $h(t) = -5t^2 + 40t$ meters. What is its maximum height?`, 80, { unit: "m" }, [r`$t = -\frac{40}{2(-5)} = 4$.`], r`$h(4) = -80 + 160 = 80$ m.`),
-    num(3, r`A farmer has 100 m of fencing for a rectangular pen. The area is $A = x(50 - x)$. What width $x$ gives the largest area?`, 25, { unit: "m" }, [r`$A = -x^2 + 50x$.`], r`$x = -\frac{50}{2(-1)} = 25$ m, a 25 m by 25 m square with area 625 m².`, "review"),
-    short(3, r`Find the y-intercept of $y = 3(x - 1)^2 - 7$. Enter as (x,y).`, ["(0,-4)"], ["Substitute x = 0."], r`$3(1) - 7 = -4$: $(0, -4)$.`, "review"),
+    num(2, r`A rocket's height is $h(t) = -5t^2 + 40t$ meters. What is its maximum height?`, 80, { unit: "m" }, ["The maximum is at the vertex, $t = -\\frac{b}{2a}$.", "$t = -\\frac{40}{2(-5)} = 4$.", "Evaluate $h(4) = -5(4)^2 + 40(4)$."], r`$h(4) = -80 + 160 = 80$ m.`),
+    num(3, r`A farmer has 100 m of fencing for a rectangular pen. The area is $A = x(50 - x)$. What width $x$ gives the largest area?`, 25, { unit: "m" }, ["The largest area is at the vertex of the parabola.", "$A = -x^2 + 50x$, so a = −1 and b = 50.", "Use $x = -\\frac{b}{2a}$."], r`$x = -\frac{50}{2(-1)} = 25$ m, a 25 m by 25 m square with area 625 m².`, "review"),
+    short(3, r`Find the y-intercept of $y = 3(x - 1)^2 - 7$. Enter as (x,y).`, ["(0,-4)"], ["The y-intercept is where x = 0.", "Substitute x = 0: $3(0 - 1)^2 - 7$."], r`$3(1) - 7 = -4$: $(0, -4)$.`, "review"),
   ],
 });

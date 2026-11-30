@@ -30,7 +30,7 @@ export default lesson({
   ],
   questions: [
     num(1, r`$v(t) = 4 - 2t$ m/s. Find the displacement on $[0, 3]$, in meters.`, 3, { unit: "m" }, ["Displacement is $\\int_0^3 v(t)\\,dt$, signed.", "An antiderivative of $4 - 2t$ is $4t - t^2$. Evaluate from 0 to 3."], r`$[4t - t^2]_0^3 = 12 - 9 = 3$.`),
-    num(2, r`For $v(t) = 4 - 2t$ on $[0, 3]$, find the total distance, in meters.`, 5, { unit: "m" }, [r`$v$ changes sign at $t = 2$.`], r`$\int_0^2 = 4$, $\int_2^3 = -1$; distance $4 + 1 = 5$.`),
+    num(2, r`For $v(t) = 4 - 2t$ on $[0, 3]$, find the total distance, in meters.`, 5, { unit: "m" }, ["Total distance is $\\int |v(t)|\\,dt$; find where v changes sign.", "$v = 0$ at $t = 2$. Compute $\\int_0^2 v\\,dt$ and $\\int_2^3 v\\,dt$, then add their absolute values."], r`$\int_0^2 = 4$, $\int_2^3 = -1$; distance $4 + 1 = 5$.`),
     num(2, r`A particle at $s(1) = 10$ has $v(t) = 3t^2$. Find $s(2)$.`, 17, {}, ["Use $s(2) = s(1) + \\int_1^2 v(t)\\,dt$.", "$\\int_1^2 3t^2\\,dt = [t^3]_1^2$. Add that to 10."], r`$10 + [t^3]_1^2 = 10 + 7 = 17$.`),
     mc(3, r`$\int_0^{10} v(t)\,dt = 0$. Which must be true?`, ["The object never moved", "The object ended where it started", "The total distance is 0", "v(t) = 0 for all t"], 1, ["$\\int_0^{10} v(t)\\,dt$ is the displacement, $s(10) - s(0)$.", "Displacement 0 only compares the start and end positions. Could the object have moved forward and back in between?"], r`Zero displacement only means the start and end positions match.`, "review"),
   ],

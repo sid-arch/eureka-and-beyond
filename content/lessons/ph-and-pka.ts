@@ -30,10 +30,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Aspirin (pKa 3.5) is mostly neutral in the stomach and can cross cell membranes there; amino acids switch charge states as pH moves past each pKa, which lets electrophoresis separate proteins by charge.`),
   ],
   questions: [
-    num(2, r`An acid with pKa 4.0 is in a solution of pH 6.0. Find the ratio [A⁻]/[HA].`, 100, { tolerance: 0.5 }, ["10 to the power (pH − pKa)."], r`$10^{2} = 100$.`),
+    num(2, r`An acid with pKa 4.0 is in a solution of pH 6.0. Find the ratio [A⁻]/[HA].`, 100, { tolerance: 0.5 }, ["Use pH = pKa + log([A⁻]/[HA]).", "So $\\frac{[A^-]}{[HA]} = 10^{(6.0 - 4.0)}$."], r`$10^{2} = 100$.`),
     num(3, r`What percent of acetic acid (pKa 4.74) is ionized at pH 5.74? Give one decimal place.`, 90.9, { tolerance: 0.1, unit: "%" }, ["R = 10.", "Fraction = R/(1 + R)."], r`$10/11 = 90.9\%$.`),
-    mc(2, r`At pH 9.0, an acid with pKa 7.0 is mostly…`, ["HA", "A⁻", "equal amounts", "fully neutral"], 1, ["pH above pKa."], r`Ratio 100:1 in favor of A⁻.`),
-    mc(2, r`At what pH are HA and A⁻ present in equal amounts?`, ["pH 7", "pH = pKa", "pH = pKw", "pH 0"], 1, ["In pH = pKa + log([A⁻]/[HA]), what is log 1?"], r`log 1 = 0.`),
-    mc(3, r`Phenol red has pKa 7.9. Its color changes over roughly…`, ["pH 3–5", "pH 6.9–8.9", "pH 10–12", "pH 7.9 only"], 1, ["About pKa ± 1."], r`The visible change spans pKa ± 1.`, "review"),
+    mc(2, r`At pH 9.0, an acid with pKa 7.0 is mostly…`, ["HA", "A⁻", "equal amounts", "fully neutral"], 1, ["Compare pH with pKa: when pH is above pKa, which form dominates?", "Use $\\frac{[A^-]}{[HA]} = 10^{(\\text{pH} - \\text{pKa})} = 10^{(9.0 - 7.0)}$."], r`Ratio 100:1 in favor of A⁻.`),
+    mc(2, r`At what pH are HA and A⁻ present in equal amounts?`, ["pH 7", "pH = pKa", "pH = pKw", "pH 0"], 1, ["Use pH = pKa + log([A⁻]/[HA]) with [A⁻] = [HA].", "Equal amounts make the ratio 1. Evaluate log 1 and simplify the equation."], r`log 1 = 0.`),
+    mc(3, r`Phenol red has pKa 7.9. Its color changes over roughly…`, ["pH 3–5", "pH 6.9–8.9", "pH 10–12", "pH 7.9 only"], 1, ["An indicator's color changes as [In⁻]/[HIn] goes from about 1/10 to 10/1.", "Use pH = pKa + log(ratio) with ratios 0.1 and 10, and pKa = 7.9."], r`The visible change spans pKa ± 1.`, "review"),
   ],
 });

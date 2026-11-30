@@ -30,8 +30,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`Solve $\frac{dy}{dx} = 2y$, $y(0) = 5$, and find $y(1)$ to two decimal places.`, 36.95, { tolerance: 0.01 }, ["The general solution of $\\frac{dy}{dx} = 2y$ is $y = Ce^{2x}$.", "$y(0) = 5$ gives $C = 5$. Evaluate $5e^{2}$ and round."], r`$y = 5e^{2x}$; $5e^2 \approx 36.95$.`),
-    num(2, r`Solve $\frac{dy}{dx} = \frac{x}{y}$, $y(0) = 3$. Find $y(4)$.`, 5, {}, [r`$y^2 = x^2 + 9$.`], r`Positive root: $\sqrt{25} = 5$.`),
+    num(2, r`Solve $\frac{dy}{dx} = \frac{x}{y}$, $y(0) = 3$. Find $y(4)$.`, 5, {}, ["Separate: $y\\,dy = x\\,dx$, then integrate both sides.", "$\\frac{y^2}{2} = \\frac{x^2}{2} + C$, and $y(0) = 3$ gives $y^2 = x^2 + 9$. Take the positive root at $x = 4$."], r`Positive root: $\sqrt{25} = 5$.`),
     mc(2, r`For $\frac{dy}{dx} = \frac{2x}{y}$ with $y(0) = -2$, what is $y(1)$?`, [r`$\sqrt{6}$`, r`$-\sqrt{6}$`, "−2", r`$\pm\sqrt{6}$`], 1, ["Separate and integrate: $y\\,dy = 2x\\,dx$ gives $\\frac{y^2}{2} = x^2 + C$.", "$y(0) = -2$ gives $C = 2$, so $y^2 = 2x^2 + 4$.", "Choose the square-root sign that matches the initial condition $y(0) = -2$, then substitute $x = 1$."], r`$y = -\sqrt{2x^2 + 4}$.`),
-    num(3, r`Solve $\frac{dy}{dx} = y^2$, $y(0) = 1$, and find $y(0.5)$.`, 2, {}, [r`$-\frac{1}{y} = x + C$.`], r`$C = -1$, so $y = \frac{1}{1 - x}$, and $y(0.5) = 2$. The solution blows up at $x = 1$.`, "review"),
+    num(3, r`Solve $\frac{dy}{dx} = y^2$, $y(0) = 1$, and find $y(0.5)$.`, 2, {}, ["Separate: $y^{-2}\\,dy = dx$, then integrate both sides.", "$-\\frac{1}{y} = x + C$; use $y(0) = 1$ to find C.", "Solve for y, then substitute $x = 0.5$."], r`$C = -1$, so $y = \frac{1}{1 - x}$, and $y(0.5) = 2$. The solution blows up at $x = 1$.`, "review"),
   ],
 });

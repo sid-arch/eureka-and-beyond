@@ -30,9 +30,9 @@ export default lesson({
     callout("tip", "Try this", r`With e = 0 the carts stick. Check that their shared velocity equals total momentum divided by total mass.`, "experiment"),
   ],
   questions: [
-    num(2, r`A 60 kg skater at rest throws a 3 kg ball forward at 10 m/s. Find the skater's recoil speed.`, 0.5, { unit: "m/s" }, ["Total momentum starts at zero, so the skater's and ball's momenta must cancel."], r`$\frac{30}{60}$.`),
+    num(2, r`A 60 kg skater at rest throws a 3 kg ball forward at 10 m/s. Find the skater's recoil speed.`, 0.5, { unit: "m/s" }, ["Total momentum starts at zero, so the skater's and ball's momenta must cancel.", "Ball's momentum = 3(10) = 30 kg·m/s. Set 60v equal in size."], r`$\frac{30}{60}$.`),
     num(3, r`A 0.02 kg bullet hits a 1.98 kg block, which rises 0.2 m. Find the bullet's speed, to the nearest m/s.`, 198, { tolerance: 1, unit: "m/s" }, ["Two stages: energy conservation for the rise gives the block's speed V = √(2gh).", "Momentum conservation in the collision then gives the bullet's speed."], r`$V = \sqrt{3.92} = 1.98$; $v = \frac{2(1.98)}{0.02}$.`),
-    mc(2, r`In a ballistic pendulum, which is conserved during the collision?`, ["kinetic energy", "momentum", "both", "neither"], 1, ["The bullet embeds, so the collision is perfectly inelastic. Which quantity survives that?"], r`It's perfectly inelastic.`),
-    mc(3, r`Total momentum is conserved when…`, ["no internal forces act", "the net external force is zero", "the collision is elastic", "objects stick"], 1, ["dp/dt for the system equals the net external force."], r`Internal forces cancel in pairs.`, "review"),
+    mc(2, r`In a ballistic pendulum, which is conserved during the collision?`, ["kinetic energy", "momentum", "both", "neither"], 1, ["The bullet embeds, so the collision is perfectly inelastic.", "In a perfectly inelastic collision some kinetic energy becomes heat and deformation. What is still conserved over the brief impact?"], r`It's perfectly inelastic.`),
+    mc(3, r`Total momentum is conserved when…`, ["no internal forces act", "the net external force is zero", "the collision is elastic", "objects stick"], 1, ["dp/dt for the system equals the net external force.", "Internal forces come in third-law pairs and cancel. So p is constant exactly when what is zero?"], r`Internal forces cancel in pairs.`, "review"),
   ],
 });

@@ -39,17 +39,17 @@ export default lesson({
     callout("application", "Where this shows up", r`Batting averages, sale prices and recipe scaling all switch between fractions and decimals. A player with 7 hits in 20 at-bats has an average of $7 \div 20 = 0.350$.`),
   ],
   questions: [
-    num(1, r`Write $\frac{3}{8}$ as a decimal.`, 0.375, {}, ["Divide 3 by 8."], r`$3 \div 8 = 0.375$.`),
+    num(1, r`Write $\frac{3}{8}$ as a decimal.`, 0.375, {}, ["A fraction bar means divide: numerator ÷ denominator.", "Divide 3 by 8: write 3 as 3.000 and do long division."], r`$3 \div 8 = 0.375$.`),
     mc(1, r`Which number is not rational?`, [r`$-\frac{4}{9}$`, r`$0.\overline{12}$`, r`$\sqrt{2}$`, r`$-6$`], 2,
-      ["Rational numbers can be written as a fraction of integers."], r`$\sqrt{2}$ is a non-repeating, non-terminating decimal, so it is irrational. $-6 = \frac{-6}{1}$, and $0.\overline{12} = \frac{12}{99} = \frac{4}{33}$.`),
+      ["Rational numbers can be written as a fraction of two integers.", "Integers and repeating decimals are rational. Which option is a non-repeating, non-terminating decimal?"], r`$\sqrt{2}$ is a non-repeating, non-terminating decimal, so it is irrational. $-6 = \frac{-6}{1}$, and $0.\overline{12} = \frac{12}{99} = \frac{4}{33}$.`),
     mc(2, r`Which fraction has a repeating decimal form?`, [r`$\frac{7}{20}$`, r`$\frac{3}{16}$`, r`$\frac{4}{15}$`, r`$\frac{9}{25}$`], 2,
-      ["Factor each denominator. Does it have a prime factor other than 2 or 5?"], r`$15 = 3 \cdot 5$ has a factor of 3, so $\frac{4}{15} = 0.2\overline{6}$ repeats. The others have denominators $2^2 \cdot 5$, $2^4$ and $5^2$.`),
+      ["A simplified fraction terminates only if its denominator has no prime factors other than 2 and 5.", "Factor each denominator: 20, 16, 15, 25. Does one have a prime factor other than 2 or 5?"], r`$15 = 3 \cdot 5$ has a factor of 3, so $\frac{4}{15} = 0.2\overline{6}$ repeats. The others have denominators $2^2 \cdot 5$, $2^4$ and $5^2$.`),
     short(2, r`Write $0.64$ as a fraction in simplest form. Use the format a/b.`, ["16/25"], ["0.64 is 64 hundredths.", "The GCF of 64 and 100 is 4."], r`$\frac{64}{100} = \frac{16}{25}$.`),
-    num(2, r`Write $-\frac{7}{4}$ as a decimal.`, -1.75, {}, [r`$7 \div 4 = 1.75$.`], r`$-\frac{7}{4} = -1.75$.`),
+    num(2, r`Write $-\frac{7}{4}$ as a decimal.`, -1.75, {}, ["Divide the numerator by the denominator, then keep the negative sign.", "$7 \\div 4 = 1.75$. Now attach the sign."], r`$-\frac{7}{4} = -1.75$.`),
     short(3, r`Write $0.\overline{36}$ as a fraction in simplest form. Use the format a/b.`, ["4/11"], ["Two digits repeat, so multiply by 100.", r`$100x - x = 36$.`], r`$99x = 36$, so $x = \frac{36}{99} = \frac{4}{11}$. Check: $4 \div 11 = 0.3636\ldots$`),
     mc(2, r`Order from least to greatest: $-0.6,\ -\frac{2}{3},\ -\frac{1}{2}$.`, [
       r`$-\frac{1}{2}, -0.6, -\frac{2}{3}$`, r`$-\frac{2}{3}, -0.6, -\frac{1}{2}$`, r`$-0.6, -\frac{2}{3}, -\frac{1}{2}$`, r`$-\frac{2}{3}, -\frac{1}{2}, -0.6$`,
-    ], 1, [r`Convert: $-\frac{2}{3} \approx -0.667$, $-\frac{1}{2} = -0.5$.`], r`$-0.667 < -0.6 < -0.5$, so $-\frac{2}{3} < -0.6 < -\frac{1}{2}$.`, "review"),
-    num(2, r`A runner finishes 9 laps out of 12 planned. Write the fraction completed as a decimal.`, 0.75, {}, [r`$\frac{9}{12}$ simplifies to $\frac{3}{4}$.`], r`$\frac{9}{12} = \frac{3}{4} = 0.75$.`, "review"),
+    ], 1, ["Convert every number to a decimal so they are easy to compare.", "$-\\frac{2}{3} \\approx -0.667$ and $-\\frac{1}{2} = -0.5$. The most negative number is the least."], r`$-0.667 < -0.6 < -0.5$, so $-\frac{2}{3} < -0.6 < -\frac{1}{2}$.`, "review"),
+    num(2, r`A runner finishes 9 laps out of 12 planned. Write the fraction completed as a decimal.`, 0.75, {}, ["Fraction completed = laps done ÷ laps planned.", "$\\frac{9}{12}$ simplifies to $\\frac{3}{4}$. Now divide 3 by 4."], r`$\frac{9}{12} = \frac{3}{4} = 0.75$.`, "review"),
   ],
 });

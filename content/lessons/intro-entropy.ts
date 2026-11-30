@@ -33,10 +33,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Ice melting on a warm day, perfume spreading through a room and a gas expanding into a vacuum all happen on their own: each simply has overwhelmingly more microstates on the other side.`),
   ],
   questions: [
-    num(2, r`Six particles share two halves of a box. How many arrangements put exactly 3 on the left?`, 20, {}, ["Use C(6, 3)."], r`$\binom{6}{3} = 20$ of 64 arrangements.`),
-    mc(1, r`Which change has ΔS > 0?`, ["H₂O(g) → H₂O(l)", "CO₂(s) → CO₂(g)", "N₂(g) + 3H₂(g) → 2NH₃(g)", "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)"], 1, ["Look for more freedom of motion."], r`Sublimation turns a solid into a gas.`),
-    mc(2, r`For CaCO₃(s) → CaO(s) + CO₂(g), ΔS is…`, ["positive", "negative", "zero", "impossible to predict"], 0, ["Count moles of gas."], r`0 → 1 mol gas.`),
-    mc(2, r`Which has the highest molar entropy at 298 K?`, ["CH₄(g)", "C₂H₆(g)", "C₃H₈(g)", "C(diamond)"], 2, ["Bigger, more complex molecules have more ways to move."], r`Propane has the most atoms and vibrational modes.`),
-    mc(3, r`Why does a gas expand into a vacuum?`, ["it releases heat", "the expanded state has vastly more microstates", "pressure pulls it", "its energy increases"], 1, ["The energy doesn't change. Compare how many arrangements the spread-out state has."], r`No energy change; probability drives it.`, "review"),
+    num(2, r`Six particles share two halves of a box. How many arrangements put exactly 3 on the left?`, 20, {}, ["Choosing which 3 of the 6 particles go left is a combination: C(6, 3).", "Compute $\\frac{6!}{3!\\,3!}$."], r`$\binom{6}{3} = 20$ of 64 arrangements.`),
+    mc(1, r`Which change has ΔS > 0?`, ["H₂O(g) → H₂O(l)", "CO₂(s) → CO₂(g)", "N₂(g) + 3H₂(g) → 2NH₃(g)", "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)"], 1, ["Entropy rises when particles gain freedom of motion, such as a solid or liquid becoming a gas.", "For each choice, compare the phases and the moles of gas before and after."], r`Sublimation turns a solid into a gas.`),
+    mc(2, r`For CaCO₃(s) → CaO(s) + CO₂(g), ΔS is…`, ["positive", "negative", "zero", "impossible to predict"], 0, ["Gases have far more entropy than solids. Count moles of gas on each side.", "Is any gas present before the reaction? After it?"], r`0 → 1 mol gas.`),
+    mc(2, r`Which has the highest molar entropy at 298 K?`, ["CH₄(g)", "C₂H₆(g)", "C₃H₈(g)", "C(diamond)"], 2, ["Bigger, more complex molecules have more ways to move.", "Diamond is a rigid solid. Among the gases, compare the number of atoms per molecule."], r`Propane has the most atoms and vibrational modes.`),
+    mc(3, r`Why does a gas expand into a vacuum?`, ["it releases heat", "the expanded state has vastly more microstates", "pressure pulls it", "its energy increases"], 1, ["The energy doesn't change. Compare how many arrangements the spread-out state has.", "Use S = k ln W: a larger volume gives each particle far more possible positions."], r`No energy change; probability drives it.`, "review"),
   ],
 });

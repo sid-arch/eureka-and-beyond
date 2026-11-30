@@ -27,8 +27,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`A bowling ball is released sliding at 7 m/s with no spin. Find its final rolling speed.`, 5, { unit: "m/s" }, ["Friction exerts no torque about the contact point, so angular momentum about it is conserved.", "mv₀R = mvR + (2/5)mR²(v/R)."], r`$\frac57(7)$.`),
-    num(2, r`Find the friction force on a 2 kg solid disk rolling down a 30° incline.`, 3.27, { tolerance: 0.01, unit: "N" }, ["Rolling acceleration: a = g sin θ/(1 + β). Then use mg sin θ − f = ma."], r`$\frac13(2)(9.8)(0.5)$.`),
+    num(2, r`Find the friction force on a 2 kg solid disk rolling down a 30° incline.`, 3.27, { tolerance: 0.01, unit: "N" }, ["Rolling acceleration: a = g sin θ/(1 + β), with β = I/(MR²) = ½ for a solid disk.", "a = 9.8(0.5)/1.5 ≈ 3.27 m/s². Now use mg sin θ − f = ma.", "f = mg sin θ − ma = 2(9.8)(0.5) − 2a."], r`$\frac13(2)(9.8)(0.5)$.`),
     num(3, r`What minimum μ_s lets a hoop roll without slipping on a 20° incline? Two decimal places.`, 0.18, { tolerance: 0.01 }, ["Find the friction needed for rolling, f = βmg sin θ/(1 + β), and set it ≤ μ_s mg cos θ.", "A hoop has β = 1."], r`$\frac12\tan 20° \approx 0.18$.`),
-    mc(3, r`For an object rolling without slipping, static friction does how much work?`, ["mgh", "zero", "½mv²", "negative work"], 1, ["Work requires sliding through a distance. Does the contact point slide?"], r`The contact point doesn't slide.`, "review"),
+    mc(3, r`For an object rolling without slipping, static friction does how much work?`, ["mgh", "zero", "½mv²", "negative work"], 1, ["Work requires a force acting through a displacement of its point of application.", "In rolling without slipping, the contact point is momentarily at rest. How far does friction's point of application move?"], r`The contact point doesn't slide.`, "review"),
   ],
 });

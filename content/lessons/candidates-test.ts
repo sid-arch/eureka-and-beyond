@@ -28,7 +28,7 @@ export default lesson({
   questions: [
     num(1, r`Find the absolute maximum value of $f(x) = x^2 - 4x$ on $[0, 5]$.`, 5, {}, ["Candidates test: check the critical points and both endpoints.", "$f'(x) = 2x - 4 = 0$ at $x = 2$. Evaluate $f(0)$, $f(2)$, $f(5)$ and pick the largest."], r`Candidates: $f(0) = 0$, $f(2) = -4$, $f(5) = 5$.`),
     num(1, r`Find the absolute minimum value of $f(x) = x^2 - 4x$ on $[0, 5]$.`, -4, {}, ["Use the same candidates: critical point $x = 2$ and endpoints 0 and 5.", "Evaluate $f(0)$, $f(2)$ and $f(5)$, and pick the smallest."], r`At $x = 2$.`),
-    num(2, r`Find the absolute maximum value of $f(x) = \sin x + \cos x$ on $[0, \pi]$, to three decimal places.`, 1.414, { tolerance: 0.001 }, [r`$f' = \cos x - \sin x = 0$ at $\frac{\pi}{4}$.`], r`$f(\frac{\pi}{4}) = \sqrt{2}$; $f(0) = 1$; $f(\pi) = -1$.`),
-    mc(3, r`On $[1, 4]$, $f(x) = x + \frac{4}{x}$. Where is the absolute minimum?`, ["x = 1", "x = 2", "x = 4", "x = −2"], 1, [r`$f'(x) = 1 - \frac{4}{x^2}$.`], r`$f(1) = 5$, $f(2) = 4$, $f(4) = 5$.`, "review"),
+    num(2, r`Find the absolute maximum value of $f(x) = \sin x + \cos x$ on $[0, \pi]$, to three decimal places.`, 1.414, { tolerance: 0.001 }, ["Candidates: critical points inside the interval and the endpoints.", "$f' = \\cos x - \\sin x = 0$ at $\\frac{\\pi}{4}$. Compare $f(0)$, $f(\\frac{\\pi}{4})$ and $f(\\pi)$."], r`$f(\frac{\pi}{4}) = \sqrt{2}$; $f(0) = 1$; $f(\pi) = -1$.`),
+    mc(3, r`On $[1, 4]$, $f(x) = x + \frac{4}{x}$. Where is the absolute minimum?`, ["x = 1", "x = 2", "x = 4", "x = −2"], 1, ["Check the critical points inside $[1, 4]$ and the endpoints.", "$f'(x) = 1 - \\frac{4}{x^2} = 0$ at $x = \\pm 2$; only 2 is in the interval. Compare $f(1)$, $f(2)$, $f(4)$."], r`$f(1) = 5$, $f(2) = 4$, $f(4) = 5$.`, "review"),
   ],
 });

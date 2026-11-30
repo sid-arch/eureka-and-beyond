@@ -42,16 +42,16 @@ export default lesson({
     callout("application", "Where this shows up", r`News reports quote median home prices and median household income because a few very large values would distort the mean. Grade books use the mean. Shoe stores stock most of the mode size.`),
   ],
   questions: [
-    num(1, r`Find the mean of 12, 15, 9, 20, 14.`, 14, {}, ["Add, then divide by 5."], r`$\frac{70}{5} = 14$.`),
-    num(1, r`Find the median of 7, 3, 9, 1, 5.`, 5, {}, ["Order the values first."], r`1, 3, 5, 7, 9: the median is 5.`),
+    num(1, r`Find the mean of 12, 15, 9, 20, 14.`, 14, {}, ["Mean = sum of the values ÷ number of values.", "$12 + 15 + 9 + 20 + 14 = 70$. Divide by 5."], r`$\frac{70}{5} = 14$.`),
+    num(1, r`Find the median of 7, 3, 9, 1, 5.`, 5, {}, ["Order the values first; the median is the middle one.", "In order: 1, 3, 5, 7, 9. With five values, the median is the 3rd."], r`1, 3, 5, 7, 9: the median is 5.`),
     num(2, r`Find the median of 4, 10, 6, 8, 12, 2.`, 7, {}, ["Ordered: 2, 4, 6, 8, 10, 12.", "Average the two middle values."], r`$\frac{6 + 8}{2} = 7$.`),
-    num(2, r`Find the range of $-3, 8, 0, -7, 5$.`, 15, {}, ["Maximum minus minimum."], r`$8 - (-7) = 15$.`),
-    mc(2, r`Data: 2, 3, 3, 5, 5, 7. What is the mode?`, ["3", "5", "3 and 5", "No mode"], 2, ["Which values occur most often?"], r`3 and 5 each occur twice, so the data set has two modes.`),
+    num(2, r`Find the range of $-3, 8, 0, -7, 5$.`, 15, {}, ["Range = maximum − minimum.", "The maximum is 8 and the minimum is $-7$. Compute $8 - (-7)$."], r`$8 - (-7) = 15$.`),
+    mc(2, r`Data: 2, 3, 3, 5, 5, 7. What is the mode?`, ["3", "5", "3 and 5", "No mode"], 2, ["The mode is the value (or values) that occurs most often.", "Count how many times each value appears. Is there a tie?"], r`3 and 5 each occur twice, so the data set has two modes.`),
     mc(2, r`House prices on a street: 210k, 225k, 230k, 240k, 1.2 million. Which measure best describes a typical price?`, ["Mean", "Median", "Range", "Mode"], 1,
-      ["One house is an outlier."], r`The median (230k) is not affected by the 1.2 million outlier; the mean (421k) is higher than four of the five prices.`),
-    num(3, r`The mean of 6 numbers is 15. Five of them are 12, 18, 10, 20 and 16. What is the sixth?`, 14, {}, ["The total must be 6 × 15 = 90."], r`$90 - (12 + 18 + 10 + 20 + 16) = 90 - 76 = 14$.`, "review"),
+      ["One house, at 1.2 million, is an outlier.", "Which measure uses every value's size and gets pulled up by the outlier, and which depends only on the middle value?"], r`The median (230k) is not affected by the 1.2 million outlier; the mean (421k) is higher than four of the five prices.`),
+    num(3, r`The mean of 6 numbers is 15. Five of them are 12, 18, 10, 20 and 16. What is the sixth?`, 14, {}, ["Mean × count = total, so the six numbers add to 6 × 15 = 90.", "The five known numbers add to 76. Subtract that from 90."], r`$90 - (12 + 18 + 10 + 20 + 16) = 90 - 76 = 14$.`, "review"),
     mc(3, r`A value much larger than the rest is added to a data set. Which statement is most likely true?`, [
       "The median increases a lot and the mean barely changes.", "The mean increases more than the median.", "Neither changes.", "Both decrease.",
-    ], 1, ["Which measure uses the size of every value?"], r`The mean includes the size of the new value, so it is pulled up strongly; the median moves at most to a neighboring value.`, "review"),
+    ], 1, ["Which measure uses the size of every value?", "The median depends only on the middle position, so one extreme value moves it little. What does the extreme value do to the sum?"], r`The mean includes the size of the new value, so it is pulled up strongly; the median moves at most to a neighboring value.`, "review"),
   ],
 });

@@ -32,7 +32,7 @@ export default lesson({
   questions: [
     short(1, r`Apply $\begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}$ to $(4, -1)$. Enter as (x,y).`, ["(8,-2)"], ["Multiply the matrix by the column vector $\\begin{bmatrix} 4 \\\\ -1 \\end{bmatrix}$.", "Each row dotted with (4, −1): first row gives 2·4 + 0·(−1), second gives 0·4 + 2·(−1)."], r`$(8, -2)$: a dilation by 2.`),
     short(2, r`Apply $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ to $(5, 2)$. Enter as (x,y).`, ["(2,5)"], ["Multiply the matrix by the column vector $\\begin{bmatrix} 5 \\\\ 2 \\end{bmatrix}$.", "First row: 0·5 + 1·2. Second row: 1·5 + 0·2. What does this do to the coordinates?"], r`Reflection over $y = x$: $(2, 5)$.`),
-    mc(2, r`What is the determinant of any rotation matrix?`, ["0", "1", "−1", "It depends on θ"], 1, [r`$\cos^2\theta + \sin^2\theta$.`], r`1: rotations preserve area and orientation.`),
+    mc(2, r`What is the determinant of any rotation matrix?`, ["0", "1", "−1", "It depends on θ"], 1, ["A rotation matrix is $\\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$.", "Its determinant is $\\cos\\theta \\cdot \\cos\\theta - (-\\sin\\theta)(\\sin\\theta)$. Which identity applies?"], r`1: rotations preserve area and orientation.`),
     short(3, r`Find the matrix that rotates by $180^\circ$. Use the format [[a,b],[c,d]].`, ["[[-1,0],[0,-1]]"], ["The rotation matrix for angle θ is $\\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$.", "Find cos 180° and sin 180°, then fill in each entry."], r`$\cos 180^\circ = -1$, $\sin 180^\circ = 0$.`, "review"),
   ],
 });

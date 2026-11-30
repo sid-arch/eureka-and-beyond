@@ -28,7 +28,7 @@ export default lesson({
   questions: [
     num(1, r`$n = 80$, $p = 0.25$. Find $\mu$.`, 20, {}, ["The mean of a binomial distribution is $\\mu = np$.", "Compute $80(0.25)$."], r`$80(0.25) = 20$.`),
     num(2, r`$n = 80$, $p = 0.25$. Find $\sigma$ to two decimal places.`, 3.87, { tolerance: 0.01 }, ["The binomial standard deviation is $\\sigma = \\sqrt{np(1-p)}$.", "Compute $\\sqrt{80 \\cdot 0.25 \\cdot 0.75}$ and round to two decimal places."], r`$\sqrt{80 \cdot 0.25 \cdot 0.75} = \sqrt{15} \approx 3.87$.`),
-    mc(2, r`$n = 30$, $p = 0.1$. The binomial distribution is…`, ["approximately normal", "skewed right", "skewed left", "uniform"], 1, [r`$np = 3$.`], r`Small $p$ and $np < 10$: skewed right.`),
+    mc(2, r`$n = 30$, $p = 0.1$. The binomial distribution is…`, ["approximately normal", "skewed right", "skewed left", "uniform"], 1, ["Check the large-counts condition: $np \\ge 10$ and $n(1 - p) \\ge 10$.", "$np = 3$, well below 10. With p this small, which tail is long?"], r`Small $p$ and $np < 10$: skewed right.`),
     mc(3, r`For which setting is a normal approximation reasonable?`, ["n = 20, p = 0.3", "n = 200, p = 0.03", "n = 100, p = 0.4", "n = 50, p = 0.9"], 2, ["A normal approximation to a binomial needs $np \\ge 10$ and $n(1-p) \\ge 10$.", "Compute np and n(1 − p) for each option. Which one has both at least 10?", "For example, n = 200, p = 0.03 gives np = 6, which is too small."], r`$np = 40$ and $n(1 - p) = 60$, both at least 10.`, "review"),
   ],
 });

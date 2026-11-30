@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Rocket engines whose thrust ramps up, cars whose engine force changes with speed, and robot arms with programmed force profiles are all modeled with F(t) or F(v).`),
   ],
   questions: [
-    num(2, r`F(t) = 12 − 3t (N) acts on a 3 kg mass starting from rest. Find v at t = 4 s.`, 8, { unit: "m/s" }, ["a = F/m; integrate a from 0 to 4 s to find v."], r`$a = 4 - t$, so $v = 4t - \frac{t^2}{2}$.`),
-    num(3, r`A 0.5 kg object starts at 2 m/s with net force F = −t (N). When is it momentarily at rest? Give two decimal places.`, 1.41, { tolerance: 0.01, unit: "s" }, ["a = F/m = −2t; integrate to get v(t) with v(0) = 2, then set v = 0."], r`$v = 2 - t^2$, so $t = \sqrt2$.`),
-    mc(2, r`A constant net force acts on an object. Its momentum…`, ["stays constant", "changes at a constant rate", "grows exponentially", "falls to zero"], 1, ["Newton's second law in momentum form: F = dp/dt."], r`$\frac{dp}{dt} = F$.`),
-    mc(3, r`To solve m dv/dt = −bv, the right first step is to…`, ["integrate both sides over x", "separate variables: dv/v = −(b/m) dt", "set v constant", "differentiate again"], 1, ["Put every v on one side and every t on the other before integrating."], r`Then integrate to get an exponential.`, "review"),
+    num(2, r`F(t) = 12 − 3t (N) acts on a 3 kg mass starting from rest. Find v at t = 4 s.`, 8, { unit: "m/s" }, ["a = F/m; integrate a from 0 to 4 s to find v.", "a = (12 − 3t)/3 = 4 − t, so v = 4t − t²/2 starting from rest. Evaluate at t = 4."], r`$a = 4 - t$, so $v = 4t - \frac{t^2}{2}$.`),
+    num(3, r`A 0.5 kg object starts at 2 m/s with net force F = −t (N). When is it momentarily at rest? Give two decimal places.`, 1.41, { tolerance: 0.01, unit: "s" }, ["a = F/m = −2t; integrate to get v(t) with v(0) = 2, then set v = 0.", "Integrating gives v = 2 − t².", "Solve 2 − t² = 0 for the positive t."], r`$v = 2 - t^2$, so $t = \sqrt2$.`),
+    mc(2, r`A constant net force acts on an object. Its momentum…`, ["stays constant", "changes at a constant rate", "grows exponentially", "falls to zero"], 1, ["Newton's second law in momentum form: F = dp/dt.", "If dp/dt equals a constant, what kind of graph is p against t?"], r`$\frac{dp}{dt} = F$.`),
+    mc(3, r`To solve m dv/dt = −bv, the right first step is to…`, ["integrate both sides over x", "separate variables: dv/v = −(b/m) dt", "set v constant", "differentiate again"], 1, ["Put every v on one side and every t on the other before integrating.", "Divide both sides by mv and multiply by dt. Which option matches?"], r`Then integrate to get an exponential.`, "review"),
   ],
 });

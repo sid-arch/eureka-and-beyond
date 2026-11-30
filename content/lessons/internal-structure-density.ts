@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Hydrometers measure battery acid and the sugar content of wine by how high they float; jewelers use the crown method to test precious metals.`),
   ],
   questions: [
-    num(1, r`A 500 cm³ block has a mass of 3.935 kg. Find its density in kg/m³.`, 7870, { unit: "kg/m³" }, ["ρ = m/V; convert 500 cm³ to m³ first (1 m³ = 10⁶ cm³)."], r`$\frac{3.935}{5\times10^{-4}}$ (iron).`),
+    num(1, r`A 500 cm³ block has a mass of 3.935 kg. Find its density in kg/m³.`, 7870, { unit: "kg/m³" }, ["ρ = m/V; convert 500 cm³ to m³ first (1 m³ = 10⁶ cm³).", "500 cm³ = $5 \\times 10^{-4}$ m³. Divide 3.935 kg by that volume."], r`$\frac{3.935}{5\times10^{-4}}$ (iron).`),
     num(2, r`A metal object weighs 10.0 N in air and 8.0 N in water. Find its density.`, 5000, { unit: "kg/m³" }, ["The apparent weight loss is the buoyant force, which equals the weight of water displaced.", "That gives the object's volume; its density follows from its weight."], r`$F_b = 2$ N displaces $\frac{2}{9800}$ m³, so $\rho = 5 \times 1000$.`),
-    mc(2, r`Cutting a block of wood in half changes its density by…`, ["halving it", "doubling it", "nothing", "it depends"], 2, ["Density is mass per volume. Cutting the block halves both."], r`Density is a material property.`),
-    mc(3, r`Which property best separates liquids from gases?`, ["Viscosity", "Compressibility", "Color", "Temperature"], 1, ["Squeeze a liquid and a gas. Which one's volume barely changes?"], r`Liquids are nearly incompressible; gases are not.`, "review"),
+    mc(2, r`Cutting a block of wood in half changes its density by…`, ["halving it", "doubling it", "nothing", "it depends"], 2, ["Density is mass per volume: ρ = m/V.", "Cutting the block in half halves both m and V. What happens to their ratio?"], r`Density is a material property.`),
+    mc(3, r`Which property best separates liquids from gases?`, ["Viscosity", "Compressibility", "Color", "Temperature"], 1, ["Compare particle spacing: in a liquid the particles touch; in a gas they're far apart.", "Squeeze a liquid and a gas. Which one's volume barely changes?"], r`Liquids are nearly incompressible; gases are not.`, "review"),
   ],
 });

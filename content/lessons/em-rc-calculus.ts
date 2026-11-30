@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Camera-flash chargers, timing circuits, and the signal delays in computer chips (RC delays in wiring) all follow these exponentials.`),
   ],
   questions: [
-    num(2, r`A 100 μF capacitor discharges through 20 kΩ from 12 V. Find the voltage after 3 s, to two decimal places.`, 2.68, { tolerance: 0.01, unit: "V" }, ["Find τ = RC, then V = V₀e^(−t/τ)."], r`$\tau = 2$ s; $12e^{-1.5}$.`),
-    num(3, r`How long until a charging RC circuit (τ = 0.5 s) reaches 90% of full charge? Give two decimal places.`, 1.15, { tolerance: 0.01, unit: "s" }, ["Solve 1 − e^(−t/τ) = 0.90 for t."], r`$1 - e^{-t/\tau} = 0.9$, so $t = \tau\ln 10$.`),
-    mc(2, r`Right after the switch closes, the uncharged capacitor behaves like…`, ["an open circuit", "a wire", "a resistor of value R", "a battery"], 1, ["With no charge yet, the capacitor's voltage q/C is zero. What element has zero voltage across it?"], r`$q = 0$, so its voltage is zero.`),
-    mc(3, r`Charging a capacitor through a smaller resistor changes the energy lost as heat by…`, ["less", "more", "nothing", "it depends on C only"], 2, ["Integrate I²R over the whole charging. Does R survive in the result?"], r`Always $\frac12C\varepsilon^2$; a smaller R just makes it happen faster.`, "review"),
+    num(2, r`A 100 μF capacitor discharges through 20 kΩ from 12 V. Find the voltage after 3 s, to two decimal places.`, 2.68, { tolerance: 0.01, unit: "V" }, ["Find τ = RC, then V = V₀e^(−t/τ).", "τ = (20×10³ Ω)(100×10⁻⁶ F) = 2 s. Evaluate $12e^{-3/2}$ V."], r`$\tau = 2$ s; $12e^{-1.5}$.`),
+    num(3, r`How long until a charging RC circuit (τ = 0.5 s) reaches 90% of full charge? Give two decimal places.`, 1.15, { tolerance: 0.01, unit: "s" }, ["Solve 1 − e^(−t/τ) = 0.90 for t.", "$e^{-t/\\tau} = 0.10$, so $t = \\tau\\ln 10$. Substitute τ = 0.5 s."], r`$1 - e^{-t/\tau} = 0.9$, so $t = \tau\ln 10$.`),
+    mc(2, r`Right after the switch closes, the uncharged capacitor behaves like…`, ["an open circuit", "a wire", "a resistor of value R", "a battery"], 1, ["With no charge yet, the capacitor's voltage q/C is zero.", "Which circuit element has zero voltage across it while current flows through it?"], r`$q = 0$, so its voltage is zero.`),
+    mc(3, r`Charging a capacitor through a smaller resistor changes the energy lost as heat by…`, ["less", "more", "nothing", "it depends on C only"], 2, ["Integrate I²R over the whole charging. Does R survive in the result?", "With $I = \\frac{\\varepsilon}{R}e^{-t/RC}$, $\\int_0^\\infty I^2R\\,dt = \\frac{\\varepsilon^2}{R}\\cdot\\frac{RC}{2}$. Simplify."], r`Always $\frac12C\varepsilon^2$; a smaller R just makes it happen faster.`, "review"),
   ],
 });

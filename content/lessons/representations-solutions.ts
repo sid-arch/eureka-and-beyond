@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Electrolyte drinks are designed by ion concentrations; conductivity meters measure total ions in water samples.`),
   ],
   questions: [
-    num(2, r`Find [NO₃⁻] in 0.25 M Ca(NO₃)₂.`, 0.5, { unit: "M" }, ["Each formula unit of Ca(NO₃)₂ releases two nitrate ions."], r`Two per formula unit.`),
+    num(2, r`Find [NO₃⁻] in 0.25 M Ca(NO₃)₂.`, 0.5, { unit: "M" }, ["Each formula unit of Ca(NO₃)₂ releases two nitrate ions.", "Compute $[\\text{NO}_3^-] = 2 \\times 0.25$ M."], r`Two per formula unit.`),
     num(2, r`25.0 mL of 0.20 M NaCl is mixed with 25.0 mL of 0.10 M CaCl₂. Find [Cl⁻] in the mixture.`, 0.2, { unit: "M" }, ["Find moles of Cl⁻ from each solution; CaCl₂ gives 2 Cl⁻ per formula unit.", "Divide total moles by the total volume, 50.0 mL."], r`$\frac{0.005 + 0.005}{0.050}$.`),
-    mc(2, r`Around a Na⁺ ion in water, water molecules point their…`, ["H atoms toward it", "O atoms toward it", "randomly", "they don't interact"], 1, ["Opposite partial charges attract. Which end of a water molecule is partially negative?"], r`O carries the partial negative charge.`),
-    mc(3, r`A diagram of aqueous sugar should show…`, ["separate C, H and O atoms", "intact sugar molecules", "ions", "a solid"], 1, ["Does sugar break into ions in water, or stay as whole molecules?"], r`Molecular solutes don't dissociate.`, "review"),
+    mc(2, r`Around a Na⁺ ion in water, water molecules point their…`, ["H atoms toward it", "O atoms toward it", "randomly", "they don't interact"], 1, ["Opposite partial charges attract. Which end of a water molecule is partially negative?", "Na⁺ is a cation. Which atom in H₂O is more electronegative?"], r`O carries the partial negative charge.`),
+    mc(3, r`A diagram of aqueous sugar should show…`, ["separate C, H and O atoms", "intact sugar molecules", "ions", "a solid"], 1, ["Does sugar break into ions in water, or stay as whole molecules?", "Sugar is a covalent molecular compound, not an ionic one, and dissolving doesn't break covalent bonds."], r`Molecular solutes don't dissociate.`, "review"),
   ],
 });

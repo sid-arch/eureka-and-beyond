@@ -32,10 +32,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Satellite dishes, car headlights and solar cookers are parabolic because every ray parallel to the axis reflects through the focus (and vice versa). The receiver or bulb sits at the focus.`),
   ],
   questions: [
-    short(2, r`Write the equation of the parabola with focus $(0, 3)$ and directrix $y = -3$, in the form x^2=…y.`, ["x^2=12y"], [r`$p = 3$, so $4p = 12$.`], r`$x^2 = 12y$.`),
-    short(2, r`Find the focus of $x^2 = 20y$. Enter as (x,y).`, ["(0,5)"], [r`$4p = 20$.`], r`$p = 5$: focus $(0, 5)$.`),
-    num(2, r`What is the directrix of $(x - 2)^2 = 8(y + 1)$? Enter the value c in y = c.`, -3, {}, [r`Vertex $(2, -1)$, $p = 2$.`], r`$y = -1 - 2 = -3$.`),
-    mc(2, r`Which way does $(x - 4)^2 = -6(y - 1)$ open?`, ["Up", "Down", "Left", "Right"], 1, ["Sign of p."], r`$4p = -6 < 0$: down.`),
-    num(3, r`A satellite dish has cross-section $y = \frac{1}{16}x^2$ (in inches). How far above the vertex should the receiver be placed?`, 4, { unit: "in" }, [r`$\frac{1}{4p} = \frac{1}{16}$.`], r`$p = 4$ inches.`, "review"),
+    short(2, r`Write the equation of the parabola with focus $(0, 3)$ and directrix $y = -3$, in the form x^2=…y.`, ["x^2=12y"], ["The vertex is midway between the focus and the directrix; p is the distance from the vertex to the focus.", "Vertex (0, 0) and $p = 3$. Use $x^2 = 4py$."], r`$x^2 = 12y$.`),
+    short(2, r`Find the focus of $x^2 = 20y$. Enter as (x,y).`, ["(0,5)"], ["Compare with $x^2 = 4py$, whose focus is $(0, p)$.", "$4p = 20$. Solve for p."], r`$p = 5$: focus $(0, 5)$.`),
+    num(2, r`What is the directrix of $(x - 2)^2 = 8(y + 1)$? Enter the value c in y = c.`, -3, {}, ["Compare with $(x - h)^2 = 4p(y - k)$: vertex (h, k), directrix $y = k - p$.", "Vertex $(2, -1)$ and $4p = 8$, so $p = 2$."], r`$y = -1 - 2 = -3$.`),
+    mc(2, r`Which way does $(x - 4)^2 = -6(y - 1)$ open?`, ["Up", "Down", "Left", "Right"], 1, ["With x squared, the parabola opens up or down, depending on the sign of p.", "Match to $(x - h)^2 = 4p(y - k)$: what is 4p here, and is it positive or negative?"], r`$4p = -6 < 0$: down.`),
+    num(3, r`A satellite dish has cross-section $y = \frac{1}{16}x^2$ (in inches). How far above the vertex should the receiver be placed?`, 4, { unit: "in" }, ["The receiver goes at the focus, a distance p above the vertex.", "Match with $x^2 = 4py$, i.e. $y = \\frac{1}{4p}x^2$: $\\frac{1}{4p} = \\frac{1}{16}$."], r`$p = 4$ inches.`, "review"),
   ],
 });

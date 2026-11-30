@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Infrared spectroscopy probes the curvature of these wells; the strong N≡N bond is why making fertilizer from air takes so much energy.`),
   ],
   questions: [
-    mc(2, r`On a potential-energy curve, the bond length is where…`, ["energy is zero", "energy is minimum", "repulsion begins", "the curve ends"], 1, ["Atoms settle where the system is most stable. Where on the curve is that?"], r`The most stable separation.`),
-    mc(2, r`Which bond is longest?`, ["H–F", "H–Cl", "H–Br", "H–I"], 3, ["Bond length tracks atomic size. Which halogen is the largest atom?"], r`Iodine is largest.`),
-    num(2, r`How much energy (kJ) breaks 2.00 mol of H₂ bonds (436 kJ/mol)?`, 872, { unit: "kJ" }, ["Bond energy is given per mole of bonds; scale it to the number of moles."], r`$2 \times 436$.`),
-    mc(3, r`Compared with C–O, a C=O bond is…`, ["longer and weaker", "shorter and stronger", "the same length", "longer and stronger"], 1, ["A double bond shares more electrons between the same two nuclei. How does that affect length and strength?"], r`Higher bond order.`, "review"),
+    mc(2, r`On a potential-energy curve, the bond length is where…`, ["energy is zero", "energy is minimum", "repulsion begins", "the curve ends"], 1, ["Atoms settle where the system is most stable. Where on the curve is that?", "Too far apart, attraction is weak; too close, the nuclei repel. The bond length is the balance point between them."], r`The most stable separation.`),
+    mc(2, r`Which bond is longest?`, ["H–F", "H–Cl", "H–Br", "H–I"], 3, ["Bond length tracks the size of the bonded atoms.", "Atomic radius increases down a group: F, Cl, Br, I."], r`Iodine is largest.`),
+    num(2, r`How much energy (kJ) breaks 2.00 mol of H₂ bonds (436 kJ/mol)?`, 872, { unit: "kJ" }, ["Bond energy is given per mole of bonds; scale it to the number of moles.", "Compute $2.00 \\text{ mol} \\times 436 \\text{ kJ/mol}$."], r`$2 \times 436$.`),
+    mc(3, r`Compared with C–O, a C=O bond is…`, ["longer and weaker", "shorter and stronger", "the same length", "longer and stronger"], 1, ["A double bond shares more electrons between the same two nuclei. How does that affect length and strength?", "Bond order is 1 for C–O and 2 for C=O. Consider both the distance between nuclei and the energy to break the bond."], r`Higher bond order.`, "review"),
   ],
 });

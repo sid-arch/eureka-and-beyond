@@ -33,9 +33,9 @@ export default lesson({
     callout("tip", "Try this", r`Run the example's carts, then drag the bounciness from 1 to 0. Momentum stays the same every time; only the kinetic energy changes.`, "experiment"),
   ],
   questions: [
-    num(2, r`A 1000 kg car at 20 m/s hits a 1500 kg car at rest; they lock together. Find their speed.`, 8, { unit: "m/s" }, ["Momentum is conserved; the cars move together afterward with one shared speed."], r`$\frac{20{,}000}{2500}$.`),
-    num(3, r`How much kinetic energy is lost in that crash?`, 120000, { unit: "J" }, ["Find the kinetic energy before and after the crash, then subtract."], r`$200{,}000 - \frac12(2500)(64) = 120{,}000$ J.`),
-    mc(2, r`A ball hits an identical ball at rest head-on, elastically. Afterward…`, ["both move at half speed", "the first stops and the second moves at the original speed", "both stop", "the first bounces back"], 1, ["Elastic and equal masses: conserve both momentum and kinetic energy. What simple outcome satisfies both?"], r`Equal masses swap velocities.`),
+    num(2, r`A 1000 kg car at 20 m/s hits a 1500 kg car at rest; they lock together. Find their speed.`, 8, { unit: "m/s" }, ["Momentum is conserved; the cars move together afterward with one shared speed.", "Set 1000(20) = (1000 + 1500)v and solve for v."], r`$\frac{20{,}000}{2500}$.`),
+    num(3, r`A 1000 kg car at 20 m/s hits a 1500 kg car at rest; they lock together and move at 8 m/s. How much kinetic energy is lost in the crash?`, 120000, { unit: "J" }, ["Find the kinetic energy before and after the crash, then subtract.", "Before: $\\frac12(1000)(20)^2$. After: both cars, 2500 kg, move at the 8 m/s shared speed."], r`$200{,}000 - \frac12(2500)(64) = 120{,}000$ J.`),
+    mc(2, r`A ball hits an identical ball at rest head-on, elastically. Afterward…`, ["both move at half speed", "the first stops and the second moves at the original speed", "both stop", "the first bounces back"], 1, ["Elastic and equal masses: conserve both momentum and kinetic energy.", "Test each outcome: which one keeps both the total momentum mv and the total kinetic energy ½mv² unchanged?"], r`Equal masses swap velocities.`),
     mc(3, r`In which collision is momentum NOT conserved (isolated system)?`, ["elastic", "inelastic", "perfectly inelastic", "none of these"], 3, ["In an isolated system, which quantity is always conserved, whatever the type of collision?"], r`Momentum is conserved in all of them.`, "review"),
   ],
 });

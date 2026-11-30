@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Computer algebra systems test candidate factors with these theorems, and evaluating P(c) by synthetic division is how calculators compute polynomial values efficiently (Horner's method).`),
   ],
   questions: [
-    num(1, r`What is the remainder when $P(x) = x^3 - 4x + 1$ is divided by $x - 2$?`, 1, {}, [r`$P(2)$.`], r`$8 - 8 + 1 = 1$.`),
-    mc(2, r`Which is a factor of $x^3 - 6x^2 + 11x - 6$?`, [r`$x + 1$`, r`$x - 1$`, r`$x + 2$`, r`$x - 4$`], 1, ["Test P(c) = 0."], r`$P(1) = 1 - 6 + 11 - 6 = 0$.`),
-    short(2, r`Factor completely: $x^3 - 6x^2 + 11x - 6$.`, ["(x-1)(x-2)(x-3)"], ["Divide by x − 1."], r`$(x - 1)(x^2 - 5x + 6) = (x - 1)(x - 2)(x - 3)$.`),
-    num(3, r`Find $k$ so that $x + 3$ is a factor of $x^3 + kx - 6$.`, -11, {}, [r`$P(-3) = 0$.`], r`$-27 - 3k - 6 = 0$, $k = -11$.`, "review"),
+    num(1, r`What is the remainder when $P(x) = x^3 - 4x + 1$ is divided by $x - 2$?`, 1, {}, ["Remainder Theorem: the remainder on dividing by $x - c$ is $P(c)$.", "Compute $P(2) = 2^3 - 4(2) + 1$."], r`$8 - 8 + 1 = 1$.`),
+    mc(2, r`Which is a factor of $x^3 - 6x^2 + 11x - 6$?`, [r`$x + 1$`, r`$x - 1$`, r`$x + 2$`, r`$x - 4$`], 1, ["Factor Theorem: $x - c$ is a factor exactly when $P(c) = 0$.", "For each option find $c$ (for $x + 1$, $c = -1$) and evaluate $P(c)$. Which gives 0?"], r`$P(1) = 1 - 6 + 11 - 6 = 0$.`),
+    short(2, r`Factor completely: $x^3 - 6x^2 + 11x - 6$.`, ["(x-1)(x-2)(x-3)"], ["First find one factor: test small values of $c$ with $P(c) = 0$. $P(1) = 1 - 6 + 11 - 6 = 0$.", "Divide by $x - 1$ to get a quadratic quotient.", "Factor the quotient $x^2 - 5x + 6$ into two binomials."], r`$(x - 1)(x^2 - 5x + 6) = (x - 1)(x - 2)(x - 3)$.`),
+    num(3, r`Find $k$ so that $x + 3$ is a factor of $x^3 + kx - 6$.`, -11, {}, ["$x + 3$ is a factor exactly when $P(-3) = 0$.", "Substitute: $(-3)^3 + k(-3) - 6 = 0$, then solve for $k$."], r`$-27 - 3k - 6 = 0$, $k = -11$.`, "review"),
   ],
 });

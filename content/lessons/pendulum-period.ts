@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Pendulum clocks kept time for 300 years; geologists once measured local g with precise pendulums; tall buildings have tuned mass dampers that oscillate at the building's own frequency.`),
   ],
   questions: [
-    num(2, r`Find the period of a 2 m pendulum on Earth.`, 2.84, { tolerance: 0.01, unit: "s" }, ["T = 2π√(L/g)."], r`$2\pi\sqrt{\frac{2}{9.8}}$.`),
-    num(2, r`A 0.4 kg mass on a spring has a period of 0.5 s. Find k, to the nearest N/m.`, 63, { tolerance: 0.5, unit: "N/m" }, ["Rearrange T = 2π√(m/k) for k."], r`$k = \frac{4\pi^2 m}{T^2} \approx 63.2$.`),
-    mc(2, r`Doubling the mass on a spring multiplies the period by…`, ["2", "√2", "½", "1"], 1, ["T = 2π√(m/k). How does T scale with m?"], r`$T \propto \sqrt m$.`),
-    mc(3, r`A pendulum clock is taken from sea level to a high mountain, where g is slightly smaller. It runs…`, ["fast", "slow", "unchanged", "backward"], 1, ["T = 2π√(L/g). Smaller g makes each swing take longer or shorter?"], r`Smaller g gives a longer period, so fewer ticks per hour.`, "review"),
+    num(2, r`Find the period of a 2 m pendulum on Earth.`, 2.84, { tolerance: 0.01, unit: "s" }, ["T = 2π√(L/g).", "Substitute L = 2 m and g = 9.8 m/s²: $T = 2\\pi\\sqrt{2/9.8}$."], r`$2\pi\sqrt{\frac{2}{9.8}}$.`),
+    num(2, r`A 0.4 kg mass on a spring has a period of 0.5 s. Find k, to the nearest N/m.`, 63, { tolerance: 0.5, unit: "N/m" }, ["Rearrange T = 2π√(m/k) for k.", "Squaring gives $k = \\frac{4\\pi^2 m}{T^2}$; substitute m = 0.4 kg and T = 0.5 s."], r`$k = \frac{4\pi^2 m}{T^2} \approx 63.2$.`),
+    mc(2, r`Doubling the mass on a spring multiplies the period by…`, ["2", "√2", "½", "1"], 1, ["T = 2π√(m/k), so T ∝ √m.", "If m becomes 2m, what factor comes out of the square root?"], r`$T \propto \sqrt m$.`),
+    mc(3, r`A pendulum clock is taken from sea level to a high mountain, where g is slightly smaller. It runs…`, ["fast", "slow", "unchanged", "backward"], 1, ["T = 2π√(L/g). Smaller g makes each swing take longer or shorter?", "The clock counts swings. If each swing takes longer, does it count more or fewer in a real hour?"], r`Smaller g gives a longer period, so fewer ticks per hour.`, "review"),
   ],
 });

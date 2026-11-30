@@ -32,8 +32,8 @@ export default lesson({
   ],
   questions: [
     num(1, r`Evaluate $e^2$ to two decimals.`, 7.39, { tolerance: 0.006 }, ["$e \\approx 2.71828$, so $e^2$ is that number times itself.", "Use the $e^x$ key on a calculator with $x = 2$, then round to two decimal places."], r`$e^2 \approx 7.39$.`),
-    num(2, r`1,000 dollars grows continuously at 5% for 8 years. Find the balance to the nearest cent.`, 1491.82, { tolerance: 0.01, unit: "dollars" }, [r`$1000e^{0.4}$.`], r`$1000(1.491825) \approx 1491.82$.`),
-    num(2, r`2,000 dollars at 6% compounded quarterly for 5 years. Find the balance to the nearest cent.`, 2693.71, { tolerance: 0.01, unit: "dollars" }, [r`$2000(1.015)^{20}$.`], r`$2000(1.346855) \approx 2693.71$.`),
-    num(3, r`A population of 800 grows continuously at 3% per year. What is it after 20 years, to the nearest whole number?`, 1458, { tolerance: 0.5 }, [r`$800e^{0.6}$.`], r`$800(1.822119) \approx 1458$.`, "review"),
+    num(2, r`1,000 dollars grows continuously at 5% for 8 years. Find the balance to the nearest cent.`, 1491.82, { tolerance: 0.01, unit: "dollars" }, ["Continuous growth uses $A = Pe^{rt}$.", "Substitute $P = 1000$, $r = 0.05$, $t = 8$: $1000e^{0.4}$. Round to the nearest cent."], r`$1000(1.491825) \approx 1491.82$.`),
+    num(2, r`2,000 dollars at 6% compounded quarterly for 5 years. Find the balance to the nearest cent.`, 2693.71, { tolerance: 0.01, unit: "dollars" }, ["Compound interest: $A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$ with $n = 4$ for quarterly.", "Substitute: $2000(1 + 0.015)^{20}$. Evaluate and round to the nearest cent."], r`$2000(1.346855) \approx 2693.71$.`),
+    num(3, r`A population of 800 grows continuously at 3% per year. What is it after 20 years, to the nearest whole number?`, 1458, { tolerance: 0.5 }, ["Continuous growth uses $P(t) = P_0e^{rt}$.", "Substitute $P_0 = 800$, $r = 0.03$, $t = 20$: $800e^{0.6}$. Round to a whole number."], r`$800(1.822119) \approx 1458$.`, "review"),
   ],
 });

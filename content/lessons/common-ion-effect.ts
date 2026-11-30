@@ -25,8 +25,8 @@ export default lesson({
   ],
   questions: [
     num(3, r`Find the solubility of CaF₂ (Ksp = 3.9 × 10⁻¹¹) in 0.10 M NaF, in units of $10^{-9}$ M.`, 3.9, { tolerance: 0.01 }, ["CaF₂ → Ca²⁺ + 2F⁻. The F⁻ already present (0.10 M) dwarfs what dissolves.", "Ksp ≈ s(0.10)²."], r`$s(0.10)^2 = 3.9\times10^{-11}$.`),
-    mc(2, r`Adding NaCl to a saturated AgCl solution causes…`, ["more AgCl to dissolve", "AgCl to precipitate", "no change", "AgCl to melt"], 1, ["NaCl adds Cl⁻. Compare the new Q for AgCl with Ksp."], r`Q > Ksp.`),
-    mc(2, r`Adding sodium acetate to acetic acid makes the pH…`, ["fall", "rise", "stay the same", "reach 7"], 1, ["Acetate is a product of acetic acid's ionization. Which way does adding it shift that equilibrium?"], r`Less ionization means less H⁺.`),
+    mc(2, r`Adding NaCl to a saturated AgCl solution causes…`, ["more AgCl to dissolve", "AgCl to precipitate", "no change", "AgCl to melt"], 1, ["NaCl adds Cl⁻. Compare the new Q for AgCl with Ksp.", "Q = [Ag⁺][Cl⁻]. If Q rises above Ksp, what must happen until Q = Ksp again?"], r`Q > Ksp.`),
+    mc(2, r`Adding sodium acetate to acetic acid makes the pH…`, ["fall", "rise", "stay the same", "reach 7"], 1, ["Acetate is a product of acetic acid's ionization. Which way does adding it shift that equilibrium?", "CH₃COOH ⇌ H⁺ + CH₃COO⁻. After the shift, what has happened to [H⁺]?"], r`Less ionization means less H⁺.`),
     mc(3, r`The common-ion effect is an application of…`, ["Hess's law", "Le Châtelier's principle", "Charles's law", "the Pauli principle"], 1, ["Adding a common ion is a stress on an equilibrium. Which principle predicts the response?"], r`A stress shifts the equilibrium.`, "review"),
   ],
 });

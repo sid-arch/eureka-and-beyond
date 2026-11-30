@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Film reels and tape drives must adjust ω as the radius of wound material changes to keep v steady.`),
   ],
   questions: [
-    num(2, r`A wheel of radius 0.3 m has ω(t) = 2t rad/s. Find the tangential acceleration of its rim.`, 0.6, { unit: "m/s²" }, ["a_t = rα, with α = dω/dt."], r`$r\alpha = 0.3(2)$.`),
-    num(3, r`For that wheel at t = 1 s, find the magnitude of a rim point's total acceleration, to two decimal places.`, 1.34, { tolerance: 0.01, unit: "m/s²" }, ["Combine a_t = rα and a_c = rω² at right angles."], r`$a_c = 0.3(4) = 1.2$; $\sqrt{0.6^2 + 1.2^2} \approx 1.34$.`),
-    mc(2, r`A string wound on a spool doesn't slip. Its linear acceleration equals…`, ["α", "Rα", "Rω²", "α/R"], 1, ["No slipping links the string's motion to the rim: a = ?"], r`$a = R\alpha$.`),
-    mc(3, r`For a wheel spinning at constant ω, a rim point's acceleration is…`, ["zero", "tangential only", "centripetal only", "both"], 2, ["Constant ω means α = 0. What acceleration remains for circular motion?"], r`$\alpha = 0$.`, "review"),
+    num(2, r`A wheel of radius 0.3 m has ω(t) = 2t rad/s. Find the tangential acceleration of its rim.`, 0.6, { unit: "m/s²" }, ["a_t = rα, with α = dω/dt.", "α = d(2t)/dt = 2 rad/s². Multiply by r = 0.3 m."], r`$r\alpha = 0.3(2)$.`),
+    num(3, r`A wheel of radius 0.3 m has ω(t) = 2t rad/s. At t = 1 s, find the magnitude of a rim point's total acceleration, to two decimal places.`, 1.34, { tolerance: 0.01, unit: "m/s²" }, ["Combine a_t = rα and a_c = rω² at right angles.", "At t = 1 s: ω = 2 rad/s, so a_c = 0.3(2²) = 1.2 m/s²; a_t = 0.6 m/s².", "a = √(a_t² + a_c²) = √(0.6² + 1.2²)."], r`$a_c = 0.3(4) = 1.2$; $\sqrt{0.6^2 + 1.2^2} \approx 1.34$.`),
+    mc(2, r`A string wound on a spool doesn't slip. Its linear acceleration equals…`, ["α", "Rα", "Rω²", "α/R"], 1, ["No slipping links the string's motion to the rim.", "Arc length s = Rθ. Differentiate twice with respect to time."], r`$a = R\alpha$.`),
+    mc(3, r`For a wheel spinning at constant ω, a rim point's acceleration is…`, ["zero", "tangential only", "centripetal only", "both"], 2, ["Constant ω means α = 0, so a_t = rα is zero.", "Is a rim point still changing direction? What acceleration does that need?"], r`$\alpha = 0$.`, "review"),
   ],
 });

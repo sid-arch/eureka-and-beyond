@@ -33,9 +33,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Engineers rewrite transfer functions as quotient plus remainder to separate long-run behavior from short-lived effects.`),
   ],
   questions: [
-    num(1, r`In the expansion of $(x + 1)^3$, what is the coefficient of $x$?`, 3, {}, ["Row 1, 3, 3, 1 of Pascal's triangle."], r`$x^3 + 3x^2 + 3x + 1$.`),
-    mc(2, r`$\dfrac{2x^2 + 3x - 5}{x - 1}$ simplifies to…`, [r`$2x + 5$, for $x \ne 1$`, r`$2x - 5$`, r`$2x + 1 + \frac{4}{x - 1}$`, r`$2x^2 + 5$`], 0, ["Try factoring the numerator."], r`$2x^2 + 3x - 5 = (2x + 5)(x - 1)$, so the quotient is $2x + 5$ with a hole at $x = 1$.`),
+    num(1, r`In the expansion of $(x + 1)^3$, what is the coefficient of $x$?`, 3, {}, ["Use Pascal's triangle or the binomial theorem.", "Expand $(x + 1)^3 = (x + 1)(x^2 + 2x + 1)$ and collect the x terms."], r`$x^3 + 3x^2 + 3x + 1$.`),
+    mc(2, r`$\dfrac{2x^2 + 3x - 5}{x - 1}$ simplifies to…`, [r`$2x + 5$, for $x \ne 1$`, r`$2x - 5$`, r`$2x + 1 + \frac{4}{x - 1}$`, r`$2x^2 + 5$`], 0, ["Try factoring the numerator; one factor may match $x - 1$.", "$2(1)^2 + 3(1) - 5 = 0$, so $x - 1$ is a factor. Find the other factor and note the restriction."], r`$2x^2 + 3x - 5 = (2x + 5)(x - 1)$, so the quotient is $2x + 5$ with a hole at $x = 1$.`),
     mc(2, r`Which form of $f(x) = x^2 - 6x + 8$ shows its zeros directly?`, [r`$x^2 - 6x + 8$`, r`$(x - 3)^2 - 1$`, r`$(x - 2)(x - 4)$`, r`$x(x - 6) + 8$`], 2, ["Zeros are the x-values where $f(x) = 0$.", "Which form lets you set each piece equal to zero and read off x without any work?"], r`Factored form: zeros 2 and 4. (Vertex form shows the vertex (3, −1).)`),
-    num(3, r`In the expansion of $(x - 3)^4$, what is the coefficient of $x^2$?`, 54, {}, [r`$\binom{4}{2}x^2(-3)^2$.`], r`$6 \cdot 9 = 54$.`, "review"),
+    num(3, r`In the expansion of $(x - 3)^4$, what is the coefficient of $x^2$?`, 54, {}, ["Binomial theorem: the terms are $\\binom{4}{k}x^{4-k}(-3)^k$.", "For $x^2$, take $k = 2$: $\\binom{4}{2}x^2(-3)^2$."], r`$6 \cdot 9 = 54$.`, "review"),
   ],
 });

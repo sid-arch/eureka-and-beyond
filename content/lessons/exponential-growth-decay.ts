@@ -41,12 +41,12 @@ export default lesson({
     callout("application", "Where this shows up", r`Savings and loans, populations, viral video views, carbon-14 dating, cooling and the spread of disease early in an outbreak are modeled with exponential functions.`),
   ],
   questions: [
-    mc(1, r`Which function models exponential decay?`, [r`$y = 3(1.5)^x$`, r`$y = 0.5(2)^x$`, r`$y = 8(0.75)^x$`, r`$y = 2x + 5$`], 2, ["Look for a factor between 0 and 1."], r`$b = 0.75$ is between 0 and 1, so $y = 8(0.75)^x$ decays.`),
-    num(1, r`What is the growth factor for a 7% annual increase?`, 1.07, {}, ["b = 1 + r."], r`$1 + 0.07 = 1.07$.`),
-    num(2, r`What percent does $y = 200(0.92)^t$ decrease by each step? Enter just the number.`, 8, { unit: "%" }, ["1 − 0.92."], r`$1 - 0.92 = 0.08$, an 8% decrease.`),
-    num(2, r`A bacteria culture starts with 300 cells and doubles every hour. How many cells after 5 hours?`, 9600, {}, [r`$300 \cdot 2^5$.`], r`$300 \cdot 32 = 9600$ cells.`),
-    num(2, r`A laptop costs 1,200 dollars and loses 20% of its value each year. What is it worth after 3 years, in dollars?`, 614.4, { unit: "dollars" }, [r`$1200(0.8)^3$.`], r`$1200 \cdot 0.512 = 614.40$ dollars.`),
+    mc(1, r`Which function models exponential decay?`, [r`$y = 3(1.5)^x$`, r`$y = 0.5(2)^x$`, r`$y = 8(0.75)^x$`, r`$y = 2x + 5$`], 2, ["In $y = ab^x$, b > 1 means growth and 0 < b < 1 means decay.", "Look for a factor between 0 and 1."], r`$b = 0.75$ is between 0 and 1, so $y = 8(0.75)^x$ decays.`),
+    num(1, r`What is the growth factor for a 7% annual increase?`, 1.07, {}, ["b = 1 + r.", "Write 7% as a decimal and add it to 1."], r`$1 + 0.07 = 1.07$.`),
+    num(2, r`What percent does $y = 200(0.92)^t$ decrease by each step? Enter just the number.`, 8, { unit: "%" }, ["For decay, b = 1 − r, where r is the rate as a decimal.", "Compute 1 − 0.92 and write it as a percent."], r`$1 - 0.92 = 0.08$, an 8% decrease.`),
+    num(2, r`A bacteria culture starts with 300 cells and doubles every hour. How many cells after 5 hours?`, 9600, {}, ["Doubling each hour means multiplying by 2 five times.", "$300 \\cdot 2^5$."], r`$300 \cdot 32 = 9600$ cells.`),
+    num(2, r`A laptop costs 1,200 dollars and loses 20% of its value each year. What is it worth after 3 years, in dollars?`, 614.4, { unit: "dollars" }, ["Losing 20% each year leaves 80%, so the factor is 0.8.", "$1200(0.8)^3$."], r`$1200 \cdot 0.512 = 614.40$ dollars.`),
     num(3, r`2,500 dollars is invested at 4% interest compounded annually. To the nearest cent, what is the balance after 8 years?`, 3421.42, { unit: "dollars", tolerance: 0.01 }, [r`$2500(1.04)^8$.`, r`$1.04^8 \approx 1.368569$.`], r`$2500 \cdot 1.3685690504 \approx 3421.42$ dollars.`),
-    num(3, r`A radioactive sample of 80 g has a half-life of 5 days. How many grams remain after 15 days?`, 10, { unit: "g" }, ["15 days is 3 half-lives."], r`$80 \cdot \left(\frac{1}{2}\right)^3 = 10$ g.`, "review"),
+    num(3, r`A radioactive sample of 80 g has a half-life of 5 days. How many grams remain after 15 days?`, 10, { unit: "g" }, ["Find how many half-lives fit in 15 days.", "15 days is 3 half-lives, so halve 80 three times."], r`$80 \cdot \left(\frac{1}{2}\right)^3 = 10$ g.`, "review"),
   ],
 });

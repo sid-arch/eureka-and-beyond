@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Car engines produce NO only because the high temperature raises K for N₂ + O₂; catalytic converters then help it decompose.`),
   ],
   questions: [
-    mc(2, r`A reaction has K = 2 × 10⁻⁸. At equilibrium the mixture is…`, ["mostly products", "mostly reactants", "equal amounts", "empty"], 1, ["K is products over reactants. What does a tiny ratio tell you?"], r`K ≪ 1.`),
-    mc(2, r`K = 4 × 10¹⁵ means the reaction…`, ["is fast", "essentially goes to completion", "barely happens", "is at equilibrium immediately"], 1, ["A huge K tells you about the equilibrium mixture, not the speed."], r`Says nothing about rate.`),
-    mc(2, r`If K for A ⇌ B is 10⁵, then K for B ⇌ A is…`, ["10⁵", "10⁻⁵", "−10⁵", "1"], 1, ["Reversing the reaction flips the K expression upside down."], r`Reciprocal.`),
-    mc(3, r`Gasoline and oxygen coexist in a tank despite a huge K for combustion because…`, ["K is small", "the activation energy is high", "it's at equilibrium", "oxygen is inert"], 1, ["K says products are favored. What else does a reaction need before it actually happens?"], r`Kinetic stability.`, "review"),
+    mc(2, r`A reaction has K = 2 × 10⁻⁸. At equilibrium the mixture is…`, ["mostly products", "mostly reactants", "equal amounts", "empty"], 1, ["K is products over reactants. What does a tiny ratio tell you?", "$2 \\times 10^{-8}$ is far less than 1, so the denominator must be much larger than the numerator."], r`K ≪ 1.`),
+    mc(2, r`K = 4 × 10¹⁵ means the reaction…`, ["is fast", "essentially goes to completion", "barely happens", "is at equilibrium immediately"], 1, ["A huge K tells you about the equilibrium mixture, not the speed.", "A products-to-reactants ratio of $4 \\times 10^{15}$ means how much reactant is left at equilibrium?"], r`Says nothing about rate.`),
+    mc(2, r`If K for A ⇌ B is 10⁵, then K for B ⇌ A is…`, ["10⁵", "10⁻⁵", "−10⁵", "1"], 1, ["Reversing the reaction flips the K expression upside down.", "So $K_\\text{reverse} = \\frac{1}{K_\\text{forward}}$. Evaluate $\\frac{1}{10^5}$ as a power of ten."], r`Reciprocal.`),
+    mc(3, r`Gasoline and oxygen coexist in a tank despite a huge K for combustion because…`, ["K is small", "the activation energy is high", "it's at equilibrium", "oxygen is inert"], 1, ["K says products are favored. What else does a reaction need before it actually happens?", "K describes where a reaction ends up, not how fast it gets there. What controls the speed?"], r`Kinetic stability.`, "review"),
   ],
 });

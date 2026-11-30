@@ -36,14 +36,14 @@ export default lesson({
   ],
   questions: [
     mc(1, r`A plant grows taller each week. Which is the independent variable?`, ["Height", "Number of weeks", "The plant", "The ruler"], 1,
-      ["Which quantity do you choose, and which depends on it?"], r`Height depends on how many weeks have passed, so weeks is the independent variable.`),
-    num(1, r`A pattern starts at 7 and adds 4 each step. What is the value at step 5, if step 0 is 7?`, 27, {}, ["7 + 4 · 5."], r`$7 + 4(5) = 27$.`),
+      ["The independent variable is the one that changes on its own; the dependent one changes because of it.", "Does the height depend on the number of weeks, or do the weeks depend on the height?"], r`Height depends on how many weeks have passed, so weeks is the independent variable.`),
+    num(1, r`A pattern starts at 7 and adds 4 each step. What is the value at step 5, if step 0 is 7?`, 27, {}, ["Each step adds 4, so after n steps you have added 4 n times.", "Value at step 5 $= 7 + 4 \\cdot 5$."], r`$7 + 4(5) = 27$.`),
     short(2, r`Write an equation for the table $x$: 0, 1, 2, 3 and $y$: 5, 9, 13, 17. Use the form y=…`, ["y=4x+5", "y=5+4x"], ["What is y when x = 0?", "By how much does y change each step?"], r`Start at 5 and add 4: $y = 4x + 5$.`),
     short(2, r`Write an equation for the table $x$: 1, 2, 3, 4 and $y$: 1, −1, −3, −5.`, ["y=-2x+3", "y=3-2x"], ["y decreases by 2 each step.", "Use (1, 1) to find b."], r`$y = -2x + b$ and $1 = -2 + b$, so $b = 3$: $y = -2x + 3$.`),
-    num(2, r`A tank holds 500 gallons and drains 12 gallons per minute. How many gallons remain after 25 minutes?`, 200, { unit: "gal" }, [r`$V = 500 - 12t$.`], r`$500 - 12(25) = 500 - 300 = 200$ gallons.`),
+    num(2, r`A tank holds 500 gallons and drains 12 gallons per minute. How many gallons remain after 25 minutes?`, 200, { unit: "gal" }, ["Amount left = starting amount − drain rate × time.", "$V = 500 - 12t$. Substitute $t = 25$: compute $12 \\cdot 25$ first."], r`$500 - 12(25) = 500 - 300 = 200$ gallons.`),
     mc(2, r`Which table could be described by a linear rule?`, [
       r`$x$: 1, 2, 3, 4; $y$: 3, 6, 12, 24`, r`$x$: 1, 2, 3, 4; $y$: 10, 7, 4, 1`, r`$x$: 1, 2, 3, 4; $y$: 1, 4, 9, 16`, r`$x$: 1, 2, 3, 4; $y$: 2, 3, 5, 8`,
-    ], 1, ["Look for a constant difference in y."], r`10, 7, 4, 1 decreases by 3 each step: $y = -3x + 13$. The others have changing differences.`),
-    num(3, r`Using $V = 40 + 15t$ for the pool, after how many minutes will it hold 250 liters?`, 14, { unit: "min" }, [r`Solve $40 + 15t = 250$.`], r`$15t = 210$, so $t = 14$ minutes.`, "review"),
+    ], 1, ["A linear rule adds or subtracts the same amount each time x goes up by 1.", "Find the differences between consecutive y-values in each table. Which table has one constant difference?"], r`10, 7, 4, 1 decreases by 3 each step: $y = -3x + 13$. The others have changing differences.`),
+    num(3, r`Using $V = 40 + 15t$ for the pool, after how many minutes will it hold 250 liters?`, 14, { unit: "min" }, ["Set the volume equal to 250 and solve for $t$.", "$40 + 15t = 250$. Subtract 40, then divide by 15."], r`$15t = 210$, so $t = 14$ minutes.`, "review"),
   ],
 });

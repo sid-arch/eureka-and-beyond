@@ -30,7 +30,7 @@ export default lesson({
   questions: [
     num(1, r`Use the linearization of $e^x$ at 0 to approximate $e^{0.1}$.`, 1.1, { tolerance: 0.001 }, ["The linearization at 0 is $L(x) = f(0) + f'(0)x$.", "For $e^x$, $f(0) = 1$ and $f'(0) = 1$. Evaluate $L(0.1)$."], r`$L(x) = 1 + x$.`),
     num(2, r`Use the linearization of $x^{10}$ at $x = 1$ to approximate $(1.02)^{10}$.`, 1.2, { tolerance: 0.001 }, ["$L(x) = f(1) + f'(1)(x - 1)$ with $f(x) = x^{10}$.", "$f(1) = 1$ and $f'(1) = 10$. Evaluate $L(1.02) = 1 + 10(0.02)$."], r`$1 + 10(0.02) = 1.2$ (actual ≈ 1.219).`),
-    mc(2, r`Is the estimate $(1.02)^{10} \approx 1.2$ too high or too low?`, ["Too high", "Too low", "Exact", "Can't tell"], 1, [r`$f'' = 90x^8 > 0$.`], r`Concave up: the tangent line underestimates.`),
+    mc(2, r`Is the estimate $(1.02)^{10} \approx 1.2$ too high or too low?`, ["Too high", "Too low", "Exact", "Can't tell"], 1, ["Whether a tangent-line estimate is high or low depends on concavity.", "For $f(x) = x^{10}$, $f'' = 90x^8 > 0$ near 1. Is the curve above or below its tangent line?"], r`Concave up: the tangent line underestimates.`),
     num(3, r`$f(3) = 7$ and $f'(3) = -2$. Estimate $f(3.1)$.`, 6.8, { tolerance: 0.001 }, ["Use the tangent line at 3: $f(x) \\approx f(3) + f'(3)(x - 3)$.", "Substitute: $7 + (-2)(3.1 - 3)$."], r`$7 - 2(0.1) = 6.8$.`, "review"),
   ],
 });

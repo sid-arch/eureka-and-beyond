@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Every thermodynamic table in engineering and the energy content of biofuels are computed this way.`),
   ],
   questions: [
-    num(2, r`Find ΔH° for CaCO₃(s) → CaO(s) + CO₂(g) (ΔH°_f: CaCO₃ −1207, CaO −635, CO₂ −393.5 kJ/mol), to one decimal place.`, 178.5, { tolerance: 0.1, unit: "kJ" }, ["ΔH° = Σ ΔH°_f(products) − Σ ΔH°_f(reactants)."], r`$-635 - 393.5 + 1207$.`),
-    mc(2, r`Which equation represents the standard formation of water?`, ["2H₂ + O₂ → 2H₂O(l)", "H₂(g) + ½O₂(g) → H₂O(l)", "H₂O(l) → H₂ + ½O₂", "2H + O → H₂O"], 1, ["A formation equation makes exactly 1 mol of product from elements in their standard states."], r`One mole of product from standard-state elements.`),
-    mc(2, r`ΔH°_f of Br₂(l) is…`, ["0", "positive", "negative", "undefined"], 0, ["What is ΔH°_f for any element in its standard state? What state is bromine in at 25 °C?"], r`Bromine is a liquid at standard conditions.`),
-    mc(3, r`Why is ΔH°_f of Br₂(g) not zero?`, ["it's an element", "gas is not bromine's standard state", "it's unstable", "it's a compound"], 1, ["Compare Br₂(g) with bromine's standard state at 25 °C. What extra step is needed to make the gas?"], r`It includes vaporization.`, "review"),
+    num(2, r`Find ΔH° for CaCO₃(s) → CaO(s) + CO₂(g) (ΔH°_f: CaCO₃ −1207, CaO −635, CO₂ −393.5 kJ/mol), to one decimal place.`, 178.5, { tolerance: 0.1, unit: "kJ" }, ["ΔH° = Σ ΔH°_f(products) − Σ ΔH°_f(reactants).", "Compute $[(-635) + (-393.5)] - (-1207)$."], r`$-635 - 393.5 + 1207$.`),
+    mc(2, r`Which equation represents the standard formation of water?`, ["2H₂ + O₂ → 2H₂O(l)", "H₂(g) + ½O₂(g) → H₂O(l)", "H₂O(l) → H₂ + ½O₂", "2H + O → H₂O"], 1, ["A formation equation makes exactly 1 mol of product from elements in their standard states.", "Check each choice: is the product's coefficient 1, and are H₂ and O₂ written as the gaseous elements?"], r`One mole of product from standard-state elements.`),
+    mc(2, r`ΔH°_f of Br₂(l) is…`, ["0", "positive", "negative", "undefined"], 0, ["What is ΔH°_f for any element in its standard state? What state is bromine in at 25 °C?", "Bromine is one of only two elements that are liquids at 25 °C."], r`Bromine is a liquid at standard conditions.`),
+    mc(3, r`Why is ΔH°_f of Br₂(g) not zero?`, ["it's an element", "gas is not bromine's standard state", "it's unstable", "it's a compound"], 1, ["Compare Br₂(g) with bromine's standard state at 25 °C. What extra step is needed to make the gas?", "ΔH°_f is zero only for an element in its most stable form at 25 °C and 1 bar."], r`It includes vaporization.`, "review"),
   ],
 });

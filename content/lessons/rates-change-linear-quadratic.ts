@@ -26,7 +26,7 @@ export default lesson({
   questions: [
     num(1, r`Find the average rate of change of $g(x) = 4x - 7$ on $[2, 10]$.`, 4, {}, ["Average rate of change is $\\frac{g(10) - g(2)}{10 - 2}$.", "For a linear function, the average rate of change on any interval equals the slope. What is the slope of $4x - 7$?"], r`Linear: always 4.`),
     num(2, r`For $f(x) = x^2$, find the average rate of change on $[3, 5]$.`, 8, {}, ["Average rate of change is $\\frac{f(5) - f(3)}{5 - 3}$.", "Compute $f(5) = 25$ and $f(3) = 9$, then substitute into the formula."], r`$\frac{25 - 9}{2} = 8$.`),
-    mc(2, r`A table has outputs 1, 4, 11, 22, 37 at x = 0, 1, 2, 3, 4. What kind of function fits?`, ["Linear", "Quadratic", "Exponential", "None"], 1, [r`First differences 3, 7, 11, 15.`], r`Second differences are all 4: quadratic (with $a = 2$).`),
+    mc(2, r`A table has outputs 1, 4, 11, 22, 37 at x = 0, 1, 2, 3, 4. What kind of function fits?`, ["Linear", "Quadratic", "Exponential", "None"], 1, ["Compute the first differences, then the second differences.", "First differences 3, 7, 11, 15. What are the differences of these?"], r`Second differences are all 4: quadratic (with $a = 2$).`),
     num(3, r`The second differences of a quadratic table with step 1 are all −6. What is the leading coefficient?`, -3, {}, ["For $y = ax^2 + bx + c$ with x-steps of 1, the second differences are always $2a$.", "Set $2a = -6$ and solve for a."], r`$2a = -6$, $a = -3$.`, "review"),
   ],
 });

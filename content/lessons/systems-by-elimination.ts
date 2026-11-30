@@ -38,12 +38,12 @@ export default lesson({
     callout("application", "Where this shows up", r`A chemistry lab mixes a 10% acid solution with a 40% solution to make 30 L of a 20% solution: $x + y = 30$ and $0.10x + 0.40y = 6$. Multiplying the first by $-0.10$ and adding gives $0.30y = 3$, so $y = 10$ L and $x = 20$ L.`),
   ],
   questions: [
-    short(1, r`Solve $x + y = 9$ and $x - y = 1$. Enter as (x,y).`, ["(5,4)"], ["Add the equations."], r`$2x = 10$, $x = 5$, $y = 4$.`),
-    short(2, r`Solve $2x + 3y = 12$ and $2x - y = 4$. Enter as (x,y).`, ["(3,2)"], ["Subtract the second equation from the first."], r`$4y = 8$, $y = 2$, then $2x = 6$, $x = 3$.`),
+    short(1, r`Solve $x + y = 9$ and $x - y = 1$. Enter as (x,y).`, ["(5,4)"], ["The y-terms have opposite coefficients.", "Add the equations: $2x = 10$. Then substitute x back to find y."], r`$2x = 10$, $x = 5$, $y = 4$.`),
+    short(2, r`Solve $2x + 3y = 12$ and $2x - y = 4$. Enter as (x,y).`, ["(3,2)"], ["Both equations have 2x, so x can be eliminated.", "Subtract the second equation from the first: $3y - (-y) = 12 - 4$."], r`$4y = 8$, $y = 2$, then $2x = 6$, $x = 3$.`),
     short(2, r`Solve $3x - 2y = 4$ and $x + 4y = 20$. Enter as (x,y).`, ["(4,4)"], ["Multiply the first equation by 2.", r`$6x - 4y = 8$, then add.`], r`$7x = 28$, $x = 4$, and $4 + 4y = 20$ gives $y = 4$.`),
     short(3, r`Solve $5x + 2y = 3$ and $3x + 5y = -21$. Enter as (x,y).`, ["(3,-6)"], ["Multiply the first by 5 and the second by −2.", r`$25x + 10y = 15$ and $-6x - 10y = 42$.`], r`$19x = 57$, $x = 3$; $15 + 2y = 3$, $y = -6$.`),
     mc(2, r`Adding two equations gives $0 = 0$. What does that tell you?`, ["The solution is (0, 0)", "No solution", "Infinitely many solutions", "x = 0"], 2,
-      ["Is 0 = 0 ever false?"], r`A true statement with no variables means the equations describe the same line: infinitely many solutions.`),
+      ["Is 0 = 0 ever false?", "If every pair that solves one equation solves the other, how do the lines compare?"], r`A true statement with no variables means the equations describe the same line: infinitely many solutions.`),
     short(3, r`Four pens and three notebooks cost 18 dollars. Two pens and five notebooks cost 23 dollars. How much is one notebook, in dollars?`, ["4"], [r`$4p + 3n = 18$ and $2p + 5n = 23$.`, "Multiply the second by −2 and add."], r`$-7n = -28$, so $n = 4$ dollars (and $p = 1.50$ dollars).`, "review"),
   ],
 });

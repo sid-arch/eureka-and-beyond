@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The equipartition of energy in vibrating molecules, and the energy budget of tuned mass dampers in skyscrapers.`),
   ],
   questions: [
-    num(2, r`A 2 kg oscillator has ω = 3 rad/s and A = 0.4 m. Find its total energy.`, 1.44, { tolerance: 0.001, unit: "J" }, ["E = ½mω²A²."], r`$\frac12m\omega^2A^2 = \frac12(2)(9)(0.16)$.`),
-    num(2, r`For that oscillator, find the speed at x = 0.2 m, to two decimal places.`, 1.04, { tolerance: 0.01, unit: "m/s" }, ["v = ω√(A² − x²)."], r`$3\sqrt{0.16 - 0.04} \approx 1.04$.`),
-    mc(2, r`Averaged over one period, the kinetic energy equals…`, ["E", "½E", "0", "2E"], 1, ["K = E sin²(ωt). What is the average of sin² over a cycle?"], r`$\langle\sin^2\rangle = \frac12$.`),
-    mc(3, r`Doubling ω (same A and m) multiplies the energy by…`, ["2", "4", "√2", "1"], 1, ["E = ½mω²A². How does E scale with ω?"], r`$E = \frac12m\omega^2A^2$.`, "review"),
+    num(2, r`A 2 kg oscillator has ω = 3 rad/s and A = 0.4 m. Find its total energy.`, 1.44, { tolerance: 0.001, unit: "J" }, ["Total SHM energy: E = ½mω²A² (the maximum kinetic energy).", "E = ½(2)(3²)(0.4²), with 0.4² = 0.16."], r`$\frac12m\omega^2A^2 = \frac12(2)(9)(0.16)$.`),
+    num(2, r`A 2 kg oscillator has ω = 3 rad/s and A = 0.4 m. Find its speed at x = 0.2 m, to two decimal places.`, 1.04, { tolerance: 0.01, unit: "m/s" }, ["From energy conservation, v = ω√(A² − x²).", "v = 3√(0.4² − 0.2²) = 3√(0.16 − 0.04)."], r`$3\sqrt{0.16 - 0.04} \approx 1.04$.`),
+    mc(2, r`Averaged over one period, the kinetic energy equals…`, ["E", "½E", "0", "2E"], 1, ["K = E sin²(ωt). What is the average of sin² over a cycle?", "Use sin²x = ½(1 − cos 2x). What is the average of cos 2x over a full cycle?"], r`$\langle\sin^2\rangle = \frac12$.`),
+    mc(3, r`Doubling ω (same A and m) multiplies the energy by…`, ["2", "4", "√2", "1"], 1, ["E = ½mω²A². How does E scale with ω?", "Replace ω with 2ω. What factor does ω² pick up?"], r`$E = \frac12m\omega^2A^2$.`, "review"),
   ],
 });

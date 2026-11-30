@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Economists measure consumer surplus as the area between a demand curve and a price line; engineers find cross-sectional areas of beams between two boundary curves.`),
   ],
   questions: [
-    num(1, r`Find the area between $y = x^2$ and $y = 4$.`, 10.667, { tolerance: 0.002 }, [r`Intersections at $\pm 2$.`], r`$\int_{-2}^{2} (4 - x^2)\,dx = \frac{32}{3}$.`),
+    num(1, r`Find the area between $y = x^2$ and $y = 4$.`, 10.667, { tolerance: 0.002 }, ["Solve $x^2 = 4$ to find the limits of integration.", "Intersections at $\\pm 2$; integrate top minus bottom: $\\int_{-2}^2 (4 - x^2)\\,dx$."], r`$\int_{-2}^{2} (4 - x^2)\,dx = \frac{32}{3}$.`),
     num(2, r`Find the area between $y = \sqrt{x}$ and $y = x$ on $[0, 1]$, to three decimal places.`, 0.167, { tolerance: 0.001 }, ["On $[0, 1]$, which is on top: $\\sqrt{x}$ or $x$? Try $x = 0.25$.", "$\\sqrt{x}$ is on top. Compute $\\int_0^1 (\\sqrt{x} - x)\\,dx = \\left[\\frac{2}{3}x^{3/2} - \\frac{1}{2}x^2\\right]_0^1$."], r`$\frac{2}{3} - \frac{1}{2} = \frac{1}{6}$.`),
     mc(2, r`Which integral gives the area between $y = e^x$ and $y = 1$ on $[0, 2]$?`, [r`$\int_0^2 (1 - e^x)\,dx$`, r`$\int_0^2 (e^x - 1)\,dx$`, r`$\int_0^2 e^x\,dx$`, r`$\int_1^2 (e^x - 1)\,dx$`], 1, ["The integrand is (top curve − bottom curve) on $[0, 2]$.", "For $x \\ge 0$, how does $e^x$ compare with 1? That decides which is the top curve."], r`$e^x \ge 1$ for $x \ge 0$.`),
-    num(3, r`Find the area between $y = x^2 - 2x$ and $y = 0$ on $[0, 2]$, to three decimal places.`, 1.333, { tolerance: 0.002 }, [r`The parabola is below the axis.`], r`$\int_0^2 (2x - x^2)\,dx = 4 - \frac{8}{3} = \frac{4}{3}$.`, "review"),
+    num(3, r`Find the area between $y = x^2 - 2x$ and $y = 0$ on $[0, 2]$, to three decimal places.`, 1.333, { tolerance: 0.002 }, ["On $[0, 2]$, $x^2 - 2x = x(x - 2) \\le 0$, so the parabola is below the axis.", "Area $= \\int_0^2 \\left(0 - (x^2 - 2x)\\right)dx = \\int_0^2 (2x - x^2)\\,dx$."], r`$\int_0^2 (2x - x^2)\,dx = 4 - \frac{8}{3} = \frac{4}{3}$.`, "review"),
   ],
 });

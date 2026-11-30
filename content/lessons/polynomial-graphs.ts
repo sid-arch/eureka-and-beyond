@@ -33,7 +33,7 @@ export default lesson({
   questions: [
     mc(1, r`At a zero of multiplicity 2, the graph…`, ["crosses the x-axis", "touches and turns around", "has an asymptote", "is undefined"], 1, ["Think about the sign of $(x - r)^2$ on each side of $x = r$.", "A squared factor never changes sign, so the graph stays on the same side of the x-axis near that zero."], r`Even multiplicity: touches and turns.`),
     short(2, r`List the zeros of $f(x) = x(x - 4)^3(x + 5)^2$, smallest first.`, ["-5,0,4"], ["Each factor gives a zero; the exponents only tell you multiplicity.", "Set $x = 0$, $x - 4 = 0$ and $x + 5 = 0$, then list the solutions in order."], r`$-5, 0, 4$.`),
-    num(2, r`What is the degree of $f(x) = x(x - 4)^3(x + 5)^2$?`, 6, {}, ["Add the multiplicities."], r`$1 + 3 + 2 = 6$.`),
+    num(2, r`What is the degree of $f(x) = x(x - 4)^3(x + 5)^2$?`, 6, {}, ["The degree of a factored polynomial is the sum of the exponents (multiplicities) of its linear factors.", "The factors have exponents 1, 3 and 2. Add them."], r`$1 + 3 + 2 = 6$.`),
     num(2, r`Find the y-intercept of $f(x) = 2(x - 1)(x + 3)(x - 2)$.`, 12, {}, ["The y-intercept is the value of the function at $x = 0$.", "Substitute 0: $2(0 - 1)(0 + 3)(0 - 2)$. Multiply carefully, watching the signs."], r`$2(-1)(3)(-2) = 12$.`),
     num(3, r`A polynomial has zeros 2 (multiplicity 1) and −1 (multiplicity 2), and $f(0) = -4$. Find the leading coefficient $a$ in $a(x - 2)(x + 1)^2$.`, 2, {}, ["Use the point $(0, -4)$: substitute $x = 0$ and $f(0) = -4$ into $a(x - 2)(x + 1)^2$.", "That gives $-4 = a(-2)(1)^2$. Solve this for a."], r`$-4 = a(-2)(1)$, so $a = 2$.`, "review"),
   ],

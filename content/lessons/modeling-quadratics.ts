@@ -35,8 +35,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`A stone is dropped from 64 ft: $h = -16t^2 + 64$. When does it hit the ground, in seconds?`, 2, { unit: "s" }, ["The stone hits the ground when the height h is 0.", "Solve $0 = -16t^2 + 64$: move the $t^2$ term over, divide by 16, then take the positive square root."], r`$16t^2 = 64$, $t = 2$.`),
-    num(2, r`For $h = -16t^2 + 32t + 5$, what is the maximum height in feet?`, 21, { unit: "ft" }, [r`$t = 1$.`], r`$h(1) = -16 + 32 + 5 = 21$.`),
-    num(2, r`A rectangle has perimeter 40 m. What is its maximum possible area in m²?`, 100, { unit: "m²" }, [r`$A = x(20 - x)$.`], r`Vertex at $x = 10$: a 10 by 10 square, area 100.`),
-    num(3, r`A quadratic passes through $(0, 1)$, $(1, 4)$ and $(2, 11)$. Find its leading coefficient $a$.`, 2, {}, [r`$a + b = 3$, $4a + 2b = 10$.`], r`$2a = 4$, $a = 2$ (and $b = 1$).`, "review"),
+    num(2, r`For $h = -16t^2 + 32t + 5$, what is the maximum height in feet?`, 21, { unit: "ft" }, ["The maximum is at the vertex, $t = -\\frac{b}{2a}$.", "$t = -\\frac{32}{2(-16)} = 1$. Substitute $t = 1$ into $h$."], r`$h(1) = -16 + 32 + 5 = 21$.`),
+    num(2, r`A rectangle has perimeter 40 m. What is its maximum possible area in m²?`, 100, { unit: "m²" }, ["If one side is $x$, then two sides add to half the perimeter, so the other side is $20 - x$.", "Area $A = x(20 - x)$ is a downward parabola. Find its vertex (midway between the zeros 0 and 20), then the area there."], r`Vertex at $x = 10$: a 10 by 10 square, area 100.`),
+    num(3, r`A quadratic passes through $(0, 1)$, $(1, 4)$ and $(2, 11)$. Find its leading coefficient $a$.`, 2, {}, ["Substitute each point into $y = ax^2 + bx + c$. The point $(0, 1)$ gives $c = 1$ right away.", "The other points give $a + b = 3$ and $4a + 2b = 10$.", "Eliminate $b$: subtract twice the first equation from the second."], r`$2a = 4$, $a = 2$ (and $b = 1$).`, "review"),
   ],
 });

@@ -32,8 +32,8 @@ export default lesson({
   ],
   questions: [
     short(1, r`Find the point $\frac{1}{4}$ of the way from $(0, 0)$ to $(8, 12)$. Enter as (x,y).`, ["(2,3)"], ["Move $\\frac{1}{4}$ of the total change in x and in y from the starting point $(0, 0)$.", "The changes are 8 in x and 12 in y. Compute $\\frac{1}{4} \\times 8$ and $\\frac{1}{4} \\times 12$."], r`$(2, 3)$.`),
-    short(2, r`Find $P$ on directed segment $A(1, 2)$ to $B(11, 7)$ with $AP : PB = 2 : 3$. Enter as (x,y).`, ["(5,4)"], [r`$k = \frac{2}{5}$.`], r`$(1 + 4, 2 + 2) = (5, 4)$.`),
-    short(2, r`Find $P$ on directed segment $A(-4, 6)$ to $B(8, -3)$ with $AP : PB = 1 : 2$. Enter as (x,y).`, ["(0,3)"], [r`$k = \frac{1}{3}$; run 12, rise −9.`], r`$(-4 + 4, 6 - 3) = (0, 3)$.`),
-    short(3, r`$P(4, 1)$ divides directed segment $A(-2, -2)$ to $B$ in the ratio $3 : 1$. Find $B$. Enter as (x,y).`, ["(6,2)"], [r`$P$ is $\frac{3}{4}$ of the way, so $B - A = \frac{4}{3}(P - A)$.`], r`$P - A = (6, 3)$, so $B - A = (8, 4)$ and $B = (6, 2)$.`, "review"),
+    short(2, r`Find $P$ on directed segment $A(1, 2)$ to $B(11, 7)$ with $AP : PB = 2 : 3$. Enter as (x,y).`, ["(5,4)"], ["P is $k = \\frac{2}{2 + 3}$ of the way from A to B.", "Run 10, rise 5. Add $\\frac{2}{5}$ of each to A's coordinates."], r`$(1 + 4, 2 + 2) = (5, 4)$.`),
+    short(2, r`Find $P$ on directed segment $A(-4, 6)$ to $B(8, -3)$ with $AP : PB = 1 : 2$. Enter as (x,y).`, ["(0,3)"], ["P is $k = \\frac{1}{1 + 2}$ of the way from A to B.", "Run 12, rise −9. Add $\\frac{1}{3}$ of each to A's coordinates."], r`$(-4 + 4, 6 - 3) = (0, 3)$.`),
+    short(3, r`$P(4, 1)$ divides directed segment $A(-2, -2)$ to $B$ in the ratio $3 : 1$. Find $B$. Enter as (x,y).`, ["(6,2)"], ["$P$ is $\\frac{3}{4}$ of the way, so $B - A = \\frac{4}{3}(P - A)$.", "$P - A = (6, 3)$. Multiply by $\\frac{4}{3}$ and add the result to A."], r`$P - A = (6, 3)$, so $B - A = (8, 4)$ and $B = (6, 2)$.`, "review"),
   ],
 });

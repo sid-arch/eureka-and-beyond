@@ -28,8 +28,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`Find B at the center of a quarter-circle arc (R = 0.1 m, I = 5 A) with straight leads pointing at the center, in μT, to two decimal places.`, 7.85, { tolerance: 0.02, unit: "μT" }, ["A full loop gives μ₀I/(2R) at its center; a quarter arc gives a quarter of that.", "The straight leads point at the center, so they contribute nothing."], r`$\frac{\mu_0I}{8R} = \frac{4\pi\times10^{-7}(5)}{0.8}$.`),
-    num(2, r`A 20-turn flat coil of radius 0.05 m carries 2 A. Find B at its center, in mT, to three decimal places.`, 0.503, { tolerance: 0.002, unit: "mT" }, ["Each turn gives μ₀I/(2R); multiply by N."], r`$20\frac{\mu_0I}{2R}$.`),
-    mc(2, r`A straight wire segment aimed directly at point P contributes ___ to B at P.`, ["the most", "nothing", "half", "a negative amount"], 1, ["In Biot–Savart, dℓ × r̂ is zero when dℓ points along r̂."], r`$d\vec\ell\times\hat r = 0$.`),
-    mc(3, r`Doubling a loop's radius (same current) changes B at its center by a factor of…`, ["2", "½", "4", "¼"], 1, ["At the center of a loop B = μ₀I/(2R)."], r`$B \propto \frac1R$.`, "review"),
+    num(2, r`A 20-turn flat coil of radius 0.05 m carries 2 A. Find B at its center, in mT, to three decimal places.`, 0.503, { tolerance: 0.002, unit: "mT" }, ["Each turn gives μ₀I/(2R) at the center; multiply by N.", "Evaluate $20 \\cdot \\frac{(4\\pi\\times10^{-7})(2)}{2(0.05)}$ T, then convert to mT."], r`$20\frac{\mu_0I}{2R}$.`),
+    mc(2, r`A straight wire segment aimed directly at point P contributes ___ to B at P.`, ["the most", "nothing", "half", "a negative amount"], 1, ["In Biot–Savart, dB ∝ dℓ × r̂.", "For a segment aimed at P, dℓ points along r̂. What is the cross product of parallel vectors?"], r`$d\vec\ell\times\hat r = 0$.`),
+    mc(3, r`Doubling a loop's radius (same current) changes B at its center by a factor of…`, ["2", "½", "4", "¼"], 1, ["At the center of a loop B = μ₀I/(2R).", "Replace R with 2R in μ₀I/(2R). What factor does B change by?"], r`$B \propto \frac1R$.`, "review"),
   ],
 });

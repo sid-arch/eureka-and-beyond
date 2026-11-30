@@ -31,10 +31,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Metal refining, recharging batteries, photosynthesis and almost all of metabolism: your body uses ATP hydrolysis to build proteins, contract muscles and pump ions.`),
   ],
   questions: [
-    num(2, r`Find the overall ΔG° for the Cu₂S smelting process.`, -213.9, { tolerance: 0.1, unit: "kJ" }, ["Add the two steps."], r`$86.2 + (-300.1) = -213.9$ kJ.`),
-    num(3, r`A step has ΔG° = +45.0 kJ. What is the minimum number of ATP hydrolyses (−30.5 kJ each) needed to drive it?`, 2, {}, ["The sum must be negative."], r`One gives +14.5 kJ; two give −16.0 kJ.`),
+    num(2, r`Smelting copper couples Cu₂S → 2Cu + S (ΔG° = +86.2 kJ) with S + O₂ → SO₂ (ΔG° = −300.1 kJ). Find the overall ΔG°.`, -213.9, { tolerance: 0.1, unit: "kJ" }, ["Free energies of coupled steps add, like enthalpies in Hess's law.", "Compute $86.2 + (-300.1)$."], r`$86.2 + (-300.1) = -213.9$ kJ.`),
+    num(3, r`A step has ΔG° = +45.0 kJ. What is the minimum number of ATP hydrolyses (−30.5 kJ each) needed to drive it?`, 2, {}, ["Each ATP hydrolysis adds −30.5 kJ, and the total ΔG° must be negative.", "Check $45.0 + n(-30.5)$ for n = 1, 2, … until it drops below zero."], r`One gives +14.5 kJ; two give −16.0 kJ.`),
     mc(2, r`Coupled reactions are favorable overall when…`, ["each step is favorable", "the sum of ΔG° values is negative", "ΔH is positive", "K for each step exceeds 1"], 1, ["Free energies of coupled steps add, like enthalpies in Hess's law."], r`Free energies add.`),
     mc(2, r`Which supplies the energy for photosynthesis's unfavorable sugar synthesis?`, ["heat", "light", "ATP from outside the plant", "entropy"], 1, ["What does a plant absorb from outside to power photosynthesis?"], r`Absorbed photons do the work.`),
-    mc(3, r`What makes two reactions genuinely coupled?`, ["They happen in the same flask", "They share an intermediate", "They have the same ΔH", "Both have K > 1"], 1, ["Being in the same place isn't enough. What must link the two reactions chemically?"], r`A shared intermediate or mechanism.`, "review"),
+    mc(3, r`What makes two reactions genuinely coupled?`, ["They happen in the same flask", "They share an intermediate", "They have the same ΔH", "Both have K > 1"], 1, ["Being in the same place isn't enough. What must link the two reactions chemically?", "Two reactions in one flask can run independently. What would force one to proceed only when the other does?"], r`A shared intermediate or mechanism.`, "review"),
   ],
 });

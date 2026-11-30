@@ -32,8 +32,8 @@ export default lesson({
   ],
   questions: [
     num(1, r`$f(2) = 5$ and $f'(2) = 4$. Find $(f^{-1})'(5)$.`, 0.25, { tolerance: 0.001 }, ["$(f^{-1})'(b) = \\frac{1}{f'(a)}$, where $f(a) = b$.", "Since $f(2) = 5$, use $a = 2$: compute $\\frac{1}{f'(2)}$."], r`$\frac{1}{f'(2)} = \frac{1}{4}$.`),
-    num(2, r`$f(x) = 2x + \sin x$. Find $(f^{-1})'(0)$.`, 0.333, { tolerance: 0.001 }, [r`$f(0) = 0$.`], r`$f'(0) = 2 + \cos 0 = 3$, so $\frac{1}{3}$.`),
-    num(2, r`$f(x) = e^{x} + x$. Find $(f^{-1})'(1)$.`, 0.5, { tolerance: 0.001 }, [r`$f(0) = 1$.`], r`$f'(0) = e^0 + 1 = 2$.`),
+    num(2, r`$f(x) = 2x + \sin x$. Find $(f^{-1})'(0)$.`, 0.333, { tolerance: 0.001 }, ["$(f^{-1})'(b) = \\frac{1}{f'(a)}$, where $f(a) = b$.", "$f(0) = 0$, so find $f'(0)$ using $f'(x) = 2 + \\cos x$."], r`$f'(0) = 2 + \cos 0 = 3$, so $\frac{1}{3}$.`),
+    num(2, r`$f(x) = e^{x} + x$. Find $(f^{-1})'(1)$.`, 0.5, { tolerance: 0.001 }, ["$(f^{-1})'(b) = \\frac{1}{f'(a)}$, where $f(a) = b$.", "$f(0) = 1$, so find $f'(0)$ using $f'(x) = e^x + 1$."], r`$f'(0) = e^0 + 1 = 2$.`),
     mc(3, r`The graph of $f$ passes through $(1, 3)$ with slope 6 there. The graph of $f^{-1}$…`, ["passes through (1, 3) with slope 6", "passes through (3, 1) with slope 1/6", "passes through (3, 1) with slope 6", "passes through (1, 3) with slope 1/6"], 1, ["The graph of $f^{-1}$ is the reflection of the graph of $f$ across $y = x$.", "Reflecting swaps the coordinates of each point, and the slope of $f^{-1}$ there is $\\frac{1}{f'(a)}$. Apply both to $(1, 3)$ and slope 6."], r`Swap coordinates; take the reciprocal slope.`, "review"),
   ],
 });

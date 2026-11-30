@@ -28,7 +28,7 @@ export default lesson({
   questions: [
     num(1, r`200 trials, hypothesized proportion 0.25 for one category. Find its expected count.`, 50, {}, ["Expected count = total number of trials × hypothesized proportion.", "Compute $200(0.25)$."], r`$200(0.25) = 50$.`),
     num(2, r`Observed 30, expected 25. Find this category's contribution to $\chi^2$.`, 1, {}, ["Each category contributes $\\frac{(O - E)^2}{E}$.", "Substitute: $\\frac{(30 - 25)^2}{25}$."], r`$\frac{25}{25} = 1$.`),
-    num(2, r`A test has 4 categories. How many degrees of freedom?`, 3, {}, ["For a goodness-of-fit test, df = number of categories − 1."], r`$4 - 1 = 3$.`),
+    num(2, r`A test has 4 categories. How many degrees of freedom?`, 3, {}, ["The category counts must add to the total, so the last count is fixed by the others."], r`$4 - 1 = 3$.`),
     mc(3, r`$\chi^2 = 10.5$ with $df = 3$. Using the critical value 7.81 at $\alpha = 0.05$, you…`, ["reject H₀", "fail to reject H₀", "need more categories", "accept H₀"], 0, ["Reject $H_0$ when the test statistic is larger than the critical value.", "Compare $\\chi^2 = 10.5$ with 7.81. Which is bigger?"], r`$10.5 > 7.81$ (P-value ≈ 0.015).`, "review"),
   ],
 });

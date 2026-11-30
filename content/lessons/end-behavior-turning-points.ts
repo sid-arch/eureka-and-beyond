@@ -30,7 +30,7 @@ export default lesson({
     mc(1, r`What is the end behavior of $f(x) = 3x^4 - x$?`, ["Both ends up", "Both ends down", "Left down, right up", "Left up, right down"], 0, ["End behavior depends only on the leading term, $3x^4$.", "The degree 4 is even and the coefficient 3 is positive. What does $3x^4$ do for large positive and large negative x?"], r`Even degree, positive leading coefficient.`),
     mc(2, r`What is the end behavior of $f(x) = -x^3 + 2x^2$?`, ["Both ends up", "Both ends down", "Left down, right up", "Left up, right down"], 3, ["Look only at the leading term, $-x^3$.", "The degree is odd, so the ends go opposite ways. Try a large positive x and a large negative x in $-x^3$."], r`Odd degree, negative leading coefficient.`),
     num(2, r`What is the maximum number of turning points of a degree-6 polynomial?`, 5, {}, ["A polynomial of degree n has at most $n - 1$ turning points.", "Substitute $n = 6$."], r`$n - 1 = 5$.`),
-    mc(2, r`A polynomial graph has 3 turning points. What is the smallest possible degree?`, ["2", "3", "4", "5"], 2, [r`Turning points ≤ n − 1.`], r`$n - 1 \ge 3$, so $n \ge 4$.`),
-    mc(3, r`A graph rises on both ends and has 3 turning points. Which degree is possible?`, ["3", "4", "5", "7"], 1, ["Both ends up: even degree."], r`Even degree with at least 4: degree 4 (or 6, 8, …).`, "review"),
+    mc(2, r`A polynomial graph has 3 turning points. What is the smallest possible degree?`, ["2", "3", "4", "5"], 2, ["A polynomial of degree $n$ has at most $n - 1$ turning points.", "Solve $n - 1 \\ge 3$ for the smallest $n$."], r`$n - 1 \ge 3$, so $n \ge 4$.`),
+    mc(3, r`A graph rises on both ends and has 3 turning points. Which degree is possible?`, ["3", "4", "5", "7"], 1, ["Both ends rising means even degree with a positive leading coefficient.", "Degree $n$ needs $n - 1 \\ge 3$. Which option is even and large enough?"], r`Even degree with at least 4: degree 4 (or 6, 8, …).`, "review"),
   ],
 });

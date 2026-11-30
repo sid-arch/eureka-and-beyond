@@ -29,7 +29,7 @@ export default lesson({
   questions: [
     num(1, r`Two positive numbers sum to 20. What is the largest possible product?`, 100, {}, ["Let the numbers be $x$ and $20 - x$, and maximize $P = x(20 - x)$.", "$P' = 20 - 2x$. Set it to 0, find $x$, then compute the product."], r`$P = x(20 - x)$; $P' = 20 - 2x = 0$ at 10; $10 \cdot 10 = 100$.`),
     num(2, r`A rectangle has perimeter 60 cm. What is its maximum area, in cm²?`, 225, { unit: "cm²" }, ["With perimeter 60, the sides satisfy $x + y = 30$. Write the area as $A = x(30 - x)$.", "Set $A' = 30 - 2x = 0$, find $x$ and $y$, and multiply them."], r`$A = x(30 - x)$, max at 15: a 15 × 15 square.`),
-    num(2, r`In the river problem with 600 m of fence, what is the maximum area in m²?`, 45000, { unit: "m²" }, ["With $x$ for each side perpendicular to the river, the fence gives $2x + y = 600$, so $A = x(600 - 2x)$.", "$A' = 600 - 4x = 0$ gives $x = 150$. Find $y = 600 - 2x$ and multiply."], r`$A = x(600 - 2x)$, $x = 150$, $150 \cdot 300 = 45{,}000$.`),
+    num(2, r`600 m of fence encloses a rectangle against a river (no fence on the river side). What is the maximum area in m²?`, 45000, { unit: "m²" }, ["With $x$ for each side perpendicular to the river, the fence gives $2x + y = 600$, so $A = x(600 - 2x)$.", "$A' = 600 - 4x = 0$ gives $x = 150$. Find $y = 600 - 2x$ and multiply."], r`$A = x(600 - 2x)$, $x = 150$, $150 \cdot 300 = 45{,}000$.`),
     num(3, r`For a 12 × 12 sheet, what is the volume of the box when $x = 3$?`, 108, {}, ["Cutting $x$-by-$x$ squares from each corner leaves a base of $(12 - 2x)$ by $(12 - 2x)$, with height $x$.", "With $x = 3$, the base is 6 by 6 and the height is 3. Multiply them."], r`$3 \cdot 6 \cdot 6 = 108$, less than the maximum 128 at $x = 2$.`, "review"),
   ],
 });

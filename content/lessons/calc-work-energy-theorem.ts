@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Braking distance grows with v², because brakes must remove all the kinetic energy: doubling speed quadruples the stopping distance.`),
   ],
   questions: [
-    num(2, r`A net force F = 10 − 2x (N) acts on a 1 kg cart from rest, from x = 0 to 5 m. Find its final speed, to two decimal places.`, 7.07, { tolerance: 0.01, unit: "m/s" }, ["W = ∫F dx from 0 to 5 m; then W = ½mv²."], r`$W = 50 - 25 = 25$ J $= \frac12v^2$.`),
-    num(2, r`A 1500 kg car brakes from 20 m/s to rest. Find the work done by the brakes.`, -300000, { unit: "J" }, ["Work by the brakes equals the change in kinetic energy."], r`$-\frac12(1500)(400)$.`),
-    mc(2, r`Doubling speed multiplies stopping distance (same braking force) by…`, ["2", "4", "√2", "8"], 1, ["Braking work Fd equals the initial kinetic energy. How does K scale with v?"], r`$Fd = \frac12mv^2$.`),
-    mc(3, r`A net force does negative work on an object. Its speed…`, ["increases", "decreases", "stays the same", "becomes negative"], 1, ["Net work equals ΔK. A negative ΔK means…"], r`$\Delta K < 0$.`, "review"),
+    num(2, r`A net force F = 10 − 2x (N) acts on a 1 kg cart from rest, from x = 0 to 5 m. Find its final speed, to two decimal places.`, 7.07, { tolerance: 0.01, unit: "m/s" }, ["W = ∫F dx from 0 to 5 m; then W = ½mv².", "∫(10 − 2x) dx from 0 to 5 = 50 − 25 = 25 J.", "Set 25 = ½(1)v² and solve for v."], r`$W = 50 - 25 = 25$ J $= \frac12v^2$.`),
+    num(2, r`A 1500 kg car brakes from 20 m/s to rest. Find the work done by the brakes.`, -300000, { unit: "J" }, ["Work by the brakes equals the change in kinetic energy.", "W = 0 − ½(1500)(20²). Keep the negative sign."], r`$-\frac12(1500)(400)$.`),
+    mc(2, r`Doubling speed multiplies stopping distance (same braking force) by…`, ["2", "4", "√2", "8"], 1, ["Braking work Fd equals the initial kinetic energy. How does K scale with v?", "d = ½mv²/F. Replace v with 2v and compare."], r`$Fd = \frac12mv^2$.`),
+    mc(3, r`A net force does negative work on an object. Its speed…`, ["increases", "decreases", "stays the same", "becomes negative"], 1, ["Net work equals ΔK.", "Negative net work means K ends smaller than it began. What does that mean for speed?"], r`$\Delta K < 0$.`, "review"),
   ],
 });

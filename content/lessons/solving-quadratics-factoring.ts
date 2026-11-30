@@ -38,13 +38,13 @@ export default lesson({
     callout("application", "Where this shows up", r`A rectangle's length is 3 cm more than its width and its area is 40 cm²: $w(w + 3) = 40$ gives $(w + 8)(w - 5) = 0$. Only $w = 5$ makes sense, because a width can't be negative.`),
   ],
   questions: [
-    short(1, r`Solve $(x - 7)(x + 2) = 0$. Enter both solutions, smaller first.`, ["-2,7"], ["Set each factor to zero."], r`$x = 7$ or $x = -2$.`),
-    short(2, r`Solve $x^2 - 9x + 20 = 0$. Enter both solutions, smaller first.`, ["4,5"], ["Factor: product 20, sum −9."], r`$(x - 4)(x - 5) = 0$, so $x = 4$ or $x = 5$.`),
-    short(2, r`Solve $x^2 = 7x$. Enter both solutions, smaller first.`, ["0,7"], ["Move 7x to the left and factor out x."], r`$x(x - 7) = 0$: $x = 0$ or $x = 7$.`),
-    short(2, r`Solve $x^2 - 49 = 0$. Enter both solutions, smaller first.`, ["-7,7"], ["Difference of squares."], r`$(x + 7)(x - 7) = 0$: $x = \pm 7$.`),
+    short(1, r`Solve $(x - 7)(x + 2) = 0$. Enter both solutions, smaller first.`, ["-2,7"], ["Use the zero-product property: if a product is 0, a factor is 0.", "Set each factor to zero: $x - 7 = 0$ or $x + 2 = 0$."], r`$x = 7$ or $x = -2$.`),
+    short(2, r`Solve $x^2 - 9x + 20 = 0$. Enter both solutions, smaller first.`, ["4,5"], ["Factor the trinomial, then set each factor to zero.", "Factor: product 20, sum −9. Both numbers are negative."], r`$(x - 4)(x - 5) = 0$, so $x = 4$ or $x = 5$.`),
+    short(2, r`Solve $x^2 = 7x$. Enter both solutions, smaller first.`, ["0,7"], ["Get 0 on one side; don't divide by x, or you lose a solution.", "Move 7x to the left and factor out x: $x(x - 7) = 0$."], r`$x(x - 7) = 0$: $x = 0$ or $x = 7$.`),
+    short(2, r`Solve $x^2 - 49 = 0$. Enter both solutions, smaller first.`, ["-7,7"], ["Difference of squares.", "$(x + 7)(x - 7) = 0$. Set each factor to zero."], r`$(x + 7)(x - 7) = 0$: $x = \pm 7$.`),
     short(3, r`Solve $3x^2 + 10x - 8 = 0$. Enter both solutions, smaller first, as integers or fractions.`, ["-4,2/3"], ["ac = −24, b = 10: use 12 and −2.", r`$(3x - 2)(x + 4) = 0$.`], r`$x = \frac{2}{3}$ or $x = -4$.`),
     mc(2, r`A student solved $x(x + 1) = 6$ by writing $x = 6$ or $x + 1 = 6$. What's wrong?`, ["Nothing", "The zero-product property needs 0 on one side", "They should divide by x", "They should take square roots"], 1,
-      ["What does the zero-product property require?"], r`Rewrite as $x^2 + x - 6 = 0$, so $(x + 3)(x - 2) = 0$ and $x = -3$ or $x = 2$. Neither $x = 6$ nor $x = 5$ works.`),
+      ["What does the zero-product property require?", "Does $ab = 6$ mean a = 6 or b = 6? Try $x = 6$ in $x(x + 1)$."], r`Rewrite as $x^2 + x - 6 = 0$, so $(x + 3)(x - 2) = 0$ and $x = -3$ or $x = 2$. Neither $x = 6$ nor $x = 5$ works.`),
     short(3, r`The product of two consecutive positive integers is 132. What is the smaller integer?`, ["11"], [r`$n(n + 1) = 132$.`, r`$n^2 + n - 132 = 0$.`], r`$(n + 12)(n - 11) = 0$; the positive solution is $n = 11$.`, "review"),
   ],
 });

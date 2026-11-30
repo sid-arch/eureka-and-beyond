@@ -34,11 +34,11 @@ export default lesson({
     callout("application", "Where this shows up", r`Carpenters split boards with segment addition, surveyors measure angles with theodolites, and a protractor works because angle measure behaves like a number line wrapped around the vertex.`),
   ],
   questions: [
-    num(1, r`On a number line, $P$ is at $-4$ and $Q$ is at $7$. Find $PQ$.`, 11, {}, ["Distance is |a − b|."], r`$|-4 - 7| = 11$.`),
+    num(1, r`On a number line, $P$ is at $-4$ and $Q$ is at $7$. Find $PQ$.`, 11, {}, ["Distance on a number line is $|a - b|$.", "Substitute the coordinates: $|-4 - 7|$."], r`$|-4 - 7| = 11$.`),
     num(2, r`$M$ is the midpoint of $\overline{AB}$, $AM = 3x + 4$ and $MB = 5x - 6$. Find $AB$.`, 38, {}, ["Set AM = MB.", "x = 5."], r`$3x + 4 = 5x - 6$ gives $x = 5$. $AM = 19$, so $AB = 38$.`),
-    num(2, r`$m\angle PQR = 115^\circ$, $S$ is in its interior, and $m\angle PQS = 48^\circ$. Find $m\angle SQR$.`, 67, { unit: "°" }, ["Angle Addition Postulate."], r`$115 - 48 = 67^\circ$.`),
+    num(2, r`$m\angle PQR = 115^\circ$, $S$ is in its interior, and $m\angle PQS = 48^\circ$. Find $m\angle SQR$.`, 67, { unit: "°" }, ["Angle Addition Postulate: $m\\angle PQS + m\\angle SQR = m\\angle PQR$.", "Substitute: $48 + m\\angle SQR = 115$, then solve."], r`$115 - 48 = 67^\circ$.`),
     mc(1, r`An angle measures $90^\circ$. It is…`, ["acute", "right", "obtuse", "straight"], 1, ["Angles are classified by comparing their measure with 90° and 180°. Which name belongs to an angle of exactly 90°?"], r`A $90^\circ$ angle is a right angle.`),
-    num(2, r`$B$ is between $A$ and $C$. $AB = x + 5$, $BC = 2x$, $AC = 5x - 13$. Find $AC$.`, 32, {}, [r`$x + 5 + 2x = 5x - 13$.`], r`$3x + 5 = 5x - 13$, so $x = 9$ and $AC = 45 - 13 = 32$. Check: $14 + 18 = 32$ ✓.`),
-    num(3, r`$\overrightarrow{OM}$ bisects $\angle LON$. $m\angle LON = 6x + 10$ and $m\angle LOM = 4x - 5$. Find $m\angle LOM$.`, 35, { unit: "°" }, [r`$m\angle LON = 2 \cdot m\angle LOM$.`], r`$6x + 10 = 2(4x - 5) = 8x - 10$, so $x = 10$ and $m\angle LOM = 35^\circ$.`, "review"),
+    num(2, r`$B$ is between $A$ and $C$. $AB = x + 5$, $BC = 2x$, $AC = 5x - 13$. Find $AC$.`, 32, {}, ["Segment Addition Postulate: $AB + BC = AC$.", "Solve $x + 5 + 2x = 5x - 13$ for $x$.", "Substitute $x$ into $5x - 13$; the question asks for $AC$, not $x$."], r`$3x + 5 = 5x - 13$, so $x = 9$ and $AC = 45 - 13 = 32$. Check: $14 + 18 = 32$ ✓.`),
+    num(3, r`$\overrightarrow{OM}$ bisects $\angle LON$. $m\angle LON = 6x + 10$ and $m\angle LOM = 4x - 5$. Find $m\angle LOM$.`, 35, { unit: "°" }, ["A bisector splits the angle into two equal halves, so $m\\angle LON = 2 \\cdot m\\angle LOM$.", "Solve $6x + 10 = 2(4x - 5)$ for $x$.", "Substitute $x$ into $4x - 5$ to get $m\\angle LOM$."], r`$6x + 10 = 2(4x - 5) = 8x - 10$, so $x = 10$ and $m\angle LOM = 35^\circ$.`, "review"),
   ],
 });

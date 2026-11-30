@@ -30,9 +30,9 @@ export default lesson({
   ],
   questions: [
     num(1, r`$f(x) = x + 4$, $g(x) = 3x$. Find $f(g(2))$.`, 10, {}, ["Work from the inside out: evaluate $g(2)$ first.", "$g(2) = 3 \\cdot 2 = 6$. Now put 6 into f."], r`$g(2) = 6$, $f(6) = 10$.`),
-    num(1, r`Same functions: find $g(f(2))$.`, 18, {}, ["This time f is on the inside, so find $f(2)$ first.", "$f(2) = 2 + 4 = 6$. Now put 6 into $g(x) = 3x$."], r`$f(2) = 6$, $g(6) = 18$.`),
+    num(1, r`$f(x) = x + 4$, $g(x) = 3x$. Find $g(f(2))$.`, 18, {}, ["This time f is on the inside, so find $f(2)$ first.", "$f(2) = 2 + 4 = 6$. Now put 6 into $g(x) = 3x$."], r`$f(2) = 6$, $g(6) = 18$.`),
     short(2, r`$f(x) = x^2$, $g(x) = x - 1$. Write $f(g(x))$ expanded.`, ["x^2-2x+1"], ["$f(g(x))$ means you put $g(x)$ into f in place of x.", "That gives $(x - 1)^2$. Expand it as $(x - 1)(x - 1)$ and combine like terms."], r`$(x - 1)^2 = x^2 - 2x + 1$.`),
-    short(2, r`Same functions: write $g(f(x))$.`, ["x^2-1"], ["Now f is on the inside: replace the x in $g(x) = x - 1$ with $f(x)$.", "Since $f(x) = x^2$, write g's rule with $x^2$ where the x was."], r`$x^2 - 1$.`),
-    mc(3, r`A store takes 20% off ($d(p) = 0.8p$) and then adds 8% tax ($t(p) = 1.08p$). Which composition gives the final price?`, [r`Only $d(t(p))$`, r`Only $t(d(p))$`, r`$d(p) + t(p)$`, "Both orders give the same, 0.864p"], 3, ["Multiply the factors."], r`Both compositions equal $0.864p$ because multiplication is commutative; here order doesn't matter.`, "review"),
+    short(2, r`$f(x) = x^2$, $g(x) = x - 1$. Write $g(f(x))$.`, ["x^2-1"], ["Now f is on the inside: replace the x in $g(x) = x - 1$ with $f(x)$.", "Since $f(x) = x^2$, write g's rule with $x^2$ where the x was."], r`$x^2 - 1$.`),
+    mc(3, r`A store takes 20% off ($d(p) = 0.8p$) and then adds 8% tax ($t(p) = 1.08p$). Which composition gives the final price?`, [r`Only $d(t(p))$`, r`Only $t(d(p))$`, r`$d(p) + t(p)$`, "Both orders give the same, 0.864p"], 3, ["Find both compositions, $t(d(p))$ and $d(t(p))$, and compare.", "$t(d(p)) = 1.08(0.8p)$ and $d(t(p)) = 0.8(1.08p)$. Multiply the factors in each. Are they different?"], r`Both compositions equal $0.864p$ because multiplication is commutative; here order doesn't matter.`, "review"),
   ],
 });

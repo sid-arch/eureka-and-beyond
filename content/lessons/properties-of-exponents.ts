@@ -43,11 +43,11 @@ export default lesson({
   questions: [
     short(1, r`Simplify $x^5 \cdot x^3$.`, ["x^8"], ["Add the exponents."], r`$x^8$.`),
     short(1, r`Simplify $\dfrac{y^9}{y^4}$.`, ["y^5"], ["Subtract the exponents."], r`$y^5$.`),
-    short(2, r`Simplify $(a^4)^3$.`, ["a^12"], ["Multiply the exponents."], r`$a^{12}$.`),
-    short(2, r`Simplify $(3x^2y^5)^2$.`, ["9x^4y^10"], ["Square each factor."], r`$9x^4y^{10}$.`),
-    short(2, r`Simplify $\dfrac{18m^7n^4}{6m^3n}$.`, ["3m^4n^3"], ["Divide 18 by 6; subtract the exponents."], r`$3m^4n^3$.`),
-    mc(2, r`Which is equal to $(2x)^3$?`, [r`$2x^3$`, r`$6x^3$`, r`$8x^3$`, r`$8x$`], 2, ["The cube applies to both 2 and x."], r`$2^3 x^3 = 8x^3$.`),
-    num(3, r`Compute $(3 \times 10^4)(5 \times 10^3)$. Enter the answer as a plain number or in e-notation.`, 1.5e8, { relative: true, tolerance: 1e-9 }, ["3 · 5 = 15, and 10⁴ · 10³ = 10⁷."], r`$15 \times 10^7 = 1.5 \times 10^8 = 150{,}000{,}000$.`),
-    short(3, r`Simplify $\left(\dfrac{2a^3}{b}\right)^4 \cdot b^6$.`, ["16a^12b^2"], [r`$\frac{16a^{12}}{b^4} \cdot b^6$.`], r`$16a^{12}b^{6-4} = 16a^{12}b^2$.`, "review"),
+    short(2, r`Simplify $(a^4)^3$.`, ["a^12"], ["Power of a power: multiply the exponents.", "$(a^4)^3 = a^4 \\cdot a^4 \\cdot a^4$, or $a^{4 \\cdot 3}$."], r`$a^{12}$.`),
+    short(2, r`Simplify $(3x^2y^5)^2$.`, ["9x^4y^10"], ["Square each factor.", "$3^2 \\cdot (x^2)^2 \\cdot (y^5)^2$. Multiply exponents for each power of a power."], r`$9x^4y^{10}$.`),
+    short(2, r`Simplify $\dfrac{18m^7n^4}{6m^3n}$.`, ["3m^4n^3"], ["Divide the coefficients and handle each variable separately.", "Divide 18 by 6; subtract the exponents: $m^{7-3}$ and $n^{4-1}$."], r`$3m^4n^3$.`),
+    mc(2, r`Which is equal to $(2x)^3$?`, [r`$2x^3$`, r`$6x^3$`, r`$8x^3$`, r`$8x$`], 2, ["The cube applies to both 2 and x.", "$(2x)^3 = 2^3 \\cdot x^3$. What is $2^3$?"], r`$2^3 x^3 = 8x^3$.`),
+    num(3, r`Compute $(3 \times 10^4)(5 \times 10^3)$. Enter the answer as a plain number or in e-notation.`, 1.5e8, { relative: true, tolerance: 1e-9 }, ["Multiply the numbers and the powers of 10 separately.", "3 · 5 = 15, and 10⁴ · 10³ = 10⁷. Rewrite 15 × 10⁷ in scientific notation."], r`$15 \times 10^7 = 1.5 \times 10^8 = 150{,}000{,}000$.`),
+    short(3, r`Simplify $\left(\dfrac{2a^3}{b}\right)^4 \cdot b^6$.`, ["16a^12b^2"], ["Raise every factor in the fraction to the 4th power first.", "$\\frac{16a^{12}}{b^4} \\cdot b^6$.", "Divide the powers of b by subtracting exponents: $b^{6-4}$."], r`$16a^{12}b^{6-4} = 16a^{12}b^2$.`, "review"),
   ],
 });

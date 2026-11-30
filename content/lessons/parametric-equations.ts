@@ -36,7 +36,7 @@ export default lesson({
   questions: [
     short(1, r`Eliminate the parameter: $x = t + 3$, $y = 2t$. Write y in terms of x.`, ["y=2x-6"], ["Solve one equation for t, then substitute into the other.", "From x = t + 3, t = x − 3. Substitute into y = 2t and simplify."], r`$t = x - 3$, $y = 2x - 6$.`),
     mc(2, r`$x = \cos t$, $y = \sin t$ for $0 \le t \le \pi$ traces…`, ["a full circle", "the upper half of the unit circle", "a line", "a parabola"], 1, ["$x = \\cos t$, $y = \\sin t$ satisfy $x^2 + y^2 = 1$, so points lie on the unit circle.", "For $0 \\le t \\le \\pi$, what sign does $\\sin t$ have? Which part of the circle does that give?"], r`$y \ge 0$: the upper semicircle, from (1, 0) to (−1, 0).`),
-    num(2, r`For $x = 4t$, $y = 16t - 5t^2$, find the maximum height y.`, 12.8, {}, [r`Vertex at $t = 1.6$.`], r`$y(1.6) = 25.6 - 12.8 = 12.8$.`),
-    num(3, r`A projectile has $x = 30t$, $y = 40t - 4.9t^2$ (meters). How far horizontally does it travel before landing, to the nearest meter?`, 245, { unit: "m", tolerance: 0.5 }, [r`Land when $t = 40/4.9$.`], r`$t \approx 8.163$, so $x \approx 244.9 \approx 245$ m.`, "review"),
+    num(2, r`For $x = 4t$, $y = 16t - 5t^2$, find the maximum height y.`, 12.8, {}, ["y is a downward parabola in t; its maximum is at the vertex $t = -\\frac{b}{2a}$.", "Vertex at $t = \\frac{16}{10} = 1.6$; substitute into $y = 16t - 5t^2$."], r`$y(1.6) = 25.6 - 12.8 = 12.8$.`),
+    num(3, r`A projectile has $x = 30t$, $y = 40t - 4.9t^2$ (meters). How far horizontally does it travel before landing, to the nearest meter?`, 245, { unit: "m", tolerance: 0.5 }, ["It lands when $y = 0$: solve $40t - 4.9t^2 = 0$ for the nonzero t.", "Land when $t = 40/4.9 \\approx 8.163$ s.", "Substitute that t into $x = 30t$ and round."], r`$t \approx 8.163$, so $x \approx 244.9 \approx 245$ m.`, "review"),
   ],
 });

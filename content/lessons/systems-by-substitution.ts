@@ -39,12 +39,12 @@ export default lesson({
     callout("application", "Where this shows up", r`A concert sold 500 tickets: adult tickets at 15 dollars and student tickets at 9 dollars, for 6,300 dollars in all. With $a + s = 500$ and $15a + 9s = 6300$, substituting $s = 500 - a$ gives $6a + 4500 = 6300$, so $a = 300$ and $s = 200$.`),
   ],
   questions: [
-    short(1, r`Solve $y = x + 3$ and $2x + y = 12$. Enter as (x,y).`, ["(3,6)"], ["Substitute x + 3 for y."], r`$2x + x + 3 = 12$, $x = 3$, $y = 6$.`),
-    short(2, r`Solve $x = 2y - 1$ and $3x - 4y = 5$. Enter as (x,y).`, ["(7,4)"], [r`$3(2y - 1) - 4y = 5$.`], r`$2y - 3 = 5$, $y = 4$, $x = 7$.`),
-    short(2, r`Solve $x + y = 10$ and $x - y = 4$. Enter as (x,y).`, ["(7,3)"], [r`$x = 10 - y$.`], r`$10 - 2y = 4$, $y = 3$, $x = 7$.`),
+    short(1, r`Solve $y = x + 3$ and $2x + y = 12$. Enter as (x,y).`, ["(3,6)"], ["Substitute x + 3 for y.", "$2x + (x + 3) = 12$. Solve for x, then use $y = x + 3$."], r`$2x + x + 3 = 12$, $x = 3$, $y = 6$.`),
+    short(2, r`Solve $x = 2y - 1$ and $3x - 4y = 5$. Enter as (x,y).`, ["(7,4)"], ["The first equation gives x; substitute it into the second.", "$3(2y - 1) - 4y = 5$. Solve for y, then find x."], r`$2y - 3 = 5$, $y = 4$, $x = 7$.`),
+    short(2, r`Solve $x + y = 10$ and $x - y = 4$. Enter as (x,y).`, ["(7,3)"], ["Solve one equation for one variable, then substitute.", "$x = 10 - y$, so $(10 - y) - y = 4$. Solve for y, then find x."], r`$10 - 2y = 4$, $y = 3$, $x = 7$.`),
     mc(2, r`Solving a system by substitution gives $-3 = 5$. What does this mean?`, ["x = −3", "There is no solution", "There are infinitely many solutions", "You made an error"], 1,
-      ["Can −3 ever equal 5?"], r`A false statement means no ordered pair satisfies both equations: the lines are parallel.`),
+      ["The variables dropped out and left a statement with no variables.", "Can −3 ever equal 5?"], r`A false statement means no ordered pair satisfies both equations: the lines are parallel.`),
     short(3, r`Solve $2x + 3y = 7$ and $x - 2y = 7$. Enter as (x,y).`, ["(5,-1)"], [r`$x = 2y + 7$.`, r`$2(2y + 7) + 3y = 7$.`], r`$7y + 14 = 7$, $y = -1$, $x = 5$. Check: $10 - 3 = 7$ ✓ and $5 + 2 = 7$ ✓.`),
-    short(3, r`The sum of two numbers is 42 and one is 6 more than twice the other. Find the larger number.`, ["30"], [r`$x + y = 42$ and $y = 2x + 6$.`], r`$x + 2x + 6 = 42$, $x = 12$, $y = 30$.`, "review"),
+    short(3, r`The sum of two numbers is 42 and one is 6 more than twice the other. Find the larger number.`, ["30"], ["Write two equations: one for the sum and one for 'twice the other plus 6'.", "$x + y = 42$ and $y = 2x + 6$.", "Substitute: $x + 2x + 6 = 42$. Solve for x, then find y."], r`$x + 2x + 6 = 42$, $x = 12$, $y = 30$.`, "review"),
   ],
 });

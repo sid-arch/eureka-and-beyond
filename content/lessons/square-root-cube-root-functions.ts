@@ -39,12 +39,12 @@ export default lesson({
     callout("application", "Where this shows up", r`The time for a dropped object to fall $d$ meters is $t = \sqrt{d/4.9}$ seconds, a pendulum's period grows with $\sqrt{L}$, and the side of a cube with volume $V$ is $\sqrt[3]{V}$.`),
   ],
   questions: [
-    mc(1, r`What is the domain of $f(x) = \sqrt{x + 5}$?`, [r`$x \ge 5$`, r`$x \ge -5$`, "All real numbers", r`$x > 0$`], 1, [r`Require $x + 5 \ge 0$.`], r`$x \ge -5$.`),
-    mc(1, r`What is the domain of $g(x) = \sqrt[3]{x - 4}$?`, [r`$x \ge 4$`, r`$x \ge 0$`, "All real numbers", r`$x \ne 4$`], 2, ["Cube roots of negatives are real."], r`All real numbers.`),
-    short(2, r`What is the starting point of $y = \sqrt{x + 2} - 6$? Enter as (x,y).`, ["(-2,-6)"], ["(h, k) with h = −2."], r`$(-2, -6)$.`),
-    mc(2, r`What is the range of $y = -\sqrt{x} + 4$?`, [r`$y \ge 4$`, r`$y \le 4$`, "All real numbers", r`$y \ge 0$`], 1, ["The reflection makes the graph go down from (0, 4)."], r`$y \le 4$.`),
-    num(2, r`Solve $\sqrt{x - 1} = 5$.`, 26, {}, ["Square both sides."], r`$x - 1 = 25$, so $x = 26$. Check: $\sqrt{25} = 5$ ✓.`),
+    mc(1, r`What is the domain of $f(x) = \sqrt{x + 5}$?`, [r`$x \ge 5$`, r`$x \ge -5$`, "All real numbers", r`$x > 0$`], 1, ["The expression under a square root must be nonnegative.", "Require $x + 5 \\ge 0$ and solve."], r`$x \ge -5$.`),
+    mc(1, r`What is the domain of $g(x) = \sqrt[3]{x - 4}$?`, [r`$x \ge 4$`, r`$x \ge 0$`, "All real numbers", r`$x \ne 4$`], 2, ["Is the cube root of a negative number real?", "For example, $\\sqrt[3]{-8} = -2$. Is any x-value excluded?"], r`All real numbers.`),
+    short(2, r`What is the starting point of $y = \sqrt{x + 2} - 6$? Enter as (x,y).`, ["(-2,-6)"], ["$y = \\sqrt{x - h} + k$ starts at $(h, k)$.", "Write $x + 2$ as $x - (-2)$ to read h; read k from the −6."], r`$(-2, -6)$.`),
+    mc(2, r`What is the range of $y = -\sqrt{x} + 4$?`, [r`$y \ge 4$`, r`$y \le 4$`, "All real numbers", r`$y \ge 0$`], 1, ["$y = \\sqrt{x}$ starts at (0, 0) and has outputs $y \\ge 0$.", "The minus sign reflects the graph over the x-axis; the + 4 shifts it up. Where does it start, and which way does it go?"], r`$y \le 4$.`),
+    num(2, r`Solve $\sqrt{x - 1} = 5$.`, 26, {}, ["Square both sides.", "Squaring gives $x - 1 = 5^2$. Solve, then check in the original equation."], r`$x - 1 = 25$, so $x = 26$. Check: $\sqrt{25} = 5$ ✓.`),
     num(3, r`Solve $\sqrt{x + 6} = x$. (One solution is extraneous; enter the valid one.)`, 3, {}, [r`$x^2 - x - 6 = 0$.`, "Check both candidates."], r`$x = 3$ or $x = -2$. $\sqrt{9} = 3$ ✓, but $\sqrt{4} = 2 \ne -2$, so only $x = 3$.`),
-    num(3, r`How long does it take a stone to fall 44.1 m, using $t = \sqrt{d / 4.9}$?`, 3, { unit: "s" }, [r`$44.1 / 4.9 = 9$.`], r`$t = \sqrt{9} = 3$ s.`, "review"),
+    num(3, r`How long does it take a stone to fall 44.1 m, using $t = \sqrt{d / 4.9}$?`, 3, { unit: "s" }, ["Substitute d = 44.1 into the formula.", "Divide 44.1 by 4.9 first, then take the square root."], r`$t = \sqrt{9} = 3$ s.`, "review"),
   ],
 });

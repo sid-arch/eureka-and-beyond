@@ -36,13 +36,13 @@ export default lesson({
     callout("application", "Where this shows up", r`Kepler's third law relates a planet's orbital period to its distance by $T \propto a^{3/2}$, and animal metabolic rate scales roughly as mass to the $\frac{3}{4}$ power. Musical pitches step by a factor of $2^{1/12}$ per semitone.`),
   ],
   questions: [
-    num(1, r`Evaluate $49^{1/2}$.`, 7, {}, ["Square root of 49."], r`$\sqrt{49} = 7$.`),
-    num(1, r`Evaluate $125^{1/3}$.`, 5, {}, ["Cube root."], r`$5^3 = 125$, so 5.`),
-    num(2, r`Evaluate $8^{2/3}$.`, 4, {}, ["Cube root first, then square."], r`$(\sqrt[3]{8})^2 = 2^2 = 4$.`),
-    num(2, r`Evaluate $81^{3/4}$.`, 27, {}, ["Fourth root of 81 is 3."], r`$3^3 = 27$.`),
+    num(1, r`Evaluate $49^{1/2}$.`, 7, {}, ["An exponent of $\\frac{1}{2}$ means square root.", "What number squared gives 49?"], r`$\sqrt{49} = 7$.`),
+    num(1, r`Evaluate $125^{1/3}$.`, 5, {}, ["An exponent of $\\frac{1}{3}$ means cube root.", "What number cubed gives 125?"], r`$5^3 = 125$, so 5.`),
+    num(2, r`Evaluate $8^{2/3}$.`, 4, {}, ["$a^{m/n}$: the denominator is the root, the numerator is the power.", "Cube root first, then square: $(\\sqrt[3]{8})^2$."], r`$(\sqrt[3]{8})^2 = 2^2 = 4$.`),
+    num(2, r`Evaluate $81^{3/4}$.`, 27, {}, ["$a^{m/n}$: the denominator is the root, the numerator is the power.", "Fourth root of 81 is 3. Now cube it."], r`$3^3 = 27$.`),
     num(2, r`Evaluate $32^{-2/5}$. Enter a fraction or decimal.`, 0.25, {}, [r`Fifth root of 32 is 2.`, "Then square and take the reciprocal."], r`$\frac{1}{(\sqrt[5]{32})^2} = \frac{1}{4}$.`),
     mc(2, r`Which is $\sqrt[4]{x^3}$ in exponent form?`, [r`$x^{4/3}$`, r`$x^{3/4}$`, r`$x^{12}$`, r`$x^{-3/4}$`], 1, ["Root index goes in the denominator."], r`$x^{3/4}$.`),
-    short(3, r`Simplify $a^{2/3} \cdot a^{1/6}$. Use the format a^(m/n).`, ["a^(5/6)", "a^5/6"], [r`$\frac{2}{3} = \frac{4}{6}$.`], r`$a^{4/6 + 1/6} = a^{5/6}$.`, "review"),
+    short(3, r`Simplify $a^{2/3} \cdot a^{1/6}$. Use the format a^(m/n).`, ["a^(5/6)", "a^5/6"], ["Same base being multiplied: add the exponents.", "Use a common denominator: $\\frac{2}{3} = \\frac{4}{6}$."], r`$a^{4/6 + 1/6} = a^{5/6}$.`, "review"),
     num(3, r`Evaluate $(-27)^{1/3} + 16^{1/4}$.`, -1, {}, ["Odd roots of negatives are real.", r`$\sqrt[3]{-27} = -3$.`], r`$-3 + 2 = -1$.`, "review"),
   ],
 });

@@ -23,9 +23,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Enzyme diagrams have several humps, and catalysts change the shape by replacing one big hump with several small ones.`),
   ],
   questions: [
-    mc(2, r`An energy profile with three peaks represents…`, ["three intermediates", "three elementary steps", "one step", "two catalysts"], 1, ["Each peak is one transition state, and each step has exactly one."], r`One transition state per step.`),
-    mc(2, r`How many intermediates are in a three-step mechanism?`, ["1", "2", "3", "0"], 1, ["Intermediates sit in the valleys between peaks. How many valleys separate three peaks?"], r`The valleys between peaks.`),
-    mc(2, r`The rate-determining step is the one with…`, ["the highest peak in absolute energy", "the largest activation energy from its own starting point", "the lowest valley", "the most products"], 1, ["Measure each step's climb from the valley it starts in, not from the reactants."], r`Measure each climb.`),
-    mc(3, r`Overall ΔH in a multistep profile equals…`, ["the sum of the Eₐ values", "the energy of products minus reactants", "the highest peak", "zero"], 1, ["ΔH depends only on where you start and where you end."], r`Intermediate steps cancel.`, "review"),
+    mc(2, r`An energy profile with three peaks represents…`, ["three intermediates", "three elementary steps", "one step", "two catalysts"], 1, ["Ask what each peak on an energy profile represents.", "Each peak is a transition state, and each elementary step has exactly one."], r`One transition state per step.`),
+    mc(2, r`How many intermediates are in a three-step mechanism?`, ["1", "2", "3", "0"], 1, ["Intermediates sit in the valleys between peaks. How many valleys separate three peaks?", "Sketch three peaks in a row and count the minima between them, not counting reactants and products."], r`The valleys between peaks.`),
+    mc(2, r`The rate-determining step is the one with…`, ["the highest peak in absolute energy", "the largest activation energy from its own starting point", "the lowest valley", "the most products"], 1, ["Measure each step's climb from the valley it starts in, not from the reactants.", "For each step, subtract the energy of its starting valley from the energy of the peak it climbs to."], r`Measure each climb.`),
+    mc(3, r`Overall ΔH in a multistep profile equals…`, ["the sum of the Eₐ values", "the energy of products minus reactants", "the highest peak", "zero"], 1, ["ΔH depends only on where you start and where you end.", "If you add up the ΔH of every step, each intermediate level cancels out."], r`Intermediate steps cancel.`, "review"),
   ],
 });

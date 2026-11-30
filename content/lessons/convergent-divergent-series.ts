@@ -28,7 +28,7 @@ export default lesson({
   questions: [
     num(1, r`Find $S_3$ for $\sum_{n=1}^{\infty} \frac{1}{2^n}$.`, 0.875, { tolerance: 0.001 }, ["$S_3$ is the sum of the first three terms.", "Add $\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8}$ and write it as a decimal."], r`$\frac{1}{2} + \frac{1}{4} + \frac{1}{8}$.`),
     num(2, r`$S_n = \frac{3n}{n + 1}$ for some series. What is its sum?`, 3, {}, ["The sum of a series is the limit of its partial sums $S_n$.", "Find $\\lim_{n \\to \\infty} \\frac{3n}{n + 1}$ by dividing the top and bottom by n."], r`$\lim \frac{3n}{n + 1} = 3$.`),
-    mc(2, r`$\sum_{n=1}^{\infty}\left(\frac{1}{n} - \frac{1}{n + 2}\right)$ equals…`, ["1", "1.5", "2", "diverges"], 1, [r`Write out several terms.`], r`$S_n = 1 + \frac{1}{2} - \frac{1}{n + 1} - \frac{1}{n + 2} \to 1.5$.`),
+    mc(2, r`$\sum_{n=1}^{\infty}\left(\frac{1}{n} - \frac{1}{n + 2}\right)$ equals…`, ["1", "1.5", "2", "diverges"], 1, ["This series telescopes: write out several terms.", "$(1 - \\frac{1}{3}) + (\\frac{1}{2} - \\frac{1}{4}) + (\\frac{1}{3} - \\frac{1}{5}) + \\dots$ Which terms never cancel?"], r`$S_n = 1 + \frac{1}{2} - \frac{1}{n + 1} - \frac{1}{n + 2} \to 1.5$.`),
     mc(3, r`$\lim_{n \to \infty} a_n = 0$. What can you conclude about $\sum a_n$?`, ["It converges", "It diverges", "Nothing yet", "Its sum is 0"], 2, ["Terms going to 0 is necessary for convergence, but is it sufficient?", "Think of the harmonic series $\\sum \\frac{1}{n}$: its terms go to 0. Does it converge?"], r`The harmonic series shows terms → 0 doesn't guarantee convergence.`, "review"),
   ],
 });

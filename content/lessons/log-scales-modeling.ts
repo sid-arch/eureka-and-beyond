@@ -32,6 +32,6 @@ export default lesson({
     num(1, r`What is the pH of a solution with $[\text{H}^+] = 10^{-5}$?`, 5, {}, ["$\\text{pH} = -\\log[\\text{H}^+]$.", "Compute $-\\log(10^{-5})$, using $\\log(10^n) = n$."], r`5.`),
     num(2, r`An earthquake of magnitude 7 has how many times the amplitude of a magnitude 5 quake?`, 100, {}, ["On the Richter scale, each step of 1 in magnitude multiplies the amplitude by 10.", "Magnitudes 7 and 5 differ by 2, so compute $10^2$."], r`$10^2 = 100$.`),
     num(2, r`Find the decibel level of a sound with intensity $10^{8}$ times the threshold.`, 80, { unit: "dB" }, ["Decibels: $L = 10\\log\\left(\\frac{I}{I_0}\\right)$.", "The ratio is $10^8$, so compute $10 \\cdot \\log(10^8)$."], r`$10 \cdot 8 = 80$ dB.`),
-    num(3, r`Lemon juice has pH 2 and milk pH 6.5. How many times greater is lemon juice's $[\text{H}^+]$? Round to the nearest whole number.`, 31623, { tolerance: 1 }, [r`$10^{4.5}$.`], r`$10^{4.5} \approx 31{,}623$.`, "review"),
+    num(3, r`Lemon juice has pH 2 and milk pH 6.5. How many times greater is lemon juice's $[\text{H}^+]$? Round to the nearest whole number.`, 31623, { tolerance: 1 }, ["Each pH unit is a factor of 10 in $[\\text{H}^+]$; lower pH means more $\\text{H}^+$.", "The pH difference is 6.5 − 2 = 4.5, so compute $10^{4.5}$."], r`$10^{4.5} \approx 31{,}623$.`, "review"),
   ],
 });

@@ -33,10 +33,10 @@ export default lesson({
   ],
   questions: [
     num(1, r`Evaluate $6!$.`, 720, {}, ["$6!$ means the product of whole numbers from 6 down to 1.", "Compute $6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1$."], r`$720$.`),
-    num(2, r`In how many ways can 1st, 2nd and 3rd place be awarded among 8 runners?`, 336, {}, ["Order matters."], r`$ {}_8P_3 = 8 \cdot 7 \cdot 6 = 336$.`),
-    num(2, r`How many ways can 4 toppings be chosen from 9?`, 126, {}, ["Order doesn't matter."], r`$ {}_9C_4 = \frac{9 \cdot 8 \cdot 7 \cdot 6}{24} = 126$.`),
-    mc(2, r`Choosing a team captain and co-captain from 15 players is a…`, ["Combination", "Permutation", "Neither", "Factorial only"], 1, ["Are the roles different?"], r`The roles differ, so order matters: a permutation ($ {}_{15}P_2 = 210$).`),
-    num(3, r`A committee of 3 is chosen at random from 5 girls and 4 boys. What is the probability all 3 are girls? Enter a fraction or decimal.`, 10 / 84, { tolerance: 1e-3 }, [r`$ {}_5C_3 / {}_9C_3$.`], r`$\frac{10}{84} = \frac{5}{42} \approx 0.119$.`, "review"),
-    num(3, r`How many different arrangements of the letters in LEVEL are there?`, 30, {}, ["Divide 5! by the arrangements of the repeated letters: 2! for L and 2! for E."], r`$\frac{5!}{2!\,2!} = \frac{120}{4} = 30$.`, "review"),
+    num(2, r`In how many ways can 1st, 2nd and 3rd place be awarded among 8 runners?`, 336, {}, ["Order matters, since 1st, 2nd and 3rd are different places: use a permutation.", "Compute ${}_8P_3 = 8 \\cdot 7 \\cdot 6$."], r`$ {}_8P_3 = 8 \cdot 7 \cdot 6 = 336$.`),
+    num(2, r`How many ways can 4 toppings be chosen from 9?`, 126, {}, ["Order doesn't matter for toppings, so use a combination.", "Compute ${}_9C_4 = \\frac{9 \\cdot 8 \\cdot 7 \\cdot 6}{4!}$."], r`$ {}_9C_4 = \frac{9 \cdot 8 \cdot 7 \cdot 6}{24} = 126$.`),
+    mc(2, r`Choosing a team captain and co-captain from 15 players is a…`, ["Combination", "Permutation", "Neither", "Factorial only"], 1, ["Are the roles different?", "Would \"Ana captain, Ben co-captain\" be a different outcome from \"Ben captain, Ana co-captain\"? If so, order matters."], r`The roles differ, so order matters: a permutation ($ {}_{15}P_2 = 210$).`),
+    num(3, r`A committee of 3 is chosen at random from 5 girls and 4 boys. What is the probability all 3 are girls? Enter a fraction or decimal.`, 10 / 84, { tolerance: 1e-3 }, ["Probability = (ways to choose 3 girls) ÷ (ways to choose any 3 people).", "Compute ${}_5C_3$ and ${}_9C_3$, then divide."], r`$\frac{10}{84} = \frac{5}{42} \approx 0.119$.`, "review"),
+    num(3, r`How many different arrangements of the letters in LEVEL are there?`, 30, {}, ["LEVEL has 5 letters, but L and E each appear twice, so swapping them gives no new arrangement.", "Divide 5! by the arrangements of the repeated letters: 2! for L and 2! for E."], r`$\frac{5!}{2!\,2!} = \frac{120}{4} = 30$.`, "review"),
   ],
 });

@@ -37,10 +37,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Lab stock solutions, pool chemistry and industrial cleaning all rely on quick strong-acid and strong-base pH estimates; a 10-fold dilution of a strong acid raises its pH by 1, until it is so dilute that water's own ions matter.`),
   ],
   questions: [
-    num(1, r`Find the pH of 0.0035 M HCl, to two decimal places.`, 2.46, { tolerance: 0.01 }, ["HCl is strong: [H₃O⁺] = 0.0035 M."], r`$-\log 0.0035 = 2.46$.`),
-    num(2, r`Find the pH of 0.015 M KOH, to two decimal places.`, 12.18, { tolerance: 0.01 }, ["Find pOH first."], r`pOH $= -\log 0.015 = 1.82$; pH $= 14.00 - 1.82 = 12.18$.`),
+    num(1, r`Find the pH of 0.0035 M HCl, to two decimal places.`, 2.46, { tolerance: 0.01 }, ["HCl is strong: [H₃O⁺] = 0.0035 M.", "Compute $-\\log(0.0035)$."], r`$-\log 0.0035 = 2.46$.`),
+    num(2, r`Find the pH of 0.015 M KOH, to two decimal places.`, 12.18, { tolerance: 0.01 }, ["KOH is a strong base, so [OH⁻] = 0.015 M. Find pOH first.", "pOH = $-\\log(0.015)$; then pH = 14.00 − pOH."], r`pOH $= -\log 0.015 = 1.82$; pH $= 14.00 - 1.82 = 12.18$.`),
     num(3, r`You mix 25.0 mL of 0.100 M HCl with 15.0 mL of 0.100 M NaOH. Find the pH, to two decimal places.`, 1.60, { tolerance: 0.01 }, ["Count moles and neutralize first.", "Divide the excess by the total volume."], r`H⁺ 0.00250 mol, OH⁻ 0.00150 mol; excess H⁺ 0.00100 mol in 0.0400 L = 0.0250 M; pH 1.60.`),
-    mc(2, r`A 0.010 M solution of which base has pH 12.30?`, ["NaOH", "KOH", "Ca(OH)₂", "NH₃"], 2, ["pOH = 1.70 means [OH⁻] = 0.020 M."], r`Two OH⁻ per formula unit: [OH⁻] = 0.020 M.`),
-    mc(3, r`At 50 °C pure water has pH 6.63. It is…`, ["acidic", "neutral", "basic", "impossible to classify"], 1, ["Compare [H₃O⁺] and [OH⁻]."], r`Neutral means equal concentrations, which still holds; only K_w changed.`, "review"),
+    mc(2, r`A 0.010 M solution of which base has pH 12.30?`, ["NaOH", "KOH", "Ca(OH)₂", "NH₃"], 2, ["Find pOH = 14.00 − 12.30, then [OH⁻] = $10^{-\\text{pOH}}$.", "[OH⁻] comes out twice the base's 0.010 M concentration. Which base releases that many OH⁻ per formula unit?"], r`Two OH⁻ per formula unit: [OH⁻] = 0.020 M.`),
+    mc(3, r`At 50 °C pure water has pH 6.63. It is…`, ["acidic", "neutral", "basic", "impossible to classify"], 1, ["pH 7 marks neutral only at 25 °C, because $K_w$ changes with temperature.", "In pure water each ionization makes one H₃O⁺ and one OH⁻. Compare their concentrations."], r`Neutral means equal concentrations, which still holds; only K_w changed.`, "review"),
   ],
 });

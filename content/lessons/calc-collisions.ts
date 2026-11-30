@@ -28,9 +28,9 @@ export default lesson({
     callout("tip", "Try this", r`Set e = 1 and equal masses: the carts swap velocities. Then make one cart much heavier and see the light one bounce straight back.`, "experiment"),
   ],
   questions: [
-    num(3, r`A 2 kg cart at 5 m/s hits a 3 kg cart at rest elastically. Find the 3 kg cart's final velocity.`, 4, { unit: "m/s" }, ["Elastic head-on with the target at rest: v₂′ = 2m₁v₁/(m₁ + m₂)."], r`$v_2' = \frac{2m_1}{m_1 + m_2}v_1 = \frac{4}{5}(5)$.`),
-    num(2, r`Find the 2 kg cart's final velocity in that collision.`, -1, { unit: "m/s" }, ["Elastic head-on: v₁′ = (m₁ − m₂)v₁/(m₁ + m₂). A lighter cart bounces back."], r`$\frac{m_1 - m_2}{m_1 + m_2}v_1 = -\frac15(5)$.`),
+    num(3, r`A 2 kg cart at 5 m/s hits a 3 kg cart at rest elastically. Find the 3 kg cart's final velocity.`, 4, { unit: "m/s" }, ["Elastic and head-on: conserve both momentum and kinetic energy.", "With the target at rest, this gives v₂′ = 2m₁v₁/(m₁ + m₂).", "Substitute m₁ = 2 kg, m₂ = 3 kg, v₁ = 5 m/s."], r`$v_2' = \frac{2m_1}{m_1 + m_2}v_1 = \frac{4}{5}(5)$.`),
+    num(2, r`A 2 kg cart at 5 m/s hits a 3 kg cart at rest elastically. Find the 2 kg cart's final velocity.`, -1, { unit: "m/s" }, ["Elastic head-on with the target at rest: v₁′ = (m₁ − m₂)v₁/(m₁ + m₂).", "Substitute m₁ = 2 kg, m₂ = 3 kg, v₁ = 5 m/s. A lighter cart bounces back, so expect a negative sign."], r`$\frac{m_1 - m_2}{m_1 + m_2}v_1 = -\frac15(5)$.`),
     num(3, r`A 1 kg ball at 3 m/s east collides with a 1 kg ball at 4 m/s north; they stick. Find their speed.`, 2.5, { unit: "m/s" }, ["Conserve each momentum component separately: east and north.", "The combined mass moves with total momentum ÷ 2 kg."], r`$\frac{\sqrt{3^2 + 4^2}}{2}$.`),
-    mc(3, r`In an elastic head-on collision, the speed of approach equals…`, ["zero", "the speed of separation", "twice the speed of separation", "the final speed of the heavier object"], 1, ["In an elastic collision, how does the relative velocity after compare with before?"], r`Relative velocity reverses.`, "review"),
+    mc(3, r`In an elastic head-on collision, the speed of approach equals…`, ["zero", "the speed of separation", "twice the speed of separation", "the final speed of the heavier object"], 1, ["In an elastic collision, how does the relative velocity after compare with before?", "Test an example: equal masses, one at rest, swap velocities. Compare the relative speed before and after."], r`Relative velocity reverses.`, "review"),
   ],
 });

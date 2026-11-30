@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Cyclists' power meters measure force times pedal speed, and electric-vehicle range depends on drag power, which scales as $v^3$ for quadratic drag.`),
   ],
   questions: [
-    num(2, r`A 50 N force at 30° to the velocity acts on an object moving at 4 m/s. Find the power, to one decimal place.`, 173.2, { tolerance: 0.1, unit: "W" }, ["P = F·v = Fv cos θ."], r`$50 \cdot 4\cos 30°$.`),
-    num(2, r`P(t) = 3t² W. Find the energy delivered from t = 1 to 2 s.`, 7, { unit: "J" }, ["Energy = ∫P dt from 1 to 2."], r`$t^3$ from 1 to 2.`),
-    mc(2, r`Quadratic drag force is cv². The power needed to overcome it scales as…`, ["v", "v²", "v³", "constant"], 2, ["P = Fv, and F = cv²."], r`$P = Fv = cv^3$.`),
-    mc(3, r`A force perpendicular to the velocity delivers power…`, ["maximum", "zero", "negative", "equal to Fv"], 1, ["P = F·v. What is the dot product of perpendicular vectors?"], r`$\vec F\cdot\vec v = 0$.`, "review"),
+    num(2, r`A 50 N force at 30° to the velocity acts on an object moving at 4 m/s. Find the power, to one decimal place.`, 173.2, { tolerance: 0.1, unit: "W" }, ["P = F·v = Fv cos θ.", "P = (50)(4) cos 30°, with cos 30° ≈ 0.866."], r`$50 \cdot 4\cos 30°$.`),
+    num(2, r`P(t) = 3t² W. Find the energy delivered from t = 1 to 2 s.`, 7, { unit: "J" }, ["Energy = ∫P dt from 1 to 2.", "The antiderivative of 3t² is t³. Evaluate from 1 to 2."], r`$t^3$ from 1 to 2.`),
+    mc(2, r`Quadratic drag force is cv². The power needed to overcome it scales as…`, ["v", "v²", "v³", "constant"], 2, ["Power to push against a force at speed v: P = Fv.", "Substitute F = cv² into P = Fv and collect the powers of v."], r`$P = Fv = cv^3$.`),
+    mc(3, r`A force perpendicular to the velocity delivers power…`, ["maximum", "zero", "negative", "equal to Fv"], 1, ["P = F·v = Fv cos θ.", "For perpendicular vectors θ = 90°. What is cos 90°?"], r`$\vec F\cdot\vec v = 0$.`, "review"),
   ],
 });

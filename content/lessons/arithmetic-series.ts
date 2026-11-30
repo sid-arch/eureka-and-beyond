@@ -32,8 +32,8 @@ export default lesson({
   ],
   questions: [
     num(1, r`Find $1 + 2 + 3 + \cdots + 50$.`, 1275, {}, ["Pair the first and last terms: $1 + 50$, $2 + 49$, and so on. Each pair has the same sum.", "Use $S = \\frac{n(n + 1)}{2}$ with $n = 50$."], r`$\frac{50 \cdot 51}{2} = 1275$.`),
-    num(2, r`Find the sum of the first 20 terms of 3, 8, 13, …`, 1010, {}, [r`$a_{20} = 98$.`], r`$\frac{20(3 + 98)}{2} = 1010$.`),
-    num(2, r`Find the sum of the odd numbers from 1 to 99.`, 2500, {}, ["50 terms."], r`$\frac{50(1 + 99)}{2} = 2500$.`),
-    num(3, r`An arithmetic series has $a_1 = 4$, $d = 3$ and $S_n = 175$. Find $n$.`, 10, {}, [r`$\frac{n}{2}[8 + 3(n - 1)] = 175$.`], r`$3n^2 + 5n - 350 = 0$, $n = 10$.`, "review"),
+    num(2, r`Find the sum of the first 20 terms of 3, 8, 13, …`, 1010, {}, ["Arithmetic series sum: $S_n = \\frac{n(a_1 + a_n)}{2}$. First find $a_{20}$.", "$d = 5$, so $a_{20} = 3 + 19 \\cdot 5 = 98$. Compute $\\frac{20(3 + 98)}{2}$."], r`$\frac{20(3 + 98)}{2} = 1010$.`),
+    num(2, r`Find the sum of the odd numbers from 1 to 99.`, 2500, {}, ["This is an arithmetic series with $a_1 = 1$ and $d = 2$. Use $S_n = \\frac{n(a_1 + a_n)}{2}$.", "Count the terms: $1 + (n - 1) \\cdot 2 = 99$ gives $n = 50$. Compute $\\frac{50(1 + 99)}{2}$."], r`$\frac{50(1 + 99)}{2} = 2500$.`),
+    num(3, r`An arithmetic series has $a_1 = 4$, $d = 3$ and $S_n = 175$. Find $n$.`, 10, {}, ["Use $S_n = \\frac{n}{2}[2a_1 + (n - 1)d]$ and solve for $n$.", "Substitute: $\\frac{n}{2}[8 + 3(n - 1)] = 175$. Multiply by 2 and expand.", "You get $3n^2 + 5n - 350 = 0$. Solve and keep the positive whole-number root."], r`$3n^2 + 5n - 350 = 0$, $n = 10$.`, "review"),
   ],
 });

@@ -33,7 +33,7 @@ export default lesson({
   questions: [
     num(1, r`Evaluate $\binom{6}{2}$.`, 15, {}, ["$\\binom{6}{2} = \\frac{6!}{2!\\,4!}$, the number of ways to choose 2 items from 6.", "Simplify to $\\frac{6 \\cdot 5}{2 \\cdot 1}$."], r`15.`),
     short(2, r`Expand $(x + 1)^3$.`, ["x^3+3x^2+3x+1"], ["Use row 3 of Pascal's triangle for the coefficients: 1, 3, 3, 1.", "The powers of x go 3, 2, 1, 0 while the powers of 1 go up, and every power of 1 is just 1."], r`$x^3 + 3x^2 + 3x + 1$.`),
-    num(2, r`Find the coefficient of $x^2$ in $(x + 3)^5$.`, 270, {}, [r`$\binom{5}{3}3^3$.`], r`$10 \cdot 27 = 270$.`),
-    num(3, r`Find the coefficient of $x^4$ in $(2x - 1)^6$.`, 240, {}, [r`$\binom{6}{2}(2)^4(-1)^2$.`], r`$15 \cdot 16 = 240$.`, "review"),
+    num(2, r`Find the coefficient of $x^2$ in $(x + 3)^5$.`, 270, {}, ["Term k of $(x + 3)^5$ is $\\binom{5}{k}x^{5-k}3^k$. Which k gives $x^2$?", "$k = 3$, so the coefficient is $\\binom{5}{3}3^3$."], r`$10 \cdot 27 = 270$.`),
+    num(3, r`Find the coefficient of $x^4$ in $(2x - 1)^6$.`, 240, {}, ["Term k of $(2x - 1)^6$ is $\\binom{6}{k}(2x)^{6-k}(-1)^k$. Which k gives $x^4$?", "$k = 2$: $\\binom{6}{2}(2)^4(-1)^2$."], r`$15 \cdot 16 = 240$.`, "review"),
   ],
 });

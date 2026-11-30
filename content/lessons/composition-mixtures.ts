@@ -29,8 +29,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`A 5.00 g sample of impure NaCl gives 11.48 g of AgCl (143.32 g/mol). Find the percent NaCl, to the nearest percent.`, 94, { tolerance: 1, unit: "%" }, ["All the Cl in the AgCl came from NaCl, one Cl per formula unit.", "Moles AgCl = moles NaCl; convert to grams of NaCl and divide by 5.00 g."], r`$\frac{11.48}{143.32} = 0.0801$ mol; ×58.44 = 4.68 g; 93.6%.`),
-    mc(2, r`Which always has the same composition by mass?`, ["air", "brass", "water", "seawater"], 2, ["Mixtures can vary in composition; pure compounds can't."], r`A pure compound.`),
+    mc(2, r`Which always has the same composition by mass?`, ["air", "brass", "water", "seawater"], 2, ["Mixtures can vary in composition; pure compounds can't.", "Look for the choice that is a single substance with a fixed chemical formula."], r`A pure compound.`),
     num(3, r`A mixture of CaCO₃ and inert sand (5.00 g) loses 1.10 g as CO₂ when heated. Find the mass of CaCO₃, to two decimal places.`, 2.5, { tolerance: 0.01, unit: "g" }, ["Only the CaCO₃ releases CO₂: CaCO₃ → CaO + CO₂, 1 : 1.", "Moles CO₂ lost = moles CaCO₃ present."], r`$1.10\times\frac{100.09}{44.01} = 2.50$.`),
-    mc(3, r`Elemental analysis of a mixture can find its composition because…`, ["each component has a fixed element percent", "mixtures are compounds", "mass isn't conserved", "elements change"], 0, ["Think about what is fixed for each pure component, even when the mixture's proportions vary."], r`The components' fixed compositions set up equations.`, "review"),
+    mc(3, r`Elemental analysis of a mixture can find its composition because…`, ["each component has a fixed element percent", "mixtures are compounds", "mass isn't conserved", "elements change"], 0, ["Think about what is fixed for each pure component, even when the mixture's proportions vary.", "If you measure the mixture's overall percent of one element, what must you know about each component to solve for the amounts?"], r`The components' fixed compositions set up equations.`, "review"),
   ],
 });

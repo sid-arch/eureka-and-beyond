@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Archery bows, bungee cords and car suspensions are rated by their force–draw curves; the area gives the stored energy.`),
   ],
   questions: [
-    num(2, r`F(x) = 5 − 2x newtons. Find the work from x = 0 to 3 m.`, 6, { unit: "J" }, ["W = ∫F dx from 0 to 3."], r`$5x - x^2$ from 0 to 3.`),
-    num(2, r`How much work stretches a 200 N/m spring from 0.1 m to 0.3 m?`, 8, { unit: "J" }, ["W = ½k(x₂² − x₁²)."], r`$\frac12(200)(0.09 - 0.01)$.`),
-    num(3, r`F(x) = 4/x² newtons. Find the work from x = 1 to 4 m.`, 3, { unit: "J" }, ["Integrate 4/x² from 1 to 4; its antiderivative is −4/x."], r`$\left[-\frac4x\right]_1^4 = -1 + 4$.`),
-    mc(3, r`Stretching a spring from 0 to 2x takes how much work compared with 0 to x?`, ["the same", "twice as much", "four times as much", "half as much"], 2, ["W = ½kx². Compare (2x)² with x²."], r`$W \propto x^2$.`, "review"),
+    num(2, r`F(x) = 5 − 2x newtons. Find the work from x = 0 to 3 m.`, 6, { unit: "J" }, ["W = ∫F dx from 0 to 3.", "The antiderivative of 5 − 2x is 5x − x². Evaluate from 0 to 3."], r`$5x - x^2$ from 0 to 3.`),
+    num(2, r`How much work stretches a 200 N/m spring from 0.1 m to 0.3 m?`, 8, { unit: "J" }, ["The work stretching a spring from x₁ to x₂ is W = ½k(x₂² − x₁²).", "x₂² − x₁² = 0.09 − 0.01 = 0.08 m². Multiply by ½(200)."], r`$\frac12(200)(0.09 - 0.01)$.`),
+    num(3, r`F(x) = 4/x² newtons. Find the work from x = 1 to 4 m.`, 3, { unit: "J" }, ["W = ∫F dx = ∫4/x² dx from 1 to 4.", "The antiderivative is −4/x. Evaluate it at 4 and at 1, then subtract."], r`$\left[-\frac4x\right]_1^4 = -1 + 4$.`),
+    mc(3, r`Stretching a spring from 0 to 2x takes how much work compared with 0 to x?`, ["the same", "twice as much", "four times as much", "half as much"], 2, ["Spring work from 0 to x is W = ½kx².", "Compare ½k(2x)² with ½kx². What is (2x)²/x²?"], r`$W \propto x^2$.`, "review"),
   ],
 });

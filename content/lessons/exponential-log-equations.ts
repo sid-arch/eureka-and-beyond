@@ -38,10 +38,10 @@ export default lesson({
   ],
   questions: [
     num(1, r`Solve $2^{x} = 64$.`, 6, {}, ["Write 64 as a power of 2.", "Keep doubling from 2 until you reach 64 and count the factors of 2."], r`6.`),
-    num(2, r`Solve $9^{x} = 27$. Enter a decimal or fraction.`, 1.5, {}, [r`$3^{2x} = 3^3$.`], r`$x = 1.5$.`),
+    num(2, r`Solve $9^{x} = 27$. Enter a decimal or fraction.`, 1.5, {}, ["Write both sides as powers of the same base, 3.", "$9^x = (3^2)^x = 3^{2x}$ and $27 = 3^3$. Set the exponents equal and solve."], r`$x = 1.5$.`),
     num(2, r`Solve $4e^{x} = 20$ to three decimals.`, 1.609, { tolerance: 0.0006 }, ["Isolate $e^x$ first by dividing both sides by 4.", "From $e^x = 5$, take the natural log of both sides and evaluate $\\ln 5$ on a calculator."], r`$x = \ln 5 \approx 1.609$.`),
-    num(2, r`Solve $\log_3(2x + 1) = 4$.`, 40, {}, [r`$2x + 1 = 81$.`], r`$x = 40$.`),
-    num(3, r`A sample decays as $A = 500e^{-0.0231t}$. When is it 250 (its half-life)? Round to the nearest tenth.`, 30, { tolerance: 0.06 }, [r`$t = \ln 2 / 0.0231$.`], r`$0.6931 / 0.0231 \approx 30.0$.`, "review"),
-    short(3, r`Solve $\log(x) + \log(x - 3) = 1$. Enter the valid solution.`, ["5", "x=5"], [r`$x^2 - 3x = 10$.`], r`$(x - 5)(x + 2) = 0$; $x = -2$ is extraneous, so $x = 5$.`, "review"),
+    num(2, r`Solve $\log_3(2x + 1) = 4$.`, 40, {}, ["Rewrite the log equation in exponential form: $\\log_3 A = 4$ means $A = 3^4$.", "Solve $2x + 1 = 81$."], r`$x = 40$.`),
+    num(3, r`A sample decays as $A = 500e^{-0.0231t}$. When is it 250 (its half-life)? Round to the nearest tenth.`, 30, { tolerance: 0.06 }, ["Set $A = 250$ and divide by 500: $e^{-0.0231t} = 0.5$.", "Take $\\ln$ of both sides: $-0.0231t = \\ln 0.5$, so $t = \\frac{\\ln 2}{0.0231}$. Evaluate and round."], r`$0.6931 / 0.0231 \approx 30.0$.`, "review"),
+    short(3, r`Solve $\log(x) + \log(x - 3) = 1$. Enter the valid solution.`, ["5", "x=5"], ["Combine the logs with the product rule: $\\log[x(x - 3)] = 1$.", "Rewrite in exponential form: $x^2 - 3x = 10$. Rearrange and factor.", "Reject any root that makes $x$ or $x - 3$ negative, since logs need positive inputs."], r`$(x - 5)(x + 2) = 0$; $x = -2$ is extraneous, so $x = 5$.`, "review"),
   ],
 });

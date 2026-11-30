@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Flywheel energy storage smooths power grids, and regenerative braking turns a vehicle's kinetic energy into stored energy instead of heat.`),
   ],
   questions: [
-    num(2, r`A 0.5 kg·m² wheel starts at rest; a 4 N·m torque acts for 2π rad. Find its final ω, to two decimal places.`, 10.03, { tolerance: 0.02, unit: "rad/s" }, ["Work = τθ; it all becomes rotational kinetic energy ½Iω²."], r`$W = 8\pi \approx 25.1$ J $= \frac12(0.5)\omega^2$, so $\omega = \sqrt{32\pi} \approx 10.03$.`),
-    num(2, r`A motor delivers 50 N·m at 120 rad/s. Find its power.`, 6000, { unit: "W" }, ["The rotational version of P = Fv is P = τω."], r`$\tau\omega$.`),
-    mc(2, r`Doubling a flywheel's angular speed multiplies its stored energy by…`, ["2", "4", "8", "½"], 1, ["K = ½Iω². How does K scale with ω?"], r`$K \propto \omega^2$.`),
-    mc(3, r`A hoop and a disk of equal mass and radius spin at the same ω. Which has more kinetic energy?`, ["the disk", "the hoop", "equal", "neither has any"], 1, ["Same ω, so compare rotational inertias: hoop MR² vs disk ½MR²."], r`The hoop's I is twice the disk's.`, "review"),
+    num(2, r`A 0.5 kg·m² wheel starts at rest; a 4 N·m torque acts for 2π rad. Find its final ω, to two decimal places.`, 10.03, { tolerance: 0.02, unit: "rad/s" }, ["Work = τθ; it all becomes rotational kinetic energy ½Iω².", "W = 4(2π) = 8π J. Set $8\\pi = \\frac12(0.5)\\omega^2$ and solve for ω."], r`$W = 8\pi \approx 25.1$ J $= \frac12(0.5)\omega^2$, so $\omega = \sqrt{32\pi} \approx 10.03$.`),
+    num(2, r`A motor delivers 50 N·m at 120 rad/s. Find its power.`, 6000, { unit: "W" }, ["The rotational version of P = Fv is P = τω.", "Multiply 50 N·m by 120 rad/s."], r`$\tau\omega$.`),
+    mc(2, r`Doubling a flywheel's angular speed multiplies its stored energy by…`, ["2", "4", "8", "½"], 1, ["K = ½Iω². How does K scale with ω?", "Replace ω with 2ω in $\\frac12I\\omega^2$ and compare with the original."], r`$K \propto \omega^2$.`),
+    mc(3, r`A hoop and a disk of equal mass and radius spin at the same ω. Which has more kinetic energy?`, ["the disk", "the hoop", "equal", "neither has any"], 1, ["Same ω, so K = ½Iω² depends only on the rotational inertia I.", "Compare rotational inertias: hoop MR² vs disk ½MR²."], r`The hoop's I is twice the disk's.`, "review"),
   ],
 });

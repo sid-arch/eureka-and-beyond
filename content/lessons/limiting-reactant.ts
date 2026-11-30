@@ -34,12 +34,12 @@ export default lesson({
     callout("tip", "Investigate", r`Find the exact amounts of H₂ and O₂ (in moles) that leave nothing over. What ratio do they always have? Then give 3 mol H₂ and 3 mol O₂: which is limiting and how much is left?`, "experiment"),
   ],
   questions: [
-    num(1, r`How many moles are in 36.04 g of water (18.02 g/mol)?`, 2, { tolerance: 0.001, unit: "mol" }, [r`$n = m/M$.`], r`$36.04 / 18.02 = 2.000$ mol.`),
+    num(1, r`How many moles are in 36.04 g of water (18.02 g/mol)?`, 2, { tolerance: 0.001, unit: "mol" }, ["Moles = mass ÷ molar mass: $n = m/M$.", "Divide 36.04 g by 18.02 g/mol."], r`$36.04 / 18.02 = 2.000$ mol.`),
     mc(2, r`For $2\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O}$, which is limiting with 3.0 mol H₂ and 2.0 mol O₂?`, ["H₂", "O₂", "Neither", "Both"], 0,
-      ["Divide moles by coefficients: H₂ 3.0/2, O₂ 2.0/1."], r`H₂: 1.5; O₂: 2.0. The smaller value is H₂, so H₂ runs out first.`),
-    num(2, r`With 3.0 mol H₂ and 2.0 mol O₂, how many moles of water form?`, 3, { tolerance: 0.001, unit: "mol" }, ["Use the limiting reactant, H₂: 2 H₂ → 2 H₂O."], r`3.0 mol H₂ × (2 H₂O / 2 H₂) = 3.0 mol H₂O.`),
-    num(2, r`In that reaction, how many moles of O₂ are left over?`, 0.5, { tolerance: 0.001, unit: "mol" }, ["3.0 mol H₂ uses 1.5 mol O₂."], r`$2.0 - 1.5 = 0.5$ mol O₂ remains.`),
+      ["Divide each reactant's moles by its coefficient in the balanced equation.", "H₂: 3.0 ÷ 2; O₂: 2.0 ÷ 1. The smaller result is the reactant that runs out first."], r`H₂: 1.5; O₂: 2.0. The smaller value is H₂, so H₂ runs out first.`),
+    num(2, r`With 3.0 mol H₂ and 2.0 mol O₂, how many moles of water form?`, 3, { tolerance: 0.001, unit: "mol" }, ["First find the limiting reactant: divide each reactant's moles by its coefficient.", "H₂ is limiting. Use the mole ratio 2 H₂ → 2 H₂O on 3.0 mol H₂."], r`3.0 mol H₂ × (2 H₂O / 2 H₂) = 3.0 mol H₂O.`),
+    num(2, r`For $2\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O}$ with 3.0 mol H₂ and 2.0 mol O₂, how many moles of O₂ are left over?`, 0.5, { tolerance: 0.001, unit: "mol" }, ["The limiting reactant, H₂, decides how much O₂ is used: the ratio is 2 H₂ : 1 O₂.", "3.0 mol H₂ uses 3.0 ÷ 2 mol O₂. Subtract that from the 2.0 mol O₂ you started with."], r`$2.0 - 1.5 = 0.5$ mol O₂ remains.`),
     num(3, r`A reaction has a theoretical yield of 72.1 g, but 65.0 g is collected. What is the percent yield? (one decimal)`, 90.2, { tolerance: 0.1, unit: "%" },
-      ["actual ÷ theoretical × 100."], r`$\frac{65.0}{72.1} \times 100 \approx 90.2\%$.`, "review"),
+      ["Percent yield = $\\frac{\\text{actual}}{\\text{theoretical}} \\times 100$.", "Substitute: $\\frac{65.0}{72.1} \\times 100$."], r`$\frac{65.0}{72.1} \times 100 \approx 90.2\%$.`, "review"),
   ],
 });

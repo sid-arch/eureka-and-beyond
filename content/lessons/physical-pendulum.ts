@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Walking legs swing roughly as physical pendulums, which sets natural walking pace; pendulum clocks use compensated physical pendulums.`),
   ],
   questions: [
-    num(2, r`A uniform 0.6 m rod swings from one end. Find its period, to two decimal places.`, 1.27, { tolerance: 0.01, unit: "s" }, ["T = 2π√(I/(mgd)), with I = ⅓mL² and d = L/2."], r`$2\pi\sqrt{\frac{2(0.6)}{3(9.8)}}$.`),
+    num(2, r`A uniform 0.6 m rod swings from one end. Find its period, to two decimal places.`, 1.27, { tolerance: 0.01, unit: "s" }, ["T = 2π√(I/(mgd)), with I = ⅓mL² and d = L/2.", "m cancels: I/(mgd) = (⅓L²)/(gL/2) = 2L/(3g).", "T = 2π√(2(0.6)/(3 × 9.8))."], r`$2\pi\sqrt{\frac{2(0.6)}{3(9.8)}}$.`),
     num(3, r`A meter stick pivots 0.25 m from its center. Find its period, to two decimal places.`, 1.53, { tolerance: 0.01, unit: "s" }, ["Parallel axis: I = (1/12)m(1)² + m(0.25)²; d = 0.25 m.", "Then T = 2π√(I/(mgd))."], r`$I = \frac{1}{12}m + m(0.0625)$; $T = 2\pi\sqrt{\frac{0.14583}{9.8(0.25)}} \approx 1.53$.`),
-    mc(2, r`The small-angle approximation for pendulums uses…`, ["cos θ ≈ θ", "sin θ ≈ θ", "tan θ ≈ 1", "θ ≈ 0 exactly"], 1, ["For small angles, which trig function is approximately equal to the angle itself?"], r`Valid for θ under about 15°.`),
-    mc(3, r`A physical pendulum's period does NOT depend on…`, ["its mass, for a given shape", "its shape", "g", "the pivot location"], 0, ["In T = 2π√(I/(mgd)), I is proportional to m. What happens to m?"], r`Mass cancels in I/(md).`, "review"),
+    mc(2, r`The small-angle approximation for pendulums uses…`, ["cos θ ≈ θ", "sin θ ≈ θ", "tan θ ≈ 1", "θ ≈ 0 exactly"], 1, ["For small angles, the restoring torque −mgd sin θ must become proportional to θ.", "Picture the graphs near θ = 0 (in radians): which function starts at 0 with slope 1?"], r`Valid for θ under about 15°.`),
+    mc(3, r`A physical pendulum's period does NOT depend on…`, ["its mass, for a given shape", "its shape", "g", "the pivot location"], 0, ["In T = 2π√(I/(mgd)), I is proportional to m.", "Write I = km for a fixed shape, then simplify I/(mgd). Which variable drops out?"], r`Mass cancels in I/(md).`, "review"),
   ],
 });

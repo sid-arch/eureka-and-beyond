@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Removing lead from water by precipitation, gravimetric analysis, and kidney stones (calcium oxalate precipitating).`),
   ],
   questions: [
-    mc(2, r`What is the net ionic equation for HCl(aq) + NaOH(aq)?`, ["HCl + NaOH → NaCl + H₂O", "H⁺ + OH⁻ → H₂O", "Na⁺ + Cl⁻ → NaCl", "H⁺ + Cl⁻ → HCl"], 1, ["Split the strong acid, strong base and soluble salt into ions, then cancel ions that appear on both sides."], r`Na⁺ and Cl⁻ are spectators.`),
-    mc(2, r`In Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq), the spectators are…`, ["Pb²⁺ and I⁻", "K⁺ and NO₃⁻", "Pb²⁺ and K⁺", "none"], 1, ["Spectators are ions that are dissolved both before and after the reaction."], r`They stay dissolved.`),
+    mc(2, r`What is the net ionic equation for HCl(aq) + NaOH(aq)?`, ["HCl + NaOH → NaCl + H₂O", "H⁺ + OH⁻ → H₂O", "Na⁺ + Cl⁻ → NaCl", "H⁺ + Cl⁻ → HCl"], 1, ["Split the strong acid, strong base and soluble salt into ions, then cancel ions that appear on both sides.", "Complete ionic equation: H⁺ + Cl⁻ + Na⁺ + OH⁻ → Na⁺ + Cl⁻ + H₂O. Now cancel."], r`Na⁺ and Cl⁻ are spectators.`),
+    mc(2, r`In Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq), the spectators are…`, ["Pb²⁺ and I⁻", "K⁺ and NO₃⁻", "Pb²⁺ and K⁺", "none"], 1, ["Spectators are ions that are dissolved both before and after the reaction.", "PbI₂ is a solid precipitate. Which ions end up in it, and which stay in solution?"], r`They stay dissolved.`),
     num(3, r`How many grams of PbI₂ (461.0 g/mol) form from 25.0 mL of 0.200 M Pb(NO₃)₂ with excess KI? Two decimal places.`, 2.31, { tolerance: 0.01, unit: "g" }, ["Moles Pb²⁺ = 0.0250 L × 0.200 M; each Pb²⁺ makes one PbI₂.", "Convert moles of PbI₂ to grams."], r`$0.00500$ mol $\times 461.0 = 2.305$.`),
-    mc(3, r`Why is acetic acid written as a molecule (CH₃COOH) in a net ionic equation?`, ["it's insoluble", "it's a weak electrolyte, mostly un-ionized", "it's a gas", "it's a strong acid"], 1, ["Only strong electrolytes are written as separate ions. How much does acetic acid ionize?"], r`Only strong electrolytes are split.`, "review"),
+    mc(3, r`Why is acetic acid written as a molecule (CH₃COOH) in a net ionic equation?`, ["it's insoluble", "it's a weak electrolyte, mostly un-ionized", "it's a gas", "it's a strong acid"], 1, ["Only strong electrolytes are written as separate ions. How much does acetic acid ionize?", "Acetic acid is a weak acid: only about 1% of its molecules ionize in water."], r`Only strong electrolytes are split.`, "review"),
   ],
 });

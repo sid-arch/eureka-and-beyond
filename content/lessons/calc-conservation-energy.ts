@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Roller-coaster design, pendulum clocks and orbital mechanics all track energy rather than forces, because it's far simpler.`),
   ],
   questions: [
-    num(2, r`U(x) = 3x² J and E = 12 J. Find the positive turning point.`, 2, { unit: "m" }, ["Turning points are where K = 0, so U(x) = E."], r`$3x^2 = 12$.`),
-    num(2, r`A 1 kg ball dropped from 10 m lands at 12 m/s. How much energy did air resistance remove?`, 26, { unit: "J" }, ["Compare the starting U = mgh with the landing K = ½mv²."], r`$98 - 72$.`),
+    num(2, r`U(x) = 3x² J and E = 12 J. Find the positive turning point.`, 2, { unit: "m" }, ["Turning points are where K = 0, so U(x) = E.", "Solve 3x² = 12 and take the positive root."], r`$3x^2 = 12$.`),
+    num(2, r`A 1 kg ball dropped from 10 m lands at 12 m/s. How much energy did air resistance remove?`, 26, { unit: "J" }, ["Compare the starting U = mgh with the landing K = ½mv².", "U = 1(9.8)(10) = 98 J; K = ½(1)(12²) = 72 J. The difference went to air resistance."], r`$98 - 72$.`),
     mc(2, r`On an energy diagram, the kinetic energy at a point is…`, ["U(x)", "E − U(x)", "E + U(x)", "the slope"], 1, ["Total energy E = K + U at every point."], r`$K = E - U$.`),
-    mc(3, r`If E is less than U(x) at every point, the particle…`, ["moves fastest there", "can't be in that region", "oscillates there", "stops there"], 1, ["K = E − U. What would K be there, and is that allowed?"], r`K would be negative.`, "review"),
+    mc(3, r`If E is less than U(x) at every point, the particle…`, ["moves fastest there", "can't be in that region", "oscillates there", "stops there"], 1, ["K = E − U. What would K be there, and is that allowed?", "Kinetic energy ½mv² can never be negative. What does that say about the particle being there?"], r`K would be negative.`, "review"),
   ],
 });

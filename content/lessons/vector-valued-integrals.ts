@@ -26,7 +26,7 @@ export default lesson({
   questions: [
     mc(1, r`$\int \langle 2t, \cos t\rangle\,dt$ is…`, [r`$\langle t^2, \sin t\rangle + \mathbf{C}$`, r`$\langle 2, -\sin t\rangle + \mathbf{C}$`, r`$\langle t^2, -\sin t\rangle + \mathbf{C}$`, r`$t^2 + \sin t + C$`], 0, ["Integrate a vector function one component at a time; the answer is still a vector.", "Find an antiderivative of 2t and of cos t, then add a constant vector."], r`Integrate each component.`),
     num(2, r`$\mathbf{v}(t) = \langle 6t, 8t\rangle$, $\mathbf{r}(0) = \langle 1, 0\rangle$. Find the $x$-coordinate of $\mathbf{r}(2)$.`, 13, {}, ["Position is the initial position plus the integral of velocity: $x(2) = x(0) + \\int_0^2 6t\\,dt$.", "An antiderivative of 6t is $3t^2$. Evaluate from 0 to 2 and add x(0) = 1."], r`$1 + [3t^2]_0^2 = 13$.`),
-    num(2, r`For the same motion, find the $y$-coordinate of $\mathbf{r}(2)$.`, 16, {}, ["Use $y(2) = y(0) + \\int_0^2 8t\\,dt$, with y(0) = 0.", "An antiderivative of 8t is $4t^2$. Evaluate it from 0 to 2."], r`$0 + [4t^2]_0^2 = 16$.`),
+    num(2, r`$\mathbf{v}(t) = \langle 6t, 8t\rangle$, $\mathbf{r}(0) = \langle 1, 0\rangle$. Find the $y$-coordinate of $\mathbf{r}(2)$.`, 16, {}, ["Use $y(2) = y(0) + \\int_0^2 8t\\,dt$, with y(0) = 0.", "An antiderivative of 8t is $4t^2$. Evaluate it from 0 to 2."], r`$0 + [4t^2]_0^2 = 16$.`),
     num(3, r`$\mathbf{a}(t) = \langle 0, -10\rangle$, $\mathbf{v}(0) = \langle 4, 20\rangle$. At what time is the vertical velocity 0?`, 2, {}, ["Integrate acceleration to get velocity: the vertical part is $v_y(t) = 20 + \\int_0^t (-10)\\,ds$.", "So $v_y = 20 - 10t$. Set it equal to 0 and solve for t."], r`$v_y = 20 - 10t = 0$.`, "review"),
   ],
 });

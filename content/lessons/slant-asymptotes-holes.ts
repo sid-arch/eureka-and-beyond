@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Average-cost and efficiency curves often have slant asymptotes, describing how a quantity behaves almost linearly at large scale.`),
   ],
   questions: [
-    short(2, r`Find the slant asymptote of $f(x) = \dfrac{x^2 + 3x + 5}{x + 1}$. Use the format y=x+2.`, ["y=x+2"], ["Divide: 1, 2, remainder 3."], r`$x + 2 + \frac{3}{x + 1}$, so $y = x + 2$.`),
+    short(2, r`Find the slant asymptote of $f(x) = \dfrac{x^2 + 3x + 5}{x + 1}$. Use the format y=x+2.`, ["y=x+2"], ["The numerator's degree is one more, so divide; the quotient without the remainder is the slant asymptote.", "Divide $x^2 + 3x + 5$ by $x + 1$, by long division or synthetic division with −1."], r`$x + 2 + \frac{3}{x + 1}$, so $y = x + 2$.`),
     short(2, r`Find the slant asymptote of $f(x) = \dfrac{2x^2 - 1}{x}$.`, ["y=2x"], ["The numerator's degree is one more than the denominator's, so divide to find a slant asymptote.", "Split the fraction: $\\frac{2x^2}{x} - \\frac{1}{x}$. Which part vanishes as x gets large?"], r`$2x - \frac{1}{x}$: $y = 2x$.`),
-    mc(2, r`Which function has a slant asymptote?`, [r`$\frac{x^2}{x^2 + 1}$`, r`$\frac{x^3}{x^2 + 1}$`, r`$\frac{x}{x^2 + 1}$`, r`$\frac{x^4}{x + 1}$`], 1, ["Numerator degree exactly one more."], r`Degrees 3 and 2.`),
+    mc(2, r`Which function has a slant asymptote?`, [r`$\frac{x^2}{x^2 + 1}$`, r`$\frac{x^3}{x^2 + 1}$`, r`$\frac{x}{x^2 + 1}$`, r`$\frac{x^4}{x + 1}$`], 1, ["A slant asymptote occurs when the numerator's degree is exactly one more than the denominator's.", "Write down the degrees of the numerator and denominator in each option."], r`Degrees 3 and 2.`),
     short(3, r`Find the hole of $f(x) = \dfrac{x^2 - 1}{x - 1}$. Enter as (x,y).`, ["(1,2)"], ["A hole appears where a factor cancels. Factor $x^2 - 1$.", "After cancelling $x - 1$, the function equals $x + 1$ for $x \\ne 1$.", "The hole's x-value is 1; get its y-value by putting $x = 1$ into the simplified expression."], r`$f = x + 1$ for $x \ne 1$; hole at $(1, 2)$.`, "review"),
   ],
 });

@@ -30,7 +30,7 @@ export default lesson({
   questions: [
     num(1, r`If $\int_1^4 g(x)\,dx = 6$, find $\int_1^4 3g(x)\,dx$.`, 18, {}, ["Constant multiples factor out of an integral.", "$\\int_1^4 3g(x)\\,dx = 3\\int_1^4 g(x)\\,dx$. Use the given value."], r`$3 \cdot 6$.`),
     num(2, r`$\int_0^{10} f = 12$ and $\int_6^{10} f = 4$. Find $\int_0^6 f$.`, 8, {}, ["Integrals over adjacent intervals add: $\\int_0^6 f + \\int_6^{10} f = \\int_0^{10} f$.", "Substitute the known values and solve: $\\int_0^6 f + 4 = 12$."], r`$12 - 4$.`),
-    num(2, r`Find $\int_{-1}^{1} (x^3 + 2)\,dx$.`, 4, {}, [r`$x^3$ is odd.`], r`$\int x^3 = 0$ on a symmetric interval; $\int 2 = 4$.`),
+    num(2, r`Find $\int_{-1}^{1} (x^3 + 2)\,dx$.`, 4, {}, ["Split it: $\\int_{-1}^1 x^3\\,dx + \\int_{-1}^1 2\\,dx$.", "$x^3$ is odd, so its integral over $[-1, 1]$ is 0; the constant 2 gives a rectangle of width 2."], r`$\int x^3 = 0$ on a symmetric interval; $\int 2 = 4$.`),
     mc(3, r`If $\int_2^7 f(x)\,dx = -3$, then $\int_7^2 [f(x) - 1]\,dx$ is…`, ["−8", "2", "8", "−2"], 2, ["Split the integral: $\\int_7^2 f(x)\\,dx - \\int_7^2 1\\,dx$, and note the limits are reversed.", "Reversing limits flips the sign: $\\int_7^2 f = 3$. Also $\\int_7^2 1\\,dx = 2 - 7$.", "Compute $3 - (2 - 7)$."], r`$\int_7^2 f = 3$ and $\int_7^2 1\,dx = -5$; $3 - (-5) = 8$.`, "review"),
   ],
 });

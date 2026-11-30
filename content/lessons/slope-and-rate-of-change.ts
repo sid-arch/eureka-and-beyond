@@ -40,12 +40,12 @@ export default lesson({
     }, "watch"),
   ],
   questions: [
-    num(1, r`Find the slope of the line through $(2, 1)$ and $(6, 9)$.`, 2, {}, ["Rise: 9 − 1. Run: 6 − 2."], r`$m = \frac{9 - 1}{6 - 2} = \frac{8}{4} = 2$.`),
-    num(2, r`Find the slope of the line through $(-3, 4)$ and $(1, -4)$.`, -2, {}, [r`$\Delta x = 1 - (-3) = 4$.`], r`$m = \frac{-4 - 4}{1 - (-3)} = \frac{-8}{4} = -2$.`),
+    num(1, r`Find the slope of the line through $(2, 1)$ and $(6, 9)$.`, 2, {}, ["Slope = rise ÷ run = change in y ÷ change in x.", "Rise: $9 - 1$. Run: $6 - 2$. Divide."], r`$m = \frac{9 - 1}{6 - 2} = \frac{8}{4} = 2$.`),
+    num(2, r`Find the slope of the line through $(-3, 4)$ and $(1, -4)$.`, -2, {}, ["Slope = change in y ÷ change in x, subtracting in the same order.", "$\\Delta y = -4 - 4 = -8$ and $\\Delta x = 1 - (-3) = 4$. Divide."], r`$m = \frac{-4 - 4}{1 - (-3)} = \frac{-8}{4} = -2$.`),
     mc(1, r`What is the slope of the line through $(5, 2)$ and $(5, 8)$?`, ["0", "6", "Undefined", "1"], 2,
-      ["What is the change in x?"], r`$\Delta x = 0$, so the line is vertical and its slope is undefined.`),
+      ["Slope = change in y ÷ change in x. What is the change in x here?", "Both points have x = 5, so the line is vertical. What happens when you divide by 0?"], r`$\Delta x = 0$, so the line is vertical and its slope is undefined.`),
     num(2, r`A plant is 4 cm tall on day 2 and 13 cm tall on day 5. What is its average growth rate in cm per day?`, 3, { unit: "cm/day" },
-      ["Treat (day, height) as points."], r`$\frac{13 - 4}{5 - 2} = \frac{9}{3} = 3$ cm per day.`),
-    num(3, r`The line through $(1, k)$ and $(4, 11)$ has slope 3. Find $k$.`, 2, {}, [r`Set up $\frac{11 - k}{4 - 1} = 3$.`], r`$11 - k = 9$, so $k = 2$.`, "review"),
+      ["Average rate = change in height ÷ change in days. Treat (day, height) as points.", "Compute $\\frac{13 - 4}{5 - 2}$."], r`$\frac{13 - 4}{5 - 2} = \frac{9}{3} = 3$ cm per day.`),
+    num(3, r`The line through $(1, k)$ and $(4, 11)$ has slope 3. Find $k$.`, 2, {}, ["Use the slope formula with the unknown $k$ and set it equal to 3.", "$\\frac{11 - k}{4 - 1} = 3$, so $\\frac{11 - k}{3} = 3$.", "Multiply both sides by 3: $11 - k = 9$. Solve for $k$."], r`$11 - k = 9$, so $k = 2$.`, "review"),
   ],
 });

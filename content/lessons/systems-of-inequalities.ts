@@ -36,14 +36,14 @@ export default lesson({
   ],
   questions: [
     mc(1, r`Which point is a solution of $y > 2x + 1$?`, [r`$(0, 0)$`, r`$(1, 3)$`, r`$(-1, 2)$`, r`$(2, 4)$`], 2,
-      ["Substitute and check whether y is greater than 2x + 1."], r`$(-1, 2)$: $2 > 2(-1) + 1 = -1$ ✓. $(1, 3)$ gives $3 > 3$, which is false.`),
+      ["A point is a solution if it makes the inequality true.", "Substitute and check whether y is greater than 2x + 1. Equal is not enough."], r`$(-1, 2)$: $2 > 2(-1) + 1 = -1$ ✓. $(1, 3)$ gives $3 > 3$, which is false.`),
     mc(2, r`How should $y \le -x + 3$ be graphed?`, ["Dashed line, shade above", "Solid line, shade above", "Solid line, shade below", "Dashed line, shade below"], 2,
       ["≤ means the boundary is included.", "y less than means below."], r`Solid line (≤) with shading below.`),
-    mc(2, r`Which inequality has a dashed boundary and shading above the line?`, [r`$y \ge 3x$`, r`$y > 3x$`, r`$y < 3x$`, r`$y \le 3x$`], 1, ["Strict inequality means dashed."], r`$y > 3x$.`),
+    mc(2, r`Which inequality has a dashed boundary and shading above the line?`, [r`$y \ge 3x$`, r`$y > 3x$`, r`$y < 3x$`, r`$y \le 3x$`], 1, ["Dashed boundary means the line itself is not included.", "Strict inequality means dashed; shading above means y is greater."], r`$y > 3x$.`),
     mc(2, r`Which point is in the solution region of $y \ge x - 2$ and $y \le -\frac{1}{2}x + 4$?`, [r`$(0, 5)$`, r`$(6, 0)$`, r`$(2, 1)$`, r`$(-4, -7)$`], 2,
-      ["Check each point in both inequalities."], r`$(2, 1)$: $1 \ge 0$ ✓ and $1 \le 3$ ✓. $(0, 5)$ fails the second, $(6, 0)$ fails the first, and $(-4, -7)$ fails the first.`),
+      ["A point in the region must satisfy both inequalities.", "Check each point in both inequalities, e.g. for (0, 5): is $5 \\le -\\frac{1}{2}(0) + 4$?"], r`$(2, 1)$: $1 \ge 0$ ✓ and $1 \le 3$ ✓. $(0, 5)$ fails the second, $(6, 0)$ fails the first, and $(-4, -7)$ fails the first.`),
     mc(2, r`Rewrite $-3y < 6x + 9$ in slope-intercept form.`, [r`$y < -2x - 3$`, r`$y > -2x - 3$`, r`$y > 2x + 3$`, r`$y < 2x + 3$`], 1,
-      ["Divide every term by −3 and reverse the symbol."], r`$y > -2x - 3$.`),
+      ["Isolate y: divide by its coefficient.", "Divide every term by −3 and reverse the symbol."], r`$y > -2x - 3$.`),
     mc(3, r`You have at most 40 dollars to spend on 5-dollar movie tickets (m) and 2-dollar snacks (s), and you want at least 3 tickets. Which system models this?`, [
       r`$5m + 2s \le 40,\ m \ge 3,\ s \ge 0$`, r`$5m + 2s \ge 40,\ m \le 3$`, r`$m + s \le 40,\ m \ge 3$`, r`$2m + 5s \le 40,\ m \ge 3,\ s \ge 0$`,
     ], 0, ["Total cost is 5m + 2s.", "At most means ≤."], r`$5m + 2s \le 40$, $m \ge 3$ and $s \ge 0$.`, "review"),

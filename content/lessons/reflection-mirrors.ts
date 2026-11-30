@@ -28,7 +28,7 @@ export default lesson({
   ],
   questions: [
     num(2, r`An object is 5 cm from a concave mirror with f = 10 cm. Find the image distance.`, -10, { unit: "cm" }, ["Use the mirror equation: $\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}$.", "Solve for $\\frac{1}{d_i} = \\frac{1}{10} - \\frac{1}{5}$. A negative result means a virtual image behind the mirror."], r`$\frac{1}{d_i} = \frac{1}{10} - \frac{1}{5} = -\frac{1}{10}$: virtual, behind the mirror.`),
-    num(2, r`Find the magnification for that image.`, 2, {}, ["Magnification is $m = -\\frac{d_i}{d_o}$.", "Use $d_i = -10$ cm from the last question and $d_o = 5$ cm: $-\\frac{-10}{5}$."], r`$-\frac{-10}{5} = 2$: upright, twice as tall.`),
+    num(2, r`An object is 5 cm from a concave mirror with f = 10 cm. Find the magnification of its image.`, 2, {}, ["Magnification is $m = -\\frac{d_i}{d_o}$.", "The mirror equation gives $d_i = -10$ cm; with $d_o = 5$ cm: $-\\frac{-10}{5}$."], r`$-\frac{-10}{5} = 2$: upright, twice as tall.`),
     mc(1, r`You stand 2 m in front of a plane mirror. How far are you from your image?`, ["2 m", "4 m", "1 m", "0 m"], 1, ["In a plane mirror, the image is as far behind the mirror as the object is in front.", "You are 2 m in front and your image is 2 m behind. Add the two distances."], r`The image is 2 m behind the mirror.`),
     mc(3, r`A store security mirror shows a wide, small, upright view. It is…`, ["plane", "concave", "convex", "a lens"], 2, ["Think about which mirror shape spreads reflected light out, giving a wide field of view.", "A mirror that spreads rays makes images that look smaller and farther away. Does that surface curve toward you or away from you?"], r`Convex mirrors always do this.`, "review"),
   ],

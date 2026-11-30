@@ -31,7 +31,7 @@ export default lesson({
   questions: [
     num(1, r`Evaluate $\log_2 32$.`, 5, {}, ["$\\log_2 32$ asks: 2 to what power gives 32?", "Count the doublings: 2, 4, 8, 16, 32."], r`$2^5 = 32$.`),
     num(1, r`Evaluate $\log 10{,}000$.`, 4, {}, ["$\\log$ with no base means base 10: 10 to what power is 10,000?", "Count the zeros in 10,000."], r`4.`),
-    num(2, r`Evaluate $\log_4 2$. Enter a decimal.`, 0.5, {}, [r`$4^{1/2} = 2$.`], r`$0.5$.`),
+    num(2, r`Evaluate $\log_4 2$. Enter a decimal.`, 0.5, {}, ["$\\log_4 2$ asks: 4 to what power gives 2?", "Since $\\sqrt{4} = 2$, think of the square root as a power."], r`$0.5$.`),
     mc(2, r`Which is the exponential form of $\log_6 y = 3$?`, [r`$y^3 = 6$`, r`$6^3 = y$`, r`$3^6 = y$`, r`$6^y = 3$`], 1, ["$\\log_b y = x$ means $b^x = y$.", "Here the base is 6 and the log's value is 3. Which option raises the base to that power?"], r`$6^3 = y$, so $y = 216$.`),
     num(3, r`Evaluate $\ln(e^{4})$.`, 4, {}, ["$\\ln$ is the logarithm with base e, the inverse of $e^x$.", "$\\ln(e^4)$ asks: e to what power gives $e^4$?"], r`Inverse functions: 4.`, "review"),
   ],

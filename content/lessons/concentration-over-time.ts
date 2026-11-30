@@ -29,8 +29,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`A first-order reaction has t½ = 25 s. What fraction remains after 100 s? Give a decimal.`, 0.0625, { tolerance: 0.0001 }, ["How many half-lives fit into 100 s?", "Each half-life leaves half as much."], r`Four half-lives: $\left(\frac12\right)^4$.`),
-    num(3, r`Zero order with k = 0.020 M/s and [A]₀ = 0.80 M. How long until A is used up?`, 40, { unit: "s" }, ["For zero order, [A] falls at a constant rate: [A] = [A]₀ − kt. Set [A] = 0."], r`$\frac{0.80}{0.020}$.`),
-    mc(2, r`A plot of 1/[A] against t is a straight line with positive slope. The reaction is…`, ["zero order", "first order", "second order", "can't tell"], 2, ["Each order has one plot that comes out straight: [A], ln[A] or 1/[A] against t."], r`Integrated second-order law.`),
-    mc(3, r`Which order has a half-life independent of starting concentration?`, ["zero", "first", "second", "all"], 1, ["Compare the half-life formulas. Which one has no [A]₀ in it?"], r`$t_{1/2} = \frac{0.693}{k}$.`, "review"),
+    num(3, r`Zero order with k = 0.020 M/s and [A]₀ = 0.80 M. How long until A is used up?`, 40, { unit: "s" }, ["For zero order, [A] falls at a constant rate: [A] = [A]₀ − kt. Set [A] = 0.", "Solve $0 = 0.80 - 0.020t$ for t."], r`$\frac{0.80}{0.020}$.`),
+    mc(2, r`A plot of 1/[A] against t is a straight line with positive slope. The reaction is…`, ["zero order", "first order", "second order", "can't tell"], 2, ["Each order has one plot that comes out straight: [A], ln[A] or 1/[A] against t.", "Recall the integrated laws: $[A] = [A]_0 - kt$, $\\ln[A] = \\ln[A]_0 - kt$, $\\frac{1}{[A]} = \\frac{1}{[A]_0} + kt$."], r`Integrated second-order law.`),
+    mc(3, r`Which order has a half-life independent of starting concentration?`, ["zero", "first", "second", "all"], 1, ["Compare the half-life formulas. Which one has no [A]₀ in it?", "Half-lives: zero order $\\frac{[A]_0}{2k}$, first order $\\frac{\\ln 2}{k}$, second order $\\frac{1}{k[A]_0}$."], r`$t_{1/2} = \frac{0.693}{k}$.`, "review"),
   ],
 });

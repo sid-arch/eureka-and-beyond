@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Spacecraft use small thrusters for a measured time to change their spin, and a figure skater's push-off sets the angular momentum she keeps throughout a spin.`),
   ],
   questions: [
-    num(2, r`Find the angular momentum of a 2 kg solid disk (R = 0.3 m) spinning at 10 rad/s.`, 0.9, { tolerance: 0.001, unit: "kg·m²/s" }, ["L = Iω, with I = ½MR² for a solid disk."], r`$\frac12(2)(0.09)(10)$.`),
-    num(2, r`A torque varies from 0 to 6 N·m linearly over 4 s. Find ΔL.`, 12, { unit: "kg·m²/s" }, ["ΔL is the area under the τ–t graph."], r`Triangle area: $\frac12(4)(6)$.`),
-    mc(2, r`A ball moves straight toward a pivot point. Its angular momentum about that point is…`, ["maximum", "zero", "negative", "equal to mv"], 1, ["L = r_⊥mv. What is the perpendicular distance from the pivot to a line through it?"], r`$r_\perp = 0$.`),
-    mc(3, r`Two wheels get the same torque for the same time. The one with larger I ends with…`, ["more L", "the same L but less ω", "less L", "the same ω"], 1, ["Same torque for the same time gives the same ΔL. Then ω = L/I."], r`Same $\tau\Delta t$, same $\Delta L$; $\omega = \frac{L}{I}$.`, "review"),
+    num(2, r`Find the angular momentum of a 2 kg solid disk (R = 0.3 m) spinning at 10 rad/s.`, 0.9, { tolerance: 0.001, unit: "kg·m²/s" }, ["L = Iω, with I = ½MR² for a solid disk.", "I = ½(2)(0.3)² kg·m²; multiply it by 10 rad/s."], r`$\frac12(2)(0.09)(10)$.`),
+    num(2, r`A torque varies from 0 to 6 N·m linearly over 4 s. Find ΔL.`, 12, { unit: "kg·m²/s" }, ["ΔL is the area under the τ–t graph.", "The graph is a triangle with base 4 s and height 6 N·m."], r`Triangle area: $\frac12(4)(6)$.`),
+    mc(2, r`A ball moves straight toward a pivot point. Its angular momentum about that point is…`, ["maximum", "zero", "negative", "equal to mv"], 1, ["A moving point mass has $L = r_\\perp mv$, where $r_\\perp$ is the perpendicular distance from the pivot to its line of motion.", "The ball's path passes straight through the pivot. What is $r_\\perp$?"], r`$r_\perp = 0$.`),
+    mc(3, r`Two wheels get the same torque for the same time. The one with larger I ends with…`, ["more L", "the same L but less ω", "less L", "the same ω"], 1, ["Same torque for the same time gives the same ΔL = τΔt.", "Starting from rest, both end with the same L. Use ω = L/I to compare their spin rates."], r`Same $\tau\Delta t$, same $\Delta L$; $\omega = \frac{L}{I}$.`, "review"),
   ],
 });

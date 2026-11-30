@@ -40,11 +40,11 @@ export default lesson({
     callout("application", "Where this shows up", r`Does a thrown ball's parabolic path clear a sloped roof? When does a car accelerating from rest (distance $\frac{1}{2}at^2$) catch one moving at constant speed ($vt + d_0$)? Both are linear-quadratic systems.`),
   ],
   questions: [
-    short(2, r`Solve $y = x^2$ and $y = 4$. Enter the two points as (x,y),(x,y), smaller x first.`, ["(-2,4),(2,4)"], [r`$x^2 = 4$.`], r`$x = \pm 2$: $(-2, 4)$ and $(2, 4)$.`),
-    short(2, r`Solve $y = x^2 + 1$ and $y = x + 3$. Enter the points, smaller x first.`, ["(-1,2),(2,5)"], [r`$x^2 - x - 2 = 0$.`], r`$(x - 2)(x + 1) = 0$: $(2, 5)$ and $(-1, 2)$.`),
-    mc(2, r`How many solutions does $y = x^2 - 6x + 9$, $y = 0$ have?`, ["0", "1", "2", "Infinitely many"], 1, [r`$x^2 - 6x + 9 = (x - 3)^2$.`], r`The x-axis is tangent at $(3, 0)$: exactly one solution.`),
+    short(2, r`Solve $y = x^2$ and $y = 4$. Enter the two points as (x,y),(x,y), smaller x first.`, ["(-2,4),(2,4)"], ["Substitute y = 4 into the parabola's equation.", "$x^2 = 4$ has two solutions; pair each with y = 4."], r`$x = \pm 2$: $(-2, 4)$ and $(2, 4)$.`),
+    short(2, r`Solve $y = x^2 + 1$ and $y = x + 3$. Enter the points, smaller x first.`, ["(-1,2),(2,5)"], ["Set the two expressions for y equal: $x^2 + 1 = x + 3$.", "Rearrange to $x^2 - x - 2 = 0$ and factor. Find each y from $y = x + 3$."], r`$(x - 2)(x + 1) = 0$: $(2, 5)$ and $(-1, 2)$.`),
+    mc(2, r`How many solutions does $y = x^2 - 6x + 9$, $y = 0$ have?`, ["0", "1", "2", "Infinitely many"], 1, ["Substitute y = 0 and solve $x^2 - 6x + 9 = 0$.", "$x^2 - 6x + 9 = (x - 3)^2$. How many x-values make that zero?"], r`The x-axis is tangent at $(3, 0)$: exactly one solution.`),
     mc(2, r`How many solutions does $y = -x^2 + 2$, $y = x + 5$ have?`, ["0", "1", "2", "3"], 0, [r`$-x^2 + 2 = x + 5 \Rightarrow x^2 + x + 3 = 0$.`, "Find the discriminant."], r`$1 - 12 = -11 < 0$, so no real solutions.`),
     short(3, r`For what positive value of $b$ is the line $y = 2x + b$ tangent to $y = x^2 + 3$?`, ["2", "b=2"], [r`$x^2 - 2x + (3 - b) = 0$.`, "Set the discriminant to 0."], r`$4 - 4(3 - b) = 0 \Rightarrow 4b = 8 \Rightarrow b = 2$. Tangent point $(1, 4)$.`),
-    short(3, r`Solve $y = x^2 - 4x + 5$ and $y = 2x - 3$. Enter the points, smaller x first.`, ["(2,1),(4,5)"], [r`$x^2 - 6x + 8 = 0$.`], r`$(x - 2)(x - 4) = 0$: $(2, 1)$ and $(4, 5)$.`, "review"),
+    short(3, r`Solve $y = x^2 - 4x + 5$ and $y = 2x - 3$. Enter the points, smaller x first.`, ["(2,1),(4,5)"], ["Set the expressions equal: $x^2 - 4x + 5 = 2x - 3$.", "Rearrange to $x^2 - 6x + 8 = 0$ and factor. Find each y from $y = 2x - 3$."], r`$(x - 2)(x - 4) = 0$: $(2, 1)$ and $(4, 5)$.`, "review"),
   ],
 });

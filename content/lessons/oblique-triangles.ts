@@ -30,8 +30,8 @@ export default lesson({
   ],
   questions: [
     mc(1, r`You know two sides and the included angle. Which law do you use first?`, ["Law of Sines", "Law of Cosines", "Pythagorean theorem", "Either"], 1, ["With two sides and the included angle (SAS), you don't yet have any side paired with its opposite angle.", "The Law of Sines needs a known side–opposite-angle pair. Which law works directly from two sides and the angle between them?"], r`SAS: Law of Cosines.`),
-    num(2, r`$A = 30^\circ$, $B = 45^\circ$, $a = 10$. Find $b$ to the nearest hundredth.`, 14.14, { tolerance: 0.006 }, [r`$b = \frac{10\sin 45^\circ}{\sin 30^\circ}$.`], r`$10\sqrt{2} \approx 14.14$.`),
+    num(2, r`$A = 30^\circ$, $B = 45^\circ$, $a = 10$. Find $b$ to the nearest hundredth.`, 14.14, { tolerance: 0.006 }, ["Law of Sines: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$.", "$b = \\frac{10\\sin 45^\\circ}{\\sin 30^\\circ}$."], r`$10\sqrt{2} \approx 14.14$.`),
     num(2, r`Sides 9, 12, 15. Find the largest angle in degrees.`, 90, { unit: "°" }, ["The largest angle is opposite the longest side, 15.", "Use the Law of Cosines: $\\cos C = \\frac{9^2 + 12^2 - 15^2}{2 \\cdot 9 \\cdot 12}$.", "Compute the numerator; then ask which angle has that cosine."], r`$\cos C = \frac{81 + 144 - 225}{216} = 0$, so $90^\circ$ (a 3-4-5 triangle).`),
-    num(3, r`Find the area of the triangle with $a = 6$, $b = 9$, $C = 120^\circ$, to the nearest tenth.`, 23.4, { tolerance: 0.06 }, [r`$\frac{1}{2}ab\sin C$.`], r`$27\sin 120^\circ = 27 \cdot 0.8660 \approx 23.4$.`, "review"),
+    num(3, r`Find the area of the triangle with $a = 6$, $b = 9$, $C = 120^\circ$, to the nearest tenth.`, 23.4, { tolerance: 0.06 }, ["Two sides and the included angle: use Area $= \\frac{1}{2}ab\\sin C$.", "Area $= \\frac{1}{2}(6)(9)\\sin 120^\\circ = 27\\sin 120^\\circ$, with $\\sin 120^\\circ = \\frac{\\sqrt{3}}{2}$."], r`$27\sin 120^\circ = 27 \cdot 0.8660 \approx 23.4$.`, "review"),
   ],
 });

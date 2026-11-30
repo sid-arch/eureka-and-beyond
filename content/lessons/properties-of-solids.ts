@@ -25,8 +25,8 @@ export default lesson({
   ],
   questions: [
     mc(2, r`A solid melts at 1400 °C and doesn't conduct, solid or melted. It's most likely…`, ["ionic", "molecular", "covalent network", "metallic"], 2, ["A very high melting point means strong bonds throughout. Then use conductivity to tell the remaining types apart.", "Ionic compounds conduct when molten; metals conduct as solids."], r`Molten ionic solids conduct.`),
-    mc(2, r`Which has the lowest melting point?`, ["NaCl", "diamond", "I₂", "Fe"], 2, ["Melting a molecular solid only overcomes intermolecular forces."], r`Molecular solid.`),
+    mc(2, r`Which has the lowest melting point?`, ["NaCl", "diamond", "I₂", "Fe"], 2, ["Classify each solid: ionic, covalent network, molecular or metallic.", "Melting a molecular solid only overcomes intermolecular forces, not chemical bonds."], r`Molecular solid.`),
     mc(2, r`Graphite conducts electricity because…`, ["it's ionic", "delocalized electrons move along its layers", "it's metallic", "of hydrogen bonds"], 1, ["Each carbon in graphite bonds to three others. Where does its fourth valence electron go?"], r`Each C uses three bonds; the fourth electron is delocalized.`),
-    mc(3, r`What holds a molecular solid together?`, ["covalent bonds between molecules", "intermolecular forces", "ionic bonds", "an electron sea"], 1, ["The covalent bonds are inside each molecule. What acts between molecules?"], r`Covalent bonds are inside each molecule.`, "review"),
+    mc(3, r`What holds a molecular solid together?`, ["covalent bonds between molecules", "intermolecular forces", "ionic bonds", "an electron sea"], 1, ["The covalent bonds are inside each molecule. What acts between molecules?", "Think of ice or solid I₂: melting them leaves every molecule intact."], r`Covalent bonds are inside each molecule.`, "review"),
   ],
 });

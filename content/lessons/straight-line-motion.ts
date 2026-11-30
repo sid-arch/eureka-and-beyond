@@ -31,7 +31,7 @@ export default lesson({
   ],
   questions: [
     num(1, r`For $s(t) = t^3 - 6t^2 + 9t$, find the velocity at $t = 2$, in m/s.`, -3, { unit: "m/s" }, ["Velocity is the derivative of position: $v(t) = s'(t)$.", "$s'(t) = 3t^2 - 12t + 9$. Substitute $t = 2$."], r`$12 - 24 + 9 = -3$.`),
-    num(1, r`What is the speed at $t = 2$?`, 3, { unit: "m/s" }, ["Speed is the absolute value of velocity.", "You found $v(2)$ in the previous question. Take its absolute value."], r`$|{-3}| = 3$.`),
+    num(1, r`For $s(t) = t^3 - 6t^2 + 9t$, what is the speed at $t = 2$, in m/s?`, 3, { unit: "m/s" }, ["Speed is the absolute value of velocity.", "$v(t) = s'(t) = 3t^2 - 12t + 9$, so $v(2) = -3$. Take its absolute value."], r`$|{-3}| = 3$.`),
     mc(2, r`At $t = 2.5$, is the particle speeding up or slowing down?`, ["Speeding up", "Slowing down", "At rest", "Can't tell"], 1, [r`Find the signs of $v(2.5)$ and $a(2.5)$ separately.`, r`Same signs mean speeding up; opposite signs mean slowing down.`], r`Opposite signs: slowing down.`),
     num(3, r`A ball's height is $h(t) = -16t^2 + 48t$ feet. Find its acceleration in ft/s².`, -32, { unit: "ft/s²" }, ["Acceleration is the second derivative of position.", "$h'(t) = -32t + 48$. Differentiate once more."], r`$h'' = -32$.`, "review"),
   ],

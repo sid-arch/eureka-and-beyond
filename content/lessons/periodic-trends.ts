@@ -32,17 +32,17 @@ export default lesson({
     callout("tip", "Investigate", r`Switch between atomic radius and ionization energy. Which element has the largest radius among those shown? Find both ionization-energy dips in period 2 and in period 3.`, "experiment"),
   ],
   questions: [
-    mc(1, r`Which atom has the largest atomic radius?`, ["Li", "Na", "K", "Rb"], 3, ["Moving down a group adds energy levels."], r`Rb is lowest in group 1, so it has the most occupied energy levels.`),
-    mc(1, r`Which element has the highest electronegativity?`, ["O", "F", "Cl", "N"], 1, ["It's at the top right, excluding noble gases."], r`Fluorine has the highest electronegativity of all elements (3.98).`),
+    mc(1, r`Which atom has the largest atomic radius?`, ["Li", "Na", "K", "Rb"], 3, ["Moving down a group adds energy levels.", "All four are in group 1. Which one is lowest in the group?"], r`Rb is lowest in group 1, so it has the most occupied energy levels.`),
+    mc(1, r`Which element has the highest electronegativity?`, ["O", "F", "Cl", "N"], 1, ["Electronegativity increases up a group and to the right across a period, excluding noble gases."], r`Fluorine has the highest electronegativity of all elements (3.98).`),
     mc(2, r`Why does atomic radius decrease from Na to Cl?`, [
       "Electrons are added to new energy levels.",
       "Effective nuclear charge increases while electrons fill the same level.",
       "Shielding increases strongly across the period.",
       "Atoms lose electrons across the period.",
-    ], 1, ["What changes in the nucleus, and what stays the same in the electron shells?"], r`Protons are added across the period, but the new electrons enter the same third shell and shield each other poorly, so the outer electrons are pulled closer.`),
+    ], 1, ["What changes in the nucleus, and what stays the same in the electron shells?", "From Na to Cl, protons are added but the new electrons go into the same third shell. How well do same-shell electrons shield each other?"], r`Protons are added across the period, but the new electrons enter the same third shell and shield each other poorly, so the outer electrons are pulled closer.`),
     mc(2, r`Which has the larger first ionization energy: N or O?`, ["N", "O", "They are equal", "Cannot be determined"], 0,
-      ["Look for an exception to the general trend."], r`N. Oxygen's paired 2p electrons repel each other, so removing one takes less energy, an exception to the increasing trend.`),
+      ["Ionization energy generally increases across a period, but look for an exception.", "Write the 2p configurations: N is 2p³ (one electron per orbital) and O is 2p⁴. Which has a paired electron that is easier to remove?"], r`N. Oxygen's paired 2p electrons repel each other, so removing one takes less energy, an exception to the increasing trend.`),
     mc(3, r`Arrange Mg, S and Ba in order of increasing first ionization energy.`, ["Ba < Mg < S", "S < Mg < Ba", "Mg < Ba < S", "Ba < S < Mg"], 0,
-      ["Ba is far down the table; S is far right in period 3."], r`Ba is lowest (large radius); within period 3, S is to the right of Mg and holds its electrons more tightly.`, "review"),
+      ["Ionization energy increases up a group and to the right across a period.", "Ba is far down the table; S is far right in period 3. Where does Mg sit compared with each?"], r`Ba is lowest (large radius); within period 3, S is to the right of Mg and holds its electrons more tightly.`, "review"),
   ],
 });

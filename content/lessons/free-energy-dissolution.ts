@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Instant cold packs, and why some gases (with negative ΔS of dissolving) become less soluble as temperature rises.`),
   ],
   questions: [
-    num(2, r`A salt dissolves with ΔH = +15 kJ/mol and ΔS = +40 J/(mol·K). Find ΔG at 298 K, to one decimal place.`, 3.1, { tolerance: 0.1, unit: "kJ/mol" }, ["ΔG = ΔH − TΔS; convert ΔS to kJ/(mol·K) first."], r`$15 - 298(0.040) = 3.08$: not favorable.`),
-    num(3, r`Above what temperature does that salt dissolve favorably?`, 375, { unit: "K" }, ["Dissolving becomes favorable where ΔG = 0, that is T = ΔH/ΔS. Use matching units."], r`$T = \frac{\Delta H}{\Delta S} = \frac{15{,}000}{40}$.`),
+    num(2, r`A salt dissolves with ΔH = +15 kJ/mol and ΔS = +40 J/(mol·K). Find ΔG at 298 K, to one decimal place.`, 3.1, { tolerance: 0.1, unit: "kJ/mol" }, ["ΔG = ΔH − TΔS; convert ΔS to kJ/(mol·K) first.", "Compute $15 - 298(0.040)$ kJ/mol."], r`$15 - 298(0.040) = 3.08$: not favorable.`),
+    num(3, r`A salt dissolves with ΔH = +15 kJ/mol and ΔS = +40 J/(mol·K). Above what temperature does it dissolve favorably?`, 375, { unit: "K" }, ["Dissolving turns favorable where ΔG = 0, so T = ΔH/ΔS.", "Use matching units: compute $\\frac{15{,}000 \\text{ J/mol}}{40 \\text{ J/(mol·K)}}$."], r`$T = \frac{\Delta H}{\Delta S} = \frac{15{,}000}{40}$.`),
     mc(2, r`A cold pack gets cold because dissolving NH₄NO₃ is…`, ["exothermic", "endothermic", "a phase change", "a combustion"], 1, ["The pack gets cold, so heat flows into the dissolving process from your hand."], r`It absorbs heat from its surroundings.`),
-    mc(3, r`Endothermic dissolving can still be spontaneous because…`, ["ΔH is negative", "the entropy increase outweighs the enthalpy cost", "K is zero", "temperature is irrelevant"], 1, ["ΔG = ΔH − TΔS. ΔH is positive, so which term must make ΔG negative?"], r`$-T\Delta S$ dominates.`, "review"),
+    mc(3, r`Endothermic dissolving can still be spontaneous because…`, ["ΔH is negative", "the entropy increase outweighs the enthalpy cost", "K is zero", "temperature is irrelevant"], 1, ["ΔG = ΔH − TΔS. ΔH is positive, so which term must make ΔG negative?", "If ΔS > 0, then −TΔS is negative. When is it large enough to outweigh ΔH?"], r`$-T\Delta S$ dominates.`, "review"),
   ],
 });

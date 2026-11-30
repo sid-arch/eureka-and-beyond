@@ -36,8 +36,8 @@ export default lesson({
   questions: [
     num(1, r`Solve $\sqrt{2x - 1} = 5$.`, 13, {}, ["Undo the square root by squaring both sides.", "Square to get $2x - 1 = 25$, then solve this linear equation."], r`$2x - 1 = 25$, $x = 13$.`),
     num(2, r`Solve $\sqrt[3]{x + 4} = -2$.`, -12, {}, ["Undo a cube root by cubing both sides. Cube roots can equal negative numbers.", "Cubing gives $x + 4 = (-2)^3$. Work out $(-2)^3$, then solve for x."], r`$x + 4 = -8$, $x = -12$.`),
-    num(2, r`Solve $\sqrt{3x + 1} = x - 3$ (enter the valid solution).`, 8, {}, [r`$3x + 1 = x^2 - 6x + 9$.`], r`$x^2 - 9x + 8 = 0$, $x = 1$ or $8$. $x = 1$ gives $2 = -2$ ✗, so $x = 8$.`),
-    num(2, r`Solve $x^{2/3} = 9$ for the positive solution.`, 27, {}, [r`Raise to the 3/2 power.`], r`$x = \pm 27$; the positive one is 27.`),
-    short(3, r`Solve $\sqrt{x} + 6 = 2$. Enter the solution or "none".`, ["none", "nosolution"], [r`$\sqrt{x} = -4$.`], r`A principal square root can't be negative, so there's no solution (squaring would give the extraneous 16).`, "review"),
+    num(2, r`Solve $\sqrt{3x + 1} = x - 3$ (enter the valid solution).`, 8, {}, ["Square both sides to remove the radical, then check every solution in the original.", "$3x + 1 = (x - 3)^2 = x^2 - 6x + 9$. Rearrange to $x^2 - 9x + 8 = 0$ and factor.", "Check each root: the right side, $x - 3$, can't be negative."], r`$x^2 - 9x + 8 = 0$, $x = 1$ or $8$. $x = 1$ gives $2 = -2$ ✗, so $x = 8$.`),
+    num(2, r`Solve $x^{2/3} = 9$ for the positive solution.`, 27, {}, ["Undo the $\\frac{2}{3}$ power by raising both sides to the $\\frac{3}{2}$ power.", "$9^{3/2} = (\\sqrt{9})^3$. Evaluate, taking the positive solution."], r`$x = \pm 27$; the positive one is 27.`),
+    short(3, r`Solve $\sqrt{x} + 6 = 2$. Enter the solution or "none".`, ["none", "nosolution"], ["Isolate the radical first: subtract 6 from both sides.", "You get $\\sqrt{x} = -4$. Can a principal square root ever be negative?"], r`A principal square root can't be negative, so there's no solution (squaring would give the extraneous 16).`, "review"),
   ],
 });

@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Adding waves (sound, light, AC power) with phase differences uses these formulas, and they're how rotation matrices combine two rotations.`),
   ],
   questions: [
-    short(2, r`Find $\cos 15^\circ$ exactly. Use the format (sqrt(6)+sqrt(2))/4.`, ["(sqrt(6)+sqrt(2))/4", "(√6+√2)/4"], [r`$\cos(45^\circ - 30^\circ)$.`], r`$\frac{\sqrt{6} + \sqrt{2}}{4}$.`),
+    short(2, r`Find $\cos 15^\circ$ exactly. Use the format (sqrt(6)+sqrt(2))/4.`, ["(sqrt(6)+sqrt(2))/4", "(√6+√2)/4"], ["Write 15° as a difference of known angles: $45^\\circ - 30^\\circ$.", "Use $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$ with the exact values for 45° and 30°."], r`$\frac{\sqrt{6} + \sqrt{2}}{4}$.`),
     short(2, r`Find $\sin 15^\circ$ exactly. Use the format (sqrt(6)-sqrt(2))/4.`, ["(sqrt(6)-sqrt(2))/4", "(√6-√2)/4"], ["Write 15° as a difference of special angles: $45^\\circ - 30^\\circ$.", "Use $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$ with A = 45°, B = 30°.", "Substitute $\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{2}$ and combine over 4."], r`$\sin(45^\circ - 30^\circ) = \frac{\sqrt{6} - \sqrt{2}}{4}$.`),
     mc(2, r`Simplify $\sin 50^\circ\cos 10^\circ + \cos 50^\circ\sin 10^\circ$.`, [r`$\sin 40^\circ$`, r`$\sin 60^\circ$`, r`$\cos 60^\circ$`, r`$\cos 40^\circ$`], 1, ["The pattern sin A cos B + cos A sin B is one of the sum formulas.", "It equals $\\sin(A + B)$. Here A = 50° and B = 10°, so add them."], r`$\sin(50^\circ + 10^\circ) = \sin 60^\circ = \frac{\sqrt{3}}{2}$.`),
-    short(3, r`Find $\tan 105^\circ$ exactly. Use the format -2-sqrt(3).`, ["-2-sqrt(3)", "-2-√3"], [r`$\tan(60^\circ + 45^\circ) = \frac{\sqrt{3} + 1}{1 - \sqrt{3}}$.`], r`Rationalizing gives $-2 - \sqrt{3} \approx -3.732$.`, "review"),
+    short(3, r`Find $\tan 105^\circ$ exactly. Use the format -2-sqrt(3).`, ["-2-sqrt(3)", "-2-√3"], ["Write 105° as $60^\\circ + 45^\\circ$ and use $\\tan(A + B) = \\frac{\\tan A + \\tan B}{1 - \\tan A\\tan B}$.", "$\\tan(60^\\circ + 45^\\circ) = \\frac{\\sqrt{3} + 1}{1 - \\sqrt{3}}$.", "Rationalize: multiply the top and bottom by $1 + \\sqrt{3}$, then simplify."], r`Rationalizing gives $-2 - \sqrt{3} \approx -3.732$.`, "review"),
   ],
 });

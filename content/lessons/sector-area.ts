@@ -36,10 +36,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Sprinkler coverage, windshield-wiper sweep, pizza slices and pie-chart regions are sectors. Farmers with center-pivot irrigation compute watered acreage with sector areas.`),
   ],
   questions: [
-    num(1, r`Find the area of a $45^\circ$ sector with radius 8, to the nearest hundredth.`, 25.13, { tolerance: 0.006 }, [r`$\frac{1}{8} \cdot 64\pi = 8\pi$.`], r`$8\pi \approx 25.13$.`),
-    num(2, r`A sprinkler sprays 15 m and rotates through $210^\circ$. What area does it water, to the nearest square meter?`, 412, { unit: "m²", tolerance: 0.5 }, [r`$\frac{210}{360}\pi(225)$.`], r`$131.25\pi \approx 412.3$, about 412 m².`),
-    num(2, r`Find the area of a sector with radius 4 and central angle 1.5 radians.`, 12, {}, [r`$\frac{1}{2} r^2 \theta$.`], r`$\frac{1}{2} \cdot 16 \cdot 1.5 = 12$.`),
-    num(3, r`A sector of a circle with radius 6 has area $15\pi$. What is its central angle in degrees?`, 150, { unit: "°" }, [r`$\frac{\theta}{360} \cdot 36\pi = 15\pi$.`], r`$\theta = 15 \cdot 10 = 150^\circ$.`),
+    num(1, r`Find the area of a $45^\circ$ sector with radius 8, to the nearest hundredth.`, 25.13, { tolerance: 0.006 }, ["Sector area is the sector's fraction of the circle: $\\frac{\\theta}{360} \\cdot \\pi r^2$.", "45° is $\\frac{1}{8}$ of the circle, and $\\pi(8)^2 = 64\\pi$. Compute $\\frac{1}{8} \\cdot 64\\pi$ and round."], r`$8\pi \approx 25.13$.`),
+    num(2, r`A sprinkler sprays 15 m and rotates through $210^\circ$. What area does it water, to the nearest square meter?`, 412, { unit: "m²", tolerance: 0.5 }, ["The watered region is a sector: area $= \\frac{\\theta}{360} \\cdot \\pi r^2$.", "Compute $\\frac{210}{360} \\cdot \\pi(15)^2$ and round to the nearest whole number."], r`$131.25\pi \approx 412.3$, about 412 m².`),
+    num(2, r`Find the area of a sector with radius 4 and central angle 1.5 radians.`, 12, {}, ["With the angle in radians, sector area is $\\frac{1}{2}r^2\\theta$.", "Substitute $r = 4$ and $\\theta = 1.5$: $\\frac{1}{2} \\cdot 16 \\cdot 1.5$."], r`$\frac{1}{2} \cdot 16 \cdot 1.5 = 12$.`),
+    num(3, r`A sector of a circle with radius 6 has area $15\pi$. What is its central angle in degrees?`, 150, { unit: "°" }, ["Sector area is $\\frac{\\theta}{360} \\cdot \\pi r^2$; the full circle here has area $36\\pi$.", "Solve $\\frac{\\theta}{360} \\cdot 36\\pi = 15\\pi$: divide both sides by $36\\pi$, then multiply by 360."], r`$\theta = 15 \cdot 10 = 150^\circ$.`),
     num(3, r`Find the area of the segment of a circle with radius 6 cut off by a $60^\circ$ central angle, to the nearest hundredth.`, 3.26, { tolerance: 0.006 }, ["Sector: 6π. The triangle is equilateral with side 6.", r`Triangle area $9\sqrt{3}$.`], r`$6\pi - 9\sqrt{3} \approx 18.85 - 15.59 = 3.26$.`, "review"),
   ],
 });

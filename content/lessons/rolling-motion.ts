@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Bowling balls, wheels and tires. Racers lighten wheel rims specifically, because rim mass counts double: it adds both weight and rotational inertia.`),
   ],
   questions: [
-    num(2, r`What fraction of a rolling solid disk's kinetic energy is rotational? Give a decimal to two places.`, 0.33, { tolerance: 0.01 }, ["For rolling, K_rot / K_total = β/(1 + β), where I = βMR²; a solid disk has β = ½."], r`$\frac{\beta}{1 + \beta} = \frac{0.5}{1.5}$.`),
-    num(2, r`A bowling ball (solid sphere) rolls at 5 m/s. What is ω if R = 0.11 m? Round to one decimal place.`, 45.5, { tolerance: 0.1, unit: "rad/s" }, ["Rolling without slipping: v = ωR."], r`$\frac{5}{0.11}$.`),
-    num(3, r`Find the acceleration of a solid sphere rolling down a 30° incline.`, 3.5, { tolerance: 0.01, unit: "m/s²" }, ["For rolling, a = g sin θ / (1 + β); a solid sphere has β = 2/5."], r`$\frac{g\sin 30°}{1.4} = \frac{4.9}{1.4}$.`),
-    mc(3, r`A heavy and a light solid cylinder of different radii roll down the same ramp. Which reaches the bottom first?`, ["the heavy one", "the light one", "they tie", "the larger one"], 2, ["Rolling speed at the bottom is v = √(2gh/(1 + β)). Do mass or radius appear?"], r`The speed depends only on h and β.`, "review"),
+    num(2, r`What fraction of a rolling solid disk's kinetic energy is rotational? Give a decimal to two places.`, 0.33, { tolerance: 0.01 }, ["For rolling, K_rot / K_total = β/(1 + β), where I = βMR²; a solid disk has β = ½.", "Substitute β = 0.5: evaluate $\\frac{0.5}{1 + 0.5}$."], r`$\frac{\beta}{1 + \beta} = \frac{0.5}{1.5}$.`),
+    num(2, r`A bowling ball (solid sphere) rolls at 5 m/s. What is ω if R = 0.11 m? Round to one decimal place.`, 45.5, { tolerance: 0.1, unit: "rad/s" }, ["Rolling without slipping: v = ωR.", "Solve for ω: divide 5 m/s by 0.11 m."], r`$\frac{5}{0.11}$.`),
+    num(3, r`Find the acceleration of a solid sphere rolling down a 30° incline.`, 3.5, { tolerance: 0.01, unit: "m/s²" }, ["For rolling, a = g sin θ / (1 + β); a solid sphere has β = 2/5.", "Substitute: $a = \\frac{9.8 \\sin 30°}{1 + 0.4}$."], r`$\frac{g\sin 30°}{1.4} = \frac{4.9}{1.4}$.`),
+    mc(3, r`A heavy and a light solid cylinder of different radii roll down the same ramp. Which reaches the bottom first?`, ["the heavy one", "the light one", "they tie", "the larger one"], 2, ["Rolling speed at the bottom is v = √(2gh/(1 + β)), where I = βMR².", "Both are solid cylinders, so they share β = ½. Do mass or radius appear in v?"], r`The speed depends only on h and β.`, "review"),
   ],
 });

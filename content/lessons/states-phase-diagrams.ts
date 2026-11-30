@@ -25,8 +25,8 @@ export default lesson({
   ],
   questions: [
     mc(2, r`Which liquid has the highest vapor pressure at 25 °C?`, ["water", "ethanol", "diethyl ether", "glycerol"], 2, ["Vapor pressure is high when molecules escape easily, that is, when IMFs are weak.", "Which liquid can't hydrogen bond with itself?"], r`Weakest IMFs.`),
-    mc(2, r`At high altitude, water boils at a lower temperature because…`, ["water is different there", "the outside pressure is lower", "IMFs are weaker", "the air is colder"], 1, ["A liquid boils when its vapor pressure equals the surrounding pressure."], r`Vapor pressure needs only to match a lower pressure.`),
-    mc(2, r`At the triple point,…`, ["only gas exists", "solid, liquid and gas coexist", "the liquid is supercritical", "nothing boils"], 1, ["On a phase diagram, the triple point is where all three boundary lines meet."], r`Three phase lines meet.`),
-    mc(3, r`Dry ice sublimes at 1 atm because CO₂'s triple point is…`, ["below 1 atm", "above 1 atm", "at 0 °C", "nonexistent"], 1, ["Liquid CO₂ can exist only at pressures above its triple point. How does 1 atm compare with that?"], r`Liquid CO₂ only exists above 5.1 atm.`, "review"),
+    mc(2, r`At high altitude, water boils at a lower temperature because…`, ["water is different there", "the outside pressure is lower", "IMFs are weaker", "the air is colder"], 1, ["A liquid boils when its vapor pressure equals the surrounding pressure.", "Water's vapor pressure at a given temperature is the same everywhere. What about the surroundings differs on a mountain?"], r`Vapor pressure needs only to match a lower pressure.`),
+    mc(2, r`At the triple point,…`, ["only gas exists", "solid, liquid and gas coexist", "the liquid is supercritical", "nothing boils"], 1, ["On a phase diagram, the triple point is where all three boundary lines meet.", "Each boundary line marks conditions where two phases are in equilibrium."], r`Three phase lines meet.`),
+    mc(3, r`Dry ice sublimes at 1 atm because CO₂'s triple point is…`, ["below 1 atm", "above 1 atm", "at 0 °C", "nonexistent"], 1, ["Liquid CO₂ can exist only at pressures above its triple point. How does 1 atm compare with that?", "On CO₂'s phase diagram, follow the 1 atm line as temperature rises. Does it ever cross the liquid region?"], r`Liquid CO₂ only exists above 5.1 atm.`, "review"),
   ],
 });

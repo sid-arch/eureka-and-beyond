@@ -33,9 +33,9 @@ export default lesson({
   ],
   questions: [
     num(1, r`$P(A) = 0.5$ and $P(A \text{ and } B) = 0.2$. Find $P(B \mid A)$.`, 0.4, {}, ["Use $P(B \\mid A) = \\frac{P(A \\text{ and } B)}{P(A)}$.", "Substitute: $\\frac{0.2}{0.5}$."], r`$0.2 / 0.5 = 0.4$.`),
-    num(2, r`Two dice are rolled. Given that the sum is 8, what is the probability that one die shows 3? Enter a fraction or decimal.`, 0.4, {}, ["Sum 8: (2,6),(3,5),(4,4),(5,3),(6,2)."], r`(3,5) and (5,3): $\frac{2}{5} = 0.4$.`),
-    num(2, r`In a class, 60% study Spanish, 30% study French, and 12% study both. What is P(French | Spanish)?`, 0.2, {}, [r`$0.12 / 0.60$.`], r`$0.2$.`),
+    num(2, r`Two dice are rolled. Given that the sum is 8, what is the probability that one die shows 3? Enter a fraction or decimal.`, 0.4, {}, ["Restrict the sample space to the outcomes with sum 8.", "Sum 8: (2,6), (3,5), (4,4), (5,3), (6,2). How many of these include a 3?"], r`(3,5) and (5,3): $\frac{2}{5} = 0.4$.`),
+    num(2, r`In a class, 60% study Spanish, 30% study French, and 12% study both. What is P(French | Spanish)?`, 0.2, {}, ["$P(F \\mid S) = \\frac{P(F \\text{ and } S)}{P(S)}$.", "$0.12 / 0.60$."], r`$0.2$.`),
     mc(2, r`$P(B) = 0.3$ and $P(B \mid A) = 0.3$. What can you conclude?`, ["A and B are mutually exclusive", "A and B are independent", "A causes B", "P(A) = 0.3"], 1, ["Compare $P(B \\mid A)$ with $P(B)$. Does knowing A happened change the chance of B?", "Recall the definition: when $P(B \\mid A) = P(B)$, what is the relationship between A and B called?"], r`Knowing A doesn't change B's probability: independent.`),
-    num(3, r`A factory has machines X (60% of output, 2% defective) and Y (40% of output, 5% defective). A random item is defective. What is the probability it came from Y? Round to three decimals.`, 0.625, { tolerance: 0.0006 }, [r`$P(\text{def}) = 0.012 + 0.020$.`], r`$\frac{0.020}{0.032} = 0.625$.`, "review"),
+    num(3, r`A factory has machines X (60% of output, 2% defective) and Y (40% of output, 5% defective). A random item is defective. What is the probability it came from Y? Round to three decimals.`, 0.625, { tolerance: 0.0006 }, ["Find P(Y and defective), then divide by P(defective).", "P(X and def) = 0.6 · 0.02 = 0.012; P(Y and def) = 0.4 · 0.05 = 0.020.", "$P(\\text{def}) = 0.012 + 0.020$. Divide Y's share by it."], r`$\frac{0.020}{0.032} = 0.625$.`, "review"),
   ],
 });

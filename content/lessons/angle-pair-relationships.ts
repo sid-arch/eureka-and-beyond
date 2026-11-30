@@ -35,9 +35,9 @@ export default lesson({
   questions: [
     num(1, r`Find the complement of a $37^\circ$ angle.`, 53, { unit: "°" }, ["Complementary angles add up to 90°.", "Subtract: $90 - 37$."], r`$90 - 37 = 53^\circ$.`),
     num(1, r`Find the supplement of a $112^\circ$ angle.`, 68, { unit: "°" }, ["Supplementary angles add up to 180°.", "Subtract: $180 - 112$."], r`$180 - 112 = 68^\circ$.`),
-    num(2, r`Two angles form a linear pair. One is $(4x + 8)^\circ$ and the other is $(2x + 22)^\circ$. Find $x$.`, 25, {}, ["They sum to 180."], r`$6x + 30 = 180$, $x = 25$ (angles 108° and 72°).`),
-    num(2, r`Vertical angles measure $(7x - 12)^\circ$ and $(4x + 27)^\circ$. Find the angle measure.`, 79, { unit: "°" }, ["Set them equal: x = 13."], r`$7(13) - 12 = 79^\circ$.`),
-    mc(2, r`Can two acute angles be supplementary?`, ["Yes, always", "No; their sum is less than 180°", "Only if both are 90°", "Only if they are vertical"], 1, ["Each acute angle is less than 90°."], r`Two angles each less than $90^\circ$ sum to less than $180^\circ$.`),
-    num(3, r`The supplement of an angle is 4 times its complement. Find the angle.`, 60, { unit: "°" }, [r`$180 - x = 4(90 - x)$.`], r`$180 - x = 360 - 4x$, so $3x = 180$ and $x = 60^\circ$.`, "review"),
+    num(2, r`Two angles form a linear pair. One is $(4x + 8)^\circ$ and the other is $(2x + 22)^\circ$. Find $x$.`, 25, {}, ["A linear pair is supplementary: the angles sum to 180°.", "Solve $(4x + 8) + (2x + 22) = 180$."], r`$6x + 30 = 180$, $x = 25$ (angles 108° and 72°).`),
+    num(2, r`Vertical angles measure $(7x - 12)^\circ$ and $(4x + 27)^\circ$. Find the angle measure.`, 79, { unit: "°" }, ["Vertical angles are congruent, so set the expressions equal.", "Solve $7x - 12 = 4x + 27$ for $x$.", "Substitute $x$ into either expression; the question asks for the angle, not $x$."], r`$7(13) - 12 = 79^\circ$.`),
+    mc(2, r`Can two acute angles be supplementary?`, ["Yes, always", "No; their sum is less than 180°", "Only if both are 90°", "Only if they are vertical"], 1, ["Each acute angle is less than 90°.", "What is the most two angles, each under 90°, could add to? Compare that with 180°."], r`Two angles each less than $90^\circ$ sum to less than $180^\circ$.`),
+    num(3, r`The supplement of an angle is 4 times its complement. Find the angle.`, 60, { unit: "°" }, ["Call the angle $x$. Its supplement is $180 - x$ and its complement is $90 - x$.", "Set up $180 - x = 4(90 - x)$ and solve for $x$."], r`$180 - x = 360 - 4x$, so $3x = 180$ and $x = 60^\circ$.`, "review"),
   ],
 });

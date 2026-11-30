@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Flywheels resist speed changes, and a tightrope walker's long pole has a large I, so a small torque gives a small, correctable wobble.`),
   ],
   questions: [
-    num(2, r`Find the rotational inertia of a 3 kg, 1 m rod about one end.`, 1, { unit: "kg·m²" }, ["A rod about one end: I = ⅓ML²."], r`$\frac13(3)(1)^2$.`),
-    num(2, r`A grinding wheel (I = 0.2 kg·m²) is slowed by a 0.8 N·m friction torque. Find α.`, -4, { unit: "rad/s²" }, ["Use τ = Iα; a slowing torque is negative."], r`$\frac{-0.8}{0.2}$.`),
-    num(3, r`Repeat the pulley example with a massless pulley. Find a.`, 9.8, { unit: "m/s²" }, ["Set the pulley's mass to zero in the example's result. What is left to resist the hanging mass?"], r`With $M = 0$, $a = g$: nothing else holds the mass back.`),
-    mc(3, r`On a massive pulley with an accelerating rope, the tensions on the two sides are…`, ["always equal", "different, and their difference produces the angular acceleration", "zero", "equal to the weights"], 1, ["A pulley with rotational inertia needs a net torque to speed up. Where does that torque come from?"], r`$(T_1 - T_2)R = I\alpha$.`, "review"),
+    num(2, r`Find the rotational inertia of a 3 kg, 1 m rod about one end.`, 1, { unit: "kg·m²" }, ["A rod about one end: I = ⅓ML².", "Substitute M = 3 kg and L = 1 m."], r`$\frac13(3)(1)^2$.`),
+    num(2, r`A grinding wheel (I = 0.2 kg·m²) is slowed by a 0.8 N·m friction torque. Find α.`, -4, { unit: "rad/s²" }, ["Use τ = Iα; a slowing torque is negative.", "Solve for α: divide −0.8 N·m by 0.2 kg·m²."], r`$\frac{-0.8}{0.2}$.`),
+    num(3, r`A 2 kg mass hangs from a rope wrapped around a massless pulley (R = 0.1 m). Find the mass's acceleration a.`, 9.8, { unit: "m/s²" }, ["With a solid-disk pulley of mass M, its rotational inertia resists the motion: $a = \\frac{mg}{m + M/2}$.", "Set the pulley's mass M to zero. What is left to resist the hanging mass?"], r`With $M = 0$, $a = g$: nothing else holds the mass back.`),
+    mc(3, r`On a massive pulley with an accelerating rope, the tensions on the two sides are…`, ["always equal", "different, and their difference produces the angular acceleration", "zero", "equal to the weights"], 1, ["A pulley with rotational inertia needs a net torque to speed up. Where does that torque come from?", "Each rope tension acts at the rim, a distance R from the axle, on opposite sides. When is their net torque nonzero?"], r`$(T_1 - T_2)R = I\alpha$.`, "review"),
   ],
 });

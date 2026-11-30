@@ -37,8 +37,8 @@ export default lesson({
   questions: [
     num(2, r`What mass of silver (107.87 g/mol) plates out at 0.500 A in 1.00 h? Two decimal places.`, 2.01, { tolerance: 0.01, unit: "g" }, ["q = It with t in seconds.", "Ag⁺ + e⁻ → Ag."], r`$1800/96{,}485 = 0.01866$ mol; × 107.87 = 2.01 g.`),
     num(3, r`How many minutes does it take to deposit 5.00 g of zinc (65.38 g/mol) at 3.00 A? One decimal place.`, 82.0, { tolerance: 0.2, unit: "min" }, ["Zn²⁺ + 2e⁻ → Zn.", "t = n(e⁻)F/I."], r`$0.0765 \times 2 \times 96{,}485 / 3.00 = 4920$ s = 82.0 min.`),
-    mc(2, r`In an electrolytic cell, ΔG° is…`, ["negative", "positive", "zero", "always −nFE"], 1, ["An electrolytic cell needs a power supply to run. Is its reaction favorable by itself?"], r`An outside source drives a nonspontaneous reaction.`),
-    mc(2, r`The same charge passes through Ag⁺ and Cu²⁺ cells in series. The ratio of moles Ag : Cu deposited is…`, ["1 : 1", "1 : 2", "2 : 1", "3 : 2"], 2, ["Compare electrons per atom."], r`Ag needs 1 e⁻, Cu needs 2.`),
-    mc(3, r`Electrolysis of aqueous NaCl produces at the cathode…`, ["Na(s)", "H₂(g)", "Cl₂(g)", "O₂(g)"], 1, ["Water is easier to reduce than Na⁺."], r`H₂O is reduced to H₂ and OH⁻.`, "review"),
+    mc(2, r`In an electrolytic cell, ΔG° is…`, ["negative", "positive", "zero", "always −nFE"], 1, ["An electrolytic cell needs a power supply to run. Is its reaction favorable by itself?", "Compare with a galvanic cell, which runs on its own and has ΔG° < 0."], r`An outside source drives a nonspontaneous reaction.`),
+    mc(2, r`The same charge passes through Ag⁺ and Cu²⁺ cells in series. The ratio of moles Ag : Cu deposited is…`, ["1 : 1", "1 : 2", "2 : 1", "3 : 2"], 2, ["The same charge means the same moles of electrons pass through both cells.", "Ag⁺ + e⁻ → Ag and Cu²⁺ + 2e⁻ → Cu. How many moles of each metal form per mole of electrons?"], r`Ag needs 1 e⁻, Cu needs 2.`),
+    mc(3, r`Electrolysis of aqueous NaCl produces at the cathode…`, ["Na(s)", "H₂(g)", "Cl₂(g)", "O₂(g)"], 1, ["Reduction happens at the cathode. Which species could be reduced: Na⁺ or H₂O?", "The species with the less negative reduction potential is reduced: Na⁺ is −2.71 V, H₂O about −0.83 V."], r`H₂O is reduced to H₂ and OH⁻.`, "review"),
   ],
 });

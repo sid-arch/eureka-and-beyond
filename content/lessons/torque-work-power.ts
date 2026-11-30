@@ -33,9 +33,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Engine and motor ratings give torque and rpm, and power is their product: a drill delivering 0.5 N·m at 300 rad/s supplies 150 W.`),
   ],
   questions: [
-    num(2, r`A motor exerts 0.5 N·m at 300 rad/s. Find its power.`, 150, { unit: "W" }, ["P = τω."], r`$P = \tau\omega$.`),
-    num(2, r`A 3 N·m torque turns a wheel through 4 revolutions. Find the work, to the nearest joule.`, 75, { tolerance: 0.5, unit: "J" }, ["W = τθ, with θ in radians: one revolution is 2π rad."], r`$3 \times 8\pi \approx 75.4$ J.`),
+    num(2, r`A motor exerts 0.5 N·m at 300 rad/s. Find its power.`, 150, { unit: "W" }, ["Rotational power is P = τω.", "Multiply 0.5 N·m by 300 rad/s."], r`$P = \tau\omega$.`),
+    num(2, r`A 3 N·m torque turns a wheel through 4 revolutions. Find the work, to the nearest joule.`, 75, { tolerance: 0.5, unit: "J" }, ["W = τθ, with θ in radians: one revolution is 2π rad.", "Four revolutions is θ = 8π rad; multiply by 3 N·m."], r`$3 \times 8\pi \approx 75.4$ J.`),
     num(3, r`A flywheel (I = 2 kg·m²) at 20 rad/s is stopped by a constant friction torque in 10 revolutions. Find the torque's size, to two decimal places.`, 6.37, { tolerance: 0.02, unit: "N·m" }, ["The friction work equals the flywheel's initial kinetic energy ½Iω².", "Convert 10 revolutions to radians, then τ = W/θ."], r`$K = 400$ J; $\tau = \frac{400}{20\pi} \approx 6.37$.`),
-    mc(3, r`A τ–θ graph is a horizontal line at 5 N·m from 0 to 6 rad. The work done is…`, ["5 J", "30 J", "11 J", "1.2 J"], 1, ["Work is the area under a τ–θ graph."], r`Area: $5 \times 6$.`, "review"),
+    mc(3, r`A τ–θ graph is a horizontal line at 5 N·m from 0 to 6 rad. The work done is…`, ["5 J", "30 J", "11 J", "1.2 J"], 1, ["Work is the area under a τ–θ graph.", "The area is a rectangle: height 5 N·m, width 6 rad."], r`Area: $5 \times 6$.`, "review"),
   ],
 });

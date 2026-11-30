@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Falling chimneys break apart because the top wants a larger tangential acceleration than free fall allows; trebuchets exploit the same physics.`),
   ],
   questions: [
-    num(2, r`A uniform 2 m rod pivoted at one end is released horizontal. Find α.`, 7.35, { unit: "rad/s²" }, ["τ = Mg(L/2) about the pivot, and I = ⅓ML². Then α = τ/I."], r`$\frac{3(9.8)}{4}$.`),
-    num(3, r`A 1 kg mass hangs from a light string wrapped around a pulley with I = 0.02 kg·m² and R = 0.1 m. Find a.`, 3.27, { tolerance: 0.01, unit: "m/s²" }, ["Write mg − T = ma and TR = Iα with a = αR, then eliminate T."], r`$\frac{9.8}{1 + 2} \approx 3.27$.`),
-    mc(2, r`Where does gravity's torque on a uniform rod act?`, ["at the pivot", "at the center of mass", "at the free end", "everywhere equally"], 1, ["The total gravitational torque is as if all the weight acted at one point. Which?"], r`Summing $\int x\,g\,dm$ gives $Mg\,x_{cm}$.`),
-    mc(3, r`As a released rod swings down to vertical, its angular acceleration…`, ["stays constant", "decreases to zero", "increases", "reverses"], 1, ["The torque is Mg times a lever arm. What happens to that lever arm as the rod approaches vertical?"], r`The lever arm, $\frac L2\cos\theta$, shrinks to zero.`, "review"),
+    num(2, r`A uniform 2 m rod pivoted at one end is released horizontal. Find α.`, 7.35, { unit: "rad/s²" }, ["τ = Mg(L/2) about the pivot, and I = ⅓ML². Then α = τ/I.", "M cancels: α = (gL/2)/(L²/3) = 3g/(2L). Substitute L = 2 m."], r`$\frac{3(9.8)}{4}$.`),
+    num(3, r`A 1 kg mass hangs from a light string wrapped around a pulley with I = 0.02 kg·m² and R = 0.1 m. Find a.`, 3.27, { tolerance: 0.01, unit: "m/s²" }, ["Write mg − T = ma and TR = Iα with a = αR, then eliminate T.", "From the pulley, T = Ia/R² = 0.02a/0.01 = 2a.", "Then 1(9.8) − 2a = 1a. Solve for a."], r`$\frac{9.8}{1 + 2} \approx 3.27$.`),
+    mc(2, r`Where does gravity's torque on a uniform rod act?`, ["at the pivot", "at the center of mass", "at the free end", "everywhere equally"], 1, ["The total gravitational torque is as if all the weight acted at one point.", "The torque sums x·g dm over the rod, which equals Mg times a mass-weighted average position. Which point is that?"], r`Summing $\int x\,g\,dm$ gives $Mg\,x_{cm}$.`),
+    mc(3, r`As a released rod swings down to vertical, its angular acceleration…`, ["stays constant", "decreases to zero", "increases", "reverses"], 1, ["The torque is Mg times a lever arm. What happens to that lever arm as the rod approaches vertical?", "Lever arm = (L/2)cos θ, measured from horizontal. What does cos θ do as θ goes to 90°?"], r`The lever arm, $\frac L2\cos\theta$, shrinks to zero.`, "review"),
   ],
 });

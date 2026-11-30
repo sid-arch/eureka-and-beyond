@@ -41,11 +41,11 @@ export default lesson({
   ],
   questions: [
     short(1, r`Simplify $7\sqrt{3} - 2\sqrt{3}$.`, ["5sqrt(3)", "5√3", "5sqrt3"], ["Like radicals combine."], r`$5\sqrt{3}$.`),
-    short(2, r`Simplify $\sqrt{12} + \sqrt{27}$.`, ["5sqrt(3)", "5√3", "5sqrt3"], [r`$\sqrt{12} = 2\sqrt{3}$ and $\sqrt{27} = 3\sqrt{3}$.`], r`$5\sqrt{3}$.`),
-    short(2, r`Multiply $\sqrt{10} \cdot \sqrt{14}$ and simplify.`, ["2sqrt(35)", "2√35", "2sqrt35"], [r`$\sqrt{140} = \sqrt{4 \cdot 35}$.`], r`$2\sqrt{35}$.`),
-    short(2, r`Multiply $(4 + \sqrt{3})(4 - \sqrt{3})$.`, ["13"], ["Conjugates: a² − b."], r`$16 - 3 = 13$.`),
-    short(3, r`Expand $(2 + \sqrt{7})^2$. Use the format 9+2sqrt(5).`, ["11+4sqrt(7)", "11+4√7", "11+4sqrt7"], [r`$4 + 4\sqrt{7} + 7$.`], r`$11 + 4\sqrt{7}$.`),
+    short(2, r`Simplify $\sqrt{12} + \sqrt{27}$.`, ["5sqrt(3)", "5√3", "5sqrt3"], ["Simplify each radical so they have the same radicand.", "$\\sqrt{12} = 2\\sqrt{3}$ and $\\sqrt{27} = 3\\sqrt{3}$."], r`$5\sqrt{3}$.`),
+    short(2, r`Multiply $\sqrt{10} \cdot \sqrt{14}$ and simplify.`, ["2sqrt(35)", "2√35", "2sqrt35"], ["Multiply under one root: $\\sqrt{10} \\cdot \\sqrt{14} = \\sqrt{140}$.", "$\\sqrt{140} = \\sqrt{4 \\cdot 35}$."], r`$2\sqrt{35}$.`),
+    short(2, r`Multiply $(4 + \sqrt{3})(4 - \sqrt{3})$.`, ["13"], ["These are conjugates: $(a + b)(a - b) = a^2 - b^2$.", "Here $a = 4$ and $b = \\sqrt{3}$, so compute $4^2 - (\\sqrt{3})^2$."], r`$16 - 3 = 13$.`),
+    short(3, r`Expand $(2 + \sqrt{7})^2$. Use the format 9+2sqrt(5).`, ["11+4sqrt(7)", "11+4√7", "11+4sqrt7"], ["Use $(a + b)^2 = a^2 + 2ab + b^2$ with $a = 2$ and $b = \\sqrt{7}$.", "$2ab = 2 \\cdot 2 \\cdot \\sqrt{7}$ and $(\\sqrt{7})^2 = 7$. Add the whole-number parts."], r`$11 + 4\sqrt{7}$.`),
     short(3, r`Rationalize $\dfrac{2}{\sqrt{3} + 1}$. Use the format sqrt(5)-2.`, ["sqrt(3)-1", "√3-1", "sqrt3-1", "-1+sqrt(3)"], ["Multiply by the conjugate √3 − 1.", "The denominator becomes 3 − 1 = 2."], r`$\frac{2(\sqrt{3} - 1)}{2} = \sqrt{3} - 1$.`, "review"),
-    mc(2, r`Which pair are like radicals?`, [r`$\sqrt{8}$ and $\sqrt{2}$`, r`$\sqrt{3}$ and $\sqrt[3]{3}$`, r`$2\sqrt{5}$ and $5\sqrt{2}$`, r`$\sqrt{6}$ and $\sqrt{3}$`], 0, ["Simplify first."], r`$\sqrt{8} = 2\sqrt{2}$, so it is a like radical with $\sqrt{2}$.`, "review"),
+    mc(2, r`Which pair are like radicals?`, [r`$\sqrt{8}$ and $\sqrt{2}$`, r`$\sqrt{3}$ and $\sqrt[3]{3}$`, r`$2\sqrt{5}$ and $5\sqrt{2}$`, r`$\sqrt{6}$ and $\sqrt{3}$`], 0, ["Like radicals have the same index and the same radicand.", "Simplify first: look for a perfect-square factor in each radicand."], r`$\sqrt{8} = 2\sqrt{2}$, so it is a like radical with $\sqrt{2}$.`, "review"),
   ],
 });

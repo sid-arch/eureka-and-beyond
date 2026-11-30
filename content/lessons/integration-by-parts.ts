@@ -34,7 +34,7 @@ export default lesson({
   questions: [
     num(1, r`Evaluate $\int_0^1 xe^x\,dx$.`, 1, {}, ["Use integration by parts with u = x and dv = $e^x\\,dx$, so du = dx and v = $e^x$.", "That gives $\\int xe^x\\,dx = xe^x - e^x = e^x(x - 1)$. Evaluate from 0 to 1."], r`$[e^x(x - 1)]_0^1 = 0 - (-1) = 1$.`),
     num(2, r`Evaluate $\int_1^e \ln x\,dx$.`, 1, {}, ["Use parts with u = ln x and dv = dx, so du = $\\frac{1}{x}dx$ and v = x.", "This gives the antiderivative $x\\ln x - x$.", "Evaluate $[x\\ln x - x]$ at e and at 1, remembering ln e = 1 and ln 1 = 0, then subtract."], r`$[x\ln x - x]_1^e = 0 - (-1) = 1$.`),
-    num(2, r`Evaluate $\int_0^{\pi} x\sin x\,dx$ to three decimal places.`, 3.142, { tolerance: 0.002 }, [r`$u = x$, $dv = \sin x\,dx$.`], r`$[-x\cos x + \sin x]_0^{\pi} = \pi$.`),
+    num(2, r`Evaluate $\int_0^{\pi} x\sin x\,dx$ to three decimal places.`, 3.142, { tolerance: 0.002 }, ["Integration by parts: $\\int u\\,dv = uv - \\int v\\,du$.", "Take $u = x$, $dv = \\sin x\\,dx$, so $du = dx$ and $v = -\\cos x$.", "That gives $[-x\\cos x]_0^{\\pi} + \\int_0^{\\pi}\\cos x\\,dx$; evaluate each part."], r`$[-x\cos x + \sin x]_0^{\pi} = \pi$.`),
     mc(3, r`For $\int x\cos x\,dx$, which choice works?`, ["u = cos x, dv = x dx", "u = x, dv = cos x dx", "u = x cos x, dv = dx", "Parts doesn't apply"], 1, ["Choose u to be the factor that gets simpler when differentiated, and dv something you can integrate easily.", "Which factor, x or cos x, becomes simpler after one derivative?"], r`Gives $x\sin x + \cos x + C$.`, "review"),
   ],
 });

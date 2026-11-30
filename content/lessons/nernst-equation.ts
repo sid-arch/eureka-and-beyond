@@ -33,10 +33,10 @@ export default lesson({
     callout("application", "Where this shows up", r`pH meters are concentration cells for H⁺; nerve cells keep a resting potential of about −70 mV from ion concentration differences across their membranes.`),
   ],
   questions: [
-    num(2, r`Find E for the Zn/Cu cell (E° = 1.10 V) with [Zn²⁺] = 0.10 M and [Cu²⁺] = 1.0 M, to two decimal places.`, 1.13, { tolerance: 0.01, unit: "V" }, ["Q = 0.10."], r`$1.10 - 0.0296\log 0.10 = 1.13$ V.`),
+    num(2, r`Find E for the Zn/Cu cell (E° = 1.10 V) with [Zn²⁺] = 0.10 M and [Cu²⁺] = 1.0 M, to two decimal places.`, 1.13, { tolerance: 0.01, unit: "V" }, ["Use $E = E^\\circ - \\frac{0.0592}{n}\\log Q$ with n = 2 and $Q = \\frac{[\\text{Zn}^{2+}]}{[\\text{Cu}^{2+}]}$.", "Compute $1.10 - \\frac{0.0592}{2}\\log(0.10)$."], r`$1.10 - 0.0296\log 0.10 = 1.13$ V.`),
     num(3, r`Find E for the Zn/Cu cell with [Zn²⁺] = 0.50 M and [Cu²⁺] = 0.010 M, to two decimal places.`, 1.05, { tolerance: 0.01, unit: "V" }, ["Q = 50.", "n = 2."], r`$1.10 - 0.0296\log 50 = 1.05$ V.`),
-    num(3, r`A silver concentration cell (n = 1) has 1.0 M Ag⁺ and 1.0 × 10⁻⁵ M Ag⁺. Find E in V, to three decimal places.`, 0.296, { tolerance: 0.002, unit: "V" }, ["E° = 0; Q = 10⁻⁵."], r`$-0.0592\log(10^{-5}) = 0.296$ V.`),
-    mc(2, r`In a galvanic cell, increasing the concentration of a reactant ion…`, ["lowers E", "raises E", "leaves E unchanged", "makes E° larger"], 1, ["Q falls."], r`Smaller Q, larger E.`),
-    mc(3, r`When a battery is completely dead…`, ["E° = 0", "Q = K and E = 0", "Q = 0", "n = 0"], 1, ["A dead battery can't push any more current. What state has the reaction reached?"], r`The reaction has reached equilibrium.`, "review"),
+    num(3, r`A silver concentration cell (n = 1) has 1.0 M Ag⁺ and 1.0 × 10⁻⁵ M Ag⁺. Find E in V, to three decimal places.`, 0.296, { tolerance: 0.002, unit: "V" }, ["A concentration cell has E° = 0, so $E = -\\frac{0.0592}{n}\\log Q$.", "Q = dilute ÷ concentrated = $\\frac{1.0\\times10^{-5}}{1.0}$. Compute $-0.0592\\log(10^{-5})$."], r`$-0.0592\log(10^{-5}) = 0.296$ V.`),
+    mc(2, r`In a galvanic cell, increasing the concentration of a reactant ion…`, ["lowers E", "raises E", "leaves E unchanged", "makes E° larger"], 1, ["Reactants are in the denominator of Q. How does adding reactant change Q?", "In $E = E^\\circ - \\frac{0.0592}{n}\\log Q$, how does a smaller Q change E?"], r`Smaller Q, larger E.`),
+    mc(3, r`When a battery is completely dead…`, ["E° = 0", "Q = K and E = 0", "Q = 0", "n = 0"], 1, ["A dead battery can't push any more current. What state has the reaction reached?", "Recall ΔG = −nFE. What is ΔG for a reaction at equilibrium?"], r`The reaction has reached equilibrium.`, "review"),
   ],
 });

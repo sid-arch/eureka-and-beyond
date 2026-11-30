@@ -29,7 +29,7 @@ export default lesson({
     callout("application", "Where this shows up", r`If revenue is $R(q) = 50q - 0.02q^2$, then $R'(q) = 50 - 0.04q$ tells how much each additional sale adds, and $R' = 0$ at $q = 1250$ marks maximum revenue.`),
   ],
   questions: [
-    num(1, r`If $f(x) = 4x^3 - \frac{2}{x}$, find $f'(1)$.`, 14, {}, [r`$-\frac{2}{x} = -2x^{-1}$.`], r`$12x^2 + 2x^{-2} = 14$ at 1.`),
+    num(1, r`If $f(x) = 4x^3 - \frac{2}{x}$, find $f'(1)$.`, 14, {}, ["Rewrite $-\\frac{2}{x} = -2x^{-1}$ and use the power rule.", "$f'(x) = 12x^2 + 2x^{-2}$; substitute $x = 1$."], r`$12x^2 + 2x^{-2} = 14$ at 1.`),
     num(2, r`At what $x$ does $y = x^2 - 8x + 3$ have a horizontal tangent?`, 4, {}, ["A horizontal tangent means the derivative is 0.", "Differentiate to get $2x - 8$, set it equal to 0, and solve."], r`$2x - 8 = 0$.`),
     mc(2, r`$\frac{d}{dx}(\pi^2 + 5x)$ is…`, [r`$2\pi + 5$`, "5", r`$\pi^2 + 5$`, "0"], 1, ["Is $\\pi^2$ a variable or a constant?", "The derivative of a constant is 0, and the derivative of $5x$ is 5. Add them."], r`$\pi^2$ is a constant.`),
     num(3, r`Revenue is $R(q) = 50q - 0.02q^2$. Find $R'(1000)$ in dollars per item.`, 10, { unit: "dollars per item" }, ["Differentiate $R(q)$ term by term with the power rule.", "$R'(q) = 50 - 0.04q$. Substitute $q = 1000$."], r`$50 - 0.04(1000) = 10$.`, "review"),

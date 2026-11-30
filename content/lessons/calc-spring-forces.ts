@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Pinball plungers, car suspensions, trampolines and atomic-force microscope cantilevers.`),
   ],
   questions: [
-    num(2, r`A 0.5 kg mass stretches a vertical spring 0.049 m. Find k.`, 100, { unit: "N/m" }, ["At rest, the spring force balances the weight: ky₀ = mg."], r`$\frac{mg}{y_0}$.`),
-    num(2, r`How much energy is stored in a 400 N/m spring compressed 0.05 m?`, 0.5, { unit: "J" }, ["U = ½kx²."], r`$\frac12(400)(0.0025)$.`),
-    num(3, r`A 2 kg block moving at 3 m/s hits a 450 N/m spring. Find the maximum compression.`, 0.2, { unit: "m" }, ["All the block's kinetic energy goes into the spring: ½mv² = ½kx²."], r`$\frac12(2)(9) = \frac12(450)x^2$.`),
-    mc(3, r`Compressing a spring twice as far takes ___ the work.`, ["2 times", "4 times", "√2 times", "the same"], 1, ["W = ½kx². How does W scale with x?"], r`$U \propto x^2$.`, "review"),
+    num(2, r`A 0.5 kg mass stretches a vertical spring 0.049 m. Find k.`, 100, { unit: "N/m" }, ["At rest, the spring force balances the weight: ky₀ = mg.", "k = mg/y₀ = (0.5)(9.8)/0.049."], r`$\frac{mg}{y_0}$.`),
+    num(2, r`How much energy is stored in a 400 N/m spring compressed 0.05 m?`, 0.5, { unit: "J" }, ["Spring potential energy: U = ½kx².", "Use k = 400 N/m and x = 0.05 m, so x² = 0.0025 m²."], r`$\frac12(400)(0.0025)$.`),
+    num(3, r`A 2 kg block moving at 3 m/s hits a 450 N/m spring. Find the maximum compression.`, 0.2, { unit: "m" }, ["All the block's kinetic energy goes into the spring: ½mv² = ½kx².", "½(2)(3²) = 9 J, so set 9 = ½(450)x².", "Solve for x² and take the square root."], r`$\frac12(2)(9) = \frac12(450)x^2$.`),
+    mc(3, r`Compressing a spring twice as far takes ___ the work.`, ["2 times", "4 times", "√2 times", "the same"], 1, ["Spring work: W = ½kx². How does W scale with x?", "Replace x by 2x in ½kx². What factor comes out?"], r`$U \propto x^2$.`, "review"),
   ],
 });

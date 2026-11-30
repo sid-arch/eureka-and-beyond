@@ -29,8 +29,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`At what height above Earth's surface (as a multiple of R) is g a quarter of its surface value?`, 1, {}, ["g ∝ 1/r². For g/4, how far from Earth's center must you be?", "Height is measured from the surface, not the center."], r`At $r = 2R$, a height of 1R.`),
-    num(2, r`In the uniform model, find g at r = 0.25R in N/kg, to two decimal places.`, 2.45, { tolerance: 0.01, unit: "N/kg" }, ["Inside a uniform sphere, g grows linearly with r: g(r) = g_surface·r/R."], r`$0.25 \times 9.82$.`),
-    mc(2, r`A mass sits inside a hollow uniform spherical shell, off-center. The shell's net gravitational force on it is…`, ["toward the center", "toward the nearest wall", "zero", "infinite"], 2, ["What does the shell theorem say about the field inside a uniform shell?"], r`Shell theorem.`),
-    mc(3, r`Where is g largest for a uniform-density planet?`, ["at the center", "at the surface", "at infinity", "halfway down"], 1, ["Inside, g ∝ r; outside, g ∝ 1/r². Where do the two pieces meet?"], r`It rises linearly inside, then falls outside.`, "review"),
+    num(2, r`Model Earth as a uniform-density sphere with surface field 9.82 N/kg. Find g at r = 0.25R (inside Earth) in N/kg, to two decimal places.`, 2.45, { tolerance: 0.01, unit: "N/kg" }, ["Inside a uniform sphere, g grows linearly with r: g(r) = g_surface·r/R.", "Use g_surface ≈ 9.82 N/kg and r/R = 0.25."], r`$0.25 \times 9.82$.`),
+    mc(2, r`A mass sits inside a hollow uniform spherical shell, off-center. The shell's net gravitational force on it is…`, ["toward the center", "toward the nearest wall", "zero", "infinite"], 2, ["What does the shell theorem say about the field inside a uniform shell?", "Near the close wall there is less mass but it is nearer; far mass is larger but farther. How do these pulls compare?"], r`Shell theorem.`),
+    mc(3, r`Where is g largest for a uniform-density planet?`, ["at the center", "at the surface", "at infinity", "halfway down"], 1, ["Inside, g ∝ r; outside, g ∝ 1/r². Where do the two pieces meet?", "What is g at r = 0, and as r → ∞? Find where the rise turns into a fall."], r`It rises linearly inside, then falls outside.`, "review"),
   ],
 });

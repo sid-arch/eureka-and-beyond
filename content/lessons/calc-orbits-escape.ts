@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Transfer orbits to geostationary altitude and to Mars are ellipses planned with exactly these two conservation laws.`),
   ],
   questions: [
-    num(2, r`Find the escape speed from the Moon (M = 7.35 × 10²² kg, R = 1.74 × 10⁶ m), in km/s, to two decimal places.`, 2.37, { tolerance: 0.01, unit: "km/s" }, ["v_esc = √(2GM/R); convert to km/s."], r`$\sqrt{\frac{2(6.674\times10^{-11})(7.35\times10^{22})}{1.74\times10^6}}$.`),
+    num(2, r`Find the escape speed from the Moon (M = 7.35 × 10²² kg, R = 1.74 × 10⁶ m), in km/s, to two decimal places.`, 2.37, { tolerance: 0.01, unit: "km/s" }, ["Escape speed: v_esc = √(2GM/R), then convert m/s to km/s.", "2GM/R = 2(6.674 × 10⁻¹¹)(7.35 × 10²²)/(1.74 × 10⁶) ≈ 5.64 × 10⁶ m²/s².", "Take the square root and divide by 1000."], r`$\sqrt{\frac{2(6.674\times10^{-11})(7.35\times10^{22})}{1.74\times10^6}}$.`),
     num(3, r`How much energy (in units of $10^{10}$ J) does it take to move a 1000 kg satellite from Earth's surface into a circular orbit at r = 2R? Use GMm/R = 6.25 × 10¹⁰ J.`, 4.69, { tolerance: 0.02 }, ["Start: E = −GMm/R (at rest on the surface, ignoring rotation). Orbit at 2R: E = −GMm/(2·2R).", "The energy needed is the difference."], r`$E_f - E_i = -\frac{GMm}{4R} + \frac{GMm}{R} = \frac34(6.25)$.`),
-    mc(2, r`Escape speed from a planet depends on…`, ["the object's mass", "the planet's mass and radius", "the launch angle only", "the object's shape"], 1, ["Set ½mv² = GMm/R. Does m survive?"], r`$\sqrt{\frac{2GM}{R}}$.`),
-    mc(3, r`In an elliptical orbit, the satellite moves fastest at…`, ["apogee", "perigee", "the minor axis", "constant speed"], 1, ["Angular momentum mvr is conserved along the orbit. Where is r smallest?"], r`Smallest r, so the largest v for constant L.`, "review"),
+    mc(2, r`Escape speed from a planet depends on…`, ["the object's mass", "the planet's mass and radius", "the launch angle only", "the object's shape"], 1, ["Set ½mv² = GMm/R. Does m survive?", "Cancel m from both sides and solve for v. Which quantities are left?"], r`$\sqrt{\frac{2GM}{R}}$.`),
+    mc(3, r`In an elliptical orbit, the satellite moves fastest at…`, ["apogee", "perigee", "the minor axis", "constant speed"], 1, ["Angular momentum mvr is conserved along the orbit.", "With mvr constant, v is largest where r is smallest. Which point is closest to Earth?"], r`Smallest r, so the largest v for constant L.`, "review"),
   ],
 });

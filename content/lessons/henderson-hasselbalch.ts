@@ -31,10 +31,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Blood: the H₂CO₃/HCO₃⁻ pair has pKa 6.10 at body temperature, so pH 7.40 needs [HCO₃⁻]/[H₂CO₃] = 20. Doctors read acid–base disorders straight from this ratio.`),
   ],
   questions: [
-    num(2, r`Find the pH of 0.30 M NH₃ with 0.20 M NH₄Cl (pKa 9.25), to two decimal places.`, 9.43, { tolerance: 0.01 }, ["Base over acid."], r`$9.25 + \log 1.5 = 9.43$.`),
-    num(3, r`Blood buffer: pKa 6.10, pH 7.40. Find [HCO₃⁻]/[H₂CO₃], to the nearest whole number.`, 20, { tolerance: 0.5 }, ["Ratio = 10^(pH − pKa)."], r`$10^{1.30} = 20$.`),
+    num(2, r`Find the pH of 0.30 M NH₃ with 0.20 M NH₄Cl (pKa 9.25), to two decimal places.`, 9.43, { tolerance: 0.01 }, ["Use pH = pKa + log([base]/[acid]), with NH₃ as the base and NH₄⁺ as the acid.", "Compute $9.25 + \\log\\frac{0.30}{0.20}$."], r`$9.25 + \log 1.5 = 9.43$.`),
+    num(3, r`Blood buffer: pKa 6.10, pH 7.40. Find [HCO₃⁻]/[H₂CO₃], to the nearest whole number.`, 20, { tolerance: 0.5 }, ["Use pH = pKa + log([HCO₃⁻]/[H₂CO₃]) and solve for the ratio.", "Ratio = $10^{(7.40 - 6.10)}$."], r`$10^{1.30} = 20$.`),
     num(3, r`How many grams of NaCH₃COO (82.03 g/mol) must be added to 1.00 L of 0.10 M acetic acid to make a pH 5.00 buffer? One decimal place.`, 14.9, { tolerance: 0.2, unit: "g" }, ["Ratio 1.82.", "Moles × molar mass."], r`$0.182 \times 82.03 = 14.9$ g.`),
-    mc(2, r`To make a pH 9.0 buffer, the best acid has pKa…`, ["4.74 (acetic)", "7.2 (H₂PO₄⁻)", "9.25 (NH₄⁺)", "3.2 (HF)"], 2, ["Closest pKa wins."], r`Within 1 unit of the target pH.`),
+    mc(2, r`To make a pH 9.0 buffer, the best acid has pKa…`, ["4.74 (acetic)", "7.2 (H₂PO₄⁻)", "9.25 (NH₄⁺)", "3.2 (HF)"], 2, ["A buffer works best when its pKa is close to the target pH, within about 1 unit."], r`Within 1 unit of the target pH.`),
     mc(3, r`A buffer has [A⁻]/[HA] = 0.1. Its pH is…`, ["pKa + 1", "pKa − 1", "pKa", "10 × pKa"], 1, ["Use pH = pKa + log([A⁻]/[HA]). What is log 0.1?"], r`log 0.1 = −1.`, "review"),
   ],
 });

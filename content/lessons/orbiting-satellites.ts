@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`GPS satellites orbit at about 20,200 km with 12-hour periods; geostationary satellites at r ≈ 42,200 km take 24 hours and appear fixed in the sky.`),
   ],
   questions: [
-    num(2, r`A satellite's orbital radius is multiplied by 4. By what factor does its period change?`, 8, {}, ["Kepler's third law: T² ∝ r³."], r`$T \propto r^{3/2} = 4^{1.5}$.`),
-    num(2, r`By what factor does its orbital speed change?`, 0.5, {}, ["For a circular orbit, v = √(GM/r)."], r`$v \propto \frac{1}{\sqrt r}$.`),
-    mc(2, r`Astronauts on the ISS float because…`, ["there's no gravity in orbit", "they and the station are in free fall together", "the station spins", "air pressure holds them"], 1, ["Gravity is still strong at ISS altitude. What are the astronauts and the station all doing?"], r`Gravity there is still about 90% of surface gravity.`),
-    mc(3, r`To move a satellite to a higher circular orbit, its total energy must…`, ["decrease", "increase", "stay the same", "become zero"], 1, ["Orbital total energy is E = −GMm/(2r). What happens to E as r grows?"], r`$E = -\frac{GMm}{2r}$ rises toward zero as r grows, even though the final speed is lower.`, "review"),
+    num(2, r`A satellite's orbital radius is multiplied by 4. By what factor does its period change?`, 8, {}, ["Kepler's third law: T² ∝ r³, so T ∝ r^(3/2).", "Evaluate $4^{3/2}$: take the square root of 4, then cube it."], r`$T \propto r^{3/2} = 4^{1.5}$.`),
+    num(2, r`A satellite's orbital radius is multiplied by 4. By what factor does its orbital speed change?`, 0.5, {}, ["For a circular orbit, $v = \\sqrt{GM/r}$, so $v \\propto \\frac{1}{\\sqrt r}$.", "The radius is multiplied by 4, so the speed is multiplied by $\\frac{1}{\\sqrt 4}$."], r`$v \propto \frac{1}{\sqrt r}$.`),
+    mc(2, r`Astronauts on the ISS float because…`, ["there's no gravity in orbit", "they and the station are in free fall together", "the station spins", "air pressure holds them"], 1, ["Gravity at ISS altitude is still about 90% of surface gravity, so it hasn't disappeared.", "Gravity is the only force on both the astronauts and the station. What motion does that make them share?"], r`Gravity there is still about 90% of surface gravity.`),
+    mc(3, r`To move a satellite to a higher circular orbit, its total energy must…`, ["decrease", "increase", "stay the same", "become zero"], 1, ["Orbital total energy is $E = -\\frac{GMm}{2r}$.", "As r grows, the fraction gets smaller. Is a smaller negative number more or less energy?"], r`$E = -\frac{GMm}{2r}$ rises toward zero as r grows, even though the final speed is lower.`, "review"),
   ],
 });

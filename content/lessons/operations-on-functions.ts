@@ -31,9 +31,9 @@ export default lesson({
   ],
   questions: [
     short(1, r`$f(x) = 3x + 1$, $g(x) = x^2$. Find $(f + g)(x)$ in standard form.`, ["x^2+3x+1"], ["$(f + g)(x)$ means $f(x) + g(x)$.", "Write $3x + 1 + x^2$, then reorder the terms from highest power to lowest."], r`$x^2 + 3x + 1$.`),
-    num(2, r`With the same functions, find $(fg)(2)$.`, 28, {}, [r`$f(2) = 7$, $g(2) = 4$.`], r`$7 \cdot 4 = 28$.`),
-    num(2, r`With the same functions, find $(f - g)(-1)$.`, -3, {}, [r`$f(-1) = -2$, $g(-1) = 1$.`], r`$-2 - 1 = -3$.`),
+    num(2, r`$f(x) = 3x + 1$, $g(x) = x^2$. Find $(fg)(2)$.`, 28, {}, ["$(fg)(2)$ means $f(2) \\cdot g(2)$, with $f(x) = 3x + 1$ and $g(x) = x^2$.", "$f(2) = 7$ and $g(2) = 4$. Multiply them."], r`$7 \cdot 4 = 28$.`),
+    num(2, r`$f(x) = 3x + 1$, $g(x) = x^2$. Find $(f - g)(-1)$.`, -3, {}, ["$(f - g)(-1)$ means $f(-1) - g(-1)$, with $f(x) = 3x + 1$ and $g(x) = x^2$.", "$f(-1) = -2$ and $g(-1) = 1$. Subtract in that order."], r`$-2 - 1 = -3$.`),
     short(2, r`$f(x) = x + 5$ and $g(x) = x - 1$. Which x-value is excluded from the domain of $\frac{f}{g}$? Enter the number.`, ["1"], ["A quotient is undefined where its denominator is zero.", "The denominator of $\\frac{f}{g}$ is $g(x) = x - 1$. Which x makes it 0?"], r`$g(1) = 0$, so $x \ne 1$.`),
-    num(3, r`Revenue is $R(x) = 25x$ and cost is $C(x) = 10x + 600$. Find the profit at $x = 100$.`, 900, { unit: "dollars" }, [r`$P(x) = 15x - 600$.`], r`$P(100) = 1500 - 600 = 900$.`, "review"),
+    num(3, r`Revenue is $R(x) = 25x$ and cost is $C(x) = 10x + 600$. Find the profit at $x = 100$.`, 900, { unit: "dollars" }, ["Profit is revenue minus cost: $P(x) = R(x) - C(x)$.", "$P(x) = 25x - (10x + 600) = 15x - 600$. Substitute $x = 100$."], r`$P(100) = 1500 - 600 = 900$.`, "review"),
   ],
 });

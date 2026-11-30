@@ -34,6 +34,6 @@ export default lesson({
     num(1, r`Use $P_3(x) = x - \frac{x^3}{6}$ for $\sin x$ to approximate $\sin 0.2$, to five decimal places.`, 0.19867, { tolerance: 0.00001 }, ["Substitute x = 0.2 into $P_3(x) = x - \\frac{x^3}{6}$.", "$0.2^3 = 0.008$, so compute $0.2 - \\frac{0.008}{6}$ and round to five decimals."], r`$0.2 - \frac{0.008}{6} \approx 0.198667$.`),
     num(2, r`The coefficient of $(x - 1)^2$ in the Taylor polynomial of $f$ about 1 is 5. Find $f''(1)$.`, 10, {}, ["In a Taylor polynomial about a, the coefficient of $(x - a)^2$ is $\\frac{f''(a)}{2!}$.", "Set $\\frac{f''(1)}{2} = 5$ and solve."], r`$\frac{f''(1)}{2!} = 5$.`),
     mc(2, r`$P_2$ for $\cos x$ about 0 is…`, [r`$1 - x^2$`, r`$1 - \frac{x^2}{2}$`, r`$1 + \frac{x^2}{2}$`, r`$x - \frac{x^2}{2}$`], 1, ["$P_2(x) = f(0) + f'(0)x + \\frac{f''(0)}{2}x^2$.", "For f = cos x: f(0) = cos 0, f'(0) = −sin 0, f''(0) = −cos 0. Evaluate each and substitute."], r`$\cos 0 = 1$, $-\sin 0 = 0$, $-\cos 0 = -1$.`),
-    num(3, r`Use $P_2$ for $\ln x$ about $x = 1$ to approximate $\ln 1.1$, to four decimal places.`, 0.095, { tolerance: 0.0001 }, [r`$P_2 = (x - 1) - \frac{(x - 1)^2}{2}$.`], r`$0.1 - 0.005 = 0.095$ (actual 0.0953).`, "review"),
+    num(3, r`Use $P_2$ for $\ln x$ about $x = 1$ to approximate $\ln 1.1$, to four decimal places.`, 0.095, { tolerance: 0.0001 }, ["$P_2(x) = f(1) + f'(1)(x - 1) + \\frac{f''(1)}{2}(x - 1)^2$ for $f(x) = \\ln x$.", "$P_2 = (x - 1) - \\frac{(x - 1)^2}{2}$; substitute $x = 1.1$."], r`$0.1 - 0.005 = 0.095$ (actual 0.0953).`, "review"),
   ],
 });

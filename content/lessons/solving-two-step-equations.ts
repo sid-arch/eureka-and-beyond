@@ -31,17 +31,17 @@ export default lesson({
     }, "watch"),
   ],
   questions: [
-    num(1, r`Solve $2x + 7 = 19$.`, 6, {}, ["Subtract 7 from both sides first."], r`$2x = 12$, so $x = 6$. Check: $2(6) + 7 = 19$.`),
-    num(1, r`Solve $\frac{x}{5} - 3 = 4$.`, 35, {}, ["Add 3 to both sides, then multiply by 5."], r`$\frac{x}{5} = 7$, so $x = 35$. Check: $35 \div 5 - 3 = 4$.`),
+    num(1, r`Solve $2x + 7 = 19$.`, 6, {}, ["Undo the addition first, then the multiplication.", "Subtract 7 from both sides: $2x = 12$. Now divide both sides by 2."], r`$2x = 12$, so $x = 6$. Check: $2(6) + 7 = 19$.`),
+    num(1, r`Solve $\frac{x}{5} - 3 = 4$.`, 35, {}, ["Undo the subtraction first, then the division.", "Add 3 to both sides: $\\frac{x}{5} = 7$. Now multiply both sides by 5."], r`$\frac{x}{5} = 7$, so $x = 35$. Check: $35 \div 5 - 3 = 4$.`),
     num(2, r`Solve $-4x + 6 = -10$.`, 4, {}, ["Subtract 6 from both sides.", r`Divide by $-4$; a negative divided by a negative is positive.`], r`$-4x = -16$, so $x = 4$. Check: $-16 + 6 = -10$.`),
     mc(2, r`A student solved $3x - 9 = 12$ by first dividing both sides by 3 and got $x - 9 = 4$. What went wrong?`, [
       "Nothing; the next step gives x = 13.",
       "Dividing by 3 must divide every term: x − 3 = 4.",
       "You can never divide first.",
       "They should have multiplied by 3.",
-    ], 1, ["Division by 3 applies to the whole left side, 3x − 9."],
+    ], 1, ["Division by 3 applies to the whole left side, 3x − 9, not just to 3x.", "Divide each term by 3: $\\frac{3x}{3}$ and $\\frac{9}{3}$. Compare that with what the student wrote."],
       r`$\frac{3x - 9}{3} = x - 3$, so the correct equation is $x - 3 = 4$ and $x = 7$. Dividing first works only if every term is divided.`),
-    num(2, r`A gym charges a 30-dollar sign-up fee plus 15 dollars per month. Maya has paid 135 dollars in total. How many months has she been a member?`, 7, {}, [r`Write $15m + 30 = 135$.`], r`$15m = 105$, so $m = 7$ months.`),
+    num(2, r`A gym charges a 30-dollar sign-up fee plus 15 dollars per month. Maya has paid 135 dollars in total. How many months has she been a member?`, 7, {}, ["Total paid = sign-up fee + 15 dollars for each month.", "Write $15m + 30 = 135$. Subtract 30, then divide by 15."], r`$15m = 105$, so $m = 7$ months.`),
     short(3, r`Solve $\frac{2x + 1}{3} = 5$. Enter your answer as x = …`, ["x=7", "7"], ["Multiply both sides by 3 first.", "Then 2x + 1 = 15."], r`$2x + 1 = 15$, $2x = 14$, $x = 7$. Check: $\frac{15}{3} = 5$.`, "review"),
   ],
 });

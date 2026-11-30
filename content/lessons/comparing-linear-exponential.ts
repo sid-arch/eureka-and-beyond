@@ -40,10 +40,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Investments, social media followers and early epidemics grow exponentially, while hourly pay and constant-speed travel grow linearly. Planning for the long term means knowing which one you're dealing with.`),
   ],
   questions: [
-    mc(1, r`Which table is exponential? (Inputs 0, 1, 2, 3.)`, ["y: 5, 10, 15, 20", "y: 3, 6, 12, 24", "y: 1, 4, 9, 16", "y: 10, 8, 6, 4"], 1, ["Look for a constant ratio."], r`3, 6, 12, 24 doubles each step: ratio 2.`),
-    mc(1, r`Which table is linear? (Inputs 0, 1, 2, 3.)`, ["y: 2, 6, 18, 54", "y: 100, 50, 25, 12.5", "y: 7, 4, 1, −2", "y: 1, 2, 4, 7"], 2, ["Look for a constant difference."], r`7, 4, 1, −2 decreases by 3 each step.`),
+    mc(1, r`Which table is exponential? (Inputs 0, 1, 2, 3.)`, ["y: 5, 10, 15, 20", "y: 3, 6, 12, 24", "y: 1, 4, 9, 16", "y: 10, 8, 6, 4"], 1, ["Exponential data are multiplied by the same number each step.", "Look for a constant ratio: divide each y-value by the one before."], r`3, 6, 12, 24 doubles each step: ratio 2.`),
+    mc(1, r`Which table is linear? (Inputs 0, 1, 2, 3.)`, ["y: 2, 6, 18, 54", "y: 100, 50, 25, 12.5", "y: 7, 4, 1, −2", "y: 1, 2, 4, 7"], 2, ["Linear data change by the same amount each step.", "Look for a constant difference: subtract each y-value from the next."], r`7, 4, 1, −2 decreases by 3 each step.`),
     short(2, r`Write an exponential model for $x$ = 0, 1, 2 and $y$ = 50, 40, 32. Use the format y=a(b)^x.`, ["y=50(0.8)^x", "y=50*0.8^x", "y=50(4/5)^x"], ["a is y at x = 0.", "Ratio 40/50."], r`$a = 50$ and $b = 0.8$: $y = 50(0.8)^x$.`),
-    num(2, r`An exponential function passes through $(0, 3)$ and $(2, 75)$ and is increasing. What is $b$?`, 5, {}, [r`$75 = 3b^2$.`], r`$b^2 = 25$, so $b = 5$ (it's positive).`),
+    num(2, r`An exponential function passes through $(0, 3)$ and $(2, 75)$ and is increasing. What is $b$?`, 5, {}, ["Use $y = ab^x$. The point (0, 3) gives a.", "$75 = 3b^2$.", "Divide by 3, then take the positive square root."], r`$b^2 = 25$, so $b = 5$ (it's positive).`),
     mc(2, r`Which grows faster in the long run?`, [r`$f(x) = 1000x$`, r`$g(x) = 0.01(1.1)^x$`, "They grow at the same rate", "It depends only on the starting values"], 1,
       ["Increasing exponentials eventually beat any line."], r`$g$ grows by a factor of 1.1 each step and eventually exceeds any linear function, even one with slope 1000.`),
     num(3, r`Option A gives 100 dollars a day. Option B gives 1 cent on day 1 and doubles daily (day n pays $0.01 \cdot 2^{n-1}$). On what day does B's daily payment first exceed 100 dollars?`, 15, {},

@@ -33,9 +33,9 @@ export default lesson({
   ],
   questions: [
     num(1, r`Two similar triangles have scale factor 4. A side of the smaller is 7. Find the corresponding side of the larger.`, 28, {}, ["The scale factor 4 means each side of the larger triangle is 4 times the corresponding side of the smaller.", "Compute $4 \\times 7$."], r`$4 \cdot 7 = 28$.`),
-    num(2, r`$PQRS \sim WXYZ$, $PQ = 12$, $WX = 8$, $QR = 15$. Find $XY$.`, 10, {}, ["Scale factor 8/12 = 2/3."], r`$\frac{2}{3} \cdot 15 = 10$.`),
-    num(2, r`Similar pentagons have perimeters 30 and 45. A side of the smaller is 8. Find the corresponding side of the larger.`, 12, {}, ["Perimeters scale by the same factor."], r`The scale factor is $1.5$, so $8 \cdot 1.5 = 12$.`),
-    num(2, r`Two similar figures have areas 16 and 81. What is the ratio of their corresponding sides? Enter as a decimal (larger ÷ smaller).`, 2.25, {}, ["Take the square root of the area ratio."], r`$\sqrt{81/16} = 9/4 = 2.25$.`),
+    num(2, r`$PQRS \sim WXYZ$, $PQ = 12$, $WX = 8$, $QR = 15$. Find $XY$.`, 10, {}, ["Find the scale factor from the smaller figure's side to the larger's, using a known pair: $WX$ over $PQ$.", "The scale factor is $\\frac{8}{12} = \\frac{2}{3}$. $XY$ corresponds to $QR$, so multiply 15 by it."], r`$\frac{2}{3} \cdot 15 = 10$.`),
+    num(2, r`Similar pentagons have perimeters 30 and 45. A side of the smaller is 8. Find the corresponding side of the larger.`, 12, {}, ["Perimeters of similar figures scale by the same factor as the sides.", "The scale factor is $\\frac{45}{30}$. Multiply the side 8 by it."], r`The scale factor is $1.5$, so $8 \cdot 1.5 = 12$.`),
+    num(2, r`Two similar figures have areas 16 and 81. What is the ratio of their corresponding sides? Enter as a decimal (larger ÷ smaller).`, 2.25, {}, ["Areas scale by the square of the side ratio, so take the square root of the area ratio.", "Compute $\\sqrt{\\frac{81}{16}}$ and write it as a decimal."], r`$\sqrt{81/16} = 9/4 = 2.25$.`),
     mc(3, r`Are all equilateral triangles similar?`, ["Yes", "No", "Only if the same size", "Only if they share a vertex"], 0, ["Similar polygons need congruent corresponding angles and proportional corresponding sides.", "Every equilateral triangle has angles of 60°. For sides $s_1$ and $s_2$, is the ratio the same for every pair of sides?"], r`All angles are 60° and sides are proportional (all in ratio $s_1 : s_2$), so yes.`, "review"),
   ],
 });

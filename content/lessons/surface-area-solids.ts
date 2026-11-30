@@ -35,10 +35,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Packaging design (how much cardboard a box needs), painting a silo, wrapping a gift and making a paper cone all depend on surface area.`),
   ],
   questions: [
-    num(1, r`Find the surface area of a 3 by 4 by 5 rectangular prism.`, 94, {}, [r`$2(12 + 15 + 20)$.`], r`$2(47) = 94$.`),
-    num(2, r`Find the surface area of a sphere with radius 5, to the nearest tenth.`, 314.2, { tolerance: 0.06 }, [r`$4\pi r^2$.`], r`$100\pi \approx 314.2$.`),
-    num(2, r`A cone has radius 5 and slant height 13. Find its lateral area, to the nearest tenth.`, 204.2, { tolerance: 0.06 }, [r`$\pi r\ell$.`], r`$65\pi \approx 204.2$.`),
-    num(2, r`A square pyramid has base edge 6 and slant height 5. Find its total surface area.`, 96, {}, [r`$36 + \frac{1}{2}(24)(5)$.`], r`$36 + 60 = 96$.`),
-    num(3, r`A cylinder has radius 4 and total surface area $80\pi$. Find its height.`, 6, {}, [r`$32\pi + 8\pi h = 80\pi$.`], r`$8h = 48$, $h = 6$.`, "review"),
+    num(1, r`Find the surface area of a 3 by 4 by 5 rectangular prism.`, 94, {}, ["Surface area of a rectangular prism: $2(lw + lh + wh)$.", "The face areas are $3 \\cdot 4$, $3 \\cdot 5$ and $4 \\cdot 5$. Add them and double."], r`$2(47) = 94$.`),
+    num(2, r`Find the surface area of a sphere with radius 5, to the nearest tenth.`, 314.2, { tolerance: 0.06 }, ["Surface area of a sphere is $4\\pi r^2$.", "Substitute $r = 5$: $4\\pi(25)$. Evaluate and round to tenths."], r`$100\pi \approx 314.2$.`),
+    num(2, r`A cone has radius 5 and slant height 13. Find its lateral area, to the nearest tenth.`, 204.2, { tolerance: 0.06 }, ["The lateral area of a cone is $\\pi r\\ell$, where $\\ell$ is the slant height.", "Substitute $r = 5$ and $\\ell = 13$: $\\pi(5)(13)$. Evaluate and round to tenths."], r`$65\pi \approx 204.2$.`),
+    num(2, r`A square pyramid has base edge 6 and slant height 5. Find its total surface area.`, 96, {}, ["Total surface area = base area + the four triangular faces, $\\frac{1}{2} \\cdot \\text{perimeter} \\cdot \\text{slant height}$.", "The base is $6^2 = 36$ and the perimeter is 24. Compute $36 + \\frac{1}{2}(24)(5)$."], r`$36 + 60 = 96$.`),
+    num(3, r`A cylinder has radius 4 and total surface area $80\pi$. Find its height.`, 6, {}, ["Total surface area of a cylinder: $2\\pi r^2 + 2\\pi rh$.", "With $r = 4$: $32\\pi + 8\\pi h = 80\\pi$. Divide every term by $\\pi$ and solve for $h$."], r`$8h = 48$, $h = 6$.`, "review"),
   ],
 });

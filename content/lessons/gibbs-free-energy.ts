@@ -29,10 +29,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Limestone kilns run above about 1100 K because CaCO₃ → CaO + CO₂ is entropy-driven; ammonia plants balance a favorable low temperature against a slow rate.`),
   ],
   questions: [
-    num(2, r`For CaCO₃ → CaO + CO₂, ΔH° = +178.3 kJ and ΔS° = +159.0 J/K. Find ΔG° at 298 K, to one decimal place.`, 130.9, { tolerance: 0.2, unit: "kJ" }, ["Convert ΔS° to kJ/K."], r`$178.3 - 298(0.1590) = 130.9$ kJ: not favorable.`),
-    num(3, r`Above what temperature does CaCO₃ decomposition become favorable? Nearest kelvin.`, 1121, { tolerance: 2, unit: "K" }, ["Set ΔG° = 0."], r`$178{,}300 / 159.0 = 1121$ K.`),
-    mc(2, r`ΔH > 0 and ΔS > 0. The process is favorable…`, ["at all temperatures", "at high temperatures", "at low temperatures", "never"], 1, ["Which term wins as T grows?"], r`−TΔS eventually outweighs ΔH.`),
+    num(2, r`For CaCO₃ → CaO + CO₂, ΔH° = +178.3 kJ and ΔS° = +159.0 J/K. Find ΔG° at 298 K, to one decimal place.`, 130.9, { tolerance: 0.2, unit: "kJ" }, ["Use ΔG° = ΔH° − TΔS°, with ΔS° converted to kJ/K.", "Compute $178.3 - 298(0.1590)$."], r`$178.3 - 298(0.1590) = 130.9$ kJ: not favorable.`),
+    num(3, r`For CaCO₃ → CaO + CO₂, ΔH° = +178.3 kJ and ΔS° = +159.0 J/K. Above what temperature does the decomposition become favorable? Nearest kelvin.`, 1121, { tolerance: 2, unit: "K" }, ["Set ΔG° = 0, so T = ΔH°/ΔS°.", "Compute $\\frac{178{,}300 \\text{ J}}{159.0 \\text{ J/K}}$."], r`$178{,}300 / 159.0 = 1121$ K.`),
+    mc(2, r`ΔH > 0 and ΔS > 0. The process is favorable…`, ["at all temperatures", "at high temperatures", "at low temperatures", "never"], 1, ["ΔG = ΔH − TΔS. Which term wins as T grows?", "Here ΔH is positive (unfavorable) and −TΔS is negative (favorable)."], r`−TΔS eventually outweighs ΔH.`),
     mc(2, r`ΔG < 0 tells you a reaction…`, ["is fast", "is thermodynamically favorable", "is exothermic", "has a large Ea"], 1, ["ΔG is about which direction is favored, not about speed or heat."], r`It says nothing about rate.`),
-    mc(3, r`Water freezing at −10 °C has which signs?`, ["ΔH > 0, ΔS > 0", "ΔH < 0, ΔS < 0", "ΔH < 0, ΔS > 0", "ΔH > 0, ΔS < 0"], 1, ["Freezing releases heat and orders molecules."], r`Enthalpy-driven, favorable below 273 K.`, "review"),
+    mc(3, r`Water freezing at −10 °C has which signs?`, ["ΔH > 0, ΔS > 0", "ΔH < 0, ΔS < 0", "ΔH < 0, ΔS > 0", "ΔH > 0, ΔS < 0"], 1, ["Find each sign separately. Is heat released or absorbed when liquid water freezes?", "Then compare how ordered the molecules are in ice and in liquid water."], r`Enthalpy-driven, favorable below 273 K.`, "review"),
   ],
 });

@@ -31,7 +31,7 @@ export default lesson({
   questions: [
     num(1, r`Evaluate $\sum_{k=1}^{4} k^2$.`, 30, {}, ["Substitute $k = 1, 2, 3, 4$ into $k^2$ and add the results.", "The terms are $1^2 + 2^2 + 3^2 + 4^2$. Square each and add."], r`$1 + 4 + 9 + 16 = 30$.`),
     num(2, r`Evaluate $\sum_{k=1}^{100} 3$.`, 300, {}, ["The expression 3 doesn't depend on k, so every term is 3.", "How many terms are there from $k = 1$ to $k = 100$? Multiply that count by 3."], r`300.`),
-    num(2, r`Evaluate $\sum_{k=1}^{20} (4k - 1)$.`, 820, {}, [r`$4 \cdot 210 - 20$.`], r`$840 - 20 = 820$.`),
-    short(3, r`Write $5 + 10 + 15 + \cdots + 100$ in sigma notation, using k from 1. Use the format sum_(k=1)^20 5k.`, ["sum_(k=1)^205k", "sum_(k=1)^(20)5k"], ["How many terms?"], r`$\sum_{k=1}^{20} 5k$ (sum 1050).`, "review"),
+    num(2, r`Evaluate $\sum_{k=1}^{20} (4k - 1)$.`, 820, {}, ["Split the sum: $\\sum (4k - 1) = 4\\sum k - \\sum 1$.", "$\\sum_{k=1}^{20} k = \\frac{20 \\cdot 21}{2} = 210$, and adding 1 twenty times gives 20. Compute $4 \\cdot 210 - 20$."], r`$840 - 20 = 820$.`),
+    short(3, r`Write $5 + 10 + 15 + \cdots + 100$ in sigma notation, using k from 1. Use the format sum_(k=1)^20 5k.`, ["sum_(k=1)^205k", "sum_(k=1)^(20)5k"], ["Each term is a multiple of 5, so the general term is $5k$. How many terms are there?", "The last term is $100 = 5k$; solve for $k$ to get the upper limit."], r`$\sum_{k=1}^{20} 5k$ (sum 1050).`, "review"),
   ],
 });

@@ -42,11 +42,11 @@ export default lesson({
     callout("application", "Where this shows up", r`Vertex form reveals a maximum or minimum directly. A company's profit $P = -x^2 + 40x - 300$ becomes $-(x - 20)^2 + 100$: the best price is 20 dollars, with a maximum profit of 100 dollars.`),
   ],
   questions: [
-    num(1, r`What number completes the square for $x^2 + 14x$?`, 49, {}, [r`$(14/2)^2$.`], r`$7^2 = 49$.`),
-    num(1, r`What number completes the square for $x^2 - 5x$? Enter a fraction or decimal.`, 6.25, {}, [r`$(-5/2)^2$.`], r`$\frac{25}{4} = 6.25$.`),
-    short(2, r`Solve $x^2 + 8x + 7 = 0$ by completing the square. Enter both solutions, smaller first.`, ["-7,-1"], [r`$x^2 + 8x + 16 = 9$.`], r`$(x + 4)^2 = 9$, so $x = -4 \pm 3$: $x = -7$ or $x = -1$.`),
-    short(2, r`Write $y = x^2 + 6x + 2$ in vertex form. Use the format y=(x+h)^2+k.`, ["y=(x+3)^2-7"], ["Add and subtract 9."], r`$(x + 3)^2 - 9 + 2 = (x + 3)^2 - 7$.`),
-    num(3, r`Solve $x^2 - 2x - 4 = 0$. Give the larger solution to two decimal places.`, 3.24, { tolerance: 0.006 }, [r`$(x - 1)^2 = 5$.`], r`$x = 1 \pm \sqrt{5}$; the larger is $1 + 2.236 \approx 3.24$.`),
+    num(1, r`What number completes the square for $x^2 + 14x$?`, 49, {}, ["Add $\\left(\\frac{b}{2}\\right)^2$, where b is the x-coefficient.", "$(14/2)^2$."], r`$7^2 = 49$.`),
+    num(1, r`What number completes the square for $x^2 - 5x$? Enter a fraction or decimal.`, 6.25, {}, ["Add $\\left(\\frac{b}{2}\\right)^2$, where b is the x-coefficient.", "$(-5/2)^2$."], r`$\frac{25}{4} = 6.25$.`),
+    short(2, r`Solve $x^2 + 8x + 7 = 0$ by completing the square. Enter both solutions, smaller first.`, ["-7,-1"], ["Move 7 to the right, then add $\\left(\\frac{8}{2}\\right)^2 = 16$ to both sides.", "$x^2 + 8x + 16 = 9$, so $(x + 4)^2 = 9$.", "$x + 4 = 3$ or $x + 4 = -3$. Solve both."], r`$(x + 4)^2 = 9$, so $x = -4 \pm 3$: $x = -7$ or $x = -1$.`),
+    short(2, r`Write $y = x^2 + 6x + 2$ in vertex form. Use the format y=(x+h)^2+k.`, ["y=(x+3)^2-7"], ["Half of 6 is 3, and $3^2 = 9$.", "Add and subtract 9: $(x^2 + 6x + 9) - 9 + 2$."], r`$(x + 3)^2 - 9 + 2 = (x + 3)^2 - 7$.`),
+    num(3, r`Solve $x^2 - 2x - 4 = 0$. Give the larger solution to two decimal places.`, 3.24, { tolerance: 0.006 }, ["Move −4 to the right, then add $\\left(\\frac{-2}{2}\\right)^2 = 1$ to both sides.", "$(x - 1)^2 = 5$.", "$x - 1 = \\pm\\sqrt{5}$. Take the positive root, add 1 and round."], r`$x = 1 \pm \sqrt{5}$; the larger is $1 + 2.236 \approx 3.24$.`),
     mc(3, r`What is the vertex of $y = 2x^2 + 12x + 11$?`, [r`$(3, -7)$`, r`$(-3, -7)$`, r`$(-6, 11)$`, r`$(-3, 11)$`], 1, [r`Factor 2 from the first two terms: $2(x^2 + 6x) + 11$.`, r`$2(x^2 + 6x + 9) - 18 + 11$.`], r`$y = 2(x + 3)^2 - 7$, so the vertex is $(-3, -7)$.`, "review"),
   ],
 });

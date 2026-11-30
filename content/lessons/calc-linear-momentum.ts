@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Conveyor belts, rockets (which lose mass) and water jets hitting turbine blades are all mass-flow problems.`),
   ],
   questions: [
-    num(2, r`p(t) = 4t − t² kg·m/s. Find the force at t = 1 s.`, 2, { unit: "N" }, ["F = dp/dt."], r`$4 - 2t$.`),
-    num(2, r`Gravel drops at 8 kg/s onto a belt moving at 1.5 m/s. Find the extra force needed.`, 12, { unit: "N" }, ["The belt must bring each kilogram of gravel up to 1.5 m/s: F = v (dm/dt)."], r`$1.5 \times 8$.`),
-    num(2, r`A 2 kg mass at 3 m/s and a 4 kg mass at −1.5 m/s. Find v_cm.`, 0, { unit: "m/s" }, ["v_cm = total momentum / total mass."], r`$\frac{6 - 6}{6}$.`),
-    mc(3, r`If a system's total momentum is constant, the net external force is…`, ["constant", "zero", "increasing", "equal to Mg"], 1, ["F_ext = dp/dt for the whole system."], r`$F = \frac{dp}{dt} = 0$.`, "review"),
+    num(2, r`p(t) = 4t − t² kg·m/s. Find the force at t = 1 s.`, 2, { unit: "N" }, ["F = dp/dt.", "dp/dt = 4 − 2t. Evaluate at t = 1 s."], r`$4 - 2t$.`),
+    num(2, r`Gravel drops at 8 kg/s onto a belt moving at 1.5 m/s. Find the extra force needed.`, 12, { unit: "N" }, ["The belt must bring each kilogram of gravel up to belt speed: F = v (dm/dt).", "F = (1.5 m/s)(8 kg/s)."], r`$1.5 \times 8$.`),
+    num(2, r`A 2 kg mass at 3 m/s and a 4 kg mass at −1.5 m/s. Find v_cm.`, 0, { unit: "m/s" }, ["v_cm = total momentum / total mass.", "Total momentum = 2(3) + 4(−1.5). Divide by 6 kg."], r`$\frac{6 - 6}{6}$.`),
+    mc(3, r`If a system's total momentum is constant, the net external force is…`, ["constant", "zero", "increasing", "equal to Mg"], 1, ["F_ext = dp/dt for the whole system.", "If p is constant, what is its time derivative?"], r`$F = \frac{dp}{dt} = 0$.`, "review"),
   ],
 });
