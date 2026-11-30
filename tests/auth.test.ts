@@ -155,5 +155,5 @@ describe("when email isn't configured", () => {
     const prod = await createTestEnv({ MAIL_DRIVER: "log", APP_ENV: "production" });
     expect((await prod.client().get("/api/site")).body.registrationOpen).toBe(false);
     await prod.dispose();
-  });
+  }, 180_000); // builds a fresh database from every migration inside the test
 });
