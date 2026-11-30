@@ -6,6 +6,7 @@ import type { CourseSummary, PlatformStats, Subject } from "../../../shared/type
 import { Sim } from "../../components/sims/registry";
 import { Badge, ButtonLink, Container, Skeleton, SubjectMark, Tabs, cx } from "../../components/ui";
 import { useApi } from "../../lib/api";
+import { useAuth } from "../../lib/auth";
 import { subjectStyle, type SubjectSlug } from "../../lib/subjects";
 import { useTitle } from "../usePageTitle";
 
@@ -32,7 +33,6 @@ const FEATURED = [
 
 const SHOWCASE = ["projectile", "unit-circle", "titration", "double-slit", "slope-field", "free-energy"];
 
-const MATH_PATH = ["algebra-readiness", "algebra-1", "geometry", "algebra-2", "precalculus", "ap-calculus-ab", "ap-calculus-bc"];
 
 const BENEFITS = [
   { Icon: HeartHandshake, title: "Free, completely", text: "Every lesson, simulation and practice set. No trials, no premium tier, no ads." },
@@ -47,6 +47,7 @@ export function HomePage() {
   const subjects = useApi<Subject[]>("/subjects");
   const courses = useApi<CourseSummary[]>("/courses");
   const stats = useApi<PlatformStats>("/stats");
+  const { user } = useAuth();
   const d = DEMOS.find((x) => x.value === demo)!;
 
   return (
@@ -215,31 +216,9 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* Pathway preview */}
-      <section aria-labelledby="path-h" className="py-16">
-        <Container>
-          <h2 id="path-h" className="text-3xl sm:text-4xl">A path from algebra to calculus</h2>
-          <p className="mt-2 max-w-2xl text-muted">Typical sequencing; schools vary. Each course lists what it builds on.</p>
-          <ol className="mt-8 flex gap-3 overflow-x-auto pb-2">
-            {MATH_PATH.map((slug, i) => {
-              const c = courses.data?.find((x) => x.slug === slug);
-              return (
-                <li key={slug} className="flex shrink-0 items-center gap-3">
-                  <Link to={`/courses/${slug}`} className="card block w-52 p-4 hover:shadow-[var(--shadow-lift)]">
-                    <p className="text-xs font-bold text-math">Step {i + 1}</p>
-                    <p className="mt-1 font-display text-lg font-semibold leading-tight">{c?.title ?? "…"}</p>
-                    <p className="mt-1 text-xs text-muted">{c ? `${c.plannedLessonCount} lessons` : ""}</p>
-                  </Link>
-                  {i < MATH_PATH.length - 1 && <ArrowRight aria-hidden className="size-5 shrink-0 text-muted" />}
-                </li>
-              );
-            })}
-          </ol>
-        </Container>
-      </section>
 
       {/* Benefits + honest status */}
-      <section aria-labelledby="why-h" className="border-t border-line bg-surface py-16">
+      <section aria-labelledby="why-h" className="-mb-20 border-t border-line bg-surface py-16">
         <Container className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <h2 id="why-h" className="text-3xl sm:text-4xl">Built for students</h2>
@@ -271,7 +250,11 @@ export function HomePage() {
                 </div>
               ))}
             </dl>
-            <ButtonLink to="/register" variant="secondary" className="mt-7 !text-ink">Create a free account</ButtonLink>
+            {user ? (
+              <ButtonLink to="/dashboard" variant="secondary" className="mt-7 !text-ink">Go to your dashboard</ButtonLink>
+            ) : (
+              <ButtonLink to="/register" variant="secondary" className="mt-7 !text-ink">Create a free account</ButtonLink>
+            )}
           </div>
         </Container>
       </section>
