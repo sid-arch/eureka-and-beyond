@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Quality control of vinegar and juice acidity, water testing, and antacid tablets that neutralize stomach acid.`),
   ],
   questions: [
-    num(2, r`How many mL of 0.200 M NaOH neutralize 30.0 mL of 0.150 M HCl?`, 22.5, { unit: "mL" }, [], r`$\frac{0.150(30.0)}{0.200}$.`),
-    num(3, r`20.0 mL of H₂SO₄ is neutralized by 32.0 mL of 0.250 M NaOH. Find [H₂SO₄]. (Each H₂SO₄ gives 2 H⁺.)`, 0.2, { unit: "M" }, [], r`$n_{OH} = 0.008$, so $n_{acid} = 0.004$ and $\frac{0.004}{0.0200}$.`),
-    mc(2, r`At the equivalence point of a strong acid–strong base titration, pH is about…`, ["1", "4", "7", "10"], 2, [], r`The salt is neutral.`),
-    mc(3, r`Titrating a weak acid with a strong base, the equivalence pH is…`, ["below 7", "exactly 7", "above 7", "0"], 2, [], r`The conjugate base raises the pH.`, "review"),
+    num(2, r`How many mL of 0.200 M NaOH neutralize 30.0 mL of 0.150 M HCl?`, 22.5, { unit: "mL" }, ["At neutralization, moles of OH⁻ equal moles of H⁺, so $M_aV_a = M_bV_b$ for a 1 : 1 acid and base.", "Solve $V_b = \\frac{(0.150)(30.0)}{0.200}$ mL."], r`$\frac{0.150(30.0)}{0.200}$.`),
+    num(3, r`20.0 mL of H₂SO₄ is neutralized by 32.0 mL of 0.250 M NaOH. Find [H₂SO₄]. (Each H₂SO₄ gives 2 H⁺.)`, 0.2, { unit: "M" }, ["Find moles of OH⁻ used, then remember each H₂SO₄ supplies 2 H⁺.", "Moles OH⁻ = 0.250 × 0.0320. Moles H₂SO₄ is half of that.", "Divide the moles of H₂SO₄ by 0.0200 L."], r`$n_{OH} = 0.008$, so $n_{acid} = 0.004$ and $\frac{0.004}{0.0200}$.`),
+    mc(2, r`At the equivalence point of a strong acid–strong base titration, pH is about…`, ["1", "4", "7", "10"], 2, ["At the equivalence point, all the acid and base have reacted to form water and a salt.", "A salt from a strong acid and a strong base, such as NaCl, does not change the pH of water. What is water's pH?"], r`The salt is neutral.`),
+    mc(3, r`Titrating a weak acid with a strong base, the equivalence pH is…`, ["below 7", "exactly 7", "above 7", "0"], 2, ["At the equivalence point all the weak acid has become its conjugate base.", "The conjugate base of a weak acid reacts with water to make OH⁻. Does that make the solution acidic or basic?"], r`The conjugate base raises the pH.`, "review"),
   ],
 });

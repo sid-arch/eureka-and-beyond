@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Scientists test whether a dose is linearly related to a response before using the slope to make predictions.`),
   ],
   questions: [
-    num(1, r`$b = -1.2$, $SE_b = 0.4$. Find $t$.`, -3, {}, [], r`$\frac{-1.2}{0.4} = -3$.`),
-    mc(2, r`Output shows a slope P-value of 0.25 for $H_a: \beta \ne 0$. The conclusion is…`, ["Reject H₀", "No convincing evidence of a linear relationship", "β = 0", "r = 0.25"], 1, [], r`Large P-value.`),
-    mc(2, r`Output gives a two-sided P-value of 0.04, and $b > 0$. What is the P-value for $H_a: \beta > 0$?`, ["0.02", "0.04", "0.08", "0.96"], 0, [], r`Half of 0.04, since $b$ is positive.`),
-    num(3, r`With $n = 16$, $t = 2.5$ for $H_a: \beta \ne 0$. How many degrees of freedom does the test use?`, 14, {}, [], r`$16 - 2 = 14$ (the P-value is about 0.025).`, "review"),
+    num(1, r`$b = -1.2$, $SE_b = 0.4$. Find $t$.`, -3, {}, ["The test statistic for a slope is $t = \\frac{b - 0}{SE_b}$.", "Compute $\\frac{-1.2}{0.4}$."], r`$\frac{-1.2}{0.4} = -3$.`),
+    mc(2, r`Output shows a slope P-value of 0.25 for $H_a: \beta \ne 0$. The conclusion is…`, ["Reject H₀", "No convincing evidence of a linear relationship", "β = 0", "r = 0.25"], 1, ["Compare the P-value with a usual significance level such as 0.05.", "0.25 is large, so you fail to reject $H_0: \\beta = 0$. Does that prove β = 0, or just mean the evidence isn't convincing?"], r`Large P-value.`),
+    mc(2, r`Output gives a two-sided P-value of 0.04, and $b > 0$. What is the P-value for $H_a: \beta > 0$?`, ["0.02", "0.04", "0.08", "0.96"], 0, ["A two-sided P-value counts both tails; a one-sided one counts only the tail in the direction of $H_a$.", "Since b > 0, the observed result is on the side of $H_a$. Take the two-sided P-value 0.04 and keep only one tail."], r`Half of 0.04, since $b$ is positive.`),
+    num(3, r`With $n = 16$, $t = 2.5$ for $H_a: \beta \ne 0$. How many degrees of freedom does the test use?`, 14, {}, ["Slope inference uses df = n − 2, because two parameters (slope and intercept) are estimated.", "Compute 16 − 2."], r`$16 - 2 = 14$ (the P-value is about 0.025).`, "review"),
   ],
 });

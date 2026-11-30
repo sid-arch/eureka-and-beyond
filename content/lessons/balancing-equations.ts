@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Engine tuning (the ratio of fuel to air comes from the balanced combustion equation) and dosing reactants in industrial chemistry.`),
   ],
   questions: [
-    num(2, r`Balance __H₂ + __N₂ → __NH₃. What is the coefficient of H₂?`, 3, {}, [], r`$3\text{H}_2 + \text{N}_2 \to 2\text{NH}_3$.`),
-    num(2, r`Balance __CH₄ + __O₂ → __CO₂ + __H₂O with lowest whole numbers. What is the sum of the coefficients?`, 6, {}, [], r`1 + 2 + 1 + 2.`),
-    num(3, r`Balance __Al + __HCl → __AlCl₃ + __H₂. What is the coefficient of HCl?`, 6, {}, [], r`$2\text{Al} + 6\text{HCl} \to 2\text{AlCl}_3 + 3\text{H}_2$.`),
-    mc(3, r`Why can't you balance H₂ + O₂ → H₂O by writing H₂O₂?`, ["it's too hard", "it changes the product to a different substance", "subscripts aren't allowed in equations", "it doesn't balance"], 1, [], r`H₂O₂ is hydrogen peroxide.`, "review"),
+    num(2, r`Balance __H₂ + __N₂ → __NH₃. What is the coefficient of H₂?`, 3, {}, ["Balance one element at a time by changing coefficients, never subscripts.", "N₂ has 2 N atoms, so you need 2 NH₃. Count the H atoms in 2 NH₃ and decide how many H₂ supply them."], r`$3\text{H}_2 + \text{N}_2 \to 2\text{NH}_3$.`),
+    num(2, r`Balance __CH₄ + __O₂ → __CO₂ + __H₂O with lowest whole numbers. What is the sum of the coefficients?`, 6, {}, ["Carbon is already balanced with 1 CH₄ and 1 CO₂. Balance hydrogen next, then oxygen last.", "CH₄ has 4 H, so you need 2 H₂O. Count the O atoms on the right, then choose the O₂ coefficient, and add all four coefficients."], r`1 + 2 + 1 + 2.`),
+    num(3, r`Balance __Al + __HCl → __AlCl₃ + __H₂. What is the coefficient of HCl?`, 6, {}, ["Cl appears in groups of 3 in AlCl₃ but 1 in HCl, and H appears in pairs in H₂. Look for a common multiple.", "Try 2 AlCl₃, which needs 6 Cl. Check that the H from those HCl molecules can form whole H₂ molecules.", "With 2 AlCl₃, how many HCl supply 6 Cl? Then confirm Al and H balance."], r`$2\text{Al} + 6\text{HCl} \to 2\text{AlCl}_3 + 3\text{H}_2$.`),
+    mc(3, r`Why can't you balance H₂ + O₂ → H₂O by writing H₂O₂?`, ["it's too hard", "it changes the product to a different substance", "subscripts aren't allowed in equations", "it doesn't balance"], 1, ["Subscripts are part of a substance's identity, while coefficients only count how many units there are.", "H₂O₂ is a real compound. Is it the same thing as water?"], r`H₂O₂ is hydrogen peroxide.`, "review"),
   ],
 });

@@ -32,7 +32,7 @@ export default lesson({
   questions: [
     num(1, r`Find $\frac{1}{3} + \frac{1}{9} + \frac{1}{27} + \cdots$. Enter a decimal or fraction.`, 0.5, {}, [r`$a_1 = \frac{1}{3}$, $r = \frac{1}{3}$.`], r`$\frac{1/3}{2/3} = \frac{1}{2}$.`),
     mc(2, r`Which series converges?`, [r`$2 + 4 + 8 + \cdots$`, r`$5 - 5 + 5 - \cdots$`, r`$9 + 3 + 1 + \cdots$`, r`$1 + 1.1 + 1.21 + \cdots$`], 2, ["Find |r|."], r`$r = \frac{1}{3}$.`),
-    short(2, r`Write $0.\overline{4}$ as a fraction.`, ["4/9"], [], r`$\frac{0.4}{0.9} = \frac{4}{9}$.`),
+    short(2, r`Write $0.\overline{4}$ as a fraction.`, ["4/9"], ["$0.\\overline{4} = 0.4 + 0.04 + 0.004 + \\cdots$, a geometric series.", "Its first term is 0.4 and its ratio is 0.1. Use $S = \\frac{a}{1 - r}$ and simplify."], r`$\frac{0.4}{0.9} = \frac{4}{9}$.`),
     num(3, r`A ball dropped from 10 m rebounds to 60% of its height each time. What total vertical distance does it travel?`, 40, { unit: "m" }, ["Down 10, then up and down 6 + 3.6 + …", r`$10 + 2 \cdot \frac{6}{1 - 0.6}$.`], r`$10 + 2 \cdot 15 = 40$ m.`, "review"),
   ],
 });

@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Architects and engineers find volumes of irregular beams, dams and earthworks by measuring cross-sectional areas at intervals and integrating (or summing) them.`),
   ],
   questions: [
-    num(2, r`Base: region between $y = x$ and $y = 0$ on $[0, 2]$. Square cross sections perpendicular to the $x$-axis. Find the volume, to three decimal places.`, 2.667, { tolerance: 0.002 }, [], r`$\int_0^2 x^2\,dx = \frac{8}{3}$.`),
+    num(2, r`Base: region between $y = x$ and $y = 0$ on $[0, 2]$. Square cross sections perpendicular to the $x$-axis. Find the volume, to three decimal places.`, 2.667, { tolerance: 0.002 }, ["Each square's side is the height of the region at $x$, here $x - 0 = x$.", "So $A(x) = x^2$. Compute $\\int_0^2 x^2\\,dx$ and round."], r`$\int_0^2 x^2\,dx = \frac{8}{3}$.`),
     num(2, r`Base: region between $y = 1 - x^2$ and $y = 0$. Square cross sections perpendicular to the $x$-axis. Find the volume, to three decimal places.`, 1.067, { tolerance: 0.002 }, [r`$\int_{-1}^{1}(1 - x^2)^2\,dx$.`], r`$\int_{-1}^1 (1 - 2x^2 + x^4) = 2 - \frac{4}{3} + \frac{2}{5} = \frac{16}{15}$.`),
-    mc(2, r`For square cross sections, $A(x)$ equals…`, ["the side length", "(side length)²", "π(side)²", "½(side)²"], 1, [], r`Area of a square.`),
+    mc(2, r`For square cross sections, $A(x)$ equals…`, ["the side length", "(side length)²", "π(side)²", "½(side)²"], 1, ["$A(x)$ is the area of one cross section.", "What is the area formula for a square with a given side length?"], r`Area of a square.`),
     num(3, r`Base: the region between $y = x$ and $y = x^2$. Square cross sections perpendicular to the $x$-axis. Find the volume, to four decimal places.`, 0.0333, { tolerance: 0.0005 }, [r`Side $x - x^2$.`], r`$\int_0^1 (x - x^2)^2\,dx = \frac{1}{3} - \frac{1}{2} + \frac{1}{5} = \frac{1}{30}$.`, "review"),
   ],
 });

@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Runway lengths, highway on-ramp lengths and the yellow-light timing at intersections are all designed with these equations.`),
   ],
   questions: [
-    num(1, r`From rest, a cart accelerates at 2 m/s² for 6 s. How far does it go?`, 36, { unit: "m" }, [], r`$\frac{1}{2}(2)(36) = 36$.`),
-    num(1, r`What is its speed at 6 s?`, 12, { unit: "m/s" }, [], r`$0 + 2(6)$.`),
-    num(2, r`A plane needs 70 m/s to take off and accelerates at 3.5 m/s² from rest. What runway length is needed?`, 700, { unit: "m" }, [], r`$\Delta x = \frac{v^2}{2a} = \frac{4900}{7} = 700$.`),
-    num(3, r`A car at 30 m/s brakes at −6 m/s². What is its stopping distance?`, 75, { unit: "m" }, [], r`$\frac{900}{12} = 75$.`, "review"),
+    num(1, r`From rest, a cart accelerates at 2 m/s² for 6 s. How far does it go?`, 36, { unit: "m" }, ["Starting from rest, use $\\Delta x = \\frac{1}{2}at^2$.", "Substitute $a = 2$ m/s² and $t = 6$ s: $\\frac{1}{2}(2)(6^2)$."], r`$\frac{1}{2}(2)(36) = 36$.`),
+    num(1, r`What is its speed at 6 s?`, 12, { unit: "m/s" }, ["Use $v = v_0 + at$ with $v_0 = 0$ since the cart starts from rest.", "Substitute $a = 2$ m/s² and $t = 6$ s."], r`$0 + 2(6)$.`),
+    num(2, r`A plane needs 70 m/s to take off and accelerates at 3.5 m/s² from rest. What runway length is needed?`, 700, { unit: "m" }, ["No time is given, so use $v^2 = v_0^2 + 2a\\Delta x$ with $v_0 = 0$.", "Solve for distance: $\\Delta x = \\frac{v^2}{2a} = \\frac{70^2}{2(3.5)}$."], r`$\Delta x = \frac{v^2}{2a} = \frac{4900}{7} = 700$.`),
+    num(3, r`A car at 30 m/s brakes at −6 m/s². What is its stopping distance?`, 75, { unit: "m" }, ["The car stops, so the final speed is 0. Use $v^2 = v_0^2 + 2a\\Delta x$.", "Solve $0 = 30^2 + 2(-6)\\Delta x$ for $\\Delta x$, which gives $\\frac{900}{12}$."], r`$\frac{900}{12} = 75$.`, "review"),
   ],
 });

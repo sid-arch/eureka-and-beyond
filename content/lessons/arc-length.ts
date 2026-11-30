@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The length of cable for a hanging bridge, of a curved road, or of a pipe bent along a curve is an arc length integral.`),
   ],
   questions: [
-    num(1, r`Find the length of $y = 2x + 1$ on $[0, 3]$, to three decimal places.`, 6.708, { tolerance: 0.002 }, [], r`$\int_0^3 \sqrt{5}\,dx = 3\sqrt{5}$.`),
+    num(1, r`Find the length of $y = 2x + 1$ on $[0, 3]$, to three decimal places.`, 6.708, { tolerance: 0.002 }, ["Arc length is $\\int_a^b \\sqrt{1 + (y')^2}\\,dx$.", "Here y' = 2, so the integrand is $\\sqrt{1 + 4} = \\sqrt{5}$. Integrate from 0 to 3 and round."], r`$\int_0^3 \sqrt{5}\,dx = 3\sqrt{5}$.`),
     num(2, r`Find the length of $y = x^{3/2}$ on $[0, 4]$, to three decimal places.`, 9.073, { tolerance: 0.002 }, [r`$1 + (y')^2 = 1 + \frac{9}{4}x$.`], r`$\frac{8}{27}\left[(1 + \frac{9}{4}x)^{3/2}\right]_0^4 = \frac{8}{27}(10\sqrt{10} - 1) \approx 9.073$.`),
-    mc(2, r`Which integral gives the length of $y = \sin x$ on $[0, \pi]$?`, [r`$\int_0^\pi \sqrt{1 + \sin^2 x}\,dx$`, r`$\int_0^\pi \sqrt{1 + \cos^2 x}\,dx$`, r`$\int_0^\pi (1 + \cos x)\,dx$`, r`$\int_0^\pi \sqrt{\sin x}\,dx$`], 1, [], r`$f'(x) = \cos x$.`),
-    num(3, r`Use a calculator: the length of $y = x^2$ on $[0, 1]$, to three decimal places.`, 1.479, { tolerance: 0.002 }, [], r`$\int_0^1 \sqrt{1 + 4x^2}\,dx \approx 1.479$.`, "review"),
+    mc(2, r`Which integral gives the length of $y = \sin x$ on $[0, \pi]$?`, [r`$\int_0^\pi \sqrt{1 + \sin^2 x}\,dx$`, r`$\int_0^\pi \sqrt{1 + \cos^2 x}\,dx$`, r`$\int_0^\pi (1 + \cos x)\,dx$`, r`$\int_0^\pi \sqrt{\sin x}\,dx$`], 1, ["Arc length is $\\int_a^b \\sqrt{1 + (f'(x))^2}\\,dx$.", "Find f'(x) for f(x) = sin x, square it, and look for the matching integrand."], r`$f'(x) = \cos x$.`),
+    num(3, r`Use a calculator: the length of $y = x^2$ on $[0, 1]$, to three decimal places.`, 1.479, { tolerance: 0.002 }, ["Arc length is $\\int_0^1 \\sqrt{1 + (y')^2}\\,dx$, with y' = 2x.", "Enter $\\int_0^1 \\sqrt{1 + 4x^2}\\,dx$ in your calculator and round to three decimals."], r`$\int_0^1 \sqrt{1 + 4x^2}\,dx \approx 1.479$.`, "review"),
   ],
 });

@@ -31,10 +31,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Every physical "total from a rate" calculation, from distance traveled to drug absorbed, uses FTC part 2 to replace a limit of sums with two function values.`),
   ],
   questions: [
-    num(1, r`Evaluate $\int_0^2 (3x^2 - 2x)\,dx$.`, 4, {}, [], r`$[x^3 - x^2]_0^2 = 8 - 4 = 4$.`),
-    num(1, r`Evaluate $\int_1^e \frac{1}{x}\,dx$.`, 1, {}, [], r`$\ln e - \ln 1 = 1$.`),
-    num(2, r`Evaluate $\int_0^{1} e^x\,dx$ to three decimal places.`, 1.718, { tolerance: 0.001 }, [], r`$e - 1$.`),
-    num(2, r`$f(2) = 5$ and $f'(x) = 4x$. Find $f(4)$.`, 29, {}, [], r`$5 + \int_2^4 4x\,dx = 5 + [2x^2]_2^4 = 5 + 24 = 29$.`),
-    mc(3, r`$\int_0^{2\pi} \sin x\,dx = 0$. What does this mean?`, ["The area between sin x and the axis is 0", "The areas above and below the axis are equal, so the net signed area is 0", "sin x = 0 on [0, 2π]", "The integral doesn't exist"], 1, [], r`Signed area cancels.`, "review"),
+    num(1, r`Evaluate $\int_0^2 (3x^2 - 2x)\,dx$.`, 4, {}, ["Find an antiderivative term by term with the power rule.", "An antiderivative is $x^3 - x^2$. Evaluate it at 2 and subtract its value at 0."], r`$[x^3 - x^2]_0^2 = 8 - 4 = 4$.`),
+    num(1, r`Evaluate $\int_1^e \frac{1}{x}\,dx$.`, 1, {}, ["An antiderivative of $\\frac{1}{x}$ is $\\ln|x|$.", "Compute $\\ln e - \\ln 1$."], r`$\ln e - \ln 1 = 1$.`),
+    num(2, r`Evaluate $\int_0^{1} e^x\,dx$ to three decimal places.`, 1.718, { tolerance: 0.001 }, ["$e^x$ is its own antiderivative.", "Compute $e^1 - e^0$ using $e \\approx 2.71828$."], r`$e - 1$.`),
+    num(2, r`$f(2) = 5$ and $f'(x) = 4x$. Find $f(4)$.`, 29, {}, ["Use $f(4) = f(2) + \\int_2^4 f'(x)\\,dx$.", "An antiderivative of $4x$ is $2x^2$. Compute $5 + [2x^2]_2^4$."], r`$5 + \int_2^4 4x\,dx = 5 + [2x^2]_2^4 = 5 + 24 = 29$.`),
+    mc(3, r`$\int_0^{2\pi} \sin x\,dx = 0$. What does this mean?`, ["The area between sin x and the axis is 0", "The areas above and below the axis are equal, so the net signed area is 0", "sin x = 0 on [0, 2π]", "The integral doesn't exist"], 1, ["A definite integral gives signed area: area above the axis counts positive, below counts negative.", "On $[0, \\pi]$, $\\sin x \\ge 0$; on $[\\pi, 2\\pi]$, $\\sin x \\le 0$. How can the total be 0?"], r`Signed area cancels.`, "review"),
   ],
 });

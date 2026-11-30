@@ -31,8 +31,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Binomial probabilities (exactly k successes in n trials), approximations like $(1.01)^{10} \approx 1 + 10(0.01) + 45(0.0001) = 1.1045$, and counting paths on a grid all use binomial coefficients.`),
   ],
   questions: [
-    num(1, r`Evaluate $\binom{6}{2}$.`, 15, {}, [], r`15.`),
-    short(2, r`Expand $(x + 1)^3$.`, ["x^3+3x^2+3x+1"], [], r`$x^3 + 3x^2 + 3x + 1$.`),
+    num(1, r`Evaluate $\binom{6}{2}$.`, 15, {}, ["$\\binom{6}{2} = \\frac{6!}{2!\\,4!}$, the number of ways to choose 2 items from 6.", "Simplify to $\\frac{6 \\cdot 5}{2 \\cdot 1}$."], r`15.`),
+    short(2, r`Expand $(x + 1)^3$.`, ["x^3+3x^2+3x+1"], ["Use row 3 of Pascal's triangle for the coefficients: 1, 3, 3, 1.", "The powers of x go 3, 2, 1, 0 while the powers of 1 go up, and every power of 1 is just 1."], r`$x^3 + 3x^2 + 3x + 1$.`),
     num(2, r`Find the coefficient of $x^2$ in $(x + 3)^5$.`, 270, {}, [r`$\binom{5}{3}3^3$.`], r`$10 \cdot 27 = 270$.`),
     num(3, r`Find the coefficient of $x^4$ in $(2x - 1)^6$.`, 240, {}, [r`$\binom{6}{2}(2)^4(-1)^2$.`], r`$15 \cdot 16 = 240$.`, "review"),
   ],

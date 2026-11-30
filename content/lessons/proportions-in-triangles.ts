@@ -31,10 +31,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Parallel streets crossing two avenues divide the blocks proportionally, which surveyors use to split land. Artists use these proportions in perspective drawing.`),
   ],
   questions: [
-    num(1, r`$\overline{DE} \parallel \overline{BC}$, $AD = 5$, $DB = 10$, $AE = 4$. Find $EC$.`, 8, {}, [], r`$\frac{5}{10} = \frac{4}{EC}$ gives $EC = 8$.`),
-    num(2, r`A midsegment of a triangle is parallel to a side of length 26. How long is the midsegment?`, 13, {}, [], r`Half: 13.`),
+    num(1, r`$\overline{DE} \parallel \overline{BC}$, $AD = 5$, $DB = 10$, $AE = 4$. Find $EC$.`, 8, {}, ["A line parallel to one side of a triangle divides the other two sides proportionally (Side-Splitter Theorem).", "Set up $\\frac{AD}{DB} = \\frac{AE}{EC}$: $\\frac{5}{10} = \\frac{4}{EC}$. Solve for $EC$."], r`$\frac{5}{10} = \frac{4}{EC}$ gives $EC = 8$.`),
+    num(2, r`A midsegment of a triangle is parallel to a side of length 26. How long is the midsegment?`, 13, {}, ["The Triangle Midsegment Theorem: a midsegment is parallel to the third side and half as long.", "Take half of 26."], r`Half: 13.`),
     num(2, r`The bisector of $\angle A$ in $\triangle ABC$ splits $\overline{BC}$ into $BD = 6$ and $DC = 9$. If $AB = 10$, find $AC$.`, 15, {}, [r`$\frac{6}{9} = \frac{10}{AC}$.`], r`$AC = 15$.`),
-    num(2, r`Three parallel lines cut one transversal into segments 4 and 6, and another transversal into segments 10 and $x$. Find $x$.`, 15, {}, [], r`$\frac{4}{6} = \frac{10}{x}$, $x = 15$.`),
+    num(2, r`Three parallel lines cut one transversal into segments 4 and 6, and another transversal into segments 10 and $x$. Find $x$.`, 15, {}, ["Parallel lines cut transversals proportionally.", "Set up $\\frac{4}{6} = \\frac{10}{x}$ and cross-multiply to solve for $x$."], r`$\frac{4}{6} = \frac{10}{x}$, $x = 15$.`),
     mc(3, r`In $\triangle ABC$, $D$ is on $\overline{AB}$ with $AD = 3$, $DB = 5$, and $E$ is on $\overline{AC}$ with $AE = 4.5$, $EC = 7.5$. Is $\overline{DE} \parallel \overline{BC}$?`, ["Yes", "No", "Cannot tell", "Only if ABC is isosceles"], 0, [r`Compare $\frac{3}{5}$ and $\frac{4.5}{7.5}$.`], r`Both equal 0.6, so by the converse, $\overline{DE} \parallel \overline{BC}$.`, "review"),
   ],
 });

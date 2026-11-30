@@ -35,7 +35,7 @@ export default lesson({
   questions: [
     num(1, r`Find the length of a $90^\circ$ arc of a circle with radius 8, to the nearest hundredth.`, 12.57, { tolerance: 0.006 }, [r`$\frac{1}{4} \cdot 16\pi$.`], r`$4\pi \approx 12.57$.`),
     num(2, r`Convert $225^\circ$ to radians, as a decimal to the nearest hundredth.`, 3.93, { tolerance: 0.006 }, [r`$225 \cdot \frac{\pi}{180} = \frac{5\pi}{4}$.`], r`$\frac{5\pi}{4} \approx 3.93$.`),
-    num(2, r`Convert $\frac{2\pi}{3}$ radians to degrees.`, 120, { unit: "°" }, [], r`$\frac{2\pi}{3} \cdot \frac{180}{\pi} = 120^\circ$.`),
+    num(2, r`Convert $\frac{2\pi}{3}$ radians to degrees.`, 120, { unit: "°" }, ["To change radians to degrees, multiply by $\\frac{180}{\\pi}$.", "Compute $\\frac{2\\pi}{3} \\times \\frac{180}{\\pi}$; the π's cancel."], r`$\frac{2\pi}{3} \cdot \frac{180}{\pi} = 120^\circ$.`),
     num(2, r`An arc of a circle with radius 4 has length 10. What is the central angle in radians?`, 2.5, {}, [r`$\theta = s / r$.`], r`$10 / 4 = 2.5$ radians.`),
     mc(3, r`About how many degrees is 1 radian?`, ["1°", "3.14°", "57.3°", "90°"], 2, [r`$\frac{180}{\pi}$.`], r`$180 / \pi \approx 57.3^\circ$.`, "review"),
   ],

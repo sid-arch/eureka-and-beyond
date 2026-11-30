@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Pilots add the airplane's velocity relative to the air and the wind's velocity to find their actual ground velocity, a vector sum.`),
   ],
   questions: [
-    mc(1, r`Which is a vector?`, ["Mass", "Temperature", "Velocity", "Energy"], 2, [], r`Velocity has a direction.`),
-    num(2, r`A runner goes 6 m west, then 8 m south. What is the magnitude of the displacement?`, 10, { unit: "m" }, [], r`$\sqrt{36 + 64} = 10$.`),
-    num(2, r`For that trip, what distance was traveled?`, 14, { unit: "m" }, [], r`$6 + 8 = 14$.`),
-    mc(3, r`A car drives once around a circular track and returns to start. Which is zero?`, ["Distance", "Average speed", "Displacement", "Time"], 2, [], r`It ends where it started.`, "review"),
+    mc(1, r`Which is a vector?`, ["Mass", "Temperature", "Velocity", "Energy"], 2, ["A vector has both a size and a direction; a scalar has only a size.", "For each option, ask whether it makes sense to say which way it points."], r`Velocity has a direction.`),
+    num(2, r`A runner goes 6 m west, then 8 m south. What is the magnitude of the displacement?`, 10, { unit: "m" }, ["West and south are perpendicular, so the two legs and the displacement form a right triangle.", "Use the Pythagorean theorem: $\\sqrt{6^2 + 8^2}$."], r`$\sqrt{36 + 64} = 10$.`),
+    num(2, r`For that trip, what distance was traveled?`, 14, { unit: "m" }, ["Distance is the total length of the path, with no regard to direction.", "Add the lengths of the two legs of the trip."], r`$6 + 8 = 14$.`),
+    mc(3, r`A car drives once around a circular track and returns to start. Which is zero?`, ["Distance", "Average speed", "Displacement", "Time"], 2, ["Compare where the car starts and where it ends after one lap.", "Distance, speed and time all keep growing as the car drives. Which quantity depends only on the start and end points?"], r`It ends where it started.`, "review"),
   ],
 });

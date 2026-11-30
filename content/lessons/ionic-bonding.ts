@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Table salt, the calcium phosphate in bones, and electrolytes in sports drinks and batteries.`),
   ],
   questions: [
-    mc(2, r`What is the formula of magnesium chloride?`, ["MgCl", "MgCl₂", "Mg₂Cl", "Mg₂Cl₃"], 1, [], r`Mg²⁺ needs two Cl⁻.`),
-    num(2, r`How many ions are in one formula unit of Al₂O₃?`, 5, {}, [], r`2 Al³⁺ + 3 O²⁻.`),
-    mc(2, r`Solid NaCl doesn't conduct electricity because…`, ["it has no ions", "its ions are locked in place", "it's a metal", "chlorine is a gas"], 1, [], r`Ions must be free to move.`),
-    mc(3, r`Which pair forms an ionic compound?`, ["C and O", "K and Br", "N and H", "S and O"], 1, [], r`A metal and a nonmetal.`, "review"),
+    mc(2, r`What is the formula of magnesium chloride?`, ["MgCl", "MgCl₂", "Mg₂Cl", "Mg₂Cl₃"], 1, ["Magnesium forms Mg²⁺ and chlorine forms Cl⁻. The total charge must be zero.", "How many Cl⁻ ions, each −1, balance one +2 ion?"], r`Mg²⁺ needs two Cl⁻.`),
+    num(2, r`How many ions are in one formula unit of Al₂O₃?`, 5, {}, ["The subscripts tell you how many of each ion are in one formula unit.", "Al₂O₃ has 2 aluminum ions and 3 oxide ions. Add them."], r`2 Al³⁺ + 3 O²⁻.`),
+    mc(2, r`Solid NaCl doesn't conduct electricity because…`, ["it has no ions", "its ions are locked in place", "it's a metal", "chlorine is a gas"], 1, ["Electric current needs charged particles that can move.", "Solid NaCl does contain ions. What is different about them in the solid compared with molten or dissolved salt?"], r`Ions must be free to move.`),
+    mc(3, r`Which pair forms an ionic compound?`, ["C and O", "K and Br", "N and H", "S and O"], 1, ["Ionic compounds usually form between a metal and a nonmetal; two nonmetals share electrons instead.", "Classify each element as metal or nonmetal. Which pair contains a metal?"], r`A metal and a nonmetal.`, "review"),
   ],
 });

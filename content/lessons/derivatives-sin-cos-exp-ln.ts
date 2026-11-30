@@ -34,9 +34,9 @@ export default lesson({
     callout("application", "Where this shows up", r`A mass on a spring at position $\sin t$ has velocity $\cos t$: fastest when passing through the middle, momentarily still at the ends.`),
   ],
   questions: [
-    num(1, r`If $f(x) = 5\cos x$, find $f'\left(\frac{\pi}{2}\right)$.`, -5, {}, [], r`$-5\sin\frac{\pi}{2} = -5$.`),
-    num(2, r`If $f(x) = e^x - \ln x$, find $f'(1)$ to three decimal places.`, 1.718, { tolerance: 0.001 }, [], r`$e - 1 \approx 1.718$.`),
-    mc(2, r`What is the slope of $y = e^x$ at $x = 0$?`, ["0", "1", "e", "undefined"], 1, [], r`$e^0 = 1$.`),
-    mc(3, r`Why must $x$ be in radians for $(\sin x)' = \cos x$?`, ["Degrees are not real numbers", "The limit sin h / h = 1 holds only for radians", "Cosine is defined only in radians", "It doesn't matter"], 1, [], r`In degrees, $\frac{\sin h°}{h} \to \frac{\pi}{180}$.`, "review"),
+    num(1, r`If $f(x) = 5\cos x$, find $f'\left(\frac{\pi}{2}\right)$.`, -5, {}, ["The derivative of $\\cos x$ is $-\\sin x$; the constant 5 stays.", "$f'(x) = -5\\sin x$. What is $\\sin\\frac{\\pi}{2}$?"], r`$-5\sin\frac{\pi}{2} = -5$.`),
+    num(2, r`If $f(x) = e^x - \ln x$, find $f'(1)$ to three decimal places.`, 1.718, { tolerance: 0.001 }, ["$\\frac{d}{dx}e^x = e^x$ and $\\frac{d}{dx}\\ln x = \\frac{1}{x}$.", "$f'(x) = e^x - \\frac{1}{x}$. Evaluate at $x = 1$ using $e \\approx 2.71828$."], r`$e - 1 \approx 1.718$.`),
+    mc(2, r`What is the slope of $y = e^x$ at $x = 0$?`, ["0", "1", "e", "undefined"], 1, ["The slope is the derivative, and $e^x$ is its own derivative.", "Evaluate $e^0$."], r`$e^0 = 1$.`),
+    mc(3, r`Why must $x$ be in radians for $(\sin x)' = \cos x$?`, ["Degrees are not real numbers", "The limit sin h / h = 1 holds only for radians", "Cosine is defined only in radians", "It doesn't matter"], 1, ["The derivative of $\\sin x$ comes from a special limit, $\\lim_{h \\to 0}\\frac{\\sin h}{h}$.", "Would $\\lim_{h \\to 0}\\frac{\\sin h}{h}$ still equal 1 if $h$ were measured in degrees?"], r`In degrees, $\frac{\sin h°}{h} \to \frac{\pi}{180}$.`, "review"),
   ],
 });

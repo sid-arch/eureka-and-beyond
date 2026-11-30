@@ -35,9 +35,9 @@ export default lesson({
   ],
   questions: [
     num(1, r`Find the horizontal asymptote $y = ?$ of $\dfrac{5x^3 - x}{2x^3 + 7}$.`, 2.5, { tolerance: 0.001 }, ["Equal degrees."], r`$\frac{5}{2} = 2.5$.`),
-    num(1, r`What does $\dfrac{4x}{x^2 + 1}$ approach as $x \to \infty$?`, 0, { tolerance: 0.001 }, [], r`Degree 1 over degree 2: it approaches 0.`),
+    num(1, r`What does $\dfrac{4x}{x^2 + 1}$ approach as $x \to \infty$?`, 0, { tolerance: 0.001 }, ["Compare the degrees of the numerator and denominator.", "The bottom has the higher degree (2 versus 1), so as x grows the denominator outgrows the numerator. What does the fraction approach?"], r`Degree 1 over degree 2: it approaches 0.`),
     mc(2, r`Which function has a slant asymptote?`, [r`$\frac{x^2}{x^2 + 1}$`, r`$\frac{x^3 + 2}{x - 1}$`, r`$\frac{x^2 - 3}{x + 2}$`, r`$\frac{x}{x^2 - 9}$`], 2, ["The numerator's degree must be exactly one more."], r`$\frac{x^2 - 3}{x + 2}$ has degrees 2 and 1. (The cubic over linear grows like $x^2$, a parabola-like end behavior, not a line.)`),
-    num(2, r`The average cost of making $x$ items is $C(x) = \dfrac{1200 + 8x}{x}$ dollars. What value does the average cost approach for very large $x$?`, 8, { tolerance: 0.001, unit: "dollars" }, [], r`$\frac{8x}{x} = 8$.`),
+    num(2, r`The average cost of making $x$ items is $C(x) = \dfrac{1200 + 8x}{x}$ dollars. What value does the average cost approach for very large $x$?`, 8, { tolerance: 0.001, unit: "dollars" }, ["Split the fraction: $C(x) = \\frac{1200}{x} + \\frac{8x}{x}$.", "As x gets very large, what happens to $\\frac{1200}{x}$? What is left?"], r`$\frac{8x}{x} = 8$.`),
     mc(3, r`As $x \to -\infty$, $\dfrac{-2x^2 + x}{x - 5}$…`, ["approaches −2", "approaches 0", "increases without bound", "decreases without bound"], 2, [r`Leading-term ratio $\frac{-2x^2}{x} = -2x$.`], r`For large negative $x$, $-2x$ is large and positive, so the function increases without bound.`, "review"),
   ],
 });

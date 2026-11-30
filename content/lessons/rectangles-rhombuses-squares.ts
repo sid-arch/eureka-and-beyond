@@ -36,10 +36,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Builders check that a frame is square by measuring both diagonals: if they're equal, the parallelogram is a rectangle. Rhombus-shaped linkages and diamond patterns use the perpendicular diagonals.`),
   ],
   questions: [
-    mc(1, r`Which quadrilateral always has perpendicular diagonals?`, ["Rectangle", "Rhombus", "Parallelogram", "Trapezoid"], 1, [], r`Rhombus (and therefore square).`),
+    mc(1, r`Which quadrilateral always has perpendicular diagonals?`, ["Rectangle", "Rhombus", "Parallelogram", "Trapezoid"], 1, ["Think about which special quadrilateral has all four sides congruent.", "In that shape, each diagonal is the perpendicular bisector of the other. Which listed shape is it?"], r`Rhombus (and therefore square).`),
     num(2, r`In rectangle $WXYZ$, $WY = 7a - 2$ and $XZ = 4a + 13$. Find $WY$.`, 33, {}, ["Diagonals are congruent."], r`$a = 5$, $WY = 33$.`),
     num(2, r`A rhombus has diagonals 16 and 30. Find its side length.`, 17, {}, ["Half-diagonals 8 and 15."], r`$\sqrt{64 + 225} = 17$.`),
-    num(2, r`In rhombus $ABCD$, $m\angle ABC = 110^\circ$. Diagonal $\overline{BD}$ bisects it. Find $m\angle ABD$.`, 55, { unit: "°" }, [], r`$110 \div 2 = 55^\circ$.`),
+    num(2, r`In rhombus $ABCD$, $m\angle ABC = 110^\circ$. Diagonal $\overline{BD}$ bisects it. Find $m\angle ABD$.`, 55, { unit: "°" }, ["In a rhombus, each diagonal bisects the pair of opposite angles it connects.", "∠ABC is split into two equal parts. Compute $110 \\div 2$."], r`$110 \div 2 = 55^\circ$.`),
     mc(3, r`A parallelogram has congruent diagonals that are also perpendicular. What is it?`, ["Rectangle only", "Rhombus only", "Square", "Kite"], 2, ["Congruent → rectangle; perpendicular → rhombus."], r`Both a rectangle and a rhombus: a square.`, "review"),
   ],
 });

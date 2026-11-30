@@ -41,7 +41,7 @@ export default lesson({
     num(1, r`Find the distance between $(0, 0)$ and $(5, 12)$.`, 13, {}, [r`$\sqrt{25 + 144}$.`], r`$\sqrt{169} = 13$.`),
     num(2, r`Find the distance between $(-3, 4)$ and $(1, 1)$.`, 5, {}, ["Legs 4 and 3."], r`$\sqrt{16 + 9} = 5$.`),
     short(2, r`$M(3, 0)$ is the midpoint of $\overline{AB}$ and $A(-1, 5)$. Find $B$. Enter as (x,y).`, ["(7,-5)"], ["From A to M is +4, −5."], r`$B = (3 + 4, 0 - 5) = (7, -5)$.`),
-    num(2, r`Find the distance between $(2, -1)$ and $(5, 3)$.`, 5, {}, [], r`$\sqrt{9 + 16} = 5$.`),
+    num(2, r`Find the distance between $(2, -1)$ and $(5, 3)$.`, 5, {}, ["Use the distance formula $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.", "The differences are $5 - 2 = 3$ and $3 - (-1) = 4$. Square them, add, then take the square root."], r`$\sqrt{9 + 16} = 5$.`),
     num(3, r`Find the perimeter of the triangle with vertices $(0, 0)$, $(6, 0)$ and $(6, 8)$.`, 24, {}, ["Two sides are horizontal or vertical.", "The third side is a hypotenuse."], r`$6 + 8 + 10 = 24$.`, "review"),
     mc(3, r`Which point is equidistant from $(0, 0)$ and $(8, 0)$?`, [r`$(4, 7)$`, r`$(3, 3)$`, r`$(5, 0)$`, r`$(8, 4)$`], 0, ["Points equidistant from two points lie on the perpendicular bisector."], r`The perpendicular bisector is $x = 4$, so $(4, 7)$: both distances are $\sqrt{65}$.`, "review"),
   ],

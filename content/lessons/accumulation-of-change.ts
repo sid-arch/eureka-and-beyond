@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Utility meters accumulate a rate (kilowatts, liters per second) into a total (kilowatt-hours, liters): physically measuring the area under a rate curve.`),
   ],
   questions: [
-    num(1, r`A car travels at a constant 25 m/s for 8 s. How far does it go, in meters?`, 200, { unit: "m" }, [], r`$25 \times 8 = 200$.`),
-    num(2, r`For the walker ($v = 3 - t$ on $[0, 5]$), what total distance is walked, in meters?`, 6.5, { tolerance: 0.001, unit: "m" }, [], r`$4.5 + 2 = 6.5$.`),
-    num(2, r`A rate is 4 L/h for 2 hours, then −1 L/h for 3 hours. What is the net change, in liters?`, 5, { unit: "L" }, [], r`$8 - 3 = 5$.`),
-    mc(3, r`A graph shows the rate at which people enter a stadium, in people per minute, against time in minutes. The area under it from 0 to 30 represents…`, ["The rate at minute 30", "The number of people who entered in the first 30 minutes", "The average rate", "People per minute squared"], 1, [], r`(people/min) × min = people.`, "review"),
+    num(1, r`A car travels at a constant 25 m/s for 8 s. How far does it go, in meters?`, 200, { unit: "m" }, ["At constant speed, distance = rate × time.", "Multiply 25 m/s by 8 s."], r`$25 \times 8 = 200$.`),
+    num(2, r`For the walker ($v = 3 - t$ on $[0, 5]$), what total distance is walked, in meters?`, 6.5, { tolerance: 0.001, unit: "m" }, ["Total distance counts all motion as positive. $v = 3 - t$ changes sign at $t = 3$, so split there.", "On $[0, 3]$ the velocity graph makes a triangle with base 3 and height 3; on $[3, 5]$ a triangle below the axis with base 2 and height 2.", "Find each triangle's area and add them (both as positive amounts)."], r`$4.5 + 2 = 6.5$.`),
+    num(2, r`A rate is 4 L/h for 2 hours, then −1 L/h for 3 hours. What is the net change, in liters?`, 5, { unit: "L" }, ["Net change is the sum of rate × time for each piece, keeping signs.", "Compute $4 \\times 2$ and $(-1) \\times 3$, then add them."], r`$8 - 3 = 5$.`),
+    mc(3, r`A graph shows the rate at which people enter a stadium, in people per minute, against time in minutes. The area under it from 0 to 30 represents…`, ["The rate at minute 30", "The number of people who entered in the first 30 minutes", "The average rate", "People per minute squared"], 1, ["Look at the units of the area: (height units) × (width units).", "People per minute times minutes gives which unit? What does that count over 0 to 30 minutes?"], r`(people/min) × min = people.`, "review"),
   ],
 });

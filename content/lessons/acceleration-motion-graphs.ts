@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Car reviews quote 0–100 km/h times, which are average accelerations; crash investigators read skid marks to work backward to initial speeds.`),
   ],
   questions: [
-    num(1, r`A bike slows from 12 m/s to 4 m/s in 2 s. Find its acceleration.`, -4, { unit: "m/s²" }, [], r`$\frac{4 - 12}{2}$.`),
-    mc(2, r`Velocity is −5 m/s and acceleration is −2 m/s². The object is…`, ["speeding up", "slowing down", "at rest", "moving at constant speed"], 0, [], r`Same signs: speeding up (in the negative direction).`),
-    num(2, r`A velocity-time graph is constant at 6 m/s from $t = 0$ to $t = 5$ s. Find the displacement.`, 30, { unit: "m" }, [], r`Rectangle area $6 \times 5$.`),
-    mc(3, r`A position-time graph is a parabola opening upward. The acceleration is…`, ["zero", "positive and constant", "negative and constant", "increasing"], 1, [], r`$x = x_0 + v_0t + \frac{1}{2}at^2$ with $a > 0$.`, "review"),
+    num(1, r`A bike slows from 12 m/s to 4 m/s in 2 s. Find its acceleration.`, -4, { unit: "m/s²" }, ["Acceleration is the change in velocity divided by the time: $a = \\frac{v_f - v_i}{t}$.", "Substitute: $a = \\frac{4 - 12}{2}$. Watch the sign, since the bike is slowing."], r`$\frac{4 - 12}{2}$.`),
+    mc(2, r`Velocity is −5 m/s and acceleration is −2 m/s². The object is…`, ["speeding up", "slowing down", "at rest", "moving at constant speed"], 0, ["Compare the directions (signs) of velocity and acceleration.", "When acceleration points the same way as velocity, the speed grows; when opposite, it shrinks. Which case is this?"], r`Same signs: speeding up (in the negative direction).`),
+    num(2, r`A velocity-time graph is constant at 6 m/s from $t = 0$ to $t = 5$ s. Find the displacement.`, 30, { unit: "m" }, ["Displacement is the area under a velocity-time graph.", "Here the area is a rectangle with height 6 m/s and width 5 s."], r`Rectangle area $6 \times 5$.`),
+    mc(3, r`A position-time graph is a parabola opening upward. The acceleration is…`, ["zero", "positive and constant", "negative and constant", "increasing"], 1, ["Compare the graph to $x = x_0 + v_0t + \\frac{1}{2}at^2$, a parabola in $t$.", "An upward-opening parabola has a positive $t^2$ coefficient. What does that say about the sign of $a$, and does it change?"], r`$x = x_0 + v_0t + \frac{1}{2}at^2$ with $a > 0$.`, "review"),
   ],
 });

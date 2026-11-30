@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Tax brackets and shipping rates are piecewise; engineers choose constants so connected pieces of a road or track join without a jump.`),
   ],
   questions: [
-    num(2, r`$f(x) = ax - 3$ for $x \le 1$ and $f(x) = 2x^2 + 1$ for $x > 1$. Find $a$ so $f$ is continuous.`, 6, {}, [], r`$a - 3 = 3$, so $a = 6$.`),
-    mc(1, r`On which interval is $f(x) = \frac{1}{x - 4}$ continuous?`, [r`$(-\infty, \infty)$`, r`$[0, 5]$`, r`$(4, \infty)$`, r`$[4, 8]$`], 2, [], r`It's continuous everywhere except $x = 4$.`),
-    mc(2, r`$\lim_{x \to 3} f(x) = 7$ and $f(3) = 5$. Which condition fails?`, ["f(3) is defined", "The limit exists", "The limit equals f(3)", "None"], 2, [], r`The limit and the value differ.`),
-    mc(3, r`Is $f(x) = \sqrt{x}$ continuous on $[0, 4]$?`, ["Yes: continuous inside and from the right at 0, from the left at 4", "No, because f(0) = 0", "No, because the limit at 0 doesn't exist", "Only on (0, 4)"], 0, [], r`At the endpoint 0 only the right-hand limit is needed, and it equals $f(0) = 0$.`, "review"),
+    num(2, r`$f(x) = ax - 3$ for $x \le 1$ and $f(x) = 2x^2 + 1$ for $x > 1$. Find $a$ so $f$ is continuous.`, 6, {}, ["For continuity at $x = 1$, both pieces must give the same value there.", "Set $a(1) - 3$ equal to $2(1)^2 + 1$ and solve for $a$."], r`$a - 3 = 3$, so $a = 6$.`),
+    mc(1, r`On which interval is $f(x) = \frac{1}{x - 4}$ continuous?`, [r`$(-\infty, \infty)$`, r`$[0, 5]$`, r`$(4, \infty)$`, r`$[4, 8]$`], 2, ["A rational function is continuous everywhere except where its denominator is 0.", "Where is $x - 4 = 0$? Pick the interval that does not contain that point."], r`It's continuous everywhere except $x = 4$.`),
+    mc(2, r`$\lim_{x \to 3} f(x) = 7$ and $f(3) = 5$. Which condition fails?`, ["f(3) is defined", "The limit exists", "The limit equals f(3)", "None"], 2, ["Continuity at 3 needs three things: $f(3)$ defined, the limit existing, and the two being equal.", "$f(3) = 5$ is defined and the limit is 7. Check each condition against those facts."], r`The limit and the value differ.`),
+    mc(3, r`Is $f(x) = \sqrt{x}$ continuous on $[0, 4]$?`, ["Yes: continuous inside and from the right at 0, from the left at 4", "No, because f(0) = 0", "No, because the limit at 0 doesn't exist", "Only on (0, 4)"], 0, ["On a closed interval, at an endpoint you only need the one-sided limit from inside the interval.", "At 0, compare $\\lim_{x \\to 0^+} \\sqrt{x}$ with $\\sqrt{0}$. Inside $(0, 4)$, is $\\sqrt{x}$ continuous?"], r`At the endpoint 0 only the right-hand limit is needed, and it equals $f(0) = 0$.`, "review"),
   ],
 });

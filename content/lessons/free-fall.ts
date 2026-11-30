@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Divers, basketball players and engineers designing drop tests all use free-fall equations; on the Moon, $g$ is about 1.6 m/s², so the same jump lasts six times longer.`),
   ],
   questions: [
-    num(1, r`How fast is a dropped object moving after 2 s?`, 19.6, { tolerance: 0.01, unit: "m/s" }, [], r`$9.8 \times 2$.`),
-    num(2, r`How far does it fall in those 2 s?`, 19.6, { tolerance: 0.01, unit: "m" }, [], r`$\frac{1}{2}(9.8)(4)$.`),
-    num(2, r`A ball is thrown up at 14.7 m/s. How long until it reaches the top?`, 1.5, { tolerance: 0.001, unit: "s" }, [], r`$\frac{14.7}{9.8}$.`),
-    mc(3, r`At the very top of its flight, a ball thrown straight up has…`, ["zero velocity and zero acceleration", "zero velocity and acceleration 9.8 m/s² downward", "maximum velocity", "acceleration upward"], 1, [], r`Gravity never switches off.`, "review"),
+    num(1, r`How fast is a dropped object moving after 2 s?`, 19.6, { tolerance: 0.01, unit: "m/s" }, ["A dropped object starts from rest and gains 9.8 m/s of speed every second.", "Use $v = gt$ with $t = 2$ s."], r`$9.8 \times 2$.`),
+    num(2, r`How far does it fall in those 2 s?`, 19.6, { tolerance: 0.01, unit: "m" }, ["From rest, the distance fallen is $d = \\frac{1}{2}gt^2$.", "Substitute $g = 9.8$ m/s² and $t = 2$ s: $\\frac{1}{2}(9.8)(2^2)$."], r`$\frac{1}{2}(9.8)(4)$.`),
+    num(2, r`A ball is thrown up at 14.7 m/s. How long until it reaches the top?`, 1.5, { tolerance: 0.001, unit: "s" }, ["At the top, the ball's velocity is momentarily zero. Gravity removes 9.8 m/s of upward speed each second.", "Solve $0 = 14.7 - 9.8t$ for $t$."], r`$\frac{14.7}{9.8}$.`),
+    mc(3, r`At the very top of its flight, a ball thrown straight up has…`, ["zero velocity and zero acceleration", "zero velocity and acceleration 9.8 m/s² downward", "maximum velocity", "acceleration upward"], 1, ["Think separately about velocity and acceleration at the top. Is the ball moving up or down at that instant?", "What force acts on the ball the whole time it's in the air, and does it stop acting at the top?"], r`Gravity never switches off.`, "review"),
   ],
 });

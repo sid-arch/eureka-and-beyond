@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The area of a circle $A = \pi r^2$ has $\frac{dA}{dr} = 2\pi r$, the circumference: a thin ring added to a circle has area about circumference × thickness.`),
   ],
   questions: [
-    num(1, r`If $f(x) = x^{-2}$, find $f'(1)$.`, -2, {}, [], r`$-2x^{-3}$ at 1 is $-2$.`),
-    num(2, r`If $f(x) = \sqrt[3]{x}$, find $f'(8)$ to four decimal places.`, 0.0833, { tolerance: 0.0001 }, [], r`$\frac{1}{3}8^{-2/3} = \frac{1}{12} \approx 0.0833$.`),
-    mc(2, r`$\frac{d}{dx}\frac{1}{\sqrt{x}}$ is…`, [r`$\frac{1}{2\sqrt{x}}$`, r`$-\frac{1}{2}x^{-3/2}$`, r`$-\frac{1}{2}x^{-1/2}$`, r`$\frac{-1}{x}$`], 1, [], r`$x^{-1/2} \Rightarrow -\frac{1}{2}x^{-3/2}$.`),
-    num(3, r`Find the $y$-intercept of the tangent line to $y = \sqrt{x}$ at $x = 4$.`, 1, {}, [], r`$y = 2 + \frac{1}{4}(x - 4) = \frac{1}{4}x + 1$.`, "review"),
+    num(1, r`If $f(x) = x^{-2}$, find $f'(1)$.`, -2, {}, ["Power rule: $\\frac{d}{dx}x^n = nx^{n-1}$, with $n = -2$.", "$f'(x) = -2x^{-3}$. Evaluate it at $x = 1$."], r`$-2x^{-3}$ at 1 is $-2$.`),
+    num(2, r`If $f(x) = \sqrt[3]{x}$, find $f'(8)$ to four decimal places.`, 0.0833, { tolerance: 0.0001 }, ["Write $\\sqrt[3]{x}$ as $x^{1/3}$ and use the power rule.", "$f'(x) = \\frac{1}{3}x^{-2/3}$. Since $8^{2/3} = 4$, evaluate $\\frac{1}{3 \\cdot 4}$ as a decimal."], r`$\frac{1}{3}8^{-2/3} = \frac{1}{12} \approx 0.0833$.`),
+    mc(2, r`$\frac{d}{dx}\frac{1}{\sqrt{x}}$ is…`, [r`$\frac{1}{2\sqrt{x}}$`, r`$-\frac{1}{2}x^{-3/2}$`, r`$-\frac{1}{2}x^{-1/2}$`, r`$\frac{-1}{x}$`], 1, ["Rewrite $\\frac{1}{\\sqrt{x}}$ as a power of $x$ first.", "It is $x^{-1/2}$. Bring down the exponent and subtract 1 from it: $-\\frac{1}{2} - 1 = ?$"], r`$x^{-1/2} \Rightarrow -\frac{1}{2}x^{-3/2}$.`),
+    num(3, r`Find the $y$-intercept of the tangent line to $y = \sqrt{x}$ at $x = 4$.`, 1, {}, ["The tangent line passes through $(4, \\sqrt{4})$ with slope $f'(4)$, where $f'(x) = \\frac{1}{2\\sqrt{x}}$.", "The point is $(4, 2)$ and the slope is $\\frac{1}{4}$. Write $y = 2 + \\frac{1}{4}(x - 4)$ and find the constant term."], r`$y = 2 + \frac{1}{4}(x - 4) = \frac{1}{4}x + 1$.`, "review"),
   ],
 });

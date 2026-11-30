@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Investors use correlation between assets to build diversified portfolios; scientists report correlations as a first step before running experiments.`),
   ],
   questions: [
-    mc(1, r`Which $r$ shows the strongest linear relationship?`, ["0.62", "−0.91", "0.05", "0.88"], 1, [], r`Strength is $|r|$; the sign is direction.`),
-    mc(2, r`Heights are converted from inches to centimeters. What happens to $r$ between height and weight?`, ["It is multiplied by 2.54", "It doesn't change", "It becomes 1", "It changes sign"], 1, [], r`$r$ is unitless.`),
+    mc(1, r`Which $r$ shows the strongest linear relationship?`, ["0.62", "−0.91", "0.05", "0.88"], 1, ["The strength of a linear relationship depends on how close $|r|$ is to 1; the sign only gives direction.", "Take the absolute value of each option: 0.62, 0.91, 0.05, 0.88. Which is largest?"], r`Strength is $|r|$; the sign is direction.`),
+    mc(2, r`Heights are converted from inches to centimeters. What happens to $r$ between height and weight?`, ["It is multiplied by 2.54", "It doesn't change", "It becomes 1", "It changes sign"], 1, ["Does the correlation coefficient have units?", "$r$ is computed from z-scores. Does changing inches to centimeters change any height's z-score?"], r`$r$ is unitless.`),
     num(2, r`For $x$: 1, 2, 3 and $y$: 3, 1, 2, compute $r$.`, -0.5, { tolerance: 0.001 }, [r`$\bar{x} = 2$, $\bar{y} = 2$.`], r`Products: $(-1)(1) + 0 + (1)(0) = -1$. $\sum dx^2 = 2$, $\sum dy^2 = 2$. $r = \frac{-1}{2} = -0.5$.`),
-    mc(3, r`A study finds $r = 0.7$ between hours of TV and test anxiety. A valid conclusion is…`, ["TV causes anxiety", "Anxiety causes TV watching", "In this sample, more TV is associated with more anxiety", "70% of anxiety is caused by TV"], 2, [], r`An association, not causation; and $r^2 = 0.49$, not 0.7, is the share of variation explained.`, "review"),
+    mc(3, r`A study finds $r = 0.7$ between hours of TV and test anxiety. A valid conclusion is…`, ["TV causes anxiety", "Anxiety causes TV watching", "In this sample, more TV is associated with more anxiety", "70% of anxiety is caused by TV"], 2, ["Was TV watching assigned at random, or just observed?", "Correlation shows association, not cause. Also, the share of variation explained is $r^2$, not $r$. Which option avoids both mistakes?"], r`An association, not causation; and $r^2 = 0.49$, not 0.7, is the share of variation explained.`, "review"),
   ],
 });

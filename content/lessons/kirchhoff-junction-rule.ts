@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Car electrical systems (alternator, battery and loads in parallel) and solar panels with storage batteries are multi-loop circuits solved exactly this way.`),
   ],
   questions: [
-    num(1, r`3 A and 2 A flow into a junction; one wire carries 4 A out. Find the current in the other outgoing wire.`, 1, { unit: "A" }, [], r`$5 - 4$.`),
-    num(3, r`In the example, replace the 4 V battery with a 10 V one. Find the middle-branch current.`, 2, { unit: "A" }, [], r`$\frac{10 - V}{2} \times 2 = \frac{V}{4}$ gives $V = 8$ V, so $I_3 = 2$ A.`),
-    mc(2, r`A calculated branch current comes out −0.5 A. This means…`, ["an error", "it flows opposite to the assumed direction", "the battery is dead", "the junction rule failed"], 1, [], r`Signs encode direction.`),
-    mc(3, r`The junction rule follows from conservation of…`, ["energy", "charge", "momentum", "power"], 1, [], r`Charge doesn't accumulate at a point.`, "review"),
+    num(1, r`3 A and 2 A flow into a junction; one wire carries 4 A out. Find the current in the other outgoing wire.`, 1, { unit: "A" }, ["Junction rule: the total current flowing in equals the total current flowing out.", "In: 3 + 2 A. Out: 4 A plus the unknown. Set them equal and solve."], r`$5 - 4$.`),
+    num(3, r`In the example, replace the 4 V battery with a 10 V one. Find the middle-branch current.`, 2, { unit: "A" }, ["Use the example's node method: write each branch current in terms of $V_A$, then apply $I_1 + I_2 = I_3$.", "With both batteries now 10 V, each side branch gives $\\frac{10 - V_A}{2}$. Set $2 \\times \\frac{10 - V_A}{2} = \\frac{V_A}{4}$.", "Solve for $V_A$, then the middle-branch current is $I_3 = \\frac{V_A}{4}$."], r`$\frac{10 - V}{2} \times 2 = \frac{V}{4}$ gives $V = 8$ V, so $I_3 = 2$ A.`),
+    mc(2, r`A calculated branch current comes out −0.5 A. This means…`, ["an error", "it flows opposite to the assumed direction", "the battery is dead", "the junction rule failed"], 1, ["When you set up Kirchhoff's equations, you guess a direction for each branch current.", "If the solved value has a negative sign, what does that say about the guessed direction compared with the actual flow?"], r`Signs encode direction.`),
+    mc(3, r`The junction rule follows from conservation of…`, ["energy", "charge", "momentum", "power"], 1, ["The junction rule says current in equals current out, so nothing builds up at the junction.", "Current is the flow rate of what quantity? That quantity can't be created or destroyed at a point."], r`Charge doesn't accumulate at a point.`, "review"),
   ],
 });

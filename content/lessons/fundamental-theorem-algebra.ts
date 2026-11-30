@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Control engineers find the zeros (poles) of characteristic polynomials to check whether a system is stable; complex pairs mean oscillation.`),
   ],
   questions: [
-    num(1, r`How many complex zeros, counting multiplicity, does $x^7 - 3x + 1$ have?`, 7, {}, [], r`Degree 7: seven zeros.`),
-    mc(2, r`A real polynomial has zeros $4$ and $2 - i$. Which must also be a zero?`, [r`$-4$`, r`$2 + i$`, r`$-2 + i$`, r`$i$`], 1, [], r`The conjugate $2 + i$.`),
-    short(2, r`Write the quadratic with real coefficients and zero $3i$, leading coefficient 1.`, ["x^2+9"], [], r`$(x - 3i)(x + 3i) = x^2 + 9$.`),
-    mc(3, r`Can a real cubic have exactly two real zeros (counted without multiplicity) and one non-real zero?`, ["Yes", "No, non-real zeros come in conjugate pairs", "Only if it has a double zero", "Only if the leading coefficient is negative"], 1, [], r`One non-real zero would force its conjugate, making 4 zeros: impossible for degree 3.`, "review"),
+    num(1, r`How many complex zeros, counting multiplicity, does $x^7 - 3x + 1$ have?`, 7, {}, ["The Fundamental Theorem of Algebra links the number of complex zeros to one feature of the polynomial.", "A polynomial of degree n has exactly n complex zeros, counting multiplicity. What is the degree here?"], r`Degree 7: seven zeros.`),
+    mc(2, r`A real polynomial has zeros $4$ and $2 - i$. Which must also be a zero?`, [r`$-4$`, r`$2 + i$`, r`$-2 + i$`, r`$i$`], 1, ["For polynomials with real coefficients, non-real zeros come in pairs.", "Each non-real zero is paired with its complex conjugate: $a - bi$ pairs with $a + bi$. Apply that to $2 - i$."], r`The conjugate $2 + i$.`),
+    short(2, r`Write the quadratic with real coefficients and zero $3i$, leading coefficient 1.`, ["x^2+9"], ["Real coefficients mean the conjugate of $3i$ must also be a zero.", "Multiply $(x - 3i)(x + 3i)$ and use $i^2 = -1$."], r`$(x - 3i)(x + 3i) = x^2 + 9$.`),
+    mc(3, r`Can a real cubic have exactly two real zeros (counted without multiplicity) and one non-real zero?`, ["Yes", "No, non-real zeros come in conjugate pairs", "Only if it has a double zero", "Only if the leading coefficient is negative"], 1, ["What rule governs non-real zeros of a polynomial with real coefficients?", "Count how many zeros the described cubic would need in total, and compare with its degree, 3."], r`One non-real zero would force its conjugate, making 4 zeros: impossible for degree 3.`, "review"),
   ],
 });

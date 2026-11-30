@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`A projectile's path is parametric: $x = v_0\cos\theta\,t$, $y = v_0\sin\theta\,t - 4.9t^2$. The slope $\frac{dy}{dx}$ gives its direction of travel at each moment.`),
   ],
   questions: [
-    num(1, r`$x = \cos t$, $y = \sin t$. Find $\frac{dy}{dx}$ at $t = \frac{\pi}{4}$.`, -1, {}, [], r`$\frac{\cos t}{-\sin t} = -1$.`),
-    num(2, r`$x = 3t + 1$, $y = t^2 - 4t$. Find $\frac{dy}{dx}$ at $t = 5$.`, 2, {}, [], r`$\frac{2t - 4}{3} = 2$.`),
-    num(2, r`For $x = 3t + 1$, $y = t^2 - 4t$, at what $t$ is the tangent horizontal?`, 2, {}, [], r`$2t - 4 = 0$.`),
-    mc(3, r`For $x = t^3 - 3t$, $y = t^2$, where is the tangent vertical?`, ["t = 0", "t = ±1", "t = ±√3", "nowhere"], 1, [], r`$\frac{dx}{dt} = 3t^2 - 3 = 0$ and $\frac{dy}{dt} = 2t \ne 0$ there.`, "review"),
+    num(1, r`$x = \cos t$, $y = \sin t$. Find $\frac{dy}{dx}$ at $t = \frac{\pi}{4}$.`, -1, {}, ["For parametric curves, $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$.", "Here $\\frac{dy}{dx} = \\frac{\\cos t}{-\\sin t}$. Substitute $t = \\frac{\\pi}{4}$."], r`$\frac{\cos t}{-\sin t} = -1$.`),
+    num(2, r`$x = 3t + 1$, $y = t^2 - 4t$. Find $\frac{dy}{dx}$ at $t = 5$.`, 2, {}, ["Use $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$.", "dy/dt = 2t − 4 and dx/dt = 3. Evaluate $\\frac{2t - 4}{3}$ at t = 5."], r`$\frac{2t - 4}{3} = 2$.`),
+    num(2, r`For $x = 3t + 1$, $y = t^2 - 4t$, at what $t$ is the tangent horizontal?`, 2, {}, ["A horizontal tangent occurs where dy/dt = 0 while dx/dt ≠ 0.", "Here dy/dt = 2t − 4 and dx/dt = 3 is never 0. Solve 2t − 4 = 0."], r`$2t - 4 = 0$.`),
+    mc(3, r`For $x = t^3 - 3t$, $y = t^2$, where is the tangent vertical?`, ["t = 0", "t = ±1", "t = ±√3", "nowhere"], 1, ["A vertical tangent occurs where dx/dt = 0 while dy/dt ≠ 0.", "Solve $\\frac{dx}{dt} = 3t^2 - 3 = 0$, then check that dy/dt = 2t is nonzero at those t."], r`$\frac{dx}{dt} = 3t^2 - 3 = 0$ and $\frac{dy}{dt} = 2t \ne 0$ there.`, "review"),
   ],
 });

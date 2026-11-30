@@ -32,9 +32,9 @@ export default lesson({
     callout("application", "Where this shows up", r`GPS locates you by intersecting circles (spheres in 3D) of known radius around satellites. Phone towers' coverage areas and earthquake epicenters are found the same way.`),
   ],
   questions: [
-    short(1, r`Write the equation of the circle with center $(0, 0)$ and radius 6.`, ["x^2+y^2=36"], [], r`$x^2 + y^2 = 36$.`),
-    short(2, r`Write the equation of the circle with center $(4, -1)$ and radius 3.`, ["(x-4)^2+(y+1)^2=9"], [], r`$(x - 4)^2 + (y + 1)^2 = 9$.`),
-    short(2, r`Find the center of $(x + 7)^2 + (y - 2)^2 = 10$. Enter as (h,k).`, ["(-7,2)"], [], r`$(-7, 2)$.`),
+    short(1, r`Write the equation of the circle with center $(0, 0)$ and radius 6.`, ["x^2+y^2=36"], ["A circle centered at the origin with radius $r$ has equation $x^2 + y^2 = r^2$.", "Substitute $r = 6$ and square it."], r`$x^2 + y^2 = 36$.`),
+    short(2, r`Write the equation of the circle with center $(4, -1)$ and radius 3.`, ["(x-4)^2+(y+1)^2=9"], ["The standard form is $(x - h)^2 + (y - k)^2 = r^2$ with center $(h, k)$.", "Substitute $h = 4$, $k = -1$, $r = 3$. Watch the sign: $y - (-1)$ simplifies."], r`$(x - 4)^2 + (y + 1)^2 = 9$.`),
+    short(2, r`Find the center of $(x + 7)^2 + (y - 2)^2 = 10$. Enter as (h,k).`, ["(-7,2)"], ["Compare with $(x - h)^2 + (y - k)^2 = r^2$; the center is $(h, k)$.", "Rewrite $x + 7$ as $x - (-7)$. What are $h$ and $k$?"], r`$(-7, 2)$.`),
     num(2, r`Find the radius of $x^2 + y^2 + 4x - 2y - 20 = 0$.`, 5, {}, [r`$(x + 2)^2 + (y - 1)^2 = 20 + 4 + 1$.`], r`$r^2 = 25$, so $r = 5$.`),
     mc(3, r`Is $(5, 3)$ on the circle $(x - 1)^2 + (y + 0)^2 = 25$?`, ["Yes", "No, it's inside", "No, it's outside", "Can't tell"], 0, ["Substitute the point."], r`$(4)^2 + 3^2 = 25$, so yes.`, "review"),
   ],

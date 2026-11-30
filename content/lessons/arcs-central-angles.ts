@@ -28,10 +28,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Pie charts turn percentages into central angles (25% → $90^\circ$), clocks move $30^\circ$ per hour, and gears and wheels are designed with arc measures.`),
   ],
   questions: [
-    num(1, r`A central angle measures $72^\circ$. What is the measure of its minor arc?`, 72, { unit: "°" }, [], r`$72^\circ$.`),
-    num(1, r`A minor arc measures $130^\circ$. Find the measure of the corresponding major arc.`, 230, { unit: "°" }, [], r`$360 - 130 = 230^\circ$.`),
-    num(2, r`In a pie chart, a category is 15% of the total. What central angle does it get?`, 54, { unit: "°" }, [], r`$0.15 \cdot 360 = 54^\circ$.`),
-    num(2, r`Adjacent arcs $\overset{\frown}{AB}$ and $\overset{\frown}{BC}$ measure $(3x + 10)^\circ$ and $(2x)^\circ$, and $m\overset{\frown}{ABC} = 110^\circ$. Find $m\overset{\frown}{AB}$.`, 70, { unit: "°" }, [], r`$5x + 10 = 110$, $x = 20$, so $70^\circ$.`),
-    mc(3, r`A diameter is perpendicular to a chord of length 16. What does the diameter do to the chord?`, ["Nothing", "Bisects it into two segments of 8", "Makes it a diameter", "Doubles it"], 1, [], r`A diameter perpendicular to a chord bisects it, giving two segments of 8.`, "review"),
+    num(1, r`A central angle measures $72^\circ$. What is the measure of its minor arc?`, 72, { unit: "°" }, ["The measure of a minor arc equals the measure of its central angle."], r`$72^\circ$.`),
+    num(1, r`A minor arc measures $130^\circ$. Find the measure of the corresponding major arc.`, 230, { unit: "°" }, ["A minor arc and its major arc together make the whole circle, 360°.", "Compute $360 - 130$."], r`$360 - 130 = 230^\circ$.`),
+    num(2, r`In a pie chart, a category is 15% of the total. What central angle does it get?`, 54, { unit: "°" }, ["A full pie chart is a circle of 360°, and each category gets its share of it.", "Compute 15% of 360°: $0.15 \\times 360$."], r`$0.15 \cdot 360 = 54^\circ$.`),
+    num(2, r`Adjacent arcs $\overset{\frown}{AB}$ and $\overset{\frown}{BC}$ measure $(3x + 10)^\circ$ and $(2x)^\circ$, and $m\overset{\frown}{ABC} = 110^\circ$. Find $m\overset{\frown}{AB}$.`, 70, { unit: "°" }, ["Arc Addition: $m\\overset{\\frown}{AB} + m\\overset{\\frown}{BC} = m\\overset{\\frown}{ABC}$.", "Solve $(3x + 10) + 2x = 110$ for $x$.", "Substitute $x$ into $3x + 10$ to get $m\\overset{\\frown}{AB}$."], r`$5x + 10 = 110$, $x = 20$, so $70^\circ$.`),
+    mc(3, r`A diameter is perpendicular to a chord of length 16. What does the diameter do to the chord?`, ["Nothing", "Bisects it into two segments of 8", "Makes it a diameter", "Doubles it"], 1, ["There is a theorem about a diameter (or radius) that is perpendicular to a chord.", "Such a diameter splits the chord into two equal parts. How long is each part of a chord of 16?"], r`A diameter perpendicular to a chord bisects it, giving two segments of 8.`, "review"),
   ],
 });

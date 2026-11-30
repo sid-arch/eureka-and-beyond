@@ -32,7 +32,7 @@ export default lesson({
   ],
   questions: [
     num(1, r`Find the zero of $\dfrac{x^2 - 9}{x + 3}$.`, 3, {}, ["Factor the numerator."], r`$\frac{(x - 3)(x + 3)}{x + 3}$: $x = -3$ is a hole, so the only zero is $x = 3$.`),
-    mc(2, r`How many real zeros does $\dfrac{x^2 + 4}{x - 1}$ have?`, ["0", "1", "2", "Infinitely many"], 0, [], r`$x^2 + 4 > 0$ for every real $x$.`),
+    mc(2, r`How many real zeros does $\dfrac{x^2 + 4}{x - 1}$ have?`, ["0", "1", "2", "Infinitely many"], 0, ["A rational function is zero only where its numerator is zero (and its denominator isn't).", "Can $x^2 + 4 = 0$ for any real x? Think about the smallest value $x^2$ can take."], r`$x^2 + 4 > 0$ for every real $x$.`),
     mc(2, r`Solve $\dfrac{x + 4}{x - 3} < 0$.`, [r`$-4 < x < 3$`, r`$x < -4$ or $x > 3$`, r`$-4 \le x < 3$`, r`$x > 3$`], 0, ["Test a value between −4 and 3, such as 0."], r`At $x = 0$: $\frac{4}{-3} < 0$. Outside the interval the sign is positive.`),
     mc(3, r`Which set solves $\dfrac{x}{(x - 2)^2} \ge 0$?`, [r`$x \ge 0$`, r`$x \ge 0,\ x \ne 2$`, r`$0 \le x < 2$`, r`$x > 2$`], 1, ["A squared factor doesn't change sign."], r`The denominator is positive except at $x = 2$, where it's undefined. So the sign is the sign of $x$: $x \ge 0$ with $x \ne 2$.`, "review"),
   ],

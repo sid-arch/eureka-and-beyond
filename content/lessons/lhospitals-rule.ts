@@ -32,9 +32,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Comparing growth rates, such as whether an algorithm's running time $n\log n$ grows slower than $n^{1.1}$, comes down to limits that L'Hospital's Rule settles.`),
   ],
   questions: [
-    num(1, r`Find $\lim_{x \to 0} \dfrac{e^{2x} - 1}{x}$.`, 2, {}, [], r`$\frac{2e^{2x}}{1} \to 2$.`),
-    num(2, r`Find $\lim_{x \to 1} \dfrac{\ln x}{x - 1}$.`, 1, {}, [], r`$\frac{1/x}{1} \to 1$.`),
-    num(2, r`Find $\lim_{x \to \infty} \dfrac{\ln x}{x}$.`, 0, {}, [], r`$\frac{1/x}{1} \to 0$.`),
-    mc(3, r`A student applies L'Hospital's Rule to $\lim_{x \to 0} \frac{x + 1}{x + 2}$ and gets 1. What went wrong?`, ["Nothing; the answer is 1", "The limit isn't indeterminate; direct substitution gives 1/2", "They should have used the Quotient Rule", "The limit doesn't exist"], 1, [], r`The rule applies only to 0/0 or ∞/∞.`, "review"),
+    num(1, r`Find $\lim_{x \to 0} \dfrac{e^{2x} - 1}{x}$.`, 2, {}, ["Substituting $x = 0$ gives $\\frac{0}{0}$, so L'Hospital's Rule applies.", "Differentiate top and bottom: $\\frac{2e^{2x}}{1}$. Now substitute $x = 0$."], r`$\frac{2e^{2x}}{1} \to 2$.`),
+    num(2, r`Find $\lim_{x \to 1} \dfrac{\ln x}{x - 1}$.`, 1, {}, ["At $x = 1$ you get $\\frac{\\ln 1}{0} = \\frac{0}{0}$. Use L'Hospital's Rule.", "Differentiate top and bottom: $\\frac{1/x}{1}$. Substitute $x = 1$."], r`$\frac{1/x}{1} \to 1$.`),
+    num(2, r`Find $\lim_{x \to \infty} \dfrac{\ln x}{x}$.`, 0, {}, ["As $x \\to \\infty$ this is $\\frac{\\infty}{\\infty}$, so L'Hospital's Rule applies.", "Differentiate top and bottom to get $\\frac{1/x}{1}$. What does $\\frac{1}{x}$ approach?"], r`$\frac{1/x}{1} \to 0$.`),
+    mc(3, r`A student applies L'Hospital's Rule to $\lim_{x \to 0} \frac{x + 1}{x + 2}$ and gets 1. What went wrong?`, ["Nothing; the answer is 1", "The limit isn't indeterminate; direct substitution gives 1/2", "They should have used the Quotient Rule", "The limit doesn't exist"], 1, ["L'Hospital's Rule only applies to the forms $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$.", "Substitute $x = 0$ directly into $\\frac{x + 1}{x + 2}$. Is the result indeterminate?"], r`The rule applies only to 0/0 or ∞/∞.`, "review"),
   ],
 });

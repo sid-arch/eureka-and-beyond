@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Software that evaluates $\ln x$ first shifts the input into a range where its series converges fast, because outside the radius the series is useless.`),
   ],
   questions: [
-    num(1, r`Find the radius of convergence of $\sum \frac{x^n}{2^n}$.`, 2, {}, [], r`$\left|\frac{x}{2}\right| < 1$.`),
-    mc(2, r`The interval of convergence of $\sum \frac{x^n}{n^2}$ is…`, [r`$(-1, 1)$`, r`$[-1, 1]$`, r`$[-1, 1)$`, r`$(-1, 1]$`], 1, [], r`$R = 1$; at both endpoints $\sum \frac{(\pm 1)^n}{n^2}$ converges absolutely.`),
-    mc(2, r`The radius of convergence of $\sum \frac{x^n}{n!}$ is…`, ["0", "1", "e", "∞"], 3, [], r`Ratio $\frac{|x|}{n + 1} \to 0$ for every $x$.`),
-    mc(3, r`$\sum n!\,x^n$ converges…`, ["for all x", "only at x = 0", "for |x| < 1", "for |x| < e"], 1, [], r`Ratio $(n + 1)|x| \to \infty$ unless $x = 0$.`, "review"),
+    num(1, r`Find the radius of convergence of $\sum \frac{x^n}{2^n}$.`, 2, {}, ["Use the ratio test: $\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{|x|}{2}$.", "Convergence needs $\\frac{|x|}{2} < 1$. Solve for |x|."], r`$\left|\frac{x}{2}\right| < 1$.`),
+    mc(2, r`The interval of convergence of $\sum \frac{x^n}{n^2}$ is…`, [r`$(-1, 1)$`, r`$[-1, 1]$`, r`$[-1, 1)$`, r`$(-1, 1]$`], 1, ["The ratio test gives R = 1; then test the endpoints x = 1 and x = −1 separately.", "At x = ±1 the terms have absolute value $\\frac{1}{n^2}$, a p-series with p = 2. Does each endpoint converge?"], r`$R = 1$; at both endpoints $\sum \frac{(\pm 1)^n}{n^2}$ converges absolutely.`),
+    mc(2, r`The radius of convergence of $\sum \frac{x^n}{n!}$ is…`, ["0", "1", "e", "∞"], 3, ["Use the ratio test: $\\left|\\frac{x^{n+1}/(n + 1)!}{x^n/n!}\\right| = \\frac{|x|}{n + 1}$.", "For a fixed x, what is $\\lim \\frac{|x|}{n + 1}$? For which x is that limit less than 1?"], r`Ratio $\frac{|x|}{n + 1} \to 0$ for every $x$.`),
+    mc(3, r`$\sum n!\,x^n$ converges…`, ["for all x", "only at x = 0", "for |x| < 1", "for |x| < e"], 1, ["Use the ratio test: $\\left|\\frac{(n + 1)!x^{n+1}}{n!x^n}\\right| = (n + 1)|x|$.", "If x ≠ 0, what happens to (n + 1)|x| as n → ∞? Then consider x = 0 separately."], r`Ratio $(n + 1)|x| \to \infty$ unless $x = 0$.`, "review"),
   ],
 });

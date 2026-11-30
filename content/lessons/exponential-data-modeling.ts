@@ -31,10 +31,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Compound interest, viral spread in early outbreaks, radioactive dating and cooling (as a difference from room temperature) all use exponential models.`),
   ],
   questions: [
-    mc(1, r`Outputs 5, 15, 45, 135 at $x = 0, 1, 2, 3$. What is the growth factor?`, ["3", "10", "5", "1.5"], 0, [], r`Each output is 3 times the last.`),
-    num(2, r`1000 dollars grows at 4% per year: $1000(1.04)^t$. Find the value after 10 years, to the nearest dollar.`, 1480, { tolerance: 1, unit: "dollars" }, [], r`$1000 \cdot 1.04^{10} \approx 1480.24$.`),
-    num(2, r`A town of 12,000 shrinks by 3% per year. What is the decay factor $b$?`, 0.97, { tolerance: 0.0001 }, [], r`$1 - 0.03 = 0.97$.`),
-    num(3, r`A substance has a half-life of 10 years. What fraction remains after 30 years? Give a decimal.`, 0.125, { tolerance: 0.0001 }, [], r`$(1/2)^3 = 0.125$.`),
-    mc(3, r`In $P(t) = 850(1.12)^t$, what does 850 represent?`, ["The growth rate", "The population when t = 0", "The population after 12 years", "The maximum population"], 1, [], r`$P(0) = 850$, the initial value.`, "review"),
+    mc(1, r`Outputs 5, 15, 45, 135 at $x = 0, 1, 2, 3$. What is the growth factor?`, ["3", "10", "5", "1.5"], 0, ["In exponential data with equal x-steps, each output is the previous one times a constant factor.", "Divide consecutive outputs: $\\frac{15}{5}$, $\\frac{45}{15}$, … What is the common ratio?"], r`Each output is 3 times the last.`),
+    num(2, r`1000 dollars grows at 4% per year: $1000(1.04)^t$. Find the value after 10 years, to the nearest dollar.`, 1480, { tolerance: 1, unit: "dollars" }, ["Substitute $t = 10$ into $1000(1.04)^t$.", "Compute $1.04^{10}$ on a calculator, multiply by 1000, and round to the nearest dollar."], r`$1000 \cdot 1.04^{10} \approx 1480.24$.`),
+    num(2, r`A town of 12,000 shrinks by 3% per year. What is the decay factor $b$?`, 0.97, { tolerance: 0.0001 }, ["For decay at rate r, the factor is $b = 1 - r$.", "Write 3% as a decimal and subtract it from 1. The 12,000 is the starting value, not part of b."], r`$1 - 0.03 = 0.97$.`),
+    num(3, r`A substance has a half-life of 10 years. What fraction remains after 30 years? Give a decimal.`, 0.125, { tolerance: 0.0001 }, ["Each half-life halves the amount remaining.", "30 years is how many half-lives of 10 years? Raise $\\frac{1}{2}$ to that power."], r`$(1/2)^3 = 0.125$.`),
+    mc(3, r`In $P(t) = 850(1.12)^t$, what does 850 represent?`, ["The growth rate", "The population when t = 0", "The population after 12 years", "The maximum population"], 1, ["In $P(t) = ab^t$, think about what happens at $t = 0$.", "Compute $P(0) = 850(1.12)^0$. Since $1.12^0 = 1$, what does 850 describe?"], r`$P(0) = 850$, the initial value.`, "review"),
   ],
 });

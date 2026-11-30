@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Structural engineers draw free-body diagrams of every joint in a bridge; elevator designers use them to size cables for the largest acceleration.`),
   ],
   questions: [
-    num(1, r`A 2 kg book rests on a table. What normal force acts on it, in newtons?`, 19.6, { tolerance: 0.01, unit: "N" }, [], r`$F_N = mg$.`),
-    num(2, r`A 10 kg box is pulled across a frictionless floor by a 30 N horizontal rope. Find its acceleration.`, 3, { unit: "m/s²" }, [], r`$\frac{30}{10}$.`),
-    num(2, r`A 70 kg person in an elevator accelerating upward at 1 m/s² stands on a scale. What does the scale read, in newtons?`, 756, { unit: "N" }, [], r`$70(9.8 + 1) = 756$.`),
-    mc(3, r`Which force does NOT belong on a free-body diagram of a block sliding down a ramp?`, ["Weight", "Normal force", "Friction", "The force the block exerts on the ramp"], 3, [], r`That force acts on the ramp.`, "review"),
+    num(1, r`A 2 kg book rests on a table. What normal force acts on it, in newtons?`, 19.6, { tolerance: 0.01, unit: "N" }, ["The book is at rest, so the upward normal force balances its weight.", "Weight is $mg$: compute $2 \\times 9.8$."], r`$F_N = mg$.`),
+    num(2, r`A 10 kg box is pulled across a frictionless floor by a 30 N horizontal rope. Find its acceleration.`, 3, { unit: "m/s²" }, ["With no friction, the rope's pull is the net force. Use Newton's second law, $a = \\frac{F}{m}$.", "Divide the 30 N force by the 10 kg mass."], r`$\frac{30}{10}$.`),
+    num(2, r`A 70 kg person in an elevator accelerating upward at 1 m/s² stands on a scale. What does the scale read, in newtons?`, 756, { unit: "N" }, ["The scale reads the normal force. Upward acceleration means the normal force must exceed the weight.", "Newton's second law with up positive: $N - mg = ma$, so $N = m(g + a)$.", "Substitute: $N = 70(9.8 + 1)$."], r`$70(9.8 + 1) = 756$.`),
+    mc(3, r`Which force does NOT belong on a free-body diagram of a block sliding down a ramp?`, ["Weight", "Normal force", "Friction", "The force the block exerts on the ramp"], 3, ["A free-body diagram shows only forces acting on the block itself.", "For each option, ask which object the force acts on. Is it the block, or something else?"], r`That force acts on the ramp.`, "review"),
   ],
 });

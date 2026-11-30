@@ -34,9 +34,9 @@ export default lesson({
     callout("application", "Where this shows up", r`If air temperature changes with altitude and a balloon's altitude changes with time, the rate the balloon's thermometer changes is (°C per meter) × (meters per second).`),
   ],
   questions: [
-    num(1, r`Find $\frac{d}{dx}\sqrt{x^2 + 9}$ at $x = 4$.`, 0.8, { tolerance: 0.001 }, [], r`$\frac{x}{\sqrt{x^2 + 9}} = \frac{4}{5}$.`),
-    num(2, r`$g(2) = 5$, $g'(2) = -3$, $f'(5) = 2$. Find $(f \circ g)'(2)$.`, -6, {}, [], r`$f'(5)g'(2) = -6$.`),
-    mc(2, r`$\frac{d}{dx}e^{\sin x}$ is…`, [r`$e^{\sin x}$`, r`$e^{\cos x}$`, r`$\cos x\, e^{\sin x}$`, r`$\sin x\, e^{\sin x - 1}$`], 2, [], r`Outside $e^u$, inside $\sin x$.`),
-    num(3, r`Find $\frac{d}{dx}\ln(\cos x)$ at $x = \frac{\pi}{4}$.`, -1, {}, [], r`$\frac{-\sin x}{\cos x} = -\tan x = -1$.`, "review"),
+    num(1, r`Find $\frac{d}{dx}\sqrt{x^2 + 9}$ at $x = 4$.`, 0.8, { tolerance: 0.001 }, ["Chain rule: outer function $\\sqrt{u}$, inner $u = x^2 + 9$.", "The derivative is $\\frac{1}{2\\sqrt{x^2 + 9}} \\cdot 2x = \\frac{x}{\\sqrt{x^2 + 9}}$. At $x = 4$, $\\sqrt{16 + 9} = 5$."], r`$\frac{x}{\sqrt{x^2 + 9}} = \frac{4}{5}$.`),
+    num(2, r`$g(2) = 5$, $g'(2) = -3$, $f'(5) = 2$. Find $(f \circ g)'(2)$.`, -6, {}, ["Chain rule: $(f \\circ g)'(2) = f'(g(2)) \\cdot g'(2)$.", "$g(2) = 5$, so you need $f'(5) \\cdot g'(2) = 2 \\cdot (-3)$."], r`$f'(5)g'(2) = -6$.`),
+    mc(2, r`$\frac{d}{dx}e^{\sin x}$ is…`, [r`$e^{\sin x}$`, r`$e^{\cos x}$`, r`$\cos x\, e^{\sin x}$`, r`$\sin x\, e^{\sin x - 1}$`], 2, ["Outer function $e^u$, inner function $u = \\sin x$.", "Differentiate the outside (it stays $e^{\\sin x}$) and multiply by the derivative of the inside."], r`Outside $e^u$, inside $\sin x$.`),
+    num(3, r`Find $\frac{d}{dx}\ln(\cos x)$ at $x = \frac{\pi}{4}$.`, -1, {}, ["Chain rule: $\\frac{d}{dx}\\ln u = \\frac{u'}{u}$ with $u = \\cos x$.", "The derivative is $\\frac{-\\sin x}{\\cos x} = -\\tan x$. What is $\\tan\\frac{\\pi}{4}$?"], r`$\frac{-\sin x}{\cos x} = -\tan x = -1$.`, "review"),
   ],
 });

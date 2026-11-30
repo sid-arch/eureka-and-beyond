@@ -33,8 +33,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Scissors and crossing roads form vertical angles; a ramp meeting flat ground forms a linear pair. Carpenters cut complementary angles to make picture-frame corners fit at $90^\circ$.`),
   ],
   questions: [
-    num(1, r`Find the complement of a $37^\circ$ angle.`, 53, { unit: "°" }, [], r`$90 - 37 = 53^\circ$.`),
-    num(1, r`Find the supplement of a $112^\circ$ angle.`, 68, { unit: "°" }, [], r`$180 - 112 = 68^\circ$.`),
+    num(1, r`Find the complement of a $37^\circ$ angle.`, 53, { unit: "°" }, ["Complementary angles add up to 90°.", "Subtract: $90 - 37$."], r`$90 - 37 = 53^\circ$.`),
+    num(1, r`Find the supplement of a $112^\circ$ angle.`, 68, { unit: "°" }, ["Supplementary angles add up to 180°.", "Subtract: $180 - 112$."], r`$180 - 112 = 68^\circ$.`),
     num(2, r`Two angles form a linear pair. One is $(4x + 8)^\circ$ and the other is $(2x + 22)^\circ$. Find $x$.`, 25, {}, ["They sum to 180."], r`$6x + 30 = 180$, $x = 25$ (angles 108° and 72°).`),
     num(2, r`Vertical angles measure $(7x - 12)^\circ$ and $(4x + 27)^\circ$. Find the angle measure.`, 79, { unit: "°" }, ["Set them equal: x = 13."], r`$7(13) - 12 = 79^\circ$.`),
     mc(2, r`Can two acute angles be supplementary?`, ["Yes, always", "No; their sum is less than 180°", "Only if both are 90°", "Only if they are vertical"], 1, ["Each acute angle is less than 90°."], r`Two angles each less than $90^\circ$ sum to less than $180^\circ$.`),

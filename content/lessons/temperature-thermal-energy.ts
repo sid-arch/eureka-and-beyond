@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Thermostats use bimetallic strips that bend as two metals expand differently; double-pane windows slow conduction; the Sun warms Earth by radiation.`),
   ],
   questions: [
-    num(1, r`Convert 100 °F to Celsius, to one decimal place.`, 37.8, { tolerance: 0.1, unit: "°C" }, [], r`$\frac59(100 - 32)$.`),
-    num(1, r`Convert 300 K to Celsius, to two decimal places.`, 26.85, { tolerance: 0.01, unit: "°C" }, [], r`$300 - 273.15$.`),
-    num(2, r`A 2 m aluminum rod (α = 23 × 10⁻⁶ /°C) heats by 50 °C. Find its expansion in mm.`, 2.3, { tolerance: 0.01, unit: "mm" }, [], r`$23\times10^{-6}(2)(50) = 0.0023$ m.`),
-    mc(3, r`A metal spoon feels colder than a wooden one at the same temperature because…`, ["metal is colder", "metal conducts heat away from your hand faster", "wood is warmer", "metal radiates more"], 1, [], r`Same temperature; different conductivity.`, "review"),
+    num(1, r`Convert 100 °F to Celsius, to one decimal place.`, 37.8, { tolerance: 0.1, unit: "°C" }, ["Use $T_C = \\frac{5}{9}(T_F - 32)$.", "Compute $\\frac{5}{9}(100 - 32)$ and round to one decimal."], r`$\frac59(100 - 32)$.`),
+    num(1, r`Convert 300 K to Celsius, to two decimal places.`, 26.85, { tolerance: 0.01, unit: "°C" }, ["Kelvin and Celsius degrees are the same size; the scales are offset by 273.15: $T_C = T_K - 273.15$.", "Compute $300 - 273.15$."], r`$300 - 273.15$.`),
+    num(2, r`A 2 m aluminum rod (α = 23 × 10⁻⁶ /°C) heats by 50 °C. Find its expansion in mm.`, 2.3, { tolerance: 0.01, unit: "mm" }, ["Linear expansion is $\\Delta L = \\alpha L_0 \\Delta T$.", "Compute $23 \\times 10^{-6} \\times 2 \\times 50$ in meters, then multiply by 1000 to get millimeters."], r`$23\times10^{-6}(2)(50) = 0.0023$ m.`),
+    mc(3, r`A metal spoon feels colder than a wooden one at the same temperature because…`, ["metal is colder", "metal conducts heat away from your hand faster", "wood is warmer", "metal radiates more"], 1, ["Both spoons are at the same temperature, so the difference must be in how fast heat leaves your hand.", "Your skin senses the rate of heat flow. Which material is the better thermal conductor?"], r`Same temperature; different conductivity.`, "review"),
   ],
 });

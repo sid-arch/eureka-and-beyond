@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Regulators test whether mean emissions exceed a limit; coaches test whether training changed mean sprint times (paired, before and after).`),
   ],
   questions: [
-    num(1, r`$\bar{x} = 52$, $\mu_0 = 50$, $s = 6$, $n = 36$. Find $t$.`, 2, {}, [], r`$\frac{2}{6/6} = 2$.`),
-    mc(2, r`With $t = 2$ and $df = 35$, $H_a: \mu > 50$, the P-value is about…`, ["0.027", "0.05", "0.27", "0.0027"], 0, [], r`$P(t_{35} \ge 2) \approx 0.027$.`),
-    mc(2, r`Ten students' scores are measured before and after a course. The right test is…`, ["Two-sample t", "One-sample t on the 10 differences", "Two-proportion z", "Chi-square"], 1, [], r`Paired data.`),
-    mc(3, r`A t test with $n = 8$ is planned, and the data's dot plot shows a strong outlier. What should you do?`, ["Proceed normally", "Be cautious: the Normal condition is questionable, so the P-value may be unreliable", "Use z instead", "Double the sample"], 1, [], r`Small samples need roughly symmetric data without outliers.`, "review"),
+    num(1, r`$\bar{x} = 52$, $\mu_0 = 50$, $s = 6$, $n = 36$. Find $t$.`, 2, {}, ["Use $t = \\frac{\\bar{x} - \\mu_0}{s/\\sqrt{n}}$.", "Substitute: $t = \\frac{52 - 50}{6/\\sqrt{36}}$."], r`$\frac{2}{6/6} = 2$.`),
+    mc(2, r`With $t = 2$ and $df = 35$, $H_a: \mu > 50$, the P-value is about…`, ["0.027", "0.05", "0.27", "0.0027"], 0, ["For $H_a: \\mu > 50$, the P-value is the area to the right of t = 2 in a t distribution with 35 df.", "Use tcdf (lower 2, a large upper bound, df 35). It should be a bit more than $P(Z \\ge 2) \\approx 0.023$."], r`$P(t_{35} \ge 2) \approx 0.027$.`),
+    mc(2, r`Ten students' scores are measured before and after a course. The right test is…`, ["Two-sample t", "One-sample t on the 10 differences", "Two-proportion z", "Chi-square"], 1, ["Are the before and after scores from two separate groups, or from the same students?", "With two linked measurements per student, compute each student's difference first. How many samples do you then have?"], r`Paired data.`),
+    mc(3, r`A t test with $n = 8$ is planned, and the data's dot plot shows a strong outlier. What should you do?`, ["Proceed normally", "Be cautious: the Normal condition is questionable, so the P-value may be unreliable", "Use z instead", "Double the sample"], 1, ["A t procedure with n < 30 needs the data to look roughly symmetric with no outliers.", "Here n = 8 and there's a strong outlier. Is the Normal/Large Sample condition clearly met?"], r`Small samples need roughly symmetric data without outliers.`, "review"),
   ],
 });

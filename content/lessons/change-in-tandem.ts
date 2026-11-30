@@ -30,8 +30,8 @@ export default lesson({
   ],
   questions: [
     mc(1, r`$y$ values 10, 8, 5, 1 for equally spaced $x$. The function is…`, ["Increasing, concave up", "Decreasing, concave down", "Decreasing, concave up", "Increasing, concave down"], 1, [r`Differences −2, −3, −4.`], r`Decreasing, and the rate is decreasing (more negative): concave down.`),
-    mc(2, r`A population grows, but each year it adds fewer people than the year before. Its graph is…`, ["Increasing, concave up", "Increasing, concave down", "Decreasing, concave up", "Linear"], 1, [], r`Increasing with a decreasing rate: concave down.`),
-    mc(2, r`Where on $y = x^3$ is the point of inflection?`, ["(1, 1)", "(0, 0)", "(−1, −1)", "None"], 1, [], r`Concave down for $x < 0$ and up for $x > 0$.`),
+    mc(2, r`A population grows, but each year it adds fewer people than the year before. Its graph is…`, ["Increasing, concave up", "Increasing, concave down", "Decreasing, concave up", "Linear"], 1, ["The population is going up, so the graph is increasing. Now look at how the yearly increase changes.", "If the rate of increase keeps shrinking, does the graph bend upward or bend downward?"], r`Increasing with a decreasing rate: concave down.`),
+    mc(2, r`Where on $y = x^3$ is the point of inflection?`, ["(1, 1)", "(0, 0)", "(−1, −1)", "None"], 1, ["An inflection point is where concavity changes, from bending down to bending up or the reverse.", "Picture $y = x^3$: on which side of which point does it bend down, and on which side does it bend up?"], r`Concave down for $x < 0$ and up for $x > 0$.`),
     mc(3, r`A car's speed is increasing at a decreasing rate. Which describes its distance-time graph at that time?`, ["Increasing, concave up", "Increasing, concave down", "Decreasing", "Constant"], 0, ["Speed is the rate of change of distance."], r`Distance increases, and its rate (speed) is increasing: concave up. (The speed graph itself is concave down.)`, "review"),
   ],
 });

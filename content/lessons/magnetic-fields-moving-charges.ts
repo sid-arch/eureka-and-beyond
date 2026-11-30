@@ -33,9 +33,9 @@ export default lesson({
     callout("tip", "Try this", r`The force is always perpendicular to the velocity, so the particle circles at constant speed. Raise the speed and watch the radius grow in proportion.`, "experiment"),
   ],
   questions: [
-    num(2, r`A velocity selector has E = 2000 V/m and B = 0.01 T. Find the selected speed.`, 200000, { unit: "m/s" }, [], r`$\frac{E}{B}$.`),
-    num(3, r`An alpha particle (m = 6.64 × 10⁻²⁷ kg, q = 3.2 × 10⁻¹⁹ C) moves at 2 × 10⁶ m/s perpendicular to a 1 T field. Find r in cm, to two decimal places.`, 4.15, { tolerance: 0.02, unit: "cm" }, [], r`$\frac{6.64\times10^{-27}(2\times10^6)}{3.2\times10^{-19}} \approx 0.0415$ m.`),
-    mc(2, r`Doubling a proton's speed in a uniform field changes its period by a factor of…`, ["2", "½", "1", "4"], 2, [], r`$T = \frac{2\pi m}{qB}$.`),
-    mc(3, r`Two parallel wires carry currents in opposite directions. They…`, ["attract", "repel", "feel no force", "twist"], 1, [], r`Opposite currents repel.`, "review"),
+    num(2, r`A velocity selector has E = 2000 V/m and B = 0.01 T. Find the selected speed.`, 200000, { unit: "m/s" }, ["In a velocity selector, a charge passes straight through when the electric and magnetic forces balance: qE = qvB.", "Solve for $v = \\frac{E}{B}$ and substitute E = 2000 V/m and B = 0.01 T."], r`$\frac{E}{B}$.`),
+    num(3, r`An alpha particle (m = 6.64 × 10⁻²⁷ kg, q = 3.2 × 10⁻¹⁹ C) moves at 2 × 10⁶ m/s perpendicular to a 1 T field. Find r in cm, to two decimal places.`, 4.15, { tolerance: 0.02, unit: "cm" }, ["The magnetic force provides the centripetal force: $qvB = \\frac{mv^2}{r}$, so $r = \\frac{mv}{qB}$.", "Substitute $m = 6.64\\times10^{-27}$ kg, $v = 2\\times10^6$ m/s, $q = 3.2\\times10^{-19}$ C and B = 1 T.", "Your result is in meters; multiply by 100 for centimeters."], r`$\frac{6.64\times10^{-27}(2\times10^6)}{3.2\times10^{-19}} \approx 0.0415$ m.`),
+    mc(2, r`Doubling a proton's speed in a uniform field changes its period by a factor of…`, ["2", "½", "1", "4"], 2, ["Write the period of circular motion: $T = \\frac{2\\pi r}{v}$ with $r = \\frac{mv}{qB}$.", "Substitute r: the v cancels, leaving $T = \\frac{2\\pi m}{qB}$. Does speed appear anywhere in it?"], r`$T = \frac{2\pi m}{qB}$.`),
+    mc(3, r`Two parallel wires carry currents in opposite directions. They…`, ["attract", "repel", "feel no force", "twist"], 1, ["Each wire sits in the other's magnetic field and feels a force $F = IL \\times B$. Use the right-hand rule.", "Recall the rule: parallel currents attract. What changes when one current is reversed?"], r`Opposite currents repel.`, "review"),
   ],
 });

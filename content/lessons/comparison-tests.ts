@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Engineers bound complicated error sums by simpler geometric ones to guarantee that an algorithm's total error stays finite.`),
   ],
   questions: [
-    mc(1, r`$\sum \frac{1}{2^n + 3}$ converges by comparison with…`, [r`$\sum \frac{1}{n}$`, r`$\sum \frac{1}{2^n}$`, r`$\sum \frac{1}{3}$`, r`$\sum 2^n$`], 1, [], r`Smaller than a convergent geometric series.`),
+    mc(1, r`$\sum \frac{1}{2^n + 3}$ converges by comparison with…`, [r`$\sum \frac{1}{n}$`, r`$\sum \frac{1}{2^n}$`, r`$\sum \frac{1}{3}$`, r`$\sum 2^n$`], 1, ["For large n, $2^n + 3$ behaves like $2^n$, and $\\frac{1}{2^n + 3} < \\frac{1}{2^n}$.", "You need a convergent series that is larger term by term. Which option is a convergent geometric series?"], r`Smaller than a convergent geometric series.`),
     mc(2, r`$\sum \frac{1}{\sqrt{n} - 0.5}$…`, ["converges", "diverges"], 1, [r`Compare with $\frac{1}{\sqrt{n}}$.`], r`Bigger than a divergent p-series ($p = \frac{1}{2}$).`),
-    mc(2, r`For $\sum \frac{n^2 + 1}{n^4 + n}$, the best benchmark is…`, [r`$\frac{1}{n}$`, r`$\frac{1}{n^2}$`, r`$\frac{1}{n^4}$`, r`$\frac{1}{2^n}$`], 1, [], r`Dominant terms $\frac{n^2}{n^4}$. The series converges.`),
-    mc(3, r`Limit comparison gives $L = 0$ with a divergent $\sum b_n$. Conclusion?`, ["Converges", "Diverges", "Inconclusive", "Sum is 0"], 2, [], r`The test needs $0 < L < \infty$.`, "review"),
+    mc(2, r`For $\sum \frac{n^2 + 1}{n^4 + n}$, the best benchmark is…`, [r`$\frac{1}{n}$`, r`$\frac{1}{n^2}$`, r`$\frac{1}{n^4}$`, r`$\frac{1}{2^n}$`], 1, ["Keep only the dominant terms in the numerator and denominator.", "The dominant terms are $n^2$ on top and $n^4$ on the bottom. Simplify $\\frac{n^2}{n^4}$."], r`Dominant terms $\frac{n^2}{n^4}$. The series converges.`),
+    mc(3, r`Limit comparison gives $L = 0$ with a divergent $\sum b_n$. Conclusion?`, ["Converges", "Diverges", "Inconclusive", "Sum is 0"], 2, ["The limit comparison test gives a conclusion only when $0 < L < \\infty$.", "Here L = 0, which means $a_n$ is much smaller than $b_n$. Does being smaller than a divergent series tell you anything?"], r`The test needs $0 < L < \infty$.`, "review"),
   ],
 });

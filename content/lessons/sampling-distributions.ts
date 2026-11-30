@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Every poll's margin of error comes from the sampling distribution of $\hat{p}$; quality engineers chart sample means because the CLT makes them nearly normal.`),
   ],
   questions: [
-    mc(1, r`The average height of all U.S. adults is a…`, ["statistic", "parameter", "sample", "sampling distribution"], 1, [], r`It describes the whole population.`),
-    num(2, r`A population has $\sigma = 12$. Find the standard deviation of $\bar{x}$ for samples of size 36.`, 2, {}, [], r`$\frac{12}{\sqrt{36}} = 2$.`),
-    mc(2, r`Sample size goes from 100 to 400. The standard deviation of $\hat{p}$…`, ["doubles", "halves", "is divided by 4", "doesn't change"], 1, [], r`Multiplying $n$ by 4 divides the SD by $\sqrt{4} = 2$.`),
-    mc(3, r`A population is strongly skewed right. For samples of size 50, the distribution of $\bar{x}$ is…`, ["strongly skewed right", "approximately normal", "uniform", "skewed left"], 1, [], r`By the Central Limit Theorem.`, "review"),
+    mc(1, r`The average height of all U.S. adults is a…`, ["statistic", "parameter", "sample", "sampling distribution"], 1, ["A parameter describes a population; a statistic describes a sample.", "Does \"all U.S. adults\" describe a whole population or a sample from it?"], r`It describes the whole population.`),
+    num(2, r`A population has $\sigma = 12$. Find the standard deviation of $\bar{x}$ for samples of size 36.`, 2, {}, ["The standard deviation of $\\bar{x}$ is $\\frac{\\sigma}{\\sqrt{n}}$.", "Compute $\\frac{12}{\\sqrt{36}}$."], r`$\frac{12}{\sqrt{36}} = 2$.`),
+    mc(2, r`Sample size goes from 100 to 400. The standard deviation of $\hat{p}$…`, ["doubles", "halves", "is divided by 4", "doesn't change"], 1, ["The SD of $\\hat{p}$ is $\\sqrt{\\frac{p(1-p)}{n}}$, so it shrinks with $\\sqrt{n}$, not n.", "n is multiplied by 4. What is $\\sqrt{4}$, and what does dividing the SD by it do?"], r`Multiplying $n$ by 4 divides the SD by $\sqrt{4} = 2$.`),
+    mc(3, r`A population is strongly skewed right. For samples of size 50, the distribution of $\bar{x}$ is…`, ["strongly skewed right", "approximately normal", "uniform", "skewed left"], 1, ["Which theorem describes the shape of the sampling distribution of $\\bar{x}$ for large samples?", "The Central Limit Theorem applies when n is large (n ≥ 30 is a common rule). Is n = 50 large enough?"], r`By the Central Limit Theorem.`, "review"),
   ],
 });

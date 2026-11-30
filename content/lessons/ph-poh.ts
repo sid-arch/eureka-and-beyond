@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Blood is held near pH 7.4; swimming pools are kept at 7.2–7.8; acid rain is below 5.6.`),
   ],
   questions: [
-    num(1, r`Find the pH of 0.001 M HCl.`, 3, {}, [], r`$[\text{H}^+] = 10^{-3}$.`),
-    num(2, r`Find the pH of 0.020 M NaOH, to two decimal places.`, 12.3, { tolerance: 0.01 }, [], r`$\text{pOH} = 1.70$, so pH = 12.30.`),
-    num(2, r`How many times more [H⁺] does pH 2 have than pH 5?`, 1000, {}, [], r`$10^3$.`),
-    mc(3, r`[H⁺] = 1 × 10⁻⁹ M. The solution is…`, ["acidic", "neutral", "basic", "impossible"], 2, [], r`pH 9.`, "review"),
+    num(1, r`Find the pH of 0.001 M HCl.`, 3, {}, ["HCl is a strong acid, so [H⁺] equals the acid concentration.", "pH = −log[H⁺]. Write 0.001 as a power of 10 and take the negative log."], r`$[\text{H}^+] = 10^{-3}$.`),
+    num(2, r`Find the pH of 0.020 M NaOH, to two decimal places.`, 12.3, { tolerance: 0.01 }, ["NaOH is a strong base, so [OH⁻] = 0.020 M. Find pOH first.", "pOH = −log(0.020). Then use pH + pOH = 14."], r`$\text{pOH} = 1.70$, so pH = 12.30.`),
+    num(2, r`How many times more [H⁺] does pH 2 have than pH 5?`, 1000, {}, ["Each pH unit is a factor of 10 in [H⁺].", "pH 2 and pH 5 differ by 3 units. Raise 10 to that power."], r`$10^3$.`),
+    mc(3, r`[H⁺] = 1 × 10⁻⁹ M. The solution is…`, ["acidic", "neutral", "basic", "impossible"], 2, ["Find the pH: pH = −log[H⁺].", "With [H⁺] = $10^{-9}$, compare the pH with 7, the neutral point at 25 °C."], r`pH 9.`, "review"),
   ],
 });

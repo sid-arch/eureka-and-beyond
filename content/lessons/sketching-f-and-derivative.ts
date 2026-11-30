@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`A velocity graph from a fitness tracker can be turned into a rough position graph, and vice versa, using exactly these ideas.`),
   ],
   questions: [
-    mc(1, r`$f$ has a relative maximum at $x = 2$ and is differentiable. On the graph of $f'$, at $x = 2$…`, ["f′ has a maximum", "f′ crosses the axis from above to below", "f′ crosses from below to above", "f′ is undefined"], 1, [], r`$f'$ changes from positive to negative.`),
-    mc(2, r`$f'$ has a relative minimum at $x = -1$. Then $f$ has…`, ["a relative min at −1", "an inflection point at −1", "a relative max at −1", "a zero at −1"], 1, [], r`$f''$ changes sign there.`),
-    mc(2, r`$f(x)$ and $g(x) = f(x) + 7$ have derivatives that are…`, ["the same", "differ by 7", "differ by 7x", "unrelated"], 0, [], r`The derivative of a constant is 0.`),
-    mc(3, r`$f'$ is positive and decreasing on $(1, 3)$. Then on $(1, 3)$, $f$ is…`, ["increasing and concave up", "increasing and concave down", "decreasing and concave up", "decreasing and concave down"], 1, [], r`$f' > 0$: increasing; $f'$ decreasing: concave down.`, "review"),
+    mc(1, r`$f$ has a relative maximum at $x = 2$ and is differentiable. On the graph of $f'$, at $x = 2$…`, ["f′ has a maximum", "f′ crosses the axis from above to below", "f′ crosses from below to above", "f′ is undefined"], 1, ["At a relative max of $f$, $f$ goes from increasing to decreasing.", "So $f'$ goes from positive to negative at $x = 2$. How does that look on the graph of $f'$ relative to the $x$-axis?"], r`$f'$ changes from positive to negative.`),
+    mc(2, r`$f'$ has a relative minimum at $x = -1$. Then $f$ has…`, ["a relative min at −1", "an inflection point at −1", "a relative max at −1", "a zero at −1"], 1, ["A relative minimum of $f'$ is where $f'$ switches from decreasing to increasing.", "So $f''$ changes sign at $x = -1$. What does a sign change of $f''$ mean for $f$?"], r`$f''$ changes sign there.`),
+    mc(2, r`$f(x)$ and $g(x) = f(x) + 7$ have derivatives that are…`, ["the same", "differ by 7", "differ by 7x", "unrelated"], 0, ["Differentiate $g(x) = f(x) + 7$ term by term.", "What is the derivative of the constant 7?"], r`The derivative of a constant is 0.`),
+    mc(3, r`$f'$ is positive and decreasing on $(1, 3)$. Then on $(1, 3)$, $f$ is…`, ["increasing and concave up", "increasing and concave down", "decreasing and concave up", "decreasing and concave down"], 1, ["Use two facts: the sign of $f'$ gives the direction of $f$, and whether $f'$ increases or decreases gives concavity.", "$f' > 0$ tells you one thing; $f'$ decreasing means $f'' < 0$. Combine them."], r`$f' > 0$: increasing; $f'$ decreasing: concave down.`, "review"),
   ],
 });

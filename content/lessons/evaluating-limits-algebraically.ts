@@ -31,10 +31,10 @@ export default lesson({
     callout("application", "Where this shows up", r`The derivative is defined as a limit of difference quotients, which almost always start as 0/0 and need exactly these algebraic tricks.`),
   ],
   questions: [
-    num(1, r`Evaluate $\lim_{x \to 2} (x^3 - 4x + 1)$.`, 1, {}, [], r`$8 - 8 + 1 = 1$.`),
+    num(1, r`Evaluate $\lim_{x \to 2} (x^3 - 4x + 1)$.`, 1, {}, ["Polynomials are continuous, so you can substitute directly.", "Compute $2^3 - 4(2) + 1$."], r`$8 - 8 + 1 = 1$.`),
     num(2, r`Evaluate $\lim_{x \to -4} \dfrac{x^2 + 7x + 12}{x + 4}$.`, -1, {}, [r`$(x + 3)(x + 4)$.`], r`$x + 3 \to -1$.`),
     num(2, r`Evaluate $\lim_{x \to 4} \dfrac{\sqrt{x} - 2}{x - 4}$. Enter a decimal.`, 0.25, {}, ["Rationalize the numerator."], r`$\frac{1}{\sqrt{x} + 2} \to \frac{1}{4}$.`),
-    num(2, r`Evaluate $\lim_{x \to \infty} \dfrac{3x + 1}{x^2 - 2}$.`, 0, {}, [], r`Numerator degree lower: 0.`),
+    num(2, r`Evaluate $\lim_{x \to \infty} \dfrac{3x + 1}{x^2 - 2}$.`, 0, {}, ["For a rational function as x → ∞, compare the degrees of the numerator and denominator.", "The numerator has degree 1 and the denominator degree 2. Divide everything by $x^2$: what happens to each term?"], r`Numerator degree lower: 0.`),
     short(3, r`Evaluate $\lim_{h \to 0} \dfrac{(2 + h)^2 - 4}{h}$.`, ["4"], [r`$\frac{4h + h^2}{h} = 4 + h$.`], r`4. (This is the slope of $x^2$ at $x = 2$.)`, "review"),
   ],
 });

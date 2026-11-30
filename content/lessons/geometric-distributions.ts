@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Sales calls until the first sale, attempts until a network connection succeeds, and screenings until finding a matching donor are geometric.`),
   ],
   questions: [
-    num(1, r`$p = 0.2$. Find $P(X = 2)$.`, 0.16, { tolerance: 0.001 }, [], r`$0.8 \cdot 0.2 = 0.16$.`),
-    num(1, r`$p = 0.25$. Find the mean number of trials to the first success.`, 4, {}, [], r`$\frac{1}{0.25} = 4$.`),
-    num(2, r`Flip a fair coin until heads. Find $P(\text{more than 3 flips are needed})$.`, 0.125, { tolerance: 0.001 }, [], r`$0.5^3 = 0.125$.`),
-    mc(3, r`Which is a geometric setting?`, ["Number of heads in 10 flips", "Number of cards drawn without replacement until an ace, from one deck", "Number of free throws until the first miss, for a 70% shooter with independent shots", "Number of girls in a family of 4"], 2, [], r`Independent trials, constant $p$ = 0.3 of a miss, counting to the first "success."`, "review"),
+    num(1, r`$p = 0.2$. Find $P(X = 2)$.`, 0.16, { tolerance: 0.001 }, ["In a geometric setting, $P(X = k) = (1-p)^{k-1}p$: k − 1 failures, then a success.", "With k = 2: one failure then a success, so compute $0.8 \\cdot 0.2$."], r`$0.8 \cdot 0.2 = 0.16$.`),
+    num(1, r`$p = 0.25$. Find the mean number of trials to the first success.`, 4, {}, ["The mean of a geometric distribution is $\\mu = \\frac{1}{p}$.", "Compute $\\frac{1}{0.25}$."], r`$\frac{1}{0.25} = 4$.`),
+    num(2, r`Flip a fair coin until heads. Find $P(\text{more than 3 flips are needed})$.`, 0.125, { tolerance: 0.001 }, ["Needing more than 3 flips means the first 3 flips were all tails.", "Each flip is tails with probability 0.5, independently. Compute $0.5^3$."], r`$0.5^3 = 0.125$.`),
+    mc(3, r`Which is a geometric setting?`, ["Number of heads in 10 flips", "Number of cards drawn without replacement until an ace, from one deck", "Number of free throws until the first miss, for a 70% shooter with independent shots", "Number of girls in a family of 4"], 2, ["A geometric setting has independent trials, the same probability of success each time, and counts trials until the first success.", "Check each option: is it counting until a first event, and does p stay constant? Drawing without replacement changes p."], r`Independent trials, constant $p$ = 0.3 of a miss, counting to the first "success."`, "review"),
   ],
 });

@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`If a model says a quantity is $f(t) = 100e^{0.05t}$, its inverse $t = 20\ln\frac{f}{100}$ answers "when will it reach this level?"`),
   ],
   questions: [
-    short(2, r`Find the inverse of $f(x) = 5^x$. Use the format log_5(x).`, ["log_5(x)", "log5(x)", "log_5x"], [], r`$\log_5 x$.`),
-    short(2, r`Find the inverse of $f(x) = e^x + 2$. Use the format ln(x-2).`, ["ln(x-2)"], [], r`$x = e^y + 2$, so $y = \ln(x - 2)$.`),
-    mc(2, r`$f(x) = 4^x - 3$ has horizontal asymptote $y = -3$. What is the vertical asymptote of $f^{-1}$?`, [r`$x = 3$`, r`$x = -3$`, r`$y = -3$`, r`$x = 4$`], 1, [], r`Swapping coordinates: $x = -3$.`),
-    mc(3, r`As $x$ goes from 1 to 2 to 4 to 8, $\log_2 x$ goes…`, ["up by 1 each time", "doubles each time", "up by 2 each time", "stays the same"], 0, [], r`0, 1, 2, 3: equal increases over equal factors.`, "review"),
+    short(2, r`Find the inverse of $f(x) = 5^x$. Use the format log_5(x).`, ["log_5(x)", "log5(x)", "log_5x"], ["The inverse of $b^x$ is the logarithm with the same base.", "Write $y = 5^x$, swap x and y to get $x = 5^y$, then rewrite in log form."], r`$\log_5 x$.`),
+    short(2, r`Find the inverse of $f(x) = e^x + 2$. Use the format ln(x-2).`, ["ln(x-2)"], ["Write $y = e^x + 2$, swap x and y, and solve for y.", "From $x = e^y + 2$, subtract 2 first, then take the natural log of both sides."], r`$x = e^y + 2$, so $y = \ln(x - 2)$.`),
+    mc(2, r`$f(x) = 4^x - 3$ has horizontal asymptote $y = -3$. What is the vertical asymptote of $f^{-1}$?`, [r`$x = 3$`, r`$x = -3$`, r`$y = -3$`, r`$x = 4$`], 1, ["An inverse reflects the graph over $y = x$, swapping x and y.", "A horizontal line $y = c$ becomes a vertical line. Swap the coordinates in $y = -3$."], r`Swapping coordinates: $x = -3$.`),
+    mc(3, r`As $x$ goes from 1 to 2 to 4 to 8, $\log_2 x$ goes…`, ["up by 1 each time", "doubles each time", "up by 2 each time", "stays the same"], 0, ["Evaluate $\\log_2$ of each input: 1, 2, 4, 8.", "Ask: 2 to what power gives each one? Then compare consecutive results."], r`0, 1, 2, 3: equal increases over equal factors.`, "review"),
   ],
 });

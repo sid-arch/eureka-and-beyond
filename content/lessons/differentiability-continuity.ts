@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Roller-coaster and road designers join curves so both position and slope match; a corner would mean a sudden change in direction.`),
   ],
   questions: [
-    mc(1, r`$f$ is differentiable at 3. Which must be true?`, ["f is continuous at 3", "f′(3) = 0", "f(3) = 0", "f is increasing"], 0, [], r`Differentiable implies continuous.`),
-    mc(2, r`At $x = 0$, $f(x) = x^{1/3}$ has…`, ["a corner", "a cusp", "a vertical tangent", "a jump"], 2, [], r`$f'(x) = \frac{1}{3}x^{-2/3}$ grows without bound near 0.`),
-    num(2, r`$f(x) = x^3$ for $x \le 2$ and $f(x) = mx + c$ for $x > 2$ is differentiable. Find $m$.`, 12, {}, [], r`$m = 3(2)^2 = 12$.`),
-    num(3, r`For that function, find $c$.`, -16, {}, [], r`$8 = 24 + c$, so $c = -16$.`, "review"),
+    mc(1, r`$f$ is differentiable at 3. Which must be true?`, ["f is continuous at 3", "f′(3) = 0", "f(3) = 0", "f is increasing"], 0, ["Recall the link between the two ideas: which one implies the other?", "Think of $|x|$: continuous at 0 but not differentiable there. So which direction of the implication always holds?"], r`Differentiable implies continuous.`),
+    mc(2, r`At $x = 0$, $f(x) = x^{1/3}$ has…`, ["a corner", "a cusp", "a vertical tangent", "a jump"], 2, ["Find $f'(x)$ with the power rule and see what happens as $x \\to 0$.", "$f'(x) = \\frac{1}{3}x^{-2/3}$ is positive on both sides and grows without bound near 0. What does an infinitely steep slope look like?"], r`$f'(x) = \frac{1}{3}x^{-2/3}$ grows without bound near 0.`),
+    num(2, r`$f(x) = x^3$ for $x \le 2$ and $f(x) = mx + c$ for $x > 2$ is differentiable. Find $m$.`, 12, {}, ["Differentiable at 2 means the slopes of the two pieces must match at $x = 2$.", "The slope of $mx + c$ is $m$, and the slope of $x^3$ is $3x^2$. Set $m$ equal to $3(2)^2$."], r`$m = 3(2)^2 = 12$.`),
+    num(3, r`For that function, find $c$.`, -16, {}, ["Differentiable implies continuous, so the two pieces must have the same value at $x = 2$.", "With $m = 12$, set $2^3 = 12(2) + c$ and solve for $c$."], r`$8 = 24 + c$, so $c = -16$.`, "review"),
   ],
 });

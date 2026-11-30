@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Spectrometers use gratings to identify elements in stars, CDs show rainbow colors from their track spacing, and diffraction limits how fine a detail any microscope or telescope can resolve.`),
   ],
   questions: [
-    num(2, r`Red light (650 nm) through slits 0.5 mm apart lands on a screen 1.5 m away. Find the fringe spacing in mm, to two decimal places.`, 1.95, { tolerance: 0.01, unit: "mm" }, [], r`$\frac{650\times10^{-9}(1.5)}{0.5\times10^{-3}}$.`),
-    num(3, r`Light through a 0.02 mm slit has its first dark fringe at 1.8°. Find λ, to the nearest 10 nm.`, 630, { tolerance: 10, unit: "nm" }, [], r`$\lambda = a\sin\theta = 2\times10^{-5}\sin 1.8° \approx 628$ nm.`),
-    mc(2, r`Reducing the slit separation makes the fringes…`, ["closer together", "farther apart", "unchanged", "disappear"], 1, [], r`$\Delta y \propto \frac{1}{d}$.`),
-    mc(3, r`Young's double-slit experiment showed that light…`, ["is made of particles", "behaves as a wave", "has no wavelength", "travels instantly"], 1, [], r`Interference is a wave behavior.`, "review"),
+    num(2, r`Red light (650 nm) through slits 0.5 mm apart lands on a screen 1.5 m away. Find the fringe spacing in mm, to two decimal places.`, 1.95, { tolerance: 0.01, unit: "mm" }, ["For double-slit fringes on a far screen, the spacing is $\\Delta y = \\frac{\\lambda L}{d}$.", "Use SI units: λ = 650 × 10⁻⁹ m, L = 1.5 m, d = 0.5 × 10⁻³ m. Convert the result to mm."], r`$\frac{650\times10^{-9}(1.5)}{0.5\times10^{-3}}$.`),
+    num(3, r`Light through a 0.02 mm slit has its first dark fringe at 1.8°. Find λ, to the nearest 10 nm.`, 630, { tolerance: 10, unit: "nm" }, ["For a single slit, dark fringes occur where $a\\sin\\theta = m\\lambda$; the first dark fringe has m = 1.", "So $\\lambda = a\\sin\\theta$ with a = 0.02 mm = 2 × 10⁻⁵ m. Evaluate $2\\times10^{-5}\\sin 1.8°$ and convert to nm."], r`$\lambda = a\sin\theta = 2\times10^{-5}\sin 1.8° \approx 628$ nm.`),
+    mc(2, r`Reducing the slit separation makes the fringes…`, ["closer together", "farther apart", "unchanged", "disappear"], 1, ["Write the fringe spacing $\\Delta y = \\frac{\\lambda L}{d}$. Where does the slit separation d appear?", "Δy is inversely proportional to d. If d gets smaller, what happens to Δy?"], r`$\Delta y \propto \frac{1}{d}$.`),
+    mc(3, r`Young's double-slit experiment showed that light…`, ["is made of particles", "behaves as a wave", "has no wavelength", "travels instantly"], 1, ["Young saw a pattern of bright and dark fringes. What kind of phenomenon produces such a pattern?", "Interference, where waves add or cancel, is a hallmark of one model of light. Which one?"], r`Interference is a wave behavior.`, "review"),
   ],
 });

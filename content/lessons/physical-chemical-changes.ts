@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Cooking (chemical), ice melting (physical), and Lavoisier's careful weighings that founded modern chemistry by showing mass is conserved.`),
   ],
   questions: [
-    mc(1, r`Which is a chemical change?`, ["ice melting", "sugar dissolving", "wood burning", "glass breaking"], 2, [], r`New substances (CO₂, water, ash) form.`),
-    mc(2, r`Which is a chemical property?`, ["density", "boiling point", "flammability", "color"], 2, [], r`It describes how the substance reacts.`),
-    num(2, r`4.0 g of hydrogen reacts completely with 32.0 g of oxygen. What mass of water forms?`, 36, { unit: "g" }, [], r`$4.0 + 32.0$.`),
-    mc(3, r`A burning candle loses mass. This doesn't violate conservation of mass because…`, ["mass is destroyed in fire", "products escape as gases", "candles are an exception", "light has mass"], 1, [], r`CO₂ and water vapor leave the system.`, "review"),
+    mc(1, r`Which is a chemical change?`, ["ice melting", "sugar dissolving", "wood burning", "glass breaking"], 2, ["A chemical change makes a new substance; a physical change only alters form or state.", "For each option, ask whether you could get the original substance back, or whether new substances such as gases or ash appear."], r`New substances (CO₂, water, ash) form.`),
+    mc(2, r`Which is a chemical property?`, ["density", "boiling point", "flammability", "color"], 2, ["A chemical property can only be observed when the substance changes into something new.", "Can you measure each property just by looking or heating without reacting it? Those are physical properties."], r`It describes how the substance reacts.`),
+    num(2, r`4.0 g of hydrogen reacts completely with 32.0 g of oxygen. What mass of water forms?`, 36, { unit: "g" }, ["Use the law of conservation of mass: total mass of reactants equals total mass of products.", "Both reactants are used up completely, so add the mass of hydrogen and the mass of oxygen."], r`$4.0 + 32.0$.`),
+    mc(3, r`A burning candle loses mass. This doesn't violate conservation of mass because…`, ["mass is destroyed in fire", "products escape as gases", "candles are an exception", "light has mass"], 1, ["Conservation of mass holds in a closed system. Is a burning candle closed?", "Burning wax makes carbon dioxide and water vapor. Where do those products go?"], r`CO₂ and water vapor leave the system.`, "review"),
   ],
 });

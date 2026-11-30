@@ -29,10 +29,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Navigation and robotics compute headings with arctangent (often atan2), and surveying finds angles from measured lengths.`),
   ],
   questions: [
-    short(1, r`Evaluate $\cos^{-1} 0$. Use the format pi/2.`, ["pi/2", "π/2"], [], r`$\frac{\pi}{2}$.`),
-    short(2, r`Evaluate $\sin^{-1}\left(\frac{\sqrt{3}}{2}\right)$. Use the format pi/3.`, ["pi/3", "π/3"], [], r`$\frac{\pi}{3}$.`),
+    short(1, r`Evaluate $\cos^{-1} 0$. Use the format pi/2.`, ["pi/2", "π/2"], ["$\\cos^{-1} 0$ asks: which angle in $[0, \\pi]$ has cosine 0?", "On the unit circle, cosine is the x-coordinate. Where in $[0, \\pi]$ is the x-coordinate 0?"], r`$\frac{\pi}{2}$.`),
+    short(2, r`Evaluate $\sin^{-1}\left(\frac{\sqrt{3}}{2}\right)$. Use the format pi/3.`, ["pi/3", "π/3"], ["$\\sin^{-1}$ returns an angle in $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$ whose sine is the given value.", "Which special angle in Quadrant I has sine $\\frac{\\sqrt{3}}{2}$? Think of the 30-60-90 triangle."], r`$\frac{\pi}{3}$.`),
     mc(2, r`What is $\tan^{-1}(-1)$?`, [r`$\frac{3\pi}{4}$`, r`$-\frac{\pi}{4}$`, r`$\frac{7\pi}{4}$`, r`$\frac{\pi}{4}$`], 1, ["The range is (−π/2, π/2)."], r`$-\frac{\pi}{4}$.`),
-    short(2, r`Evaluate $\cos\left(\tan^{-1}\frac{5}{12}\right)$. Enter a fraction.`, ["12/13"], [], r`Opp 5, adj 12, hyp 13: $\frac{12}{13}$.`),
+    short(2, r`Evaluate $\cos\left(\tan^{-1}\frac{5}{12}\right)$. Enter a fraction.`, ["12/13"], ["Let $\\theta = \\tan^{-1}\\frac{5}{12}$ and draw a right triangle with opposite 5 and adjacent 12.", "Find the hypotenuse with the Pythagorean theorem, then cos θ = adjacent / hypotenuse."], r`Opp 5, adj 12, hyp 13: $\frac{12}{13}$.`),
     num(3, r`Evaluate $\sin^{-1}(\sin\frac{5\pi}{6})$ as a decimal multiple of π (for π/6, enter 0.1667).`, 1 / 6, { tolerance: 0.001 }, [r`$\sin\frac{5\pi}{6} = \frac{1}{2}$.`], r`$\sin^{-1}\frac{1}{2} = \frac{\pi}{6}$, not $\frac{5\pi}{6}$.`, "review"),
   ],
 });

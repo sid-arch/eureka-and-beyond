@@ -32,9 +32,9 @@ export default lesson({
     callout("tip", "Try this", r`Slide closer to a and watch both table columns home in on the same value, even though f(a) itself is undefined. Then try the jump.`, "experiment"),
   ],
   questions: [
-    num(1, r`Find $\lim_{x \to 3} (2x + 1)$.`, 7, {}, [], r`The values approach $2(3) + 1 = 7$.`),
-    mc(2, r`$f(5) = 2$, but $f(x)$ approaches 6 as $x$ approaches 5 from both sides. What is $\lim_{x \to 5} f(x)$?`, ["2", "6", "4", "It doesn't exist"], 1, [], r`The limit ignores the value at 5.`),
-    mc(2, r`$\lim_{x \to 1^-} h(x) = 4$ and $\lim_{x \to 1^+} h(x) = 4$. Then $\lim_{x \to 1} h(x)$…`, ["equals 4", "does not exist", "equals h(1)", "can't be determined"], 0, [], r`Equal one-sided limits.`),
-    mc(3, r`Which describes $\lim_{x \to 0} \sin\frac{1}{x}$?`, ["0", "1", "Does not exist: the values oscillate between −1 and 1", "∞"], 2, [], r`As $x \to 0$, $\frac{1}{x}$ sweeps through infinitely many periods.`, "review"),
+    num(1, r`Find $\lim_{x \to 3} (2x + 1)$.`, 7, {}, ["$2x + 1$ is a polynomial, so its limit at 3 is just its value there.", "Substitute $x = 3$ into $2x + 1$ and simplify."], r`The values approach $2(3) + 1 = 7$.`),
+    mc(2, r`$f(5) = 2$, but $f(x)$ approaches 6 as $x$ approaches 5 from both sides. What is $\lim_{x \to 5} f(x)$?`, ["2", "6", "4", "It doesn't exist"], 1, ["A limit describes what $f(x)$ approaches near 5, not the value $f(5)$ itself.", "Which number do the values approach from both sides of 5?"], r`The limit ignores the value at 5.`),
+    mc(2, r`$\lim_{x \to 1^-} h(x) = 4$ and $\lim_{x \to 1^+} h(x) = 4$. Then $\lim_{x \to 1} h(x)$…`, ["equals 4", "does not exist", "equals h(1)", "can't be determined"], 0, ["A two-sided limit exists when the left-hand and right-hand limits exist and agree.", "Compare the two one-sided limits given. Are they the same number?"], r`Equal one-sided limits.`),
+    mc(3, r`Which describes $\lim_{x \to 0} \sin\frac{1}{x}$?`, ["0", "1", "Does not exist: the values oscillate between −1 and 1", "∞"], 2, ["Think about what $\\frac{1}{x}$ does as $x \\to 0$: it grows without bound.", "So $\\sin\\frac{1}{x}$ runs through more and more full periods near 0. Do its values settle toward any single number?"], r`As $x \to 0$, $\frac{1}{x}$ sweeps through infinitely many periods.`, "review"),
   ],
 });

@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The coverage area of a directional microphone or Wi-Fi antenna, given as a polar pattern, is a polar area integral.`),
   ],
   questions: [
-    num(1, r`Find the area enclosed by $r = 3$, to two decimal places.`, 28.27, { tolerance: 0.02 }, [], r`$\frac{1}{2}\int_0^{2\pi} 9\,d\theta = 9\pi$.`),
+    num(1, r`Find the area enclosed by $r = 3$, to two decimal places.`, 28.27, { tolerance: 0.02 }, ["Polar area is $\\frac{1}{2}\\int_\\alpha^\\beta r^2\\,d\\theta$; a full circle uses 0 to 2π.", "Compute $\\frac{1}{2}\\int_0^{2\\pi} 9\\,d\\theta$ and round to two decimals."], r`$\frac{1}{2}\int_0^{2\pi} 9\,d\theta = 9\pi$.`),
     num(2, r`Find the area enclosed by $r = 2\cos\theta$, to three decimal places.`, 3.142, { tolerance: 0.002 }, [r`Use $-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$.`], r`$\frac{1}{2}\int 4\cos^2\theta\,d\theta = \pi$: a circle of radius 1.`),
-    mc(2, r`What are the limits for one petal of $r = \sin 3\theta$?`, [r`$0$ to $\pi$`, r`$0$ to $\frac{\pi}{3}$`, r`$0$ to $\frac{\pi}{6}$`, r`$0$ to $2\pi$`], 1, [], r`$\sin 3\theta = 0$ at 0 and $\frac{\pi}{3}$.`),
-    num(3, r`Find the total area of the 4-petal rose $r = \cos 2\theta$, to three decimal places.`, 1.571, { tolerance: 0.002 }, [], r`Four petals of $\frac{\pi}{8}$: $\frac{\pi}{2}$.`, "review"),
+    mc(2, r`What are the limits for one petal of $r = \sin 3\theta$?`, [r`$0$ to $\pi$`, r`$0$ to $\frac{\pi}{3}$`, r`$0$ to $\frac{\pi}{6}$`, r`$0$ to $2\pi$`], 1, ["One petal starts and ends where r = 0, so solve $\\sin 3\\theta = 0$.", "$\\sin 3\\theta = 0$ when 3θ = 0, π, 2π, … Find the first two consecutive values of θ."], r`$\sin 3\theta = 0$ at 0 and $\frac{\pi}{3}$.`),
+    num(3, r`Find the total area of the 4-petal rose $r = \cos 2\theta$, to three decimal places.`, 1.571, { tolerance: 0.002 }, ["Find the area of one petal and multiply by 4. One petal of $\\cos 2\\theta$ runs from $-\\frac{\\pi}{4}$ to $\\frac{\\pi}{4}$.", "One petal: $\\frac{1}{2}\\int_{-\\pi/4}^{\\pi/4} \\cos^2 2\\theta\\,d\\theta$. Use $\\cos^2 u = \\frac{1 + \\cos 2u}{2}$.", "Each petal works out to $\\frac{\\pi}{8}$. Multiply by 4 and round."], r`Four petals of $\frac{\pi}{8}$: $\frac{\pi}{2}$.`, "review"),
   ],
 });

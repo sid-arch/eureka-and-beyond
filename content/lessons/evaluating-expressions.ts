@@ -41,10 +41,10 @@ export default lesson({
   ],
   questions: [
     num(1, r`Evaluate $4x - 7$ when $x = -2$.`, -15, {}, ["Substitute (−2) for x."], r`$4(-2) - 7 = -8 - 7 = -15$.`),
-    num(1, r`Evaluate $3a + 2b$ when $a = 5$ and $b = -4$.`, 7, {}, [], r`$15 + (-8) = 7$.`),
+    num(1, r`Evaluate $3a + 2b$ when $a = 5$ and $b = -4$.`, 7, {}, ["Replace each letter with its value: $a$ becomes 5 and $b$ becomes −4.", "Compute $3(5) + 2(-4)$. Multiply first, then add, keeping track of the negative sign."], r`$15 + (-8) = 7$.`),
     num(2, r`Evaluate $-x^2 + 3x$ when $x = -1$.`, -4, {}, [r`$-(-1)^2 = -1$.`, r`$3(-1) = -3$.`], r`$-1 - 3 = -4$.`),
     num(2, r`Evaluate $\dfrac{m^2 - n}{m + n}$ when $m = 4$ and $n = -2$.`, 9, {}, ["Numerator: 16 − (−2).", "Denominator: 4 + (−2)."], r`$\frac{18}{2} = 9$.`),
-    num(2, r`Use $d = rt$ to find the distance in miles traveled at 55 mph for 2.5 hours.`, 137.5, { unit: "mi" }, [], r`$55 \times 2.5 = 137.5$ miles.`),
+    num(2, r`Use $d = rt$ to find the distance in miles traveled at 55 mph for 2.5 hours.`, 137.5, { unit: "mi" }, ["In $d = rt$, $r$ is the rate (speed) and $t$ is the time.", "Substitute $r = 55$ and $t = 2.5$, then multiply $55 \\times 2.5$."], r`$55 \times 2.5 = 137.5$ miles.`),
     mc(2, r`What is the value of $2(x + 3)^2$ when $x = -5$?`, ["8", "−8", "16", "4"], 0,
       [r`Inside first: $-5 + 3 = -2$.`, r`$(-2)^2 = 4$.`], r`$2(4) = 8$.`),
     num(3, r`The perimeter of a rectangle is $P = 2l + 2w$. Find $P$ when $l = 3\tfrac{1}{4}$ ft and $w = 2\tfrac{1}{2}$ ft.`, 11.5, { unit: "ft" },

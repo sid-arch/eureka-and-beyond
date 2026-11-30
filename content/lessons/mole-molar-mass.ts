@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Every recipe in a chemistry lab, drug dosages calculated per mole, and the reason a teaspoon of water holds roughly as many molecules as there are stars in the observable universe.`),
   ],
   questions: [
-    num(1, r`Find the molar mass of CO₂ (C 12.01, O 16.00).`, 44.01, { tolerance: 0.01, unit: "g/mol" }, [], r`$12.01 + 2(16.00)$.`),
-    num(2, r`How many molecules are in 0.500 mol of O₂, in units of $10^{23}$?`, 3.011, { tolerance: 0.001 }, [], r`$0.5 \times 6.022$.`),
-    num(2, r`How many moles are in 100. g of CaCO₃ (100.09 g/mol)? Give three decimal places.`, 0.999, { tolerance: 0.0005, unit: "mol" }, [], r`$\frac{100}{100.09}$.`),
-    mc(3, r`Which contains the most atoms?`, ["1 mol of He", "1 mol of H₂O", "1 mol of CH₄", "1 mol of NaCl"], 2, [], r`CH₄ has 5 atoms per molecule.`, "review"),
+    num(1, r`Find the molar mass of CO₂ (C 12.01, O 16.00).`, 44.01, { tolerance: 0.01, unit: "g/mol" }, ["Molar mass is the sum of the atomic masses of all atoms in the formula.", "CO₂ has one C and two O: add 12.01 + 2(16.00)."], r`$12.01 + 2(16.00)$.`),
+    num(2, r`How many molecules are in 0.500 mol of O₂, in units of $10^{23}$?`, 3.011, { tolerance: 0.001 }, ["One mole contains Avogadro's number, $6.022\\times10^{23}$, of particles.", "Multiply 0.500 mol by $6.022\\times10^{23}$ molecules/mol and give the coefficient of $10^{23}$."], r`$0.5 \times 6.022$.`),
+    num(2, r`How many moles are in 100. g of CaCO₃ (100.09 g/mol)? Give three decimal places.`, 0.999, { tolerance: 0.0005, unit: "mol" }, ["To convert mass to moles, divide by the molar mass.", "Compute $\\frac{100.\\text{ g}}{100.09\\text{ g/mol}}$ and round to three decimal places."], r`$\frac{100}{100.09}$.`),
+    mc(3, r`Which contains the most atoms?`, ["1 mol of He", "1 mol of H₂O", "1 mol of CH₄", "1 mol of NaCl"], 2, ["Each option has 1 mol of formula units, so compare how many atoms are in one formula unit.", "Count atoms: He is 1, H₂O is 3. Now count CH₄ and NaCl."], r`CH₄ has 5 atoms per molecule.`, "review"),
   ],
 });

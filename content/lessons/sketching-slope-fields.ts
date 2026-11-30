@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Weather maps of wind direction and ocean current charts are slope fields; a drifting buoy traces a solution curve.`),
   ],
   questions: [
-    num(1, r`For $\frac{dy}{dx} = x - y$, what slope is drawn at $(3, 1)$?`, 2, {}, [], r`$3 - 1 = 2$.`),
-    num(2, r`For $\frac{dy}{dx} = xy$, what slope is drawn at $(-1, 2)$?`, -2, {}, [], r`$(-1)(2)$.`),
-    mc(2, r`In the slope field of $\frac{dy}{dx} = x^2$, segments along any vertical line…`, ["are all parallel", "are all horizontal", "get steeper as y increases", "are undefined"], 0, [], r`The slope depends only on $x$.`),
-    mc(3, r`For $\frac{dy}{dx} = y(2 - y)$, which horizontal lines are solutions?`, ["y = 0 and y = 2", "y = 1 only", "x = 0 and x = 2", "none"], 0, [], r`$\frac{dy}{dx} = 0$ there for all $x$: equilibrium solutions.`, "review"),
+    num(1, r`For $\frac{dy}{dx} = x - y$, what slope is drawn at $(3, 1)$?`, 2, {}, ["The slope at a point is $\\frac{dy}{dx}$ evaluated there.", "Substitute $x = 3$, $y = 1$ into $x - y$."], r`$3 - 1 = 2$.`),
+    num(2, r`For $\frac{dy}{dx} = xy$, what slope is drawn at $(-1, 2)$?`, -2, {}, ["Evaluate $\\frac{dy}{dx} = xy$ at the point.", "Multiply $x = -1$ by $y = 2$."], r`$(-1)(2)$.`),
+    mc(2, r`In the slope field of $\frac{dy}{dx} = x^2$, segments along any vertical line…`, ["are all parallel", "are all horizontal", "get steeper as y increases", "are undefined"], 0, ["Which variable does $\\frac{dy}{dx} = x^2$ depend on?", "Along a vertical line, $x$ stays fixed while $y$ changes. What does that mean for the slopes there?"], r`The slope depends only on $x$.`),
+    mc(3, r`For $\frac{dy}{dx} = y(2 - y)$, which horizontal lines are solutions?`, ["y = 0 and y = 2", "y = 1 only", "x = 0 and x = 2", "none"], 0, ["A horizontal line $y = c$ is a solution when its slope 0 matches $\\frac{dy}{dx}$ everywhere along it.", "Solve $y(2 - y) = 0$ for $y$."], r`$\frac{dy}{dx} = 0$ there for all $x$: equilibrium solutions.`, "review"),
   ],
 });

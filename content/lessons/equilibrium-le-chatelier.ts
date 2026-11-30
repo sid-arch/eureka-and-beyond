@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The Haber process makes ammonia at high pressure (4 gas moles → 2), and hemoglobin's oxygen binding shifts with altitude.`),
   ],
   questions: [
-    num(2, r`For H₂ + I₂ ⇌ 2HI, [H₂] = [I₂] = 0.10 M and [HI] = 0.70 M. Find K.`, 49, {}, [], r`$\frac{0.49}{0.01}$.`),
-    mc(2, r`For N₂ + 3H₂ ⇌ 2NH₃, increasing the pressure shifts it…`, ["left", "right", "not at all", "toward N₂ only"], 1, [], r`4 gas moles → 2.`),
-    mc(2, r`If Q > K, the reaction…`, ["shifts right", "shifts left", "is at equilibrium", "stops"], 1, [], r`Too much product.`),
-    mc(3, r`Adding a catalyst to a system at equilibrium…`, ["shifts it right", "shifts it left", "doesn't change the equilibrium position", "changes K"], 2, [], r`It speeds both directions equally.`, "review"),
+    num(2, r`For H₂ + I₂ ⇌ 2HI, [H₂] = [I₂] = 0.10 M and [HI] = 0.70 M. Find K.`, 49, {}, ["Write the equilibrium expression: $K = \\frac{[\\text{HI}]^2}{[\\text{H}_2][\\text{I}_2]}$.", "Substitute: $K = \\frac{(0.70)^2}{(0.10)(0.10)}$."], r`$\frac{0.49}{0.01}$.`),
+    mc(2, r`For N₂ + 3H₂ ⇌ 2NH₃, increasing the pressure shifts it…`, ["left", "right", "not at all", "toward N₂ only"], 1, ["Increasing pressure shifts an equilibrium toward the side with fewer moles of gas.", "Count gas moles: 1 + 3 on the left, 2 on the right. Which side has fewer?"], r`4 gas moles → 2.`),
+    mc(2, r`If Q > K, the reaction…`, ["shifts right", "shifts left", "is at equilibrium", "stops"], 1, ["Q has the same form as K but uses the current concentrations, products over reactants.", "If Q is larger than K, there is too much product compared with equilibrium. Which direction uses up product?"], r`Too much product.`),
+    mc(3, r`Adding a catalyst to a system at equilibrium…`, ["shifts it right", "shifts it left", "doesn't change the equilibrium position", "changes K"], 2, ["A catalyst lowers the activation energy for both the forward and reverse reactions.", "If both directions speed up by the same factor, does the balance between them change, or only how fast it is reached?"], r`It speeds both directions equally.`, "review"),
   ],
 });

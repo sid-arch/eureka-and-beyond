@@ -30,8 +30,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Finding when profit is positive, when a projectile is above a height, or when a concentration exceeds a limit are inequality problems.`),
   ],
   questions: [
-    short(2, r`Solve $x^2 - 9 \le 0$. Use interval notation like [-3,3].`, ["[-3,3]"], [], r`$[-3, 3]$.`),
-    short(2, r`Solve $x(x - 5) > 0$. Use the format (-inf,0)U(5,inf).`, ["(-inf,0)U(5,inf)", "(-∞,0)∪(5,∞)", "(-inf,0)u(5,inf)"], [], r`$(-\infty, 0) \cup (5, \infty)$.`),
+    short(2, r`Solve $x^2 - 9 \le 0$. Use interval notation like [-3,3].`, ["[-3,3]"], ["Factor $x^2 - 9$ as $(x - 3)(x + 3)$ and find where it equals zero.", "Test a point in each interval cut by those zeros. Where is the product negative or zero? Include the endpoints because of ≤."], r`$[-3, 3]$.`),
+    short(2, r`Solve $x(x - 5) > 0$. Use the format (-inf,0)U(5,inf).`, ["(-inf,0)U(5,inf)", "(-∞,0)∪(5,∞)", "(-inf,0)u(5,inf)"], ["The zeros of $x(x - 5)$ are 0 and 5; they split the number line into three intervals.", "Test one value from each interval, e.g. −1, 2 and 6. Keep the intervals where the product is positive (endpoints excluded)."], r`$(-\infty, 0) \cup (5, \infty)$.`),
     short(2, r`Solve $\dfrac{x - 2}{x + 3} \ge 0$. Use the format (-inf,-3)U[2,inf).`, ["(-inf,-3)U[2,inf)", "(-∞,-3)∪[2,∞)", "(-inf,-3)u[2,inf)"], ["−3 is excluded."], r`$(-\infty, -3) \cup [2, \infty)$.`),
     short(3, r`Solve $x^3 - 4x < 0$. Use the format (-inf,-2)U(0,2).`, ["(-inf,-2)U(0,2)", "(-∞,-2)∪(0,2)", "(-inf,-2)u(0,2)"], [r`$x(x - 2)(x + 2)$.`], r`Negative on $(-\infty, -2)$ and $(0, 2)$.`, "review"),
   ],

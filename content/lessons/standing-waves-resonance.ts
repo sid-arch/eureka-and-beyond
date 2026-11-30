@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Resonance makes instruments loud and can be destructive: soldiers break step on bridges, and engineers design buildings so earthquake frequencies don't match their natural frequencies.`),
   ],
   questions: [
-    num(1, r`Find the third harmonic of the guitar string above.`, 660, { unit: "Hz" }, [], r`$3 \times 220$.`),
-    num(2, r`A 0.5 m pipe closed at one end ($v = 343$ m/s). Find its fundamental frequency, to one decimal place.`, 171.5, { tolerance: 0.1, unit: "Hz" }, [], r`$\frac{343}{4(0.5)}$.`),
-    mc(2, r`How many nodes does the 3rd harmonic on a string fixed at both ends have (counting the ends)?`, ["2", "3", "4", "6"], 2, [], r`$n + 1 = 4$.`),
-    mc(3, r`Tightening a guitar string raises its pitch because…`, ["the string gets longer", "the wave speed increases", "the wavelength increases", "the amplitude increases"], 1, [], r`Higher tension, faster waves, higher $f = \frac{v}{2L}$.`, "review"),
+    num(1, r`Find the third harmonic of the guitar string above.`, 660, { unit: "Hz" }, ["The example's guitar string has a fundamental of 220 Hz. Harmonics are whole-number multiples of it.", "The third harmonic is $f_3 = 3f_1$."], r`$3 \times 220$.`),
+    num(2, r`A 0.5 m pipe closed at one end ($v = 343$ m/s). Find its fundamental frequency, to one decimal place.`, 171.5, { tolerance: 0.1, unit: "Hz" }, ["A pipe closed at one end has a quarter wavelength in its length at the fundamental: $f_1 = \\frac{v}{4L}$.", "Substitute: $\\frac{343}{4(0.5)}$."], r`$\frac{343}{4(0.5)}$.`),
+    mc(2, r`How many nodes does the 3rd harmonic on a string fixed at both ends have (counting the ends)?`, ["2", "3", "4", "6"], 2, ["On a string fixed at both ends, the $n$th harmonic has $n$ loops (antinodes).", "Nodes sit between and at the ends of the loops, so there are $n + 1$ of them. Use $n = 3$."], r`$n + 1 = 4$.`),
+    mc(3, r`Tightening a guitar string raises its pitch because…`, ["the string gets longer", "the wave speed increases", "the wavelength increases", "the amplitude increases"], 1, ["For a string fixed at both ends, $f = \\frac{v}{2L}$. Tightening doesn't change $L$.", "What does increasing the tension do to the speed of waves on the string?"], r`Higher tension, faster waves, higher $f = \frac{v}{2L}$.`, "review"),
   ],
 });

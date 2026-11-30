@@ -32,9 +32,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Division simplifies rational functions, finds slant asymptotes, and factors polynomials once one zero is known. Error-checking codes in digital communication use polynomial division too.`),
   ],
   questions: [
-    short(2, r`Divide $x^2 + 7x + 12$ by $x + 3$.`, ["x+4"], [], r`$x + 4$, remainder 0.`),
+    short(2, r`Divide $x^2 + 7x + 12$ by $x + 3$.`, ["x+4"], ["Try factoring the dividend first: two numbers multiply to 12 and add to 7.", "Write $x^2 + 7x + 12$ as $(x + 3)(\\ldots)$, then cancel the $x + 3$."], r`$x + 4$, remainder 0.`),
     num(2, r`Find the remainder when $x^3 - 2x^2 + 4$ is divided by $x - 3$.`, 13, {}, ["Synthetic division with c = 3."], r`Coefficients 1, −2, 0, 4: 1, 1, 3, 13. Remainder 13.`),
-    short(2, r`Divide $2x^3 - 5x^2 + x + 2$ by $x - 2$. Enter the quotient.`, ["2x^2-x-1"], [], r`2, −1, −1 with remainder 0: $2x^2 - x - 1$.`),
+    short(2, r`Divide $2x^3 - 5x^2 + x + 2$ by $x - 2$. Enter the quotient.`, ["2x^2-x-1"], ["Use synthetic division with 2 (from $x - 2$) and coefficients 2, −5, 1, 2.", "Bring down 2, multiply by 2 and add to −5, and keep going. The last number is the remainder.", "The other numbers in the bottom row are the quotient's coefficients, starting one degree lower, at $x^2$."], r`2, −1, −1 with remainder 0: $2x^2 - x - 1$.`),
     num(3, r`Find the remainder when $x^4 - 1$ is divided by $x + 1$.`, 0, {}, ["Coefficients 1, 0, 0, 0, −1, c = −1."], r`1, −1, 1, −1, 0: remainder 0.`, "review"),
   ],
 });

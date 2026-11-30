@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Drug dosing schedules come from first-order elimination half-lives; ozone depletion was traced through rate-law studies.`),
   ],
   questions: [
-    mc(2, r`Tripling [A] increases the rate 9 times. The order in A is…`, ["1", "2", "3", "0"], 1, [], r`$3^2 = 9$.`),
-    num(2, r`Rate = k[A]² with k = 0.50 M⁻¹s⁻¹ and [A] = 0.20 M. Find the rate.`, 0.02, { tolerance: 0.0001, unit: "M/s" }, [], r`$0.50(0.04)$.`),
-    num(3, r`A first-order reaction drops from 0.80 M to 0.20 M in 40 s. Find k, to three decimal places.`, 0.035, { tolerance: 0.001, unit: "s⁻¹" }, [], r`Two half-lives in 40 s: $t_{1/2} = 20$ s, $k = \frac{0.693}{20}$.`),
-    mc(3, r`A plot of ln[A] against t is a straight line. The reaction is…`, ["zero order", "first order", "second order", "third order"], 1, [], r`Integrated first-order law.`, "review"),
+    mc(2, r`Tripling [A] increases the rate 9 times. The order in A is…`, ["1", "2", "3", "0"], 1, ["For rate = $k[A]^m$, multiplying [A] by 3 multiplies the rate by $3^m$.", "Solve $3^m = 9$ for m."], r`$3^2 = 9$.`),
+    num(2, r`Rate = k[A]² with k = 0.50 M⁻¹s⁻¹ and [A] = 0.20 M. Find the rate.`, 0.02, { tolerance: 0.0001, unit: "M/s" }, ["Substitute into the rate law: rate = $k[A]^2$.", "Compute $(0.50)(0.20)^2$; first square 0.20."], r`$0.50(0.04)$.`),
+    num(3, r`A first-order reaction drops from 0.80 M to 0.20 M in 40 s. Find k, to three decimal places.`, 0.035, { tolerance: 0.001, unit: "s⁻¹" }, ["For a first-order reaction, each half-life cuts the concentration in half, and $k = \\frac{0.693}{t_{1/2}}$.", "0.80 → 0.40 → 0.20 M is two half-lives in 40 s, so find $t_{1/2}$.", "Compute $k = \\frac{0.693}{t_{1/2}}$ with that half-life."], r`Two half-lives in 40 s: $t_{1/2} = 20$ s, $k = \frac{0.693}{20}$.`),
+    mc(3, r`A plot of ln[A] against t is a straight line. The reaction is…`, ["zero order", "first order", "second order", "third order"], 1, ["Each integrated rate law gives a straight line for a different plot: [A], ln[A], or 1/[A] against t.", "Which order has the integrated law $\\ln[A] = -kt + \\ln[A]_0$?"], r`Integrated first-order law.`, "review"),
   ],
 });

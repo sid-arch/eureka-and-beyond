@@ -29,10 +29,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Tides, daylight hours, heartbeats, sound waves and alternating current are all periodic. Engineers and scientists describe them by period (or frequency) and amplitude.`),
   ],
   questions: [
-    num(1, r`A periodic function has maximum 18 and minimum 4. What is its amplitude?`, 7, {}, [], r`$\frac{18 - 4}{2} = 7$.`),
-    num(1, r`For the same function, the midline is $y = ?$`, 11, {}, [], r`$\frac{18 + 4}{2} = 11$.`),
+    num(1, r`A periodic function has maximum 18 and minimum 4. What is its amplitude?`, 7, {}, ["Amplitude is half the distance between the maximum and the minimum.", "Compute $\\frac{18 - 4}{2}$."], r`$\frac{18 - 4}{2} = 7$.`),
+    num(1, r`For the same function, the midline is $y = ?$`, 11, {}, ["The midline sits halfway between the maximum and the minimum.", "Average the maximum 18 and the minimum 4."], r`$\frac{18 + 4}{2} = 11$.`),
     num(2, r`$f$ has period 6 and $f(2) = 5$. Find $f(20)$.`, 5, {}, ["20 − 2 is a multiple of 6."], r`$20 = 2 + 3 \cdot 6$, so $f(20) = f(2) = 5$.`),
-    mc(2, r`A tide is high at 4:00 a.m. and the next high is at 4:24 p.m. What is the period?`, ["12 h 24 min", "6 h 12 min", "24 h", "12 h"], 0, [], r`From high to the next high is one full period.`),
-    num(3, r`On the Ferris wheel above (starting at the bottom at $t = 0$), what is the rider's height in meters at $t = 12$ minutes?`, 45, { unit: "m" }, [], r`12 = 8 + 4: half a turn past the bottom, so at the top, 45 m.`, "review"),
+    mc(2, r`A tide is high at 4:00 a.m. and the next high is at 4:24 p.m. What is the period?`, ["12 h 24 min", "6 h 12 min", "24 h", "12 h"], 0, ["The period is the time from one high tide to the next high tide.", "Find the time from 4:00 a.m. to 4:24 p.m.: count the hours to 4:00 p.m., then add the extra minutes."], r`From high to the next high is one full period.`),
+    num(3, r`On the Ferris wheel above (starting at the bottom at $t = 0$), what is the rider's height in meters at $t = 12$ minutes?`, 45, { unit: "m" }, ["The wheel turns once every 8 minutes, so first find where in a turn $t = 12$ falls.", "$12 = 8 + 4$: one full turn plus half a turn. Starting at the bottom, where is the rider after half a turn?", "The top is the center height plus the radius: $25 + \\frac{40}{2}$."], r`12 = 8 + 4: half a turn past the bottom, so at the top, 45 m.`, "review"),
   ],
 });

@@ -25,9 +25,9 @@ export default lesson({
     callout("warning", "Safety", r`Current, not voltage alone, does damage in the body; as little as 0.1 A across the heart can be fatal. Wet skin lowers your resistance, which is why water and outlets don't mix.`),
   ],
   questions: [
-    num(1, r`A 9 V battery and a 3 Ω resistor. Find the current.`, 3, { unit: "A" }, [], r`$\frac{9}{3}$.`),
-    num(2, r`A 2 A current flows through a 6 Ω resistor. Find the voltage across it.`, 12, { unit: "V" }, [], r`$2 \times 6$.`),
-    num(2, r`A 0.5 A current runs for 60 s. How much charge passes, in coulombs?`, 30, { unit: "C" }, [], r`$q = It$.`),
-    mc(3, r`A wire is replaced by one twice as long and of the same thickness and material. Its resistance…`, ["halves", "doubles", "quadruples", "stays the same"], 1, [], r`$R \propto L$.`, "review"),
+    num(1, r`A 9 V battery and a 3 Ω resistor. Find the current.`, 3, { unit: "A" }, ["Ohm's law: $V = IR$, so $I = \\frac{V}{R}$.", "Divide 9 V by 3 Ω."], r`$\frac{9}{3}$.`),
+    num(2, r`A 2 A current flows through a 6 Ω resistor. Find the voltage across it.`, 12, { unit: "V" }, ["Ohm's law: $V = IR$.", "Multiply 2 A by 6 Ω."], r`$2 \times 6$.`),
+    num(2, r`A 0.5 A current runs for 60 s. How much charge passes, in coulombs?`, 30, { unit: "C" }, ["Current is charge per unit time, so $q = It$.", "Multiply 0.5 A by 60 s."], r`$q = It$.`),
+    mc(3, r`A wire is replaced by one twice as long and of the same thickness and material. Its resistance…`, ["halves", "doubles", "quadruples", "stays the same"], 1, ["Resistance is $R = \\frac{\\rho L}{A}$. Same material and thickness means $\\rho$ and $A$ don't change.", "How does $R$ depend on the length $L$? Apply that to doubling $L$."], r`$R \propto L$.`, "review"),
   ],
 });

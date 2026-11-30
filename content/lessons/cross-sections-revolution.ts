@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`CT and MRI scans are stacks of cross sections. Pottery wheels and lathes make solids of revolution, and engineers use cross-section areas to compute beam strength and pipe flow.`),
   ],
   questions: [
-    mc(1, r`What is the cross section of a sphere cut by any plane through it?`, ["Square", "Circle", "Ellipse", "Triangle"], 1, [], r`Always a circle.`),
-    mc(2, r`A square pyramid is sliced by a plane parallel to its base. What is the cross section?`, ["Triangle", "Square", "Rectangle that isn't a square", "Trapezoid"], 1, [], r`A smaller square, similar to the base.`),
-    mc(2, r`A rectangle 5 by 2 rotates around its side of length 5. What solid forms?`, ["Cylinder with r = 5, h = 2", "Cylinder with r = 2, h = 5", "Cone", "Sphere"], 1, [], r`The side of length 5 is the axis (height); the side of length 2 sweeps the radius.`),
+    mc(1, r`What is the cross section of a sphere cut by any plane through it?`, ["Square", "Circle", "Ellipse", "Triangle"], 1, ["Imagine slicing an orange with a straight knife at any angle. What shape is the cut face?"], r`Always a circle.`),
+    mc(2, r`A square pyramid is sliced by a plane parallel to its base. What is the cross section?`, ["Triangle", "Square", "Rectangle that isn't a square", "Trapezoid"], 1, ["A slice parallel to the base produces a shape similar to the base.", "What shape is the base of a square pyramid?"], r`A smaller square, similar to the base.`),
+    mc(2, r`A rectangle 5 by 2 rotates around its side of length 5. What solid forms?`, ["Cylinder with r = 5, h = 2", "Cylinder with r = 2, h = 5", "Cone", "Sphere"], 1, ["The side you rotate around becomes the axis of the solid, so its length is the height.", "The other side sweeps around the axis. Does it become the radius or the height?"], r`The side of length 5 is the axis (height); the side of length 2 sweeps the radius.`),
     num(2, r`Find the volume of the solid in the previous question, to the nearest tenth.`, 62.8, { tolerance: 0.06 }, [r`$\pi r^2 h = \pi(4)(5)$.`], r`$20\pi \approx 62.8$.`),
     mc(3, r`Which cross section of a cube is NOT possible?`, ["Equilateral triangle", "Regular hexagon", "Rectangle", "Circle"], 3, ["Every slice of a cube has straight edges."], r`A plane meets the cube's flat faces in segments, so the cross section is a polygon; it can't be a circle.`, "review"),
   ],

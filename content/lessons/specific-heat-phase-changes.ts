@@ -32,9 +32,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Water's high specific heat keeps coastal climates mild and makes it a good coolant; steam burns are worse than boiling-water burns because condensing steam releases its latent heat.`),
   ],
   questions: [
-    num(2, r`How much heat warms 0.5 kg of aluminum (c = 900) by 30 °C?`, 13500, { unit: "J" }, [], r`$0.5(900)(30)$.`),
-    num(2, r`How much heat melts 2 kg of ice at 0 °C?`, 668000, { unit: "J" }, [], r`$2(3.34\times10^5)$.`),
-    num(3, r`Mix 1 kg of water at 90 °C with 2 kg at 30 °C. Find the final temperature.`, 50, { unit: "°C" }, [], r`$\frac{1(90) + 2(30)}{3}$.`),
-    mc(3, r`On a heating curve, the temperature stays constant during boiling because…`, ["no heat is added", "the energy goes into breaking bonds between molecules", "the thermometer breaks", "heat flows out as fast as it enters"], 1, [], r`Energy changes the potential energy of the molecules, not their kinetic energy.`, "review"),
+    num(2, r`How much heat warms 0.5 kg of aluminum (c = 900) by 30 °C?`, 13500, { unit: "J" }, ["Heat for a temperature change is $Q = mc\\Delta T$.", "Substitute: $0.5 \\times 900 \\times 30$."], r`$0.5(900)(30)$.`),
+    num(2, r`How much heat melts 2 kg of ice at 0 °C?`, 668000, { unit: "J" }, ["Melting happens at constant temperature, so use $Q = mL_f$. For ice, $L_f = 3.34 \\times 10^5$ J/kg.", "Compute $2 \\times 3.34 \\times 10^5$."], r`$2(3.34\times10^5)$.`),
+    num(3, r`Mix 1 kg of water at 90 °C with 2 kg at 30 °C. Find the final temperature.`, 50, { unit: "°C" }, ["Heat lost by the hot water equals heat gained by the cool water. Since both are water, $c$ cancels.", "Set $1(90 - T) = 2(T - 30)$, or use the mass-weighted average $\\frac{1(90) + 2(30)}{1 + 2}$."], r`$\frac{1(90) + 2(30)}{3}$.`),
+    mc(3, r`On a heating curve, the temperature stays constant during boiling because…`, ["no heat is added", "the energy goes into breaking bonds between molecules", "the thermometer breaks", "heat flows out as fast as it enters"], 1, ["Temperature measures the average kinetic energy of the molecules. During boiling, heat is still being added.", "If the kinetic energy isn't rising, where is the added energy going as liquid turns to gas?"], r`Energy changes the potential energy of the molecules, not their kinetic energy.`, "review"),
   ],
 });

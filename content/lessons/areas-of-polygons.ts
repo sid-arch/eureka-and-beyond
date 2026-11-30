@@ -33,7 +33,7 @@ export default lesson({
   ],
   questions: [
     num(1, r`Find the area of a kite with diagonals 12 and 9.`, 54, {}, [r`$\frac{1}{2}d_1 d_2$.`], r`$\frac{1}{2}(12)(9) = 54$.`),
-    num(2, r`A trapezoid has bases 7 and 13 and height 6. Find its area.`, 60, {}, [], r`$\frac{1}{2}(20)(6) = 60$.`),
+    num(2, r`A trapezoid has bases 7 and 13 and height 6. Find its area.`, 60, {}, ["The area of a trapezoid is $A = \\frac{1}{2}(b_1 + b_2)h$.", "Compute $\\frac{1}{2}(7 + 13)(6)$."], r`$\frac{1}{2}(20)(6) = 60$.`),
     num(2, r`A regular pentagon has side 8 and apothem 5.5. Find its area.`, 110, {}, [r`$P = 40$.`], r`$\frac{1}{2}(5.5)(40) = 110$.`),
     num(2, r`Find the area of the parallelogram with vertices $(0, 0)$, $(5, 0)$, $(7, 4)$, $(2, 4)$.`, 20, {}, ["Base 5, height 4."], r`$5 \cdot 4 = 20$.`),
     num(3, r`Find the area of a regular hexagon with side 6, to the nearest tenth.`, 93.5, { tolerance: 0.06 }, [r`Apothem $3\sqrt{3}$, perimeter 36.`], r`$\frac{1}{2}(3\sqrt{3})(36) = 54\sqrt{3} \approx 93.5$.`, "review"),

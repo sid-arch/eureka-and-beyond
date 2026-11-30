@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The ratio test finds the radius of convergence of power series, telling where formulas like the series for $e^x$ or $\ln(1 + x)$ are valid.`),
   ],
   questions: [
-    num(1, r`Find $L$ for $\sum \frac{5^n}{6^n}$.`, 0.833, { tolerance: 0.001 }, [], r`$\frac{5}{6}$: converges.`),
-    mc(2, r`$\sum \frac{n!}{10^n}$…`, ["converges", "diverges", "inconclusive"], 1, [], r`Ratio $\frac{n + 1}{10} \to \infty$.`),
-    mc(2, r`For which series is the ratio test inconclusive?`, [r`$\sum \frac{3^n}{n!}$`, r`$\sum \frac{1}{n^3}$`, r`$\sum \frac{n}{2^n}$`, r`$\sum \frac{4^n}{n}$`], 1, [], r`p-series give $L = 1$.`),
-    num(3, r`Find $L$ for $\sum \frac{n^2}{2^n}$.`, 0.5, { tolerance: 0.001 }, [], r`$\frac{(n + 1)^2}{2n^2} \to \frac{1}{2}$.`, "review"),
+    num(1, r`Find $L$ for $\sum \frac{5^n}{6^n}$.`, 0.833, { tolerance: 0.001 }, ["The ratio test uses $L = \\lim \\left|\\frac{a_{n+1}}{a_n}\\right|$.", "Here $\\frac{5^{n+1}/6^{n+1}}{5^n/6^n}$ simplifies to a constant. Write it as a decimal."], r`$\frac{5}{6}$: converges.`),
+    mc(2, r`$\sum \frac{n!}{10^n}$…`, ["converges", "diverges", "inconclusive"], 1, ["Compute $\\frac{a_{n+1}}{a_n} = \\frac{(n + 1)!}{10^{n+1}} \\cdot \\frac{10^n}{n!}$.", "This simplifies to $\\frac{n + 1}{10}$. What is its limit as n → ∞, and what does that say?"], r`Ratio $\frac{n + 1}{10} \to \infty$.`),
+    mc(2, r`For which series is the ratio test inconclusive?`, [r`$\sum \frac{3^n}{n!}$`, r`$\sum \frac{1}{n^3}$`, r`$\sum \frac{n}{2^n}$`, r`$\sum \frac{4^n}{n}$`], 1, ["The ratio test is inconclusive when L = 1.", "Series with factorials or exponentials give L ≠ 1. For a pure power of n like $\\frac{1}{n^p}$, what is $\\lim \\left(\\frac{n}{n + 1}\\right)^p$?"], r`p-series give $L = 1$.`),
+    num(3, r`Find $L$ for $\sum \frac{n^2}{2^n}$.`, 0.5, { tolerance: 0.001 }, ["Set up $\\frac{a_{n+1}}{a_n} = \\frac{(n + 1)^2}{2^{n+1}} \\cdot \\frac{2^n}{n^2}$.", "This simplifies to $\\frac{(n + 1)^2}{2n^2}$. Find the limit as n → ∞."], r`$\frac{(n + 1)^2}{2n^2} \to \frac{1}{2}$.`, "review"),
   ],
 });

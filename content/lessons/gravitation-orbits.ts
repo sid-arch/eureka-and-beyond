@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`GPS satellites, weather satellites and the Moon all follow the same rule; geostationary satellites orbit at the one radius where the period matches Earth's rotation (one sidereal day, about 23 h 56 min).`),
   ],
   questions: [
-    mc(1, r`If the distance between two masses triples, the gravitational force becomes…`, ["1/3 as large", "1/9 as large", "3 times as large", "9 times as large"], 1, [], r`Inverse square.`),
-    num(2, r`Find the gravitational force between two 100 kg masses 1 m apart, in units of $10^{-7}$ N.`, 6.67, { tolerance: 0.01 }, [], r`$6.67 \times 10^{-11} \times 10^4 = 6.67 \times 10^{-7}$ N.`),
-    mc(2, r`A satellite in a lower circular orbit moves…`, ["slower", "faster", "at the same speed", "backward"], 1, [], r`$v = \sqrt{GM/r}$ grows as $r$ shrinks.`),
-    mc(3, r`On a planet with twice Earth's mass and twice its radius, surface gravity is…`, ["2g", "g", "g/2", "4g"], 2, [], r`$\frac{2}{2^2} = \frac{1}{2}$.`, "review"),
+    mc(1, r`If the distance between two masses triples, the gravitational force becomes…`, ["1/3 as large", "1/9 as large", "3 times as large", "9 times as large"], 1, ["Gravity follows an inverse-square law: $F \\propto \\frac{1}{r^2}$.", "Replace $r$ with $3r$. What is $\\frac{1}{3^2}$?"], r`Inverse square.`),
+    num(2, r`Find the gravitational force between two 100 kg masses 1 m apart, in units of $10^{-7}$ N.`, 6.67, { tolerance: 0.01 }, ["Use Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$ with $G = 6.67 \\times 10^{-11}$.", "Substitute: $F = \\frac{6.67 \\times 10^{-11} \\times 100 \\times 100}{1^2}$, then express the result in units of $10^{-7}$ N."], r`$6.67 \times 10^{-11} \times 10^4 = 6.67 \times 10^{-7}$ N.`),
+    mc(2, r`A satellite in a lower circular orbit moves…`, ["slower", "faster", "at the same speed", "backward"], 1, ["For a circular orbit, gravity provides the centripetal force, giving $v = \\sqrt{\\frac{GM}{r}}$.", "In that formula, what happens to $v$ when $r$ gets smaller?"], r`$v = \sqrt{GM/r}$ grows as $r$ shrinks.`),
+    mc(3, r`On a planet with twice Earth's mass and twice its radius, surface gravity is…`, ["2g", "g", "g/2", "4g"], 2, ["Surface gravity is $g = \\frac{GM}{R^2}$.", "Replace $M$ with $2M$ and $R$ with $2R$, and find the factor $\\frac{2}{2^2}$."], r`$\frac{2}{2^2} = \frac{1}{2}$.`, "review"),
   ],
 });

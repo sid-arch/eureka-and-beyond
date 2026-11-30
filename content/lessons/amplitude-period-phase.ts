@@ -30,10 +30,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Tide tables, temperature cycles, sound frequencies (B sets the pitch) and biological rhythms are modeled with these four parameters.`),
   ],
   questions: [
-    num(1, r`What is the amplitude of $y = -5\sin(3x)$?`, 5, {}, [], r`5.`),
-    short(2, r`What is the period of $y = \sin(4x)$? Use the format pi/2.`, ["pi/2", "π/2"], [], r`$\frac{2\pi}{4} = \frac{\pi}{2}$.`),
-    mc(2, r`What is the phase shift of $y = \cos\left(x + \frac{\pi}{3}\right)$?`, [r`$\frac{\pi}{3}$ right`, r`$\frac{\pi}{3}$ left`, r`$3$ left`, "None"], 1, [], r`$x + \frac{\pi}{3} = x - \left(-\frac{\pi}{3}\right)$: left $\frac{\pi}{3}$.`),
-    num(2, r`What is the minimum value of $y = 4\sin x + 7$?`, 3, {}, [], r`$7 - 4 = 3$.`),
-    num(3, r`High tide is 9 m and low tide is 3 m, 6.2 hours apart. What is the amplitude in meters?`, 3, { unit: "m" }, [], r`$\frac{9 - 3}{2} = 3$ (midline 6, period 12.4 h).`, "review"),
+    num(1, r`What is the amplitude of $y = -5\sin(3x)$?`, 5, {}, ["In $y = a\\sin(bx)$, the amplitude is $|a|$.", "The minus sign only flips the graph. Take the absolute value of −5."], r`5.`),
+    short(2, r`What is the period of $y = \sin(4x)$? Use the format pi/2.`, ["pi/2", "π/2"], ["For $y = \\sin(bx)$, the period is $\\frac{2\\pi}{b}$.", "Substitute $b = 4$ and simplify the fraction."], r`$\frac{2\pi}{4} = \frac{\pi}{2}$.`),
+    mc(2, r`What is the phase shift of $y = \cos\left(x + \frac{\pi}{3}\right)$?`, [r`$\frac{\pi}{3}$ right`, r`$\frac{\pi}{3}$ left`, r`$3$ left`, "None"], 1, ["Write the inside as $x - h$; the phase shift is h.", "$x + \\frac{\\pi}{3} = x - \\left(-\\frac{\\pi}{3}\\right)$. A negative h means a shift in which direction?"], r`$x + \frac{\pi}{3} = x - \left(-\frac{\pi}{3}\right)$: left $\frac{\pi}{3}$.`),
+    num(2, r`What is the minimum value of $y = 4\sin x + 7$?`, 3, {}, ["$\\sin x$ ranges from −1 to 1.", "Find the smallest value of $4\\sin x$, then add 7."], r`$7 - 4 = 3$.`),
+    num(3, r`High tide is 9 m and low tide is 3 m, 6.2 hours apart. What is the amplitude in meters?`, 3, { unit: "m" }, ["The amplitude is half the distance from the high value to the low value.", "Compute $\\frac{9 - 3}{2}$. The 6.2 hours affects the period, not the amplitude."], r`$\frac{9 - 3}{2} = 3$ (midline 6, period 12.4 h).`, "review"),
   ],
 });

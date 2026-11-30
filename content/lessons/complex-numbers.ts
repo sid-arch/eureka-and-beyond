@@ -32,8 +32,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Electrical engineers describe AC circuits with complex numbers, signal processing (audio, images, Wi-Fi) runs on them, and quantum mechanics is written in them.`),
   ],
   questions: [
-    short(1, r`Simplify $\sqrt{-49}$.`, ["7i"], [], r`$7i$.`),
-    short(2, r`Simplify $(6 - 2i) - (1 + 5i)$.`, ["5-7i"], [], r`$5 - 7i$.`),
+    short(1, r`Simplify $\sqrt{-49}$.`, ["7i"], ["Split the root: $\\sqrt{-49} = \\sqrt{49} \\cdot \\sqrt{-1}$.", "Use $\\sqrt{-1} = i$ and evaluate $\\sqrt{49}$."], r`$7i$.`),
+    short(2, r`Simplify $(6 - 2i) - (1 + 5i)$.`, ["5-7i"], ["Distribute the minus sign across $(1 + 5i)$ first.", "That gives $6 - 2i - 1 - 5i$. Combine the real parts, then the imaginary parts."], r`$5 - 7i$.`),
     short(2, r`Multiply $(2 + i)(3 - i)$.`, ["7+i"], [r`$6 - 2i + 3i - i^2$.`], r`$6 + i + 1 = 7 + i$.`),
     mc(2, r`Simplify $i^{50}$.`, ["1", "i", "−1", "−i"], 2, ["50 = 4 · 12 + 2."], r`$i^2 = -1$.`),
     num(3, r`What is the product of $4 + 3i$ and its conjugate?`, 25, {}, [r`$a^2 + b^2$.`], r`$16 + 9 = 25$.`, "review"),

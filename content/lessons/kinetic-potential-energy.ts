@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Car crash energy scales with $v^2$: hitting a wall at 100 km/h involves four times the energy of 50 km/h, which is why crumple zones and speed limits matter.`),
   ],
   questions: [
-    num(1, r`Find the kinetic energy of a 0.15 kg ball at 40 m/s, in joules.`, 120, { unit: "J" }, [], r`$\frac{1}{2}(0.15)(1600)$.`),
-    num(2, r`A spring with $k = 400$ N/m is compressed 0.1 m. Find its elastic PE, in joules.`, 2, { unit: "J" }, [], r`$\frac{1}{2}(400)(0.01)$.`),
-    mc(2, r`If a car's speed triples, its kinetic energy…`, ["triples", "becomes 6 times as large", "becomes 9 times as large", "stays the same"], 2, [], r`$KE \propto v^2$.`),
-    num(3, r`A 2 kg cart at 3 m/s has 16 J of net work done on it. Find its new speed, in m/s.`, 5, { unit: "m/s" }, [], r`$9 + 16 = 25 = \frac{1}{2}(2)v^2$, $v = 5$.`, "review"),
+    num(1, r`Find the kinetic energy of a 0.15 kg ball at 40 m/s, in joules.`, 120, { unit: "J" }, ["Kinetic energy is $KE = \\frac{1}{2}mv^2$.", "Substitute: $\\frac{1}{2}(0.15)(40^2)$, with $40^2 = 1600$."], r`$\frac{1}{2}(0.15)(1600)$.`),
+    num(2, r`A spring with $k = 400$ N/m is compressed 0.1 m. Find its elastic PE, in joules.`, 2, { unit: "J" }, ["Elastic potential energy is $PE = \\frac{1}{2}kx^2$.", "Substitute: $\\frac{1}{2}(400)(0.1^2)$, with $0.1^2 = 0.01$."], r`$\frac{1}{2}(400)(0.01)$.`),
+    mc(2, r`If a car's speed triples, its kinetic energy…`, ["triples", "becomes 6 times as large", "becomes 9 times as large", "stays the same"], 2, ["Kinetic energy is $\\frac{1}{2}mv^2$, so it depends on the square of the speed.", "Replace $v$ with $3v$. What factor is $3^2$?"], r`$KE \propto v^2$.`),
+    num(3, r`A 2 kg cart at 3 m/s has 16 J of net work done on it. Find its new speed, in m/s.`, 5, { unit: "m/s" }, ["Work-energy theorem: net work equals the change in kinetic energy.", "The starting KE is $\\frac{1}{2}(2)(3^2) = 9$ J. Add the 16 J of work to get the new KE.", "Set the new KE equal to $\\frac{1}{2}(2)v^2$ and solve for $v$."], r`$9 + 16 = 25 = \frac{1}{2}(2)v^2$, $v = 5$.`, "review"),
   ],
 });

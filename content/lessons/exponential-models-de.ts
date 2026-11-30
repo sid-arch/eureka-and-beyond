@@ -32,8 +32,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`Carbon-14 has a half-life of 5,730 years. What fraction remains after 2,000 years? Give four decimal places.`, 0.7851, { tolerance: 0.0005 }, [r`$k = \frac{\ln 2}{5730}$.`], r`$e^{-2000\ln 2/5730} = 2^{-2000/5730} \approx 0.7851$.`),
-    num(2, r`A population grows by $\frac{dP}{dt} = 0.04P$ from 500. Find $P(10)$, to the nearest whole number.`, 746, { tolerance: 1 }, [], r`$500e^{0.4} \approx 745.9$.`),
-    num(2, r`A quantity decays from 80 to 20 in 6 hours. What is its half-life, in hours?`, 3, { unit: "h" }, [], r`It halved twice in 6 hours.`),
-    num(3, r`For the coffee example, what temperature does the model predict after 30 minutes? One decimal place.`, 33.1, { tolerance: 0.1, unit: "°C" }, [], r`$20 + 70\left(\frac{4}{7}\right)^3 = 20 + \frac{4480}{343} \approx 33.1$.`, "review"),
+    num(2, r`A population grows by $\frac{dP}{dt} = 0.04P$ from 500. Find $P(10)$, to the nearest whole number.`, 746, { tolerance: 1 }, ["$\\frac{dP}{dt} = kP$ has solution $P = P_0e^{kt}$.", "Here $P_0 = 500$ and $k = 0.04$. Evaluate $500e^{0.04 \\cdot 10}$ and round."], r`$500e^{0.4} \approx 745.9$.`),
+    num(2, r`A quantity decays from 80 to 20 in 6 hours. What is its half-life, in hours?`, 3, { unit: "h" }, ["How many times does 80 have to halve to reach 20?", "80 → 40 → 20. If that takes 6 hours in total, how long is each halving?"], r`It halved twice in 6 hours.`),
+    num(3, r`For the coffee example, what temperature does the model predict after 30 minutes? One decimal place.`, 33.1, { tolerance: 0.1, unit: "°C" }, ["In the example, every 10 minutes the gap above room temperature is multiplied by $\\frac{4}{7}$, starting from a gap of 70.", "30 minutes is three such periods. Compute $20 + 70\\left(\\frac{4}{7}\\right)^3$ and round."], r`$20 + 70\left(\frac{4}{7}\right)^3 = 20 + \frac{4480}{343} \approx 33.1$.`, "review"),
   ],
 });

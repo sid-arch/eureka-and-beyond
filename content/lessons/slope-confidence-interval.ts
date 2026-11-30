@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Economists report intervals for slopes such as the effect of an extra year of education on earnings.`),
   ],
   questions: [
-    num(1, r`How many degrees of freedom for slope inference with $n = 20$?`, 18, {}, [], r`$n - 2 = 18$.`),
-    num(2, r`$b = 1.5$, $SE_b = 0.5$, $t^* = 2.145$. Find the upper bound of the interval to three decimal places.`, 2.573, { tolerance: 0.001 }, [], r`$1.5 + 2.145(0.5) = 2.5725 \approx 2.573$.`),
-    mc(2, r`A 95% interval for $\beta$ is (−0.3, 1.2). What does this suggest?`, ["Convincing evidence of a positive slope", "No convincing evidence of a linear relationship; 0 is plausible", "The slope is 0", "The interval is wrong"], 1, [], r`0 is inside the interval.`),
-    mc(3, r`A residual plot shows a fan shape. Which condition is violated?`, ["Linear", "Independent", "Normal", "Equal SD"], 3, [], r`The spread of residuals changes with $x$.`, "review"),
+    num(1, r`How many degrees of freedom for slope inference with $n = 20$?`, 18, {}, ["Inference for a regression slope uses df = n − 2.", "Compute 20 − 2."], r`$n - 2 = 18$.`),
+    num(2, r`$b = 1.5$, $SE_b = 0.5$, $t^* = 2.145$. Find the upper bound of the interval to three decimal places.`, 2.573, { tolerance: 0.001 }, ["The upper bound is $b + t^* \\cdot SE_b$.", "Compute $1.5 + 2.145(0.5)$ and round to three decimal places."], r`$1.5 + 2.145(0.5) = 2.5725 \approx 2.573$.`),
+    mc(2, r`A 95% interval for $\beta$ is (−0.3, 1.2). What does this suggest?`, ["Convincing evidence of a positive slope", "No convincing evidence of a linear relationship; 0 is plausible", "The slope is 0", "The interval is wrong"], 1, ["Check whether 0 is inside the interval. A slope of 0 means no linear relationship.", "The interval runs from −0.3 to 1.2. Is 0 a plausible value of β?"], r`0 is inside the interval.`),
+    mc(3, r`A residual plot shows a fan shape. Which condition is violated?`, ["Linear", "Independent", "Normal", "Equal SD"], 3, ["A fan shape means the residuals spread out more as x changes.", "Which condition is about the spread of y around the line staying the same for every x?"], r`The spread of residuals changes with $x$.`, "review"),
   ],
 });

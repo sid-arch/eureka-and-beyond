@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Elevator capacity limits are set using the distribution of the mean weight of a group of riders.`),
   ],
   questions: [
-    num(1, r`$\sigma = 20$, $n = 100$. Find $\sigma_{\bar{x}}$.`, 2, {}, [], r`$\frac{20}{10} = 2$.`),
+    num(1, r`$\sigma = 20$, $n = 100$. Find $\sigma_{\bar{x}}$.`, 2, {}, ["The standard deviation of $\\bar{x}$ is $\\frac{\\sigma}{\\sqrt{n}}$.", "$\\sqrt{100} = 10$, so compute $\\frac{20}{10}$."], r`$\frac{20}{10} = 2$.`),
     num(2, r`$\mu = 50$, $\sigma = 8$, $n = 16$, population normal. Find $P(\bar{x} < 47)$ to three decimal places.`, 0.067, { tolerance: 0.002 }, [r`$\sigma_{\bar{x}} = 2$.`], r`$z = -1.5$, $P \approx 0.067$.`),
-    mc(2, r`A population is skewed and $n = 10$. The sampling distribution of $\bar{x}$ is…`, ["normal", "approximately normal", "not necessarily normal", "uniform"], 2, [], r`Neither the population is normal nor $n \ge 30$.`),
-    mc(3, r`To cut $\sigma_{\bar{x}}$ to one third, multiply the sample size by…`, ["3", "6", "9", "1/3"], 2, [], r`$\sqrt{9} = 3$.`, "review"),
+    mc(2, r`A population is skewed and $n = 10$. The sampling distribution of $\bar{x}$ is…`, ["normal", "approximately normal", "not necessarily normal", "uniform"], 2, ["The sampling distribution of $\\bar{x}$ is normal if the population is normal, and approximately normal if n is large (n ≥ 30).", "Here the population is skewed and n = 10. Does either condition hold?"], r`Neither the population is normal nor $n \ge 30$.`),
+    mc(3, r`To cut $\sigma_{\bar{x}}$ to one third, multiply the sample size by…`, ["3", "6", "9", "1/3"], 2, ["$\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}$, so it shrinks with $\\sqrt{n}$, not n.", "To cut $\\sigma_{\\bar{x}}$ to one third, $\\sqrt{n}$ must become 3 times as large. What must n be multiplied by for that?"], r`$\sqrt{9} = 3$.`, "review"),
   ],
 });

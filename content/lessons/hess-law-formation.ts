@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Fuel energy ratings and rocket propellant design are computed from formation-enthalpy tables; food calories are combustion enthalpies too, measured by burning food in a calorimeter.`),
   ],
   questions: [
-    num(2, r`Find ΔH° for 2CO + O₂ → 2CO₂ using ΔH°_f(CO) = −110.5 and ΔH°_f(CO₂) = −393.5 kJ/mol.`, -566, { unit: "kJ" }, [], r`$2(-393.5) - 2(-110.5)$.`),
-    num(3, r`Find ΔH° for C₂H₄ + H₂ → C₂H₆ (ΔH°_f: C₂H₄ +52.3, C₂H₆ −84.7 kJ/mol).`, -137, { unit: "kJ" }, [], r`$-84.7 - 52.3$.`),
-    mc(2, r`ΔH°_f of O₂(g) is…`, ["−249 kJ/mol", "0", "+498 kJ/mol", "undefined"], 1, [], r`An element in its standard state.`),
-    mc(3, r`Hess's law works because enthalpy is…`, ["always negative", "a state function", "path-dependent", "measured in joules"], 1, [], r`Only start and end states matter.`, "review"),
+    num(2, r`Find ΔH° for 2CO + O₂ → 2CO₂ using ΔH°_f(CO) = −110.5 and ΔH°_f(CO₂) = −393.5 kJ/mol.`, -566, { unit: "kJ" }, ["$\\Delta H^\\circ = \\sum \\Delta H^\\circ_f(\\text{products}) - \\sum \\Delta H^\\circ_f(\\text{reactants})$, and O₂ is 0.", "Substitute with coefficients: $2(-393.5) - [2(-110.5) + 0]$."], r`$2(-393.5) - 2(-110.5)$.`),
+    num(3, r`Find ΔH° for C₂H₄ + H₂ → C₂H₆ (ΔH°_f: C₂H₄ +52.3, C₂H₆ −84.7 kJ/mol).`, -137, { unit: "kJ" }, ["$\\Delta H^\\circ = \\sum \\Delta H^\\circ_f(\\text{products}) - \\sum \\Delta H^\\circ_f(\\text{reactants})$; H₂ is an element, so its value is 0.", "Substitute: $(-84.7) - (52.3 + 0)$."], r`$-84.7 - 52.3$.`),
+    mc(2, r`ΔH°_f of O₂(g) is…`, ["−249 kJ/mol", "0", "+498 kJ/mol", "undefined"], 1, ["ΔH°_f is the enthalpy change to form a substance from its elements in their standard states.", "O₂ gas is how oxygen naturally exists at standard conditions. How much enthalpy change does forming O₂ from O₂ involve?"], r`An element in its standard state.`),
+    mc(3, r`Hess's law works because enthalpy is…`, ["always negative", "a state function", "path-dependent", "measured in joules"], 1, ["Hess's law lets you add any set of steps that start and end at the same place.", "What kind of quantity depends only on the initial and final states, not on the route taken?"], r`Only start and end states matter.`, "review"),
   ],
 });

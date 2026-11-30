@@ -32,8 +32,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`Find the area between $y = x^3$ and $y = 4x$.`, 8, {}, [r`Crossings at $-2, 0, 2$.`], r`$2\int_0^2 (4x - x^3)\,dx = 2(8 - 4) = 8$.`),
-    mc(2, r`$\int_{-1}^{1} (x - x^3)\,dx = 0$. The area between $y = x$ and $y = x^3$ on $[-1, 1]$ is…`, ["0", "0.5", "1", "0.25"], 1, [], r`Signed areas cancel; the actual area is 0.5.`),
-    num(2, r`Find the area between $y = \sin x$ and $y = 0$ on $[0, 2\pi]$.`, 4, {}, [], r`$2 + 2$.`),
+    mc(2, r`$\int_{-1}^{1} (x - x^3)\,dx = 0$. The area between $y = x$ and $y = x^3$ on $[-1, 1]$ is…`, ["0", "0.5", "1", "0.25"], 1, ["Area must be positive. The curves cross at $x = -1, 0, 1$, and which is on top switches at 0.", "On $[0, 1]$, $x \\ge x^3$, and $\\int_0^1 (x - x^3)\\,dx = \\frac{1}{2} - \\frac{1}{4}$.", "By symmetry, $[-1, 0]$ contributes the same area. Add the two pieces."], r`Signed areas cancel; the actual area is 0.5.`),
+    num(2, r`Find the area between $y = \sin x$ and $y = 0$ on $[0, 2\pi]$.`, 4, {}, ["$\\sin x$ is negative on $(\\pi, 2\\pi)$, so split the integral at $\\pi$ and use absolute values.", "$\\int_0^\\pi \\sin x\\,dx = 2$. Find the area on $[\\pi, 2\\pi]$ the same way and add."], r`$2 + 2$.`),
     num(3, r`Find the area between $y = x^2 - 1$ and $y = 0$ on $[0, 2]$, to three decimal places.`, 2, { tolerance: 0.002 }, [r`Split at $x = 1$.`], r`$\int_0^1 (1 - x^2) = \frac{2}{3}$, $\int_1^2 (x^2 - 1) = \frac{4}{3}$; total 2.`, "review"),
   ],
 });

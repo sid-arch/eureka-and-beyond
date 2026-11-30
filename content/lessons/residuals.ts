@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Appraisers look at large positive residuals to spot homes priced high for their size; scientists check residual plots before trusting a model.`),
   ],
   questions: [
-    num(1, r`A model predicts 140 and the actual value is 132. What is the residual?`, -8, {}, [], r`$132 - 140 = -8$.`),
-    num(2, r`Using $\hat{y} = 2.2 + 0.6x$, find the residual for the point $(3, 5)$.`, 1, { tolerance: 0.001 }, [], r`$5 - 4.0 = 1.0$.`),
-    mc(2, r`A residual plot shows a clear U-shaped curve. What does that mean?`, ["The line is a good fit", "A nonlinear model would fit better", "r is close to 1", "There are no outliers"], 1, [], r`Curved residuals mean the relationship is curved.`),
-    num(3, r`If $r = -0.9$, what percent of the variation in $y$ is explained by the linear model?`, 81, { tolerance: 0.1, unit: "%" }, [], r`$r^2 = 0.81$.`, "review"),
+    num(1, r`A model predicts 140 and the actual value is 132. What is the residual?`, -8, {}, ["Residual = actual − predicted.", "Compute $132 - 140$."], r`$132 - 140 = -8$.`),
+    num(2, r`Using $\hat{y} = 2.2 + 0.6x$, find the residual for the point $(3, 5)$.`, 1, { tolerance: 0.001 }, ["First find the predicted value $\\hat{y}$ at x = 3, then residual = actual − predicted.", "$\\hat{y} = 2.2 + 0.6(3)$. Subtract that from the actual y = 5."], r`$5 - 4.0 = 1.0$.`),
+    mc(2, r`A residual plot shows a clear U-shaped curve. What does that mean?`, ["The line is a good fit", "A nonlinear model would fit better", "r is close to 1", "There are no outliers"], 1, ["A good linear fit leaves residuals scattered randomly around 0 with no pattern.", "A curved pattern in the residuals means the line misses something systematic. What shape would the data really follow?"], r`Curved residuals mean the relationship is curved.`),
+    num(3, r`If $r = -0.9$, what percent of the variation in $y$ is explained by the linear model?`, 81, { tolerance: 0.1, unit: "%" }, ["The share of variation in y explained by the linear model is $r^2$.", "Square −0.9 and write the result as a percent."], r`$r^2 = 0.81$.`, "review"),
   ],
 });

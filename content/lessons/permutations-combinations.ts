@@ -32,7 +32,7 @@ export default lesson({
     callout("application", "Where this shows up", r`Password strength, lottery odds, scheduling tournaments, and genetics (combinations of alleles) all rely on counting.`),
   ],
   questions: [
-    num(1, r`Evaluate $6!$.`, 720, {}, [], r`$720$.`),
+    num(1, r`Evaluate $6!$.`, 720, {}, ["$6!$ means the product of whole numbers from 6 down to 1.", "Compute $6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1$."], r`$720$.`),
     num(2, r`In how many ways can 1st, 2nd and 3rd place be awarded among 8 runners?`, 336, {}, ["Order matters."], r`$ {}_8P_3 = 8 \cdot 7 \cdot 6 = 336$.`),
     num(2, r`How many ways can 4 toppings be chosen from 9?`, 126, {}, ["Order doesn't matter."], r`$ {}_9C_4 = \frac{9 \cdot 8 \cdot 7 \cdot 6}{24} = 126$.`),
     mc(2, r`Choosing a team captain and co-captain from 15 players is a…`, ["Combination", "Permutation", "Neither", "Factorial only"], 1, ["Are the roles different?"], r`The roles differ, so order matters: a permutation ($ {}_{15}P_2 = 210$).`),

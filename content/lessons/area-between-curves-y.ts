@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Areas of regions like riverbanks or dam cross sections are often measured from depth (y) rather than horizontal position.`),
   ],
   questions: [
-    num(2, r`Find the area between $x = 4 - y^2$ and $x = 0$, to three decimal places.`, 10.667, { tolerance: 0.002 }, [], r`$\int_{-2}^{2} (4 - y^2)\,dy = \frac{32}{3}$.`),
-    mc(2, r`For horizontal strips, the integrand is…`, ["top − bottom", "right − left", "left − right", "outer² − inner²"], 1, [], r`Strip length is right minus left.`),
-    num(2, r`Find the area between $x = y^2$ and $x = 1$, to three decimal places.`, 1.333, { tolerance: 0.002 }, [], r`$\int_{-1}^{1} (1 - y^2)\,dy = \frac{4}{3}$.`),
-    mc(3, r`Region: $y = \sqrt{x}$, $y = 0$, $x = 4$. As a $dy$ integral, the area is…`, [r`$\int_0^2 (4 - y^2)\,dy$`, r`$\int_0^4 (4 - y^2)\,dy$`, r`$\int_0^2 y^2\,dy$`, r`$\int_0^2 (y^2 - 4)\,dy$`], 0, [], r`Right $x = 4$, left $x = y^2$, for $0 \le y \le 2$; value $\frac{16}{3}$.`, "review"),
+    num(2, r`Find the area between $x = 4 - y^2$ and $x = 0$, to three decimal places.`, 10.667, { tolerance: 0.002 }, ["Use horizontal strips: right curve $x = 4 - y^2$, left curve $x = 0$.", "The parabola meets $x = 0$ where $4 - y^2 = 0$, at $y = \\pm 2$. Compute $\\int_{-2}^{2} (4 - y^2)\\,dy$."], r`$\int_{-2}^{2} (4 - y^2)\,dy = \frac{32}{3}$.`),
+    mc(2, r`For horizontal strips, the integrand is…`, ["top − bottom", "right − left", "left − right", "outer² − inner²"], 1, ["A horizontal strip runs left to right across the region.", "Its length is the larger $x$-value minus the smaller $x$-value."], r`Strip length is right minus left.`),
+    num(2, r`Find the area between $x = y^2$ and $x = 1$, to three decimal places.`, 1.333, { tolerance: 0.002 }, ["Horizontal strips: right boundary $x = 1$, left boundary $x = y^2$.", "They meet where $y^2 = 1$, at $y = \\pm 1$. Compute $\\int_{-1}^{1} (1 - y^2)\\,dy$."], r`$\int_{-1}^{1} (1 - y^2)\,dy = \frac{4}{3}$.`),
+    mc(3, r`Region: $y = \sqrt{x}$, $y = 0$, $x = 4$. As a $dy$ integral, the area is…`, [r`$\int_0^2 (4 - y^2)\,dy$`, r`$\int_0^4 (4 - y^2)\,dy$`, r`$\int_0^2 y^2\,dy$`, r`$\int_0^2 (y^2 - 4)\,dy$`], 0, ["For a $dy$ integral, write each boundary as $x$ in terms of $y$: $y = \\sqrt{x}$ becomes $x = y^2$.", "Find the $y$-range: at $x = 4$, $y = \\sqrt{4}$. Which boundary is on the right, and which on the left?"], r`Right $x = 4$, left $x = y^2$, for $0 \le y \le 2$; value $\frac{16}{3}$.`, "review"),
   ],
 });

@@ -35,9 +35,9 @@ export default lesson({
   ],
   questions: [
     num(1, r`A linear model passes through $(2, 7)$ and $(6, 19)$. What does it predict at $x = 10$?`, 31, {}, ["Slope (19 − 7)/(6 − 2)."], r`Slope 3; $y = 3x + 1$; $3(10) + 1 = 31$.`),
-    num(2, r`A model predicts 12.5 and the actual value is 14. What is the residual?`, 1.5, { tolerance: 0.001 }, [], r`$14 - 12.5 = 1.5$.`),
-    num(2, r`An exponential model $y = ab^x$ passes through $(0, 3)$ and $(2, 75)$ with $b > 0$. Find $b$.`, 5, {}, [], r`$3b^2 = 75$, $b^2 = 25$, $b = 5$.`),
-    num(2, r`Using the phone plan above, what does 8 GB cost, in dollars?`, 60, { unit: "dollars" }, [], r`$30 + 10(3) = 60$.`),
-    mc(3, r`Residuals from a linear model are positive at both ends of the data and negative in the middle. What does that suggest?`, ["The linear model fits well", "A curved model, such as a quadratic, would fit better", "The data have no pattern", "The slope is wrong but the type is right"], 1, [], r`A U-shaped residual pattern means the data curve upward away from the line.`, "review"),
+    num(2, r`A model predicts 12.5 and the actual value is 14. What is the residual?`, 1.5, { tolerance: 0.001 }, ["Residual = actual value − predicted value.", "Substitute: $14 - 12.5$."], r`$14 - 12.5 = 1.5$.`),
+    num(2, r`An exponential model $y = ab^x$ passes through $(0, 3)$ and $(2, 75)$ with $b > 0$. Find $b$.`, 5, {}, ["Use $(0, 3)$ first: $b^0 = 1$, so $a = 3$.", "Now use $(2, 75)$: $3b^2 = 75$. Solve for $b^2$, then take the positive root."], r`$3b^2 = 75$, $b^2 = 25$, $b = 5$.`),
+    num(2, r`Using the phone plan above, what does 8 GB cost, in dollars?`, 60, { unit: "dollars" }, ["The plan is 30 dollars for up to 5 GB, plus 10 dollars for each extra GB.", "8 GB is 3 GB over the limit, so compute $30 + 10 \\cdot 3$."], r`$30 + 10(3) = 60$.`),
+    mc(3, r`Residuals from a linear model are positive at both ends of the data and negative in the middle. What does that suggest?`, ["The linear model fits well", "A curved model, such as a quadratic, would fit better", "The data have no pattern", "The slope is wrong but the type is right"], 1, ["A good model leaves residuals scattered randomly around 0, with no pattern.", "Positive, then negative, then positive makes a U shape. What does a U-shaped pattern say about the data compared with a straight line?"], r`A U-shaped residual pattern means the data curve upward away from the line.`, "review"),
   ],
 });

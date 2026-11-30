@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Logistic curves describe yeast cultures, the spread of a rumor or a new technology, and fish populations under limited resources.`),
   ],
   questions: [
-    num(1, r`For $\frac{dP}{dt} = 0.3P\left(1 - \frac{P}{800}\right)$, what is $\lim_{t \to \infty} P(t)$ if $P(0) = 50$?`, 800, {}, [], r`The carrying capacity.`),
-    num(2, r`For that model, at what population is growth fastest?`, 400, {}, [], r`$\frac{M}{2}$.`),
+    num(1, r`For $\frac{dP}{dt} = 0.3P\left(1 - \frac{P}{800}\right)$, what is $\lim_{t \to \infty} P(t)$ if $P(0) = 50$?`, 800, {}, ["Compare the model with the logistic form $\\frac{dP}{dt} = kP\\left(1 - \\frac{P}{M}\\right)$, where M is the carrying capacity.", "For any positive starting value, P(t) approaches M. What is M here?"], r`The carrying capacity.`),
+    num(2, r`For that model, at what population is growth fastest?`, 400, {}, ["In a logistic model, $\\frac{dP}{dt}$ is largest at half the carrying capacity.", "The carrying capacity here is 800. Compute $\\frac{M}{2}$."], r`$\frac{M}{2}$.`),
     num(2, r`Write $\frac{dP}{dt} = 2P - 0.01P^2$ in logistic form. What is $M$?`, 200, {}, [r`Factor $2P(1 - 0.005P)$.`], r`$1 - \frac{P}{200}$, so $M = 200$.`),
-    mc(3, r`If $P(0) = 1200$ and $M = 1000$, the population…`, ["grows without bound", "decreases toward 1000", "stays at 1200", "drops to 0"], 1, [], r`Above $M$, $\frac{dP}{dt} < 0$.`, "review"),
+    mc(3, r`If $P(0) = 1200$ and $M = 1000$, the population…`, ["grows without bound", "decreases toward 1000", "stays at 1200", "drops to 0"], 1, ["Look at the sign of $\\frac{dP}{dt} = kP\\left(1 - \\frac{P}{M}\\right)$ when P > M.", "With P = 1200 and M = 1000, $1 - \\frac{P}{M}$ is negative. So P moves in which direction, and toward what value?"], r`Above $M$, $\frac{dP}{dt} < 0$.`, "review"),
   ],
 });

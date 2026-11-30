@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Tangent gives slope from an angle (a ramp's grade), and a rotating lighthouse beam's position along a straight shoreline follows a tangent curve.`),
   ],
   questions: [
-    short(1, r`What is the period of $y = \tan x$? Use pi.`, ["pi", "π"], [], r`$\pi$.`),
-    mc(2, r`Where does $y = \sec x$ have vertical asymptotes?`, ["Where sin x = 0", "Where cos x = 0", "Where tan x = 1", "Nowhere"], 1, [], r`Where cosine is 0.`),
-    mc(2, r`What is the range of $y = \csc x$?`, ["All reals", r`$[-1, 1]$`, r`$(-\infty, -1] \cup [1, \infty)$`, r`$(0, \infty)$`], 2, [], r`The reciprocal of values in $[-1, 1]$ (excluding 0).`),
-    short(3, r`What is the period of $y = 3\tan\left(\frac{x}{2}\right)$? Use pi.`, ["2pi", "2π"], [], r`$\pi / \frac{1}{2} = 2\pi$.`, "review"),
+    short(1, r`What is the period of $y = \tan x$? Use pi.`, ["pi", "π"], ["$\\tan x = \\frac{\\sin x}{\\cos x}$. Think about when that ratio first repeats.", "Adding half a turn flips the signs of both sine and cosine. What does that do to their ratio?"], r`$\pi$.`),
+    mc(2, r`Where does $y = \sec x$ have vertical asymptotes?`, ["Where sin x = 0", "Where cos x = 0", "Where tan x = 1", "Nowhere"], 1, ["$\\sec x = \\frac{1}{\\cos x}$.", "A fraction has a vertical asymptote where its denominator is zero."], r`Where cosine is 0.`),
+    mc(2, r`What is the range of $y = \csc x$?`, ["All reals", r`$[-1, 1]$`, r`$(-\infty, -1] \cup [1, \infty)$`, r`$(0, \infty)$`], 2, ["$\\csc x = \\frac{1}{\\sin x}$, and $\\sin x$ takes values from −1 to 1 (not 0 here).", "What happens when you take reciprocals of numbers between 0 and 1? Between −1 and 0?"], r`The reciprocal of values in $[-1, 1]$ (excluding 0).`),
+    short(3, r`What is the period of $y = 3\tan\left(\frac{x}{2}\right)$? Use pi.`, ["2pi", "2π"], ["For $y = a\\tan(bx)$, the period is $\\frac{\\pi}{b}$. The 3 doesn't affect it.", "Here $b = \\frac{1}{2}$, so compute $\\pi \\div \\frac{1}{2}$."], r`$\pi / \frac{1}{2} = 2\pi$.`, "review"),
   ],
 });

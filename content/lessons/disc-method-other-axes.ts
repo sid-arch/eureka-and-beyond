@@ -26,8 +26,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`Revolve the region between $y = x^2$ and $y = 1$ about $y = 1$. Find the volume, to three decimal places.`, 3.351, { tolerance: 0.002 }, [r`$R = 1 - x^2$ on $[-1, 1]$.`], r`$\pi\int_{-1}^{1}(1 - x^2)^2\,dx = \frac{16\pi}{15}$.`),
-    mc(2, r`About the line $y = -1$, a curve point at height $y = 3$ has radius…`, ["2", "3", "4", "−4"], 2, [], r`$3 - (-1) = 4$.`),
+    mc(2, r`About the line $y = -1$, a curve point at height $y = 3$ has radius…`, ["2", "3", "4", "−4"], 2, ["The radius is the distance from the point to the axis of rotation.", "Distance between heights 3 and −1 is $3 - (-1)$."], r`$3 - (-1) = 4$.`),
     num(2, r`Revolve the region between $x = y^2$ and $x = 4$ about $x = 4$. Find the volume, to two decimal places.`, 107.23, { tolerance: 0.05 }, [r`$R(y) = 4 - y^2$, $-2 \le y \le 2$.`], r`$\pi\int_{-2}^{2}(4 - y^2)^2\,dy = 2\pi\int_0^2 (16 - 8y^2 + y^4)\,dy = 2\pi\left(32 - \frac{64}{3} + \frac{32}{5}\right) = \frac{512\pi}{15} \approx 107.23$.`),
-    mc(3, r`The region under $y = \sqrt{x}$ on $[0, 4]$ is revolved about $y = -1$. Discs or washers?`, ["Discs: radius √x + 1", "Washers: outer √x + 1, inner 1", "Discs: radius √x", "Washers: outer √x, inner 1"], 1, [], r`The region doesn't touch $y = -1$, so there's a hole of radius 1.`, "review"),
+    mc(3, r`The region under $y = \sqrt{x}$ on $[0, 4]$ is revolved about $y = -1$. Discs or washers?`, ["Discs: radius √x + 1", "Washers: outer √x + 1, inner 1", "Discs: radius √x", "Washers: outer √x, inner 1"], 1, ["Does the region touch the axis $y = -1$? Its lowest edge is $y = 0$.", "There is a gap between $y = -1$ and the region, so there's a hole. Measure each radius from $y = -1$: to the curve $\\sqrt{x}$, and to the bottom edge $y = 0$."], r`The region doesn't touch $y = -1$, so there's a hole of radius 1.`, "review"),
   ],
 });

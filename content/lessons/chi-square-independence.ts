@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Survey researchers test whether opinions are associated with age group, region or education level.`),
   ],
   questions: [
-    mc(1, r`One random sample of adults is classified by smoking status and exercise level. Which test?`, ["Homogeneity", "Independence", "Goodness of fit", "Paired t"], 1, [], r`One sample, two categorical variables.`),
-    mc(2, r`What does the null hypothesis say?`, ["The variables are associated", "There is no association between the variables in the population", "The sample is random", "The means are equal"], 1, [], r`Independence.`),
-    num(2, r`A 2 × 3 independence test: how many degrees of freedom?`, 2, {}, [], r`$(2 - 1)(3 - 1) = 2$.`),
-    mc(3, r`An independence test from a random sample finds a significant association. You can conclude…`, ["One variable causes the other", "The variables are associated in the population", "Nothing", "The sample is biased"], 1, [], r`Random sampling supports generalization, not causation.`, "review"),
+    mc(1, r`One random sample of adults is classified by smoking status and exercise level. Which test?`, ["Homogeneity", "Independence", "Goodness of fit", "Paired t"], 1, ["Count the samples and the categorical variables.", "One random sample, with each person classified on two categorical variables. Which chi-square test fits that?"], r`One sample, two categorical variables.`),
+    mc(2, r`What does the null hypothesis say?`, ["The variables are associated", "There is no association between the variables in the population", "The sample is random", "The means are equal"], 1, ["The null hypothesis is the \"nothing going on\" claim.", "For a test about two categorical variables in one population, what would \"nothing going on\" mean?"], r`Independence.`),
+    num(2, r`A 2 × 3 independence test: how many degrees of freedom?`, 2, {}, ["For a two-way table, df = (rows − 1)(columns − 1).", "Compute (2 − 1)(3 − 1)."], r`$(2 - 1)(3 - 1) = 2$.`),
+    mc(3, r`An independence test from a random sample finds a significant association. You can conclude…`, ["One variable causes the other", "The variables are associated in the population", "Nothing", "The sample is biased"], 1, ["Ask two questions: was there random sampling, and was there random assignment?", "A random sample lets you generalize to the population. Without random assignment, can you claim cause and effect?"], r`Random sampling supports generalization, not causation.`, "review"),
   ],
 });

@@ -33,8 +33,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Flooring estimates, lawn care, painting walls with windows cut out, and fabric patterns are all composite-area problems.`),
   ],
   questions: [
-    num(1, r`A figure is a 10 by 6 rectangle with a triangle of base 6 and height 4 attached to one 6-unit side. Find its area.`, 72, {}, [], r`$60 + \frac{1}{2}(6)(4) = 72$.`),
-    num(2, r`A rectangular garden 20 m by 15 m has a circular pond of radius 3 m. Find the area of land, to the nearest tenth.`, 271.7, { unit: "m²", tolerance: 0.06 }, [], r`$300 - 9\pi \approx 271.7$ m².`),
+    num(1, r`A figure is a 10 by 6 rectangle with a triangle of base 6 and height 4 attached to one 6-unit side. Find its area.`, 72, {}, ["Split the figure into its two pieces and add their areas.", "Rectangle: $10 \\times 6$. Triangle: $\\frac{1}{2}(6)(4)$. Add the two."], r`$60 + \frac{1}{2}(6)(4) = 72$.`),
+    num(2, r`A rectangular garden 20 m by 15 m has a circular pond of radius 3 m. Find the area of land, to the nearest tenth.`, 271.7, { unit: "m²", tolerance: 0.06 }, ["Land area = rectangle area − pond area.", "The rectangle is $20 \\times 15$ and the pond is $\\pi(3)^2 = 9\\pi$. Subtract and round to the nearest tenth."], r`$300 - 9\pi \approx 271.7$ m².`),
     num(2, r`A semicircle of diameter 10 sits on top of a 10 by 8 rectangle. Find the total area, to the nearest tenth.`, 119.3, { tolerance: 0.06 }, [r`Semicircle: $\frac{1}{2}\pi(25)$.`], r`$80 + 12.5\pi \approx 119.3$.`),
     num(2, r`A square picture 30 cm on a side has a 5 cm border around it. What is the area of the border alone?`, 700, { unit: "cm²" }, ["The outer square is 40 by 40."], r`$1600 - 900 = 700$ cm².`),
     num(3, r`An annulus (ring) has outer radius 9 and inner radius 5. Find its area to the nearest tenth.`, 175.9, { tolerance: 0.06 }, [r`$\pi(81 - 25)$.`], r`$56\pi \approx 175.9$.`, "review"),

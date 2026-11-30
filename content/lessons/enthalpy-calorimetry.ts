@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Food calorie values come from bomb calorimetry; engineers compare fuels by kJ per gram; Hess's law gives ΔH for reactions too slow or dangerous to measure.`),
   ],
   questions: [
-    num(2, r`2H₂ + O₂ → 2H₂O has ΔH = −572 kJ. Find ΔH for forming 1 mol of water.`, -286, { unit: "kJ" }, [], r`Halve the equation.`),
-    num(3, r`Dissolving 2.00 g of NH₄NO₃ (80.04 g/mol) in water drops the temperature of 100. g of solution by 1.53 °C. Find ΔH in kJ/mol, to one decimal place.`, 25.6, { tolerance: 0.1, unit: "kJ/mol" }, [], r`$q_{soln} = 100(4.184)(-1.53) = -640$ J, so $q_{rxn} = +640$ J; $n = \frac{2.00}{80.04} = 0.0250$ mol; $\Delta H = \frac{0.640}{0.0250} \approx +25.6$ kJ/mol (endothermic).`),
-    mc(2, r`If A → B has ΔH = +40 kJ, then B → A has ΔH =`, ["+40 kJ", "−40 kJ", "0", "+80 kJ"], 1, [], r`Reversing flips the sign.`),
-    mc(3, r`A calorimeter's temperature rises. The reaction is…`, ["endothermic", "exothermic", "neither", "impossible to tell"], 1, [], r`It released heat into the solution.`, "review"),
+    num(2, r`2H₂ + O₂ → 2H₂O has ΔH = −572 kJ. Find ΔH for forming 1 mol of water.`, -286, { unit: "kJ" }, ["ΔH scales with the amount of reaction: changing the coefficients changes ΔH by the same factor.", "The given equation makes 2 mol of water. Divide the equation, and its ΔH, by 2."], r`Halve the equation.`),
+    num(3, r`Dissolving 2.00 g of NH₄NO₃ (80.04 g/mol) in water drops the temperature of 100. g of solution by 1.53 °C. Find ΔH in kJ/mol, to one decimal place.`, 25.6, { tolerance: 0.1, unit: "kJ/mol" }, ["The solution's heat change is $q = mc\\Delta T$; the reaction's heat is the opposite sign.", "$q_{soln} = 100.(4.184)(-1.53)$ J, so $q_{rxn}$ is positive. Moles NH₄NO₃ = $\\frac{2.00}{80.04}$.", "Divide $q_{rxn}$, in kJ, by the moles to get ΔH in kJ/mol."], r`$q_{soln} = 100(4.184)(-1.53) = -640$ J, so $q_{rxn} = +640$ J; $n = \frac{2.00}{80.04} = 0.0250$ mol; $\Delta H = \frac{0.640}{0.0250} \approx +25.6$ kJ/mol (endothermic).`),
+    mc(2, r`If A → B has ΔH = +40 kJ, then B → A has ΔH =`, ["+40 kJ", "−40 kJ", "0", "+80 kJ"], 1, ["Reversing a reaction reverses the direction of heat flow.", "If A → B absorbs 40 kJ, what happens to the size and sign of ΔH when B → A?"], r`Reversing flips the sign.`),
+    mc(3, r`A calorimeter's temperature rises. The reaction is…`, ["endothermic", "exothermic", "neither", "impossible to tell"], 1, ["In a calorimeter the surrounding solution's temperature tracks heat gained or lost by the reaction.", "If the solution got warmer, did the reaction give heat to it or take heat from it?"], r`It released heat into the solution.`, "review"),
   ],
 });

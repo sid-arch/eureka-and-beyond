@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Fisheries managers use logistic models: a stable equilibrium at carrying capacity, and a fastest regrowth rate at half that level.`),
   ],
   questions: [
-    mc(1, r`In a slope field, all segments in each horizontal row are parallel. The equation is most likely…`, [r`$\frac{dy}{dx} = x^2$`, r`$\frac{dy}{dx} = y - 1$`, r`$\frac{dy}{dx} = x + y$`, r`$\frac{dy}{dx} = xy$`], 1, [], r`The slope depends only on $y$.`),
-    mc(2, r`For $\frac{dy}{dx} = 2 - y$, a solution starting at $y(0) = 5$…`, ["grows without bound", "decreases toward 2", "stays at 5", "decreases toward 0"], 1, [], r`Slope negative above 2; equilibrium at 2.`),
+    mc(1, r`In a slope field, all segments in each horizontal row are parallel. The equation is most likely…`, [r`$\frac{dy}{dx} = x^2$`, r`$\frac{dy}{dx} = y - 1$`, r`$\frac{dy}{dx} = x + y$`, r`$\frac{dy}{dx} = xy$`], 1, ["Along a horizontal row, $y$ is fixed and $x$ varies. If all slopes there match, the slope can't depend on $x$.", "Which equation's right side involves only $y$?"], r`The slope depends only on $y$.`),
+    mc(2, r`For $\frac{dy}{dx} = 2 - y$, a solution starting at $y(0) = 5$…`, ["grows without bound", "decreases toward 2", "stays at 5", "decreases toward 0"], 1, ["Find the equilibrium: where is $2 - y = 0$?", "At $y = 5$, the slope $2 - 5$ is negative. As $y$ falls toward the equilibrium, what happens to the slope?"], r`Slope negative above 2; equilibrium at 2.`),
     mc(2, r`For $\frac{dy}{dx} = y^2 - 1$, which equilibrium is stable?`, ["y = 1", "y = −1", "both", "neither"], 1, [r`Check the sign of $y^2 - 1$ near each.`], r`Near −1, solutions move toward it (slope positive below, negative above).`),
-    mc(3, r`Slopes are 0 along the line $y = x$, positive below it, negative above it. Which equation fits?`, [r`$\frac{dy}{dx} = x - y$`, r`$\frac{dy}{dx} = y - x$`, r`$\frac{dy}{dx} = xy$`, r`$\frac{dy}{dx} = x + y$`], 0, [], r`Below $y = x$, $x - y > 0$.`, "review"),
+    mc(3, r`Slopes are 0 along the line $y = x$, positive below it, negative above it. Which equation fits?`, [r`$\frac{dy}{dx} = x - y$`, r`$\frac{dy}{dx} = y - x$`, r`$\frac{dy}{dx} = xy$`, r`$\frac{dy}{dx} = x + y$`], 0, ["The slope expression must be 0 whenever $y = x$, which narrows things down.", "Test a point below the line, like $(1, 0)$: which remaining option gives a positive slope there?"], r`Below $y = x$, $x - y > 0$.`, "review"),
   ],
 });

@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Epidemiologists, engineers and economists model nearly everything that changes over time with differential equations, from disease spread to circuit currents.`),
   ],
   questions: [
-    mc(1, r`"The rate of change of $A$ is proportional to the square of $A$" is…`, [r`$\frac{dA}{dt} = kA$`, r`$\frac{dA}{dt} = kA^2$`, r`$A = kt^2$`, r`$\frac{dA}{dt} = k\sqrt{A}$`], 1, [], r`Rate = k × A².`),
-    mc(2, r`In $\frac{dT}{dt} = -0.1(T - 25)$, a cup at 80 °C is…`, ["warming", "cooling at 5.5 °C per minute", "cooling at 8 °C per minute", "at equilibrium"], 1, [], r`$-0.1(55) = -5.5$.`),
-    mc(2, r`A drug is eliminated at a rate proportional to the amount $A$ present. Which model?`, [r`$\frac{dA}{dt} = kA,\ k > 0$`, r`$\frac{dA}{dt} = -kA,\ k > 0$`, r`$\frac{dA}{dt} = k$`, r`$A = kt$`], 1, [], r`Decreasing, so the rate is negative.`),
+    mc(1, r`"The rate of change of $A$ is proportional to the square of $A$" is…`, [r`$\frac{dA}{dt} = kA$`, r`$\frac{dA}{dt} = kA^2$`, r`$A = kt^2$`, r`$\frac{dA}{dt} = k\sqrt{A}$`], 1, ["\"Rate of change of $A$\" is $\\frac{dA}{dt}$, and \"proportional to\" means equal to a constant $k$ times something.", "What is \"the square of $A$\" in symbols?"], r`Rate = k × A².`),
+    mc(2, r`In $\frac{dT}{dt} = -0.1(T - 25)$, a cup at 80 °C is…`, ["warming", "cooling at 5.5 °C per minute", "cooling at 8 °C per minute", "at equilibrium"], 1, ["Substitute $T = 80$ into the right side to get $\\frac{dT}{dt}$.", "Compute $-0.1(80 - 25)$. The sign tells you warming or cooling; the size gives the rate."], r`$-0.1(55) = -5.5$.`),
+    mc(2, r`A drug is eliminated at a rate proportional to the amount $A$ present. Which model?`, [r`$\frac{dA}{dt} = kA,\ k > 0$`, r`$\frac{dA}{dt} = -kA,\ k > 0$`, r`$\frac{dA}{dt} = k$`, r`$A = kt$`], 1, ["\"Proportional to $A$\" means the rate is a constant times $A$.", "Being eliminated means $A$ decreases, so $\\frac{dA}{dt}$ must be negative while $A > 0$."], r`Decreasing, so the rate is negative.`),
     mc(3, r`In the logistic model $\frac{dP}{dt} = 0.2P\left(1 - \frac{P}{500}\right)$, when is the population growing fastest?`, ["P = 0", "P = 250", "P = 500", "P = 1000"], 1, [r`Maximize $0.2P - 0.0004P^2$.`], r`Half the carrying capacity.`, "review"),
   ],
 });

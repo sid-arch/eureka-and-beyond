@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Car brakes and lifts are hydraulic; dams are thicker at the bottom where the pressure is highest; your ears pop as outside pressure changes.`),
   ],
   questions: [
-    num(1, r`A 2.7 kg block has a volume of 0.001 m³. Find its density.`, 2700, { unit: "kg/m³" }, [], r`$\frac{2.7}{0.001}$ (aluminum).`),
-    num(2, r`A 600 N person stands on 0.04 m² of shoe soles. Find the pressure.`, 15000, { unit: "Pa" }, [], r`$\frac{600}{0.04}$.`),
-    num(2, r`Find the gauge pressure 3 m deep in a pool.`, 29400, { unit: "Pa" }, [], r`$1000(9.8)(3)$.`),
-    mc(3, r`Three containers of different shapes are filled with water to the same depth. The pressure at the bottom is…`, ["greatest in the widest", "greatest in the narrowest", "the same in all three", "greatest in the one with most water"], 2, [], r`Only depth matters.`, "review"),
+    num(1, r`A 2.7 kg block has a volume of 0.001 m³. Find its density.`, 2700, { unit: "kg/m³" }, ["Density is mass divided by volume: $\\rho = \\frac{m}{V}$.", "Divide 2.7 kg by 0.001 m³."], r`$\frac{2.7}{0.001}$ (aluminum).`),
+    num(2, r`A 600 N person stands on 0.04 m² of shoe soles. Find the pressure.`, 15000, { unit: "Pa" }, ["Pressure is force divided by area: $P = \\frac{F}{A}$.", "Divide 600 N by 0.04 m²."], r`$\frac{600}{0.04}$.`),
+    num(2, r`Find the gauge pressure 3 m deep in a pool.`, 29400, { unit: "Pa" }, ["Gauge pressure at depth $h$ in a fluid is $P = \\rho gh$.", "Use water's density 1000 kg/m³: $1000 \\times 9.8 \\times 3$."], r`$1000(9.8)(3)$.`),
+    mc(3, r`Three containers of different shapes are filled with water to the same depth. The pressure at the bottom is…`, ["greatest in the widest", "greatest in the narrowest", "the same in all three", "greatest in the one with most water"], 2, ["Fluid pressure at a depth is $P = \\rho gh$. Which quantities in that formula differ between the containers?", "Shape, width and total amount of water don't appear in $\\rho gh$. Compare the depths."], r`Only depth matters.`, "review"),
   ],
 });

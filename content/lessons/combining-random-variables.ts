@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Engineers stack part tolerances this way: the total length of several parts has a standard deviation equal to the square root of the summed variances.`),
   ],
   questions: [
-    num(2, r`$X$ and $Y$ are independent with $\sigma_X = 3$ and $\sigma_Y = 4$. Find $\sigma_{X - Y}$.`, 5, {}, [], r`$\sqrt{9 + 16} = 5$.`),
-    num(1, r`$\mu_X = 10$, $\mu_Y = 4$. Find $\mu_{X - Y}$.`, 6, {}, [], r`$10 - 4 = 6$.`),
-    num(2, r`$\sigma_X = 6$. Find the standard deviation of $Y = 50 - 2X$.`, 12, {}, [], r`$|-2| \cdot 6 = 12$.`),
-    mc(3, r`Three independent boxes each weigh mean 10 kg, SD 1 kg. The SD of the total weight is…`, ["3 kg", r`$\sqrt{3} \approx 1.73$ kg`, "1 kg", "9 kg"], 1, [], r`Variances add: $1 + 1 + 1 = 3$, so $\sigma = \sqrt{3}$.`, "review"),
+    num(2, r`$X$ and $Y$ are independent with $\sigma_X = 3$ and $\sigma_Y = 4$. Find $\sigma_{X - Y}$.`, 5, {}, ["For independent random variables, variances add, even for a difference: $\\sigma^2_{X-Y} = \\sigma_X^2 + \\sigma_Y^2$.", "Compute $\\sqrt{3^2 + 4^2}$."], r`$\sqrt{9 + 16} = 5$.`),
+    num(1, r`$\mu_X = 10$, $\mu_Y = 4$. Find $\mu_{X - Y}$.`, 6, {}, ["The mean of a difference is the difference of the means.", "Compute $10 - 4$."], r`$10 - 4 = 6$.`),
+    num(2, r`$\sigma_X = 6$. Find the standard deviation of $Y = 50 - 2X$.`, 12, {}, ["Adding a constant doesn't change spread; multiplying by b multiplies the SD by $|b|$.", "Ignore the 50 and use $|-2| \\cdot 6$."], r`$|-2| \cdot 6 = 12$.`),
+    mc(3, r`Three independent boxes each weigh mean 10 kg, SD 1 kg. The SD of the total weight is…`, ["3 kg", r`$\sqrt{3} \approx 1.73$ kg`, "1 kg", "9 kg"], 1, ["For independent variables, variances add, not standard deviations.", "Each variance is $1^2 = 1$. Add the three variances, then take the square root."], r`Variances add: $1 + 1 + 1 = 3$, so $\sigma = \sqrt{3}$.`, "review"),
   ],
 });

@@ -36,9 +36,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Carpenters' 45° and 30-60 set squares, the diagonal of a square tile, the height of an equilateral roof truss and hexagonal bolt heads all use these ratios.`),
   ],
   questions: [
-    short(1, r`A 45-45-90 triangle has legs of 6. Find the hypotenuse in simplest radical form. Use the format 6sqrt(2).`, ["6sqrt(2)", "6√2", "6sqrt2"], [], r`$6\sqrt{2}$.`),
-    num(2, r`A 30-60-90 triangle has hypotenuse 14. Find the short leg.`, 7, {}, [], r`Half the hypotenuse: 7.`),
-    short(2, r`A 30-60-90 triangle has short leg 5. Find the long leg. Use the format 5sqrt(3).`, ["5sqrt(3)", "5√3", "5sqrt3"], [], r`$5\sqrt{3}$.`),
+    short(1, r`A 45-45-90 triangle has legs of 6. Find the hypotenuse in simplest radical form. Use the format 6sqrt(2).`, ["6sqrt(2)", "6√2", "6sqrt2"], ["In a 45-45-90 triangle, the sides are in the ratio $1 : 1 : \\sqrt{2}$.", "Multiply the leg length by $\\sqrt{2}$ to get the hypotenuse."], r`$6\sqrt{2}$.`),
+    num(2, r`A 30-60-90 triangle has hypotenuse 14. Find the short leg.`, 7, {}, ["In a 30-60-90 triangle, the sides are in the ratio $1 : \\sqrt{3} : 2$ (short leg : long leg : hypotenuse).", "The hypotenuse is twice the short leg, so divide 14 by 2."], r`Half the hypotenuse: 7.`),
+    short(2, r`A 30-60-90 triangle has short leg 5. Find the long leg. Use the format 5sqrt(3).`, ["5sqrt(3)", "5√3", "5sqrt3"], ["In a 30-60-90 triangle, the sides are in the ratio $1 : \\sqrt{3} : 2$.", "The long leg is the short leg times $\\sqrt{3}$. Apply that to 5."], r`$5\sqrt{3}$.`),
     num(2, r`A square has a diagonal of 12. Find its side length to the nearest hundredth.`, 8.49, { tolerance: 0.006 }, [r`$s\sqrt{2} = 12$.`], r`$s = 6\sqrt{2} \approx 8.49$.`),
     num(3, r`Find the area of an equilateral triangle with side 10, to the nearest tenth.`, 43.3, { tolerance: 0.06 }, [r`$\frac{\sqrt{3}}{4} \cdot 100$.`], r`$25\sqrt{3} \approx 43.3$.`),
     mc(3, r`A ladder makes a $60^\circ$ angle with the ground and reaches 6 m up the wall. How long is the ladder?`, [r`$3$ m`, r`$2\sqrt{3}$ m`, r`$4\sqrt{3}$ m`, r`$12$ m`], 2, ["The height is the long leg (opposite 60°)."], r`$x\sqrt{3} = 6$ gives $x = 2\sqrt{3}$, and the ladder (hypotenuse) is $4\sqrt{3} \approx 6.93$ m.`, "review"),

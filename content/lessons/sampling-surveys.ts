@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Election polls, product reviews, medical trials and census planning all depend on good sampling. A large biased sample is worse than a small random one.`),
   ],
   questions: [
-    mc(1, r`A poll of 1,000 voters finds 52% support. The 52% is a…`, ["parameter", "statistic", "population", "census"], 1, [], r`It describes the sample.`),
-    mc(2, r`A radio host asks listeners to call in their opinion. What's the main problem?`, ["Too small", "Voluntary response bias", "Stratification", "Nothing"], 1, [], r`Only people with strong opinions call.`),
-    mc(2, r`Choosing 20 students at random from each grade is…`, ["Simple random", "Stratified random", "Cluster", "Systematic"], 1, [], r`Random within each stratum (grade).`),
-    mc(3, r`Which study can establish that a new fertilizer causes taller plants?`, ["Survey of farmers", "Observational study of farms", "Randomized experiment with control plots", "Convenience sample of gardens"], 2, [], r`Random assignment controls for other variables.`, "review"),
+    mc(1, r`A poll of 1,000 voters finds 52% support. The 52% is a…`, ["parameter", "statistic", "population", "census"], 1, ["Does the 52% describe everyone, or only the 1,000 people who were asked?", "A number computed from a sample has a different name from a number describing the whole population."], r`It describes the sample.`),
+    mc(2, r`A radio host asks listeners to call in their opinion. What's the main problem?`, ["Too small", "Voluntary response bias", "Stratification", "Nothing"], 1, ["Who decides whether to be in this sample: the host or the listeners?", "Would the callers represent all listeners? Think about who is most likely to bother calling in."], r`Only people with strong opinions call.`),
+    mc(2, r`Choosing 20 students at random from each grade is…`, ["Simple random", "Stratified random", "Cluster", "Systematic"], 1, ["The students are first split into groups (grades), then sampled randomly inside each group.", "Which sampling method guarantees every subgroup is represented by sampling randomly inside each one?"], r`Random within each stratum (grade).`),
+    mc(3, r`Which study can establish that a new fertilizer causes taller plants?`, ["Survey of farmers", "Observational study of farms", "Randomized experiment with control plots", "Convenience sample of gardens"], 2, ["Cause and effect needs the researcher to control who gets the treatment.", "Which option assigns the fertilizer at random and compares with plots that don't get it?"], r`Random assignment controls for other variables.`, "review"),
   ],
 });

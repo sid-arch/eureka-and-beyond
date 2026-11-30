@@ -35,8 +35,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`Evaluate $\lim_{h \to 0} \dfrac{(2 + h)^3 - 8}{h}$.`, 12, {}, ["It's f′(2) for f(x) = x³."], r`$f'(x) = 3x^2$, so $f'(2) = 12$.`),
-    mc(2, r`Which equals $f'(5)$?`, [r`$\lim_{x \to 5} \frac{f(x) - f(5)}{x - 5}$`, r`$\frac{f(5 + h) - f(5)}{h}$`, r`$\lim_{h \to 0} f(5 + h)$`, r`$\frac{f(5)}{5}$`], 0, [], r`The alternate form of the definition.`),
-    num(2, r`Using $f(x) = x^2$, find the $y$-intercept of the tangent line at $x = 3$.`, -9, {}, [], r`$y = 9 + 6(x - 3) = 6x - 9$.`),
-    num(3, r`From the definition, $\frac{d}{dx}\sqrt{x} = \frac{1}{2\sqrt{x}}$. Find the slope of $y = \sqrt{x}$ at $x = 9$, to four decimal places.`, 0.1667, { tolerance: 0.0001 }, [], r`$\frac{1}{6} \approx 0.1667$.`, "review"),
+    mc(2, r`Which equals $f'(5)$?`, [r`$\lim_{x \to 5} \frac{f(x) - f(5)}{x - 5}$`, r`$\frac{f(5 + h) - f(5)}{h}$`, r`$\lim_{h \to 0} f(5 + h)$`, r`$\frac{f(5)}{5}$`], 0, ["The derivative is a limit of difference quotients. Look for an option with both a limit and a quotient.", "One form uses $h \\to 0$, the other uses $x \\to a$ with $\\frac{f(x) - f(a)}{x - a}$. Which option matches one of these completely?"], r`The alternate form of the definition.`),
+    num(2, r`Using $f(x) = x^2$, find the $y$-intercept of the tangent line at $x = 3$.`, -9, {}, ["The tangent line at $x = 3$ passes through $(3, f(3))$ with slope $f'(3)$.", "$f(3) = 9$ and $f'(x) = 2x$, so the slope is 6. Write $y = 9 + 6(x - 3)$ and simplify to find the constant term."], r`$y = 9 + 6(x - 3) = 6x - 9$.`),
+    num(3, r`From the definition, $\frac{d}{dx}\sqrt{x} = \frac{1}{2\sqrt{x}}$. Find the slope of $y = \sqrt{x}$ at $x = 9$, to four decimal places.`, 0.1667, { tolerance: 0.0001 }, ["The slope at $x = 9$ is the derivative evaluated at 9.", "Substitute into $\\frac{1}{2\\sqrt{x}}$: $\\sqrt{9} = 3$, so compute $\\frac{1}{2 \\cdot 3}$ as a decimal."], r`$\frac{1}{6} \approx 0.1667$.`, "review"),
   ],
 });

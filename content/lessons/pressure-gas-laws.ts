@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Scuba tanks (Boyle: air expands as divers rise), hot-air balloons (Charles) and tire-pressure changes with the seasons (Gay-Lussac).`),
   ],
   questions: [
-    num(1, r`Convert 1.50 atm to mmHg.`, 1140, { unit: "mmHg" }, [], r`$1.50 \times 760$.`),
-    num(2, r`A 2.0 L balloon at 1.0 atm is squeezed to 4.0 atm at constant temperature. Find its volume.`, 0.5, { unit: "L" }, [], r`$\frac{2.0(1.0)}{4.0}$.`),
-    num(2, r`A 2.0 L sample at 300 K is heated to 450 K at constant pressure. Find the new volume.`, 3, { unit: "L" }, [], r`$2.0 \times \frac{450}{300}$.`),
-    mc(3, r`Doubling the Celsius temperature from 20 °C to 40 °C (constant P) makes the volume…`, ["double", "increase by about 7%", "halve", "stay the same"], 1, [], r`$\frac{313}{293} \approx 1.07$: use kelvin.`, "review"),
+    num(1, r`Convert 1.50 atm to mmHg.`, 1140, { unit: "mmHg" }, ["Use the conversion 1 atm = 760 mmHg.", "Multiply 1.50 atm by 760 mmHg/atm."], r`$1.50 \times 760$.`),
+    num(2, r`A 2.0 L balloon at 1.0 atm is squeezed to 4.0 atm at constant temperature. Find its volume.`, 0.5, { unit: "L" }, ["At constant temperature, Boyle's law applies: $P_1V_1 = P_2V_2$.", "Solve for $V_2 = \\frac{P_1V_1}{P_2} = \\frac{(1.0)(2.0)}{4.0}$."], r`$\frac{2.0(1.0)}{4.0}$.`),
+    num(2, r`A 2.0 L sample at 300 K is heated to 450 K at constant pressure. Find the new volume.`, 3, { unit: "L" }, ["At constant pressure, Charles's law applies: $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$ with T in kelvin.", "Solve for $V_2 = V_1 \\times \\frac{T_2}{T_1} = 2.0 \\times \\frac{450}{300}$."], r`$2.0 \times \frac{450}{300}$.`),
+    mc(3, r`Doubling the Celsius temperature from 20 °C to 40 °C (constant P) makes the volume…`, ["double", "increase by about 7%", "halve", "stay the same"], 1, ["Charles's law uses absolute temperature, so convert both Celsius values to kelvin first.", "20 °C is 293 K and 40 °C is 313 K. The volume ratio is $\\frac{313}{293}$; what percent change is that?"], r`$\frac{313}{293} \approx 1.07$: use kelvin.`, "review"),
   ],
 });

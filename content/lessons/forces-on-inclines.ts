@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Road grades and wheelchair ramps are kept gentle because the force needed to climb them is $mg\sin\theta$; whether a parked car, a crate or loose gravel stays put on a slope comes down to $\tan\theta$ compared with $\mu_s$.`),
   ],
   questions: [
-    num(1, r`Find the acceleration of a block sliding down a frictionless 45° ramp, to two decimal places.`, 6.93, { tolerance: 0.01, unit: "m/s²" }, [], r`$9.8\sin 45° \approx 6.93$.`),
-    num(2, r`A 4 kg block rests on a 20° ramp. Find the normal force, to one decimal place.`, 36.8, { tolerance: 0.1, unit: "N" }, [], r`$4(9.8)\cos 20° \approx 36.8$.`),
-    num(2, r`A box slides down a 30° ramp with $\mu_k = 0.2$. Find its acceleration, to two decimal places.`, 3.2, { tolerance: 0.01, unit: "m/s²" }, [], r`$g(\sin 30° - 0.2\cos 30°) = 9.8(0.5 - 0.1732) \approx 3.20$.`),
-    num(3, r`At what angle, in degrees, does a block with $\mu_s = 0.7$ begin to slide? One decimal place.`, 35, { tolerance: 0.1, unit: "°" }, [], r`$\tan^{-1} 0.7 \approx 35.0°$.`, "review"),
+    num(1, r`Find the acceleration of a block sliding down a frictionless 45° ramp, to two decimal places.`, 6.93, { tolerance: 0.01, unit: "m/s²" }, ["On a frictionless ramp, only the component of gravity along the slope accelerates the block: $a = g\\sin\\theta$.", "Compute $9.8\\sin 45°$ and round to two decimals."], r`$9.8\sin 45° \approx 6.93$.`),
+    num(2, r`A 4 kg block rests on a 20° ramp. Find the normal force, to one decimal place.`, 36.8, { tolerance: 0.1, unit: "N" }, ["On a ramp, the normal force balances the component of weight perpendicular to the surface: $N = mg\\cos\\theta$.", "Compute $4(9.8)\\cos 20°$ and round to one decimal."], r`$4(9.8)\cos 20° \approx 36.8$.`),
+    num(2, r`A box slides down a 30° ramp with $\mu_k = 0.2$. Find its acceleration, to two decimal places.`, 3.2, { tolerance: 0.01, unit: "m/s²" }, ["Along the ramp, gravity pulls down with $mg\\sin\\theta$ and friction opposes with $\\mu_k mg\\cos\\theta$.", "Divide by $m$: $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$.", "Substitute: $9.8(\\sin 30° - 0.2\\cos 30°)$, then round."], r`$g(\sin 30° - 0.2\cos 30°) = 9.8(0.5 - 0.1732) \approx 3.20$.`),
+    num(3, r`At what angle, in degrees, does a block with $\mu_s = 0.7$ begin to slide? One decimal place.`, 35, { tolerance: 0.1, unit: "°" }, ["At the point of slipping, $mg\\sin\\theta = \\mu_s mg\\cos\\theta$.", "That simplifies to $\\tan\\theta = \\mu_s$. Compute $\\tan^{-1} 0.7$ in degrees."], r`$\tan^{-1} 0.7 \approx 35.0°$.`, "review"),
   ],
 });

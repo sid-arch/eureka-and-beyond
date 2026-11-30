@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`In 1999 NASA lost the Mars Climate Orbiter because one team used pound-seconds and another newton-seconds. Writing units at every step catches such errors.`),
   ],
   questions: [
-    num(1, r`Convert 90 km/h to m/s.`, 25, { unit: "m/s" }, [], r`$90 \times \frac{1000}{3600} = 25$.`),
-    mc(1, r`How many significant figures are in 0.00450?`, ["2", "3", "5", "6"], 1, [], r`Leading zeros don't count; the trailing zero after the decimal does: 4, 5, 0.`),
-    num(2, r`Convert 2.5 mm to meters.`, 0.0025, { tolerance: 0.00001, unit: "m" }, [], r`$2.5 \times 10^{-3}$ m.`),
-    mc(3, r`Report $12.11 + 0.3$ correctly.`, ["12.41", "12.4", "12", "12.410"], 1, [], r`Fewest decimal places: one.`, "review"),
+    num(1, r`Convert 90 km/h to m/s.`, 25, { unit: "m/s" }, ["Change kilometers to meters and hours to seconds: 1 km = 1000 m and 1 h = 3600 s.", "Multiply 90 by $\\frac{1000}{3600}$ and simplify."], r`$90 \times \frac{1000}{3600} = 25$.`),
+    mc(1, r`How many significant figures are in 0.00450?`, ["2", "3", "5", "6"], 1, ["Leading zeros only hold the decimal place, so they never count. What about a zero at the end, after the decimal point?", "Start counting at the first nonzero digit, the 4, and include every digit after it."], r`Leading zeros don't count; the trailing zero after the decimal does: 4, 5, 0.`),
+    num(2, r`Convert 2.5 mm to meters.`, 0.0025, { tolerance: 0.00001, unit: "m" }, ["A millimeter is one thousandth of a meter: 1 mm = $10^{-3}$ m.", "Multiply 2.5 by $10^{-3}$, which moves the decimal point three places left."], r`$2.5 \times 10^{-3}$ m.`),
+    mc(3, r`Report $12.11 + 0.3$ correctly.`, ["12.41", "12.4", "12", "12.410"], 1, ["For addition, the answer keeps as many decimal places as the measurement with the fewest decimal places.", "12.11 has two decimal places and 0.3 has one. Add them, then round the sum to that many places."], r`Fewest decimal places: one.`, "review"),
   ],
 });

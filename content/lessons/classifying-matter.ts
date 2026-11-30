@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Water treatment plants filter, settle and disinfect; oil refineries use fractional distillation; forensic labs use chromatography to identify inks and drugs.`),
   ],
   questions: [
-    mc(1, r`Which is a compound?`, ["oxygen gas", "salt water", "carbon dioxide", "brass"], 2, [], r`CO₂ has two elements chemically combined.`),
-    mc(2, r`Air is best classified as…`, ["an element", "a compound", "a homogeneous mixture", "a heterogeneous mixture"], 2, [], r`Uniform, with variable composition.`),
-    num(2, r`15 g of sugar dissolves in 135 g of water. Find the mass percent of sugar.`, 10, { unit: "%" }, [], r`$\frac{15}{150}\times100$.`),
-    mc(3, r`To separate ethanol (bp 78 °C) from water, the best method is…`, ["filtration", "distillation", "a magnet", "decanting"], 1, [], r`Different boiling points.`, "review"),
+    mc(1, r`Which is a compound?`, ["oxygen gas", "salt water", "carbon dioxide", "brass"], 2, ["A compound is two or more different elements chemically bonded in a fixed ratio.", "For each option, ask: is it one element, a mixture you could separate physically, or a single substance made of several elements?"], r`CO₂ has two elements chemically combined.`),
+    mc(2, r`Air is best classified as…`, ["an element", "a compound", "a homogeneous mixture", "a heterogeneous mixture"], 2, ["Air is nitrogen, oxygen, argon and other gases. Are they chemically bonded, or just mixed in varying amounts?", "If it's a mixture, decide whether its composition looks the same throughout or has visibly different parts."], r`Uniform, with variable composition.`),
+    num(2, r`15 g of sugar dissolves in 135 g of water. Find the mass percent of sugar.`, 10, { unit: "%" }, ["Mass percent = (mass of solute ÷ total mass of solution) × 100.", "The solution's total mass is the sugar plus the water: 15 g + 135 g. Divide the sugar's mass by that total."], r`$\frac{15}{150}\times100$.`),
+    mc(3, r`To separate ethanol (bp 78 °C) from water, the best method is…`, ["filtration", "distillation", "a magnet", "decanting"], 1, ["Ethanol and water are both liquids that mix completely, so which property differs between them?", "Ethanol boils at 78 °C and water at 100 °C. Which method separates liquids by heating and collecting the vapor?"], r`Different boiling points.`, "review"),
   ],
 });

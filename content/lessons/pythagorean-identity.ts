@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Physics resolves forces into components whose squares add to the whole; signal processing, navigation and computer graphics use this identity to keep rotations accurate.`),
   ],
   questions: [
-    num(1, r`If $\cos\theta = 0.6$, what is $\sin^2\theta$?`, 0.64, {}, [], r`$1 - 0.36 = 0.64$.`),
-    short(2, r`$\cos\theta = -\frac{5}{13}$ in Quadrant III. Find $\sin\theta$.`, ["-12/13"], [], r`$\sin^2\theta = \frac{144}{169}$, negative in QIII: $-\frac{12}{13}$.`),
-    short(2, r`With the same angle, find $\tan\theta$.`, ["12/5"], [], r`$\frac{-12/13}{-5/13} = \frac{12}{5}$.`),
-    mc(3, r`Simplify $\frac{1 - \cos^2\theta}{\sin\theta}$ (sin θ ≠ 0).`, [r`$\cos\theta$`, r`$\sin\theta$`, r`$1$`, r`$\tan\theta$`], 1, [], r`$\frac{\sin^2\theta}{\sin\theta} = \sin\theta$.`, "review"),
+    num(1, r`If $\cos\theta = 0.6$, what is $\sin^2\theta$?`, 0.64, {}, ["Use $\\sin^2\\theta + \\cos^2\\theta = 1$.", "Compute $\\cos^2\\theta = 0.6^2$, then subtract it from 1."], r`$1 - 0.36 = 0.64$.`),
+    short(2, r`$\cos\theta = -\frac{5}{13}$ in Quadrant III. Find $\sin\theta$.`, ["-12/13"], ["Use $\\sin^2\\theta = 1 - \\cos^2\\theta$.", "$1 - \\frac{25}{169} = \\frac{144}{169}$. Take the square root.", "Choose the sign: in Quadrant III, is sine positive or negative?"], r`$\sin^2\theta = \frac{144}{169}$, negative in QIII: $-\frac{12}{13}$.`),
+    short(2, r`With the same angle, find $\tan\theta$.`, ["12/5"], ["$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$, using the sine you found in the previous question.", "Divide $-\\frac{12}{13}$ by $-\\frac{5}{13}$. What happens to the signs and the 13s?"], r`$\frac{-12/13}{-5/13} = \frac{12}{5}$.`),
+    mc(3, r`Simplify $\frac{1 - \cos^2\theta}{\sin\theta}$ (sin θ ≠ 0).`, [r`$\cos\theta$`, r`$\sin\theta$`, r`$1$`, r`$\tan\theta$`], 1, ["Rewrite the numerator with the Pythagorean identity.", "$1 - \\cos^2\\theta = \\sin^2\\theta$. Now simplify $\\frac{\\sin^2\\theta}{\\sin\\theta}$."], r`$\frac{\sin^2\theta}{\sin\theta} = \sin\theta$.`, "review"),
   ],
 });

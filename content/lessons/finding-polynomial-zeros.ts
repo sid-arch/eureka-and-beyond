@@ -33,7 +33,7 @@ export default lesson({
   questions: [
     mc(1, r`Which is NOT a possible rational zero of $3x^3 + x - 4$?`, ["1", "4/3", "3", "−1/3"], 2, ["p divides 4, q divides 3."], r`Candidates are $\pm 1, \pm 2, \pm 4, \pm \frac{1}{3}, \pm \frac{2}{3}, \pm \frac{4}{3}$. 3 isn't on the list because 3 doesn't divide 4.`),
     short(2, r`Find all zeros of $x^3 - 7x - 6$, smallest first.`, ["-2,-1,3"], ["Try x = −1."], r`$(x + 1)(x^2 - x - 6) = (x + 1)(x - 3)(x + 2)$: $-2, -1, 3$.`),
-    short(2, r`Find all zeros of $x^3 + 9x$. Enter like 0,±3i.`, ["0,±3i", "0,3i,-3i", "-3i,0,3i"], [], r`$x(x^2 + 9)$: $0, \pm 3i$.`),
+    short(2, r`Find all zeros of $x^3 + 9x$. Enter like 0,±3i.`, ["0,±3i", "0,3i,-3i", "-3i,0,3i"], ["Factor out the common x first: $x(x^2 + 9)$.", "One zero comes from $x = 0$. For the others, solve $x^2 = -9$ using $\\sqrt{-1} = i$."], r`$x(x^2 + 9)$: $0, \pm 3i$.`),
     short(3, r`Find all real zeros of $2x^3 + x^2 - 13x + 6$, smallest first.`, ["-3,1/2,2"], ["Try x = 2.", "Then 2x² + 5x − 3."], r`$(x - 2)(2x^2 + 5x - 3) = (x - 2)(2x - 1)(x + 3)$: $-3, \frac{1}{2}, 2$.`, "review"),
   ],
 });

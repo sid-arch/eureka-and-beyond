@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`National polls of about 1,000 people report margins near ±3 points, exactly this calculation.`),
   ],
   questions: [
-    mc(1, r`A 95% interval for $p$ is (0.31, 0.39). Is $p = 0.4$ plausible?`, ["Yes", "No", "Only at 90%", "Can't tell"], 1, [], r`0.4 is outside the interval.`),
+    mc(1, r`A 95% interval for $p$ is (0.31, 0.39). Is $p = 0.4$ plausible?`, ["Yes", "No", "Only at 90%", "Can't tell"], 1, ["A confidence interval gives the plausible values for the parameter.", "Is 0.4 between 0.31 and 0.39?"], r`0.4 is outside the interval.`),
     num(2, r`What sample size gives a 95% margin of error of 0.05 with $p^* = 0.5$?`, 385, {}, [r`$\left(\frac{1.96}{0.05}\right)^2(0.25) = 384.16$.`], r`Round up to 385.`),
-    mc(2, r`Holding the confidence level fixed, quadrupling $n$ makes the margin of error…`, ["4 times larger", "half as large", "a quarter as large", "unchanged"], 1, [], r`ME is proportional to $1/\sqrt{n}$.`),
-    mc(3, r`A company claims at most 5% of its products are defective. A 99% interval for the defect rate is (0.061, 0.094). What's the conclusion?`, ["The claim is supported", "Convincing evidence the defect rate exceeds 5%", "No evidence either way", "The interval is invalid"], 1, [], r`The whole interval lies above 0.05.`, "review"),
+    mc(2, r`Holding the confidence level fixed, quadrupling $n$ makes the margin of error…`, ["4 times larger", "half as large", "a quarter as large", "unchanged"], 1, ["The margin of error is proportional to $\\frac{1}{\\sqrt{n}}$.", "If n becomes 4n, $\\sqrt{n}$ is multiplied by $\\sqrt{4}$. What does that do to the margin of error?"], r`ME is proportional to $1/\sqrt{n}$.`),
+    mc(3, r`A company claims at most 5% of its products are defective. A 99% interval for the defect rate is (0.061, 0.094). What's the conclusion?`, ["The claim is supported", "Convincing evidence the defect rate exceeds 5%", "No evidence either way", "The interval is invalid"], 1, ["The claim is that the defect rate is at most 0.05. Compare 0.05 with the interval.", "Where does 0.05 sit relative to (0.061, 0.094)? Are any plausible values at or below 0.05?"], r`The whole interval lies above 0.05.`, "review"),
   ],
 });

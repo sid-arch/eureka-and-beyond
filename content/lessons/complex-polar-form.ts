@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Electrical engineers write AC voltages as phasors $r\angle\theta$, and multiplying phasors (adding angles) is how Ohm's law $V = IZ$ is applied to AC circuits.`),
   ],
   questions: [
-    num(1, r`Find the modulus of $3 - 4i$.`, 5, {}, [], r`5.`),
-    short(2, r`Write $2i$ in polar form. Use the format 3(cos(pi/4)+isin(pi/4)).`, ["2(cos(pi/2)+isin(pi/2))", "2(cosπ/2+isinπ/2)"], [], r`$r = 2$, $\theta = \frac{\pi}{2}$.`),
-    num(2, r`$z_1$ has modulus 3 and argument 40°; $z_2$ has modulus 5 and argument 70°. What is the argument of $z_1 z_2$ in degrees?`, 110, { unit: "°" }, [], r`$40 + 70 = 110^\circ$ (and modulus 15).`),
-    short(3, r`Convert $4(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6})$ to $a + bi$ form. Use the format 5sqrt(2)+3i.`, ["2sqrt(3)+2i", "2√3+2i"], [], r`$4 \cdot \frac{\sqrt{3}}{2} + 4 \cdot \frac{1}{2}i = 2\sqrt{3} + 2i$.`, "review"),
+    num(1, r`Find the modulus of $3 - 4i$.`, 5, {}, ["The modulus of $a + bi$ is its distance from the origin: $\\sqrt{a^2 + b^2}$.", "Compute $\\sqrt{3^2 + (-4)^2}$."], r`5.`),
+    short(2, r`Write $2i$ in polar form. Use the format 3(cos(pi/4)+isin(pi/4)).`, ["2(cos(pi/2)+isin(pi/2))", "2(cosπ/2+isinπ/2)"], ["Plot 2i: it sits on the positive imaginary axis. Polar form is $r(\\cos\\theta + i\\sin\\theta)$.", "r is the distance from 0 to 2i, and θ is the angle from the positive real axis to the positive imaginary axis."], r`$r = 2$, $\theta = \frac{\pi}{2}$.`),
+    num(2, r`$z_1$ has modulus 3 and argument 40°; $z_2$ has modulus 5 and argument 70°. What is the argument of $z_1 z_2$ in degrees?`, 110, { unit: "°" }, ["When you multiply complex numbers in polar form, you multiply the moduli and add the arguments.", "Add the arguments 40° and 70°."], r`$40 + 70 = 110^\circ$ (and modulus 15).`),
+    short(3, r`Convert $4(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6})$ to $a + bi$ form. Use the format 5sqrt(2)+3i.`, ["2sqrt(3)+2i", "2√3+2i"], ["Evaluate $\\cos\\frac{\\pi}{6}$ and $\\sin\\frac{\\pi}{6}$ first.", "Then $a = 4\\cos\\frac{\\pi}{6} = 4 \\cdot \\frac{\\sqrt{3}}{2}$ and $b = 4\\sin\\frac{\\pi}{6} = 4 \\cdot \\frac{1}{2}$. Simplify each."], r`$4 \cdot \frac{\sqrt{3}}{2} + 4 \cdot \frac{1}{2}i = 2\sqrt{3} + 2i$.`, "review"),
   ],
 });

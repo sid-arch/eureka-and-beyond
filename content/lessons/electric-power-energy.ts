@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`An LED bulb gives the same light as a 60 W incandescent at about 9 W, so swapping cuts that cost by 85%. Circuit breakers trip when total current (total power ÷ 120 V) exceeds about 15–20 A.`),
   ],
   questions: [
-    num(1, r`A toaster draws 10 A at 120 V. Find its power.`, 1200, { unit: "W" }, [], r`$10 \times 120$.`),
-    num(2, r`A 2 Ω heater carries 5 A. Find its power.`, 50, { unit: "W" }, [], r`$I^2R = 25 \times 2$.`),
-    num(2, r`A 1500 W space heater runs 4 hours. How many kWh does it use?`, 6, { unit: "kWh" }, [], r`$1.5 \times 4$.`),
-    num(3, r`At 12 cents per kWh, what does running a 100 W TV for 3 hours a day for 30 days cost, in dollars?`, 1.08, { tolerance: 0.01, unit: "dollars" }, [], r`$0.1 \times 90 = 9$ kWh, then $9 \times 0.12$.`, "review"),
+    num(1, r`A toaster draws 10 A at 120 V. Find its power.`, 1200, { unit: "W" }, ["Electrical power is $P = IV$.", "Multiply 10 A by 120 V."], r`$10 \times 120$.`),
+    num(2, r`A 2 Ω heater carries 5 A. Find its power.`, 50, { unit: "W" }, ["Without the voltage, use $P = I^2R$.", "Substitute: $5^2 \\times 2$."], r`$I^2R = 25 \times 2$.`),
+    num(2, r`A 1500 W space heater runs 4 hours. How many kWh does it use?`, 6, { unit: "kWh" }, ["Energy is power times time, $E = Pt$. Use kilowatts and hours to get kWh.", "1500 W is 1.5 kW. Multiply by 4 h."], r`$1.5 \times 4$.`),
+    num(3, r`At 12 cents per kWh, what does running a 100 W TV for 3 hours a day for 30 days cost, in dollars?`, 1.08, { tolerance: 0.01, unit: "dollars" }, ["First find the energy in kWh, then multiply by the price per kWh.", "100 W is 0.1 kW, and the TV runs $3 \\times 30 = 90$ h in total. Multiply to get kWh.", "Multiply that energy by 0.12 dollars per kWh."], r`$0.1 \times 90 = 9$ kWh, then $9 \times 0.12$.`, "review"),
   ],
 });

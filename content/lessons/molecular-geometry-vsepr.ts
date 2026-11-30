@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Shape decides how molecules fit together: enzymes recognize substrates by shape, and water's bent shape makes it polar, which makes life's chemistry possible.`),
   ],
   questions: [
-    mc(1, r`What is the shape of CO₂?`, ["bent", "linear", "trigonal planar", "tetrahedral"], 1, [], r`Two domains (two double bonds), no lone pairs.`),
-    mc(2, r`What is the molecular geometry of PCl₃?`, ["trigonal planar", "trigonal pyramidal", "T-shaped", "tetrahedral"], 1, [], r`3 bonds and 1 lone pair on P.`),
-    mc(2, r`BF₃ has a bond angle of…`, ["90°", "109.5°", "120°", "180°"], 2, [], r`Trigonal planar: boron has no lone pairs.`),
-    mc(3, r`Why is water's bond angle smaller than methane's?`, ["oxygen is larger", "lone pairs repel more strongly than bonding pairs", "hydrogen is small", "it's a double bond"], 1, [], r`Lone pairs spread out and squeeze the bonds.`, "review"),
+    mc(1, r`What is the shape of CO₂?`, ["bent", "linear", "trigonal planar", "tetrahedral"], 1, ["In VSEPR, count electron domains around the central carbon; a double bond counts as one domain.", "Carbon has two double bonds to O and no lone pairs. How are two domains arranged to get as far apart as possible?"], r`Two domains (two double bonds), no lone pairs.`),
+    mc(2, r`What is the molecular geometry of PCl₃?`, ["trigonal planar", "trigonal pyramidal", "T-shaped", "tetrahedral"], 1, ["Draw the Lewis structure: P has 5 valence electrons, three of which bond to Cl.", "That leaves 3 bonds plus 1 lone pair, four domains. Name the shape formed by the atoms only, ignoring the lone pair."], r`3 bonds and 1 lone pair on P.`),
+    mc(2, r`BF₃ has a bond angle of…`, ["90°", "109.5°", "120°", "180°"], 2, ["Boron has 3 valence electrons, each bonded to an F, and no lone pairs.", "Three domains spread evenly in a flat plane. What angle divides a full circle into three equal parts?"], r`Trigonal planar: boron has no lone pairs.`),
+    mc(3, r`Why is water's bond angle smaller than methane's?`, ["oxygen is larger", "lone pairs repel more strongly than bonding pairs", "hydrogen is small", "it's a double bond"], 1, ["Both water and methane have four electron domains, but water's oxygen has two lone pairs.", "Compare how much space a lone pair takes up with a bonding pair. What happens to the bond angle when lone pairs push on the bonds?"], r`Lone pairs spread out and squeeze the bonds.`, "review"),
   ],
 });

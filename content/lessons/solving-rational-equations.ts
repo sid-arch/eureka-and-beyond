@@ -34,7 +34,7 @@ export default lesson({
     callout("application", "Where this shows up", r`Work rates, average speeds, lens equations ($\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i}$) and parallel resistors all lead to rational equations.`),
   ],
   questions: [
-    num(1, r`Solve $\dfrac{12}{x} = 4$.`, 3, {}, [], r`$x = 3$.`),
+    num(1, r`Solve $\dfrac{12}{x} = 4$.`, 3, {}, ["Multiply both sides by x to clear the fraction.", "That gives $12 = 4x$. Divide to find x."], r`$x = 3$.`),
     num(2, r`Solve $\dfrac{x + 1}{x - 2} = 4$.`, 3, {}, [r`$x + 1 = 4x - 8$.`], r`$3x = 9$, $x = 3$.`),
     short(2, r`Solve $\dfrac{x^2}{x - 1} = \dfrac{1}{x - 1}$. Enter the solution, or "none".`, ["-1", "x=-1"], [r`$x^2 = 1$, but $x = 1$ is excluded.`], r`$x = \pm 1$; $x = 1$ is extraneous, so $x = -1$.`),
     num(2, r`Ana paints a room in 4 hours; Ben in 12 hours. How many hours together?`, 3, { unit: "h" }, [r`$\frac{t}{4} + \frac{t}{12} = 1$.`], r`$3t + t = 12$, $t = 3$ hours.`),

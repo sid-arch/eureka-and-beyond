@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Police radar, weather radar and Doppler ultrasound of blood flow all measure speed from frequency shifts; astronomers use the same idea with light (redshift).`),
   ],
   questions: [
-    num(2, r`A 500 Hz source approaches a still listener at 20 m/s (v = 343 m/s). What frequency is heard, to the nearest Hz?`, 531, { tolerance: 1, unit: "Hz" }, [], r`$500 \cdot \frac{343}{323} \approx 531$.`),
-    mc(1, r`A sound goes from 60 dB to 80 dB. Its intensity becomes…`, ["2 times as large", "20 times as large", "100 times as large", "1.33 times as large"], 2, [], r`+20 dB: $10 \times 10$.`),
-    num(2, r`Lightning is seen, and thunder heard 3 s later. How far away was it, in meters (343 m/s)?`, 1029, { tolerance: 2, unit: "m" }, [], r`$343 \times 3$ (light's travel time is negligible).`),
-    mc(3, r`A listener drives away from a stationary siren. The pitch they hear is…`, ["higher", "lower", "the same", "zero"], 1, [], r`Moving apart lowers the frequency.`, "review"),
+    num(2, r`A 500 Hz source approaches a still listener at 20 m/s (v = 343 m/s). What frequency is heard, to the nearest Hz?`, 531, { tolerance: 1, unit: "Hz" }, ["For a source moving toward a still listener, $f' = f\\frac{v}{v - v_s}$.", "Substitute: $500 \\times \\frac{343}{343 - 20}$, then round to the nearest Hz."], r`$500 \cdot \frac{343}{323} \approx 531$.`),
+    mc(1, r`A sound goes from 60 dB to 80 dB. Its intensity becomes…`, ["2 times as large", "20 times as large", "100 times as large", "1.33 times as large"], 2, ["Every 10 dB increase multiplies the intensity by 10.", "Going from 60 to 80 dB is two steps of 10 dB, so multiply by $10 \\times 10$."], r`+20 dB: $10 \times 10$.`),
+    num(2, r`Lightning is seen, and thunder heard 3 s later. How far away was it, in meters (343 m/s)?`, 1029, { tolerance: 2, unit: "m" }, ["Light arrives almost instantly, so the 3 s delay is the time sound takes to travel.", "Distance is speed times time: $343 \\times 3$."], r`$343 \times 3$ (light's travel time is negligible).`),
+    mc(3, r`A listener drives away from a stationary siren. The pitch they hear is…`, ["higher", "lower", "the same", "zero"], 1, ["The Doppler effect: relative motion between source and listener changes the frequency heard.", "Moving away, does the listener meet more or fewer wave crests each second than when standing still?"], r`Moving apart lowers the frequency.`, "review"),
   ],
 });

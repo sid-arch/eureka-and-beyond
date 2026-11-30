@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Electricity bills charge for energy in kilowatt-hours: a 1000 W heater running for 1 hour uses 1 kWh = 3.6 million joules.`),
   ],
   questions: [
-    num(1, r`A motor does 6000 J of work in 20 s. Find its power, in watts.`, 300, { unit: "W" }, [], r`$\frac{6000}{20}$.`),
-    num(2, r`A 60 kg student climbs 4 m of stairs in 5 s. Find her power, in watts, to one decimal place.`, 470.4, { tolerance: 0.1, unit: "W" }, [], r`$\frac{60(9.8)(4)}{5} = 470.4$.`),
-    num(2, r`How much energy, in kWh, does a 1500 W hair dryer use in 10 minutes?`, 0.25, { tolerance: 0.001, unit: "kWh" }, [], r`$1.5\ \text{kW} \times \frac{1}{6}$ h.`),
-    mc(3, r`Two cranes lift identical loads to the same height; crane A takes half the time. Crane A…`, ["does twice the work", "has twice the power", "does half the work", "has half the power"], 1, [], r`Same work, half the time.`, "review"),
+    num(1, r`A motor does 6000 J of work in 20 s. Find its power, in watts.`, 300, { unit: "W" }, ["Power is work divided by time: $P = \\frac{W}{t}$.", "Divide 6000 J by 20 s."], r`$\frac{6000}{20}$.`),
+    num(2, r`A 60 kg student climbs 4 m of stairs in 5 s. Find her power, in watts, to one decimal place.`, 470.4, { tolerance: 0.1, unit: "W" }, ["The work done climbing is the gain in potential energy, $mgh$. Power is that work divided by time.", "Compute $\\frac{60 \\times 9.8 \\times 4}{5}$."], r`$\frac{60(9.8)(4)}{5} = 470.4$.`),
+    num(2, r`How much energy, in kWh, does a 1500 W hair dryer use in 10 minutes?`, 0.25, { tolerance: 0.001, unit: "kWh" }, ["Energy is power times time: $E = Pt$. Use kilowatts and hours to get kWh.", "1500 W is 1.5 kW, and 10 minutes is $\\frac{10}{60} = \\frac{1}{6}$ h. Multiply them."], r`$1.5\ \text{kW} \times \frac{1}{6}$ h.`),
+    mc(3, r`Two cranes lift identical loads to the same height; crane A takes half the time. Crane A…`, ["does twice the work", "has twice the power", "does half the work", "has half the power"], 1, ["Both cranes lift identical loads the same height, so compare the work each does ($W = mgh$).", "Power is $P = \\frac{W}{t}$. With the same work, what does halving $t$ do to $P$?"], r`Same work, half the time.`, "review"),
   ],
 });

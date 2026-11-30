@@ -33,9 +33,9 @@ export default lesson({
     callout("tip", "Try this", r`Compare the left and right columns of the table for each function. A two-sided limit exists only when they agree.`, "experiment"),
   ],
   questions: [
-    num(1, r`Estimate $\lim_{x \to 3} (2x + 1)$.`, 7, {}, [], r`7.`),
-    num(2, r`Find $\lim_{x \to 1} \dfrac{x^2 - 1}{x - 1}$.`, 2, {}, [], r`$x + 1 \to 2$.`),
-    mc(2, r`$\lim_{x \to 2^-} f(x) = 5$ and $\lim_{x \to 2^+} f(x) = 5$, and $f(2) = 8$. What is $\lim_{x \to 2} f(x)$?`, ["5", "8", "Does not exist", "13"], 0, [], r`Both sides approach 5; the value at 2 doesn't affect the limit.`),
+    num(1, r`Estimate $\lim_{x \to 3} (2x + 1)$.`, 7, {}, ["2x + 1 is a polynomial, so it is continuous; the limit equals the function value.", "Substitute x = 3 into 2x + 1."], r`7.`),
+    num(2, r`Find $\lim_{x \to 1} \dfrac{x^2 - 1}{x - 1}$.`, 2, {}, ["Direct substitution gives 0/0, so simplify first: factor $x^2 - 1$.", "$\\frac{(x - 1)(x + 1)}{x - 1} = x + 1$ for x ≠ 1. Now let x → 1."], r`$x + 1 \to 2$.`),
+    mc(2, r`$\lim_{x \to 2^-} f(x) = 5$ and $\lim_{x \to 2^+} f(x) = 5$, and $f(2) = 8$. What is $\lim_{x \to 2} f(x)$?`, ["5", "8", "Does not exist", "13"], 0, ["The two-sided limit exists when the left- and right-hand limits agree.", "The limit depends only on values near x = 2, not on f(2) itself. What do both sides approach?"], r`Both sides approach 5; the value at 2 doesn't affect the limit.`),
     mc(3, r`What is $\lim_{x \to 0} \sin\left(\frac{1}{x}\right)$?`, ["0", "1", "Does not exist", "∞"], 2, ["The function oscillates infinitely often near 0."], r`It oscillates between −1 and 1 without settling, so the limit does not exist.`, "review"),
   ],
 });

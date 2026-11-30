@@ -31,9 +31,9 @@ export default lesson({
     callout("tip", "Try this", r`Compare the four processes ending at 20 L. The shaded area is the work done by the gas; check that Q = ΔU + W for each.`, "experiment"),
   ],
   questions: [
-    num(2, r`A gas loses 300 J of heat while 100 J of work is done on it (W = −100 J). Find ΔU.`, -200, { unit: "J" }, [], r`$-300 - (-100)$.`),
-    num(2, r`Find the Carnot efficiency, in percent, between 500 K and 350 K.`, 30, { unit: "%" }, [], r`$1 - \frac{350}{500} = 0.30$.`),
-    mc(2, r`For an ideal gas at constant temperature, ΔU = 0, so…`, ["Q = 0", "W = 0", "Q = W", "Q = −W"], 2, [], r`$0 = Q - W$.`),
-    mc(3, r`An inventor claims an engine with 70% efficiency between 400 K and 300 K. This is…`, ["possible", "impossible: the limit is 25%", "possible if well insulated", "impossible: the limit is 75%"], 1, [], r`$1 - \frac{300}{400} = 25\%$.`, "review"),
+    num(2, r`A gas loses 300 J of heat while 100 J of work is done on it (W = −100 J). Find ΔU.`, -200, { unit: "J" }, ["First law: $\\Delta U = Q - W$, where $W$ is the work done by the gas.", "Heat is lost, so $Q = -300$ J, and $W = -100$ J. Compute $-300 - (-100)$."], r`$-300 - (-100)$.`),
+    num(2, r`Find the Carnot efficiency, in percent, between 500 K and 350 K.`, 30, { unit: "%" }, ["The Carnot (maximum) efficiency is $e = 1 - \\frac{T_C}{T_H}$, with temperatures in kelvin.", "Compute $1 - \\frac{350}{500}$ and convert to a percent."], r`$1 - \frac{350}{500} = 0.30$.`),
+    mc(2, r`For an ideal gas at constant temperature, ΔU = 0, so…`, ["Q = 0", "W = 0", "Q = W", "Q = −W"], 2, ["Start from the first law: $\\Delta U = Q - W$.", "Set $\\Delta U = 0$ and rearrange to relate $Q$ and $W$."], r`$0 = Q - W$.`),
+    mc(3, r`An inventor claims an engine with 70% efficiency between 400 K and 300 K. This is…`, ["possible", "impossible: the limit is 25%", "possible if well insulated", "impossible: the limit is 75%"], 1, ["No engine can beat the Carnot efficiency $1 - \\frac{T_C}{T_H}$ between the same two temperatures.", "Compute $1 - \\frac{300}{400}$ and compare it with the claimed 70%."], r`$1 - \frac{300}{400} = 25\%$.`, "review"),
   ],
 });

@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Stomach acid (HCl), antacids (bases), vinegar (acetic acid), and ocean acidification from dissolved CO₂.`),
   ],
   questions: [
-    mc(1, r`Which is a strong acid?`, ["HF", "CH₃COOH", "HNO₃", "H₂CO₃"], 2, [], r`One of the six common strong acids.`),
-    mc(2, r`What is the conjugate base of HSO₄⁻?`, ["H₂SO₄", "SO₄²⁻", "HSO₃⁻", "OH⁻"], 1, [], r`Remove one H⁺.`),
-    mc(2, r`In HCl + H₂O → H₃O⁺ + Cl⁻, water acts as…`, ["an acid", "a base", "a salt", "a catalyst"], 1, [], r`It accepts a proton.`),
-    mc(3, r`A dilute solution of a strong acid and a concentrated solution of a weak acid differ mainly in…`, ["nothing", "how much of the acid ionizes versus how much acid there is", "color", "their bases"], 1, [], r`Strength ≠ concentration.`, "review"),
+    mc(1, r`Which is a strong acid?`, ["HF", "CH₃COOH", "HNO₃", "H₂CO₃"], 2, ["The six common strong acids are HCl, HBr, HI, HNO₃, H₂SO₄ and HClO₄.", "Check each option against that list. HF, acetic acid and carbonic acid ionize only partly."], r`One of the six common strong acids.`),
+    mc(2, r`What is the conjugate base of HSO₄⁻?`, ["H₂SO₄", "SO₄²⁻", "HSO₃⁻", "OH⁻"], 1, ["A conjugate base is what remains after an acid donates one H⁺.", "Remove one H and lower the charge by one: what is left of HSO₄⁻?"], r`Remove one H⁺.`),
+    mc(2, r`In HCl + H₂O → H₃O⁺ + Cl⁻, water acts as…`, ["an acid", "a base", "a salt", "a catalyst"], 1, ["In Brønsted–Lowry terms, an acid donates H⁺ and a base accepts H⁺.", "Water becomes H₃O⁺. Did it gain or lose a proton?"], r`It accepts a proton.`),
+    mc(3, r`A dilute solution of a strong acid and a concentrated solution of a weak acid differ mainly in…`, ["nothing", "how much of the acid ionizes versus how much acid there is", "color", "their bases"], 1, ["Acid strength and concentration are different ideas.", "Strength describes the fraction of molecules that ionize; concentration describes how many acid molecules are in each liter."], r`Strength ≠ concentration.`, "review"),
   ],
 });

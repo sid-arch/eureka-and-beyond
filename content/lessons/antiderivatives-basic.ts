@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Knowing a rocket's acceleration and its starting velocity and position, two antiderivatives with initial conditions give its position at every time.`),
   ],
   questions: [
-    num(2, r`$f'(x) = 3x^2 + 2$ and $f(0) = -1$. Find $f(2)$.`, 11, {}, [], r`$f = x^3 + 2x - 1$; $f(2) = 8 + 4 - 1 = 11$.`),
-    mc(1, r`$\int \cos x\,dx$ is…`, [r`$-\sin x + C$`, r`$\sin x + C$`, r`$\cos x + C$`, r`$-\cos x + C$`], 1, [], r`$(\sin x)' = \cos x$.`),
-    mc(2, r`$\int \frac{3}{x}\,dx$ is…`, [r`$3\ln|x| + C$`, r`$-\frac{3}{x^2} + C$`, r`$\frac{3x^0}{0} + C$`, r`$3x + C$`], 0, [], r`The power rule fails for $n = -1$.`),
-    num(3, r`A ball is thrown up with velocity $v(t) = 20 - 9.8t$ m/s from height 2 m. Find its height at $t = 1$ s, in meters.`, 17.1, { tolerance: 0.01, unit: "m" }, [], r`$h(t) = 2 + 20t - 4.9t^2$; $h(1) = 17.1$.`, "review"),
+    num(2, r`$f'(x) = 3x^2 + 2$ and $f(0) = -1$. Find $f(2)$.`, 11, {}, ["Antidifferentiate: $f(x) = x^3 + 2x + C$.", "Use $f(0) = -1$ to find $C$, then evaluate $f(2)$."], r`$f = x^3 + 2x - 1$; $f(2) = 8 + 4 - 1 = 11$.`),
+    mc(1, r`$\int \cos x\,dx$ is…`, [r`$-\sin x + C$`, r`$\sin x + C$`, r`$\cos x + C$`, r`$-\cos x + C$`], 1, ["Which function has derivative $\\cos x$?", "Recall that $\\frac{d}{dx}\\sin x = \\cos x$ and $\\frac{d}{dx}\\cos x = -\\sin x$."], r`$(\sin x)' = \cos x$.`),
+    mc(2, r`$\int \frac{3}{x}\,dx$ is…`, [r`$3\ln|x| + C$`, r`$-\frac{3}{x^2} + C$`, r`$\frac{3x^0}{0} + C$`, r`$3x + C$`], 0, ["$\\frac{3}{x} = 3x^{-1}$, and the power rule fails for $n = -1$ (you'd divide by 0).", "Which function has derivative $\\frac{1}{x}$? Then keep the constant 3."], r`The power rule fails for $n = -1$.`),
+    num(3, r`A ball is thrown up with velocity $v(t) = 20 - 9.8t$ m/s from height 2 m. Find its height at $t = 1$ s, in meters.`, 17.1, { tolerance: 0.01, unit: "m" }, ["Height is an antiderivative of velocity: $h(t) = 20t - 4.9t^2 + C$.", "The starting height gives $C = 2$. Evaluate $h(1) = 2 + 20(1) - 4.9(1)^2$."], r`$h(t) = 2 + 20t - 4.9t^2$; $h(1) = 17.1$.`, "review"),
   ],
 });

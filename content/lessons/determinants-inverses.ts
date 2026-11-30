@@ -26,8 +26,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Determinants find areas of triangles from coordinates ($\frac{1}{2}|\det|$), tell whether a system has a unique solution, and appear in cryptography (Hill ciphers) and 3D graphics.`),
   ],
   questions: [
-    num(1, r`Find $\det\begin{bmatrix} 3 & 5 \\ 1 & 2 \end{bmatrix}$.`, 1, {}, [], r`$6 - 5 = 1$.`),
-    mc(2, r`Which matrix has no inverse?`, [r`$\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$`, r`$\begin{bmatrix} 2 & 4 \\ 1 & 2 \end{bmatrix}$`, r`$\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$`, r`$\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$`], 1, [], r`$4 - 4 = 0$.`),
+    num(1, r`Find $\det\begin{bmatrix} 3 & 5 \\ 1 & 2 \end{bmatrix}$.`, 1, {}, ["For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$, the determinant is $ad - bc$.", "Compute $3 \\cdot 2 - 5 \\cdot 1$."], r`$6 - 5 = 1$.`),
+    mc(2, r`Which matrix has no inverse?`, [r`$\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$`, r`$\begin{bmatrix} 2 & 4 \\ 1 & 2 \end{bmatrix}$`, r`$\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$`, r`$\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$`], 1, ["A matrix has no inverse when its determinant is 0.", "Compute $ad - bc$ for each matrix and look for the one that gives 0."], r`$4 - 4 = 0$.`),
     num(2, r`What is the top-left entry of the inverse of $\begin{bmatrix} 2 & 1 \\ 5 & 3 \end{bmatrix}$?`, 3, {}, ["det = 1."], r`$\frac{1}{1}\begin{bmatrix} 3 & -1 \\ -5 & 2 \end{bmatrix}$: 3.`),
     num(3, r`Find $\det\begin{bmatrix} 1 & 2 & 0 \\ 0 & 3 & 1 \\ 2 & 1 & 4 \end{bmatrix}$.`, 15, {}, ["Expand along row 1."], r`$1(3 \cdot 4 - 1 \cdot 1) - 2(0 \cdot 4 - 1 \cdot 2) + 0 = 11 + 4 = 15$.`, "review"),
   ],

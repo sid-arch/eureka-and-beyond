@@ -27,8 +27,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`$\bar{x}_1 - \bar{x}_2 = 3$, $s_1 = 6$, $n_1 = 36$, $s_2 = 8$, $n_2 = 64$. Find $t$ to two decimal places.`, 2.12, { tolerance: 0.01 }, [r`$SE = \sqrt{1 + 1}$.`], r`$\frac{3}{1.414} \approx 2.12$.`),
-    mc(2, r`The conservative degrees of freedom for $n_1 = 15$, $n_2 = 22$ are…`, ["14", "21", "35", "37"], 0, [], r`The smaller of 14 and 21.`),
-    mc(2, r`Ten twins are split so one twin of each pair gets diet A and the other diet B. Which test fits?`, ["Two-sample t", "Paired t", "Chi-square", "z for proportions"], 1, [], r`Twins form natural pairs.`),
-    mc(3, r`A two-sample t test gives P-value 0.21. The best conclusion is…`, ["The means are equal", "There's no convincing evidence the means differ", "The means differ by 21%", "Reject H₀"], 1, [], r`Large P-value: not convincing evidence; never "accept" $H_0$.`, "review"),
+    mc(2, r`The conservative degrees of freedom for $n_1 = 15$, $n_2 = 22$ are…`, ["14", "21", "35", "37"], 0, ["The conservative df for two-sample t is the smaller of $n_1 - 1$ and $n_2 - 1$.", "Compute 15 − 1 and 22 − 1, and take the smaller."], r`The smaller of 14 and 21.`),
+    mc(2, r`Ten twins are split so one twin of each pair gets diet A and the other diet B. Which test fits?`, ["Two-sample t", "Paired t", "Chi-square", "z for proportions"], 1, ["Are the two diet groups independent, or is each person in one group linked to a person in the other?", "When observations come in natural pairs, you analyze the difference within each pair."], r`Twins form natural pairs.`),
+    mc(3, r`A two-sample t test gives P-value 0.21. The best conclusion is…`, ["The means are equal", "There's no convincing evidence the means differ", "The means differ by 21%", "Reject H₀"], 1, ["Compare the P-value with a usual significance level such as 0.05.", "0.21 is large, so the data are consistent with $H_0$. But does failing to find a difference prove the means are equal?"], r`Large P-value: not convincing evidence; never "accept" $H_0$.`, "review"),
   ],
 });

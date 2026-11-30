@@ -32,7 +32,7 @@ export default lesson({
     callout("application", "Where this shows up", r`Gears, wheels, fan blades and many logos have rotational symmetry. Computer graphics rotate objects with the same formulas, using $\cos\theta$ and $\sin\theta$ for angles that aren't multiples of $90^\circ$.`),
   ],
   questions: [
-    short(1, r`Rotate $(3, 4)$ by $180^\circ$ about the origin. Enter as (x,y).`, ["(-3,-4)"], [], r`$(-3, -4)$.`),
+    short(1, r`Rotate $(3, 4)$ by $180^\circ$ about the origin. Enter as (x,y).`, ["(-3,-4)"], ["A 180° rotation about the origin follows the rule $(x, y) \\to (-x, -y)$.", "Change the sign of each coordinate of $(3, 4)$."], r`$(-3, -4)$.`),
     short(2, r`Rotate $(3, 4)$ by $90^\circ$ counterclockwise about the origin. Enter as (x,y).`, ["(-4,3)"], [r`$(x, y) \to (-y, x)$.`], r`$(-4, 3)$.`),
     short(2, r`Rotate $(-2, 5)$ by $90^\circ$ clockwise about the origin. Enter as (x,y).`, ["(5,2)"], [r`$90^\circ$ clockwise is $270^\circ$ counterclockwise: $(x, y) \to (y, -x)$.`], r`$(5, 2)$.`),
     mc(2, r`What is the smallest rotation that maps a regular pentagon onto itself?`, ["36°", "60°", "72°", "108°"], 2, [r`$360^\circ \div 5$.`], r`$72^\circ$.`),

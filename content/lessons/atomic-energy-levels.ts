@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Neon signs, fireworks colors, sodium streetlights and lasers all come from specific transitions; astronomers read stars' compositions from their absorption lines.`),
   ],
   questions: [
-    num(2, r`How much energy ionizes hydrogen from the n = 2 level?`, 3.4, { unit: "eV" }, [], r`$\frac{13.6}{4}$.`),
-    num(2, r`How many different photon energies can be emitted as hydrogen electrons cascade from n = 4 to n = 1 by all possible routes?`, 6, {}, [], r`All pairs from 4 levels: $\binom{4}{2} = 6$.`),
-    mc(2, r`An atom with levels at −10, −6 and −4 eV absorbs a photon from the ground state. Which energy could be absorbed?`, ["2 eV", "4 eV", "5 eV", "8 eV"], 1, [], r`Only gaps from −10 eV: 4 eV or 6 eV.`),
-    mc(3, r`Lines in an emission spectrum appear because…`, ["electrons are particles", "only certain energy gaps exist", "light is a wave", "atoms are hot"], 1, [], r`Discrete levels give discrete photon energies.`, "review"),
+    num(2, r`How much energy ionizes hydrogen from the n = 2 level?`, 3.4, { unit: "eV" }, ["Hydrogen's levels are $E_n = -\\frac{13.6\\text{ eV}}{n^2}$. Ionizing means raising the electron to E = 0.", "Find $E_2 = -\\frac{13.6}{2^2}$ eV. The energy needed is the gap from there up to 0."], r`$\frac{13.6}{4}$.`),
+    num(2, r`How many different photon energies can be emitted as hydrogen electrons cascade from n = 4 to n = 1 by all possible routes?`, 6, {}, ["Each photon energy corresponds to a jump between two of the levels n = 1, 2, 3, 4.", "Count the distinct pairs of levels: how many ways can you choose 2 of the 4 levels?"], r`All pairs from 4 levels: $\binom{4}{2} = 6$.`),
+    mc(2, r`An atom with levels at −10, −6 and −4 eV absorbs a photon from the ground state. Which energy could be absorbed?`, ["2 eV", "4 eV", "5 eV", "8 eV"], 1, ["An atom can absorb only a photon whose energy exactly matches a gap from its current level to a higher one.", "From the ground state at −10 eV, compute the gaps to −6 eV and to −4 eV. Which option matches one of them?"], r`Only gaps from −10 eV: 4 eV or 6 eV.`),
+    mc(3, r`Lines in an emission spectrum appear because…`, ["electrons are particles", "only certain energy gaps exist", "light is a wave", "atoms are hot"], 1, ["An emitted photon's energy equals the difference between two of the atom's energy levels.", "If the atom's levels are discrete, how many photon energies (and so wavelengths) are possible: a continuous range or a set of specific values?"], r`Discrete levels give discrete photon energies.`, "review"),
   ],
 });

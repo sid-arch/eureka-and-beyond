@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Food energy is work capacity: 1 food Calorie = 4184 J, about enough to lift a 10 kg box up a 43 m building.`),
   ],
   questions: [
-    num(1, r`A 20 N horizontal force pushes a cart 5 m. How much work does it do, in joules?`, 100, { unit: "J" }, [], r`$20 \times 5$.`),
-    num(2, r`How much work does friction (8 N) do on a box sliding 3 m?`, -24, { unit: "J" }, [], r`Friction opposes motion: $-24$ J.`),
-    mc(2, r`You carry a heavy bag horizontally at constant velocity. The work done by your upward force on the bag is…`, ["positive", "negative", "zero", "equal to mgh"], 2, [], r`Upward force, horizontal displacement: $\cos 90° = 0$.`),
-    num(3, r`A 100 N force at 60° to the displacement acts over 4 m. Find the work, in joules.`, 200, { unit: "J" }, [], r`$100 \cdot 4 \cdot 0.5$.`, "review"),
+    num(1, r`A 20 N horizontal force pushes a cart 5 m. How much work does it do, in joules?`, 100, { unit: "J" }, ["When the force points along the displacement, work is $W = Fd$.", "Multiply the 20 N force by the 5 m distance."], r`$20 \times 5$.`),
+    num(2, r`How much work does friction (8 N) do on a box sliding 3 m?`, -24, { unit: "J" }, ["Work is $W = Fd\\cos\\theta$. Friction points opposite the motion, so $\\theta = 180°$.", "Since $\\cos 180° = -1$, compute $8 \\times 3 \\times (-1)$."], r`Friction opposes motion: $-24$ J.`),
+    mc(2, r`You carry a heavy bag horizontally at constant velocity. The work done by your upward force on the bag is…`, ["positive", "negative", "zero", "equal to mgh"], 2, ["Work is $W = Fd\\cos\\theta$, where θ is the angle between the force and the displacement.", "Your force on the bag is upward and the bag moves horizontally. What is $\\cos 90°$?"], r`Upward force, horizontal displacement: $\cos 90° = 0$.`),
+    num(3, r`A 100 N force at 60° to the displacement acts over 4 m. Find the work, in joules.`, 200, { unit: "J" }, ["Only the component of force along the displacement does work: $W = Fd\\cos\\theta$.", "Substitute: $100 \\times 4 \\times \\cos 60°$, where $\\cos 60° = 0.5$."], r`$100 \cdot 4 \cdot 0.5$.`, "review"),
   ],
 });

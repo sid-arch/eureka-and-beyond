@@ -33,7 +33,7 @@ export default lesson({
   questions: [
     num(2, r`$a = 5$, $b = 7$, $C = 60^\circ$. Find $c$ to the nearest hundredth.`, 6.24, { tolerance: 0.006 }, [r`$c^2 = 25 + 49 - 70(0.5)$.`], r`$c^2 = 39$, $c \approx 6.24$.`),
     num(2, r`A triangle has sides 5, 6, 7. Find the angle opposite the side of length 7, to the nearest tenth of a degree.`, 78.5, { unit: "°", tolerance: 0.06 }, [r`$\cos C = \frac{25 + 36 - 49}{60}$.`], r`$\cos C = 0.2$, $C \approx 78.5^\circ$.`),
-    mc(2, r`You know two angles and a non-included side. Which law should you use first?`, ["Law of Cosines", "Law of Sines", "Pythagorean theorem", "Either one works equally"], 1, [], r`An angle with its opposite side known: Law of Sines.`),
+    mc(2, r`You know two angles and a non-included side. Which law should you use first?`, ["Law of Cosines", "Law of Sines", "Pythagorean theorem", "Either one works equally"], 1, ["The Law of Sines needs one complete pair: an angle and the side opposite it.", "With two angles known, you can find the third with the Triangle Sum. Then is some known side opposite a known angle?"], r`An angle with its opposite side known: Law of Sines.`),
     num(3, r`Two ships leave port at the same time. One travels 30 km on one heading, the other 40 km, with $70^\circ$ between their paths. How far apart are they, to the nearest tenth of a km?`, 41, { unit: "km", tolerance: 0.06 }, [r`$d^2 = 900 + 1600 - 2400\cos 70^\circ$.`], r`$2400\cos 70^\circ \approx 820.85$, so $d^2 \approx 1679.15$ and $d \approx 41.0$ km.`, "review"),
     num(3, r`Use Heron's formula to find the area of a triangle with sides 13, 14, 15.`, 84, {}, [r`$s = 21$.`], r`$\sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056} = 84$.`, "review"),
   ],

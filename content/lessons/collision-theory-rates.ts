@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Refrigerators slow spoilage, catalytic converters clean exhaust, and grain-dust explosions show what huge surface area can do.`),
   ],
   questions: [
-    num(2, r`[B] rises from 0 to 0.24 M in 60 s. Find the average rate of formation, in M/s.`, 0.004, { tolerance: 0.0001, unit: "M/s" }, [], r`$\frac{0.24}{60}$.`),
-    mc(2, r`A catalyst speeds up a reaction by…`, ["raising the temperature", "lowering the activation energy", "adding reactants", "changing ΔH"], 1, [], r`It offers a lower-energy pathway.`),
-    mc(2, r`Why does powdered sugar dissolve faster than a sugar cube?`, ["it's a different compound", "more surface area", "higher temperature", "it's lighter"], 1, [], r`More particles exposed.`),
-    mc(3, r`Raising temperature speeds reactions mainly because…`, ["particles get bigger", "a larger fraction of collisions exceeds Eₐ", "Eₐ decreases", "fewer collisions happen"], 1, [], r`The energy distribution shifts upward.`, "review"),
+    num(2, r`[B] rises from 0 to 0.24 M in 60 s. Find the average rate of formation, in M/s.`, 0.004, { tolerance: 0.0001, unit: "M/s" }, ["Average rate = change in concentration ÷ change in time.", "Compute $\\frac{0.24 - 0}{60}$ M/s."], r`$\frac{0.24}{60}$.`),
+    mc(2, r`A catalyst speeds up a reaction by…`, ["raising the temperature", "lowering the activation energy", "adding reactants", "changing ΔH"], 1, ["A catalyst is not used up and does not change the energies of reactants or products.", "Think of the energy diagram: what part of the hill does the catalyst's alternative pathway change?"], r`It offers a lower-energy pathway.`),
+    mc(2, r`Why does powdered sugar dissolve faster than a sugar cube?`, ["it's a different compound", "more surface area", "higher temperature", "it's lighter"], 1, ["Dissolving happens where the solid touches the water.", "Breaking a cube into powder exposes many more particles. Which property of the solid increases?"], r`More particles exposed.`),
+    mc(3, r`Raising temperature speeds reactions mainly because…`, ["particles get bigger", "a larger fraction of collisions exceeds Eₐ", "Eₐ decreases", "fewer collisions happen"], 1, ["Only collisions with at least the activation energy Eₐ lead to a reaction.", "At a higher temperature the spread of particle energies shifts upward. What happens to the share of collisions above Eₐ?"], r`The energy distribution shifts upward.`, "review"),
   ],
 });

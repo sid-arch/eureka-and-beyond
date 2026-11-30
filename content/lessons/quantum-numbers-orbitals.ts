@@ -29,9 +29,9 @@ export default lesson({
     callout("tip", "Try this", r`Each box is one orbital (one value of mₗ) holding up to two electrons of opposite spin (mₛ). Count the boxes in each sublevel: 1, 3 and 5.`, "experiment"),
   ],
   questions: [
-    num(2, r`How many orbitals are in the 4f sublevel?`, 7, {}, [], r`$\ell = 3$: $2(3) + 1$.`),
-    num(2, r`What is the maximum number of electrons with n = 4?`, 32, {}, [], r`$2n^2$.`),
-    mc(2, r`Which set is allowed?`, ["(1, 1, 0, +½)", "(3, 2, −3, −½)", "(4, 2, −2, +½)", "(2, 0, 1, +½)"], 2, [], r`ℓ < n and |m_ℓ| ≤ ℓ.`),
-    mc(3, r`Which quantum number describes an orbital's shape?`, ["n", "ℓ", "m_ℓ", "m_s"], 1, [], r`s, p, d, f.`, "review"),
+    num(2, r`How many orbitals are in the 4f sublevel?`, 7, {}, ["The letter f corresponds to ℓ = 3, and a sublevel has $2\\ell + 1$ orbitals.", "Substitute ℓ = 3 into $2\\ell + 1$."], r`$\ell = 3$: $2(3) + 1$.`),
+    num(2, r`What is the maximum number of electrons with n = 4?`, 32, {}, ["Level n holds $n^2$ orbitals, and each orbital holds 2 electrons.", "Evaluate $2n^2$ with n = 4."], r`$2n^2$.`),
+    mc(2, r`Which set is allowed?`, ["(1, 1, 0, +½)", "(3, 2, −3, −½)", "(4, 2, −2, +½)", "(2, 0, 1, +½)"], 2, ["The rules: ℓ runs from 0 to n − 1, $m_\\ell$ runs from −ℓ to +ℓ, and $m_s$ is ±½.", "Test each set: is ℓ less than n? Is the size of $m_\\ell$ at most ℓ?"], r`ℓ < n and |m_ℓ| ≤ ℓ.`),
+    mc(3, r`Which quantum number describes an orbital's shape?`, ["n", "ℓ", "m_ℓ", "m_s"], 1, ["Each quantum number answers a different question: energy level, shape, orientation, or spin.", "Which quantum number takes values 0, 1, 2, 3 that correspond to s, p, d and f?"], r`s, p, d, f.`, "review"),
   ],
 });

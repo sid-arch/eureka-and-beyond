@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Computer algebra systems follow a similar checklist: they try simplifications and pattern matches before more expensive methods.`),
   ],
   questions: [
-    mc(1, r`Best first step for $\int \frac{x^3 - x}{x}\,dx$?`, ["Substitution", "Divide term by term to get x² − 1", "Completing the square", "Integration by parts"], 1, [], r`$\int (x^2 - 1)\,dx$.`),
-    mc(2, r`Best strategy for $\int x\cos(x^2)\,dx$?`, ["u = x²", "u = cos x", "Long division", "Expand"], 0, [], r`$du = 2x\,dx$ is present (up to a constant).`),
-    mc(2, r`$\int \frac{x}{x^2 + 9}\,dx$ equals…`, [r`$\frac{1}{3}\arctan\frac{x}{3} + C$`, r`$\frac{1}{2}\ln(x^2 + 9) + C$`, r`$\ln|x| + C$`, r`$x - 9\ln|x| + C$`], 1, [], r`$u = x^2 + 9$.`),
-    mc(3, r`$\int \frac{1}{x^2 + 9}\,dx$ equals…`, [r`$\frac{1}{3}\arctan\frac{x}{3} + C$`, r`$\frac{1}{2}\ln(x^2 + 9) + C$`, r`$\arctan x + C$`, r`$\frac{1}{9}\arctan x + C$`], 0, [], r`Arctangent form with $a = 3$.`, "review"),
+    mc(1, r`Best first step for $\int \frac{x^3 - x}{x}\,dx$?`, ["Substitution", "Divide term by term to get x² − 1", "Completing the square", "Integration by parts"], 1, ["The denominator is a single term, $x$. Can you simplify the fraction first?", "Divide each term of the numerator by $x$: $\\frac{x^3}{x} - \\frac{x}{x}$."], r`$\int (x^2 - 1)\,dx$.`),
+    mc(2, r`Best strategy for $\int x\cos(x^2)\,dx$?`, ["u = x²", "u = cos x", "Long division", "Expand"], 0, ["Look for an inner function whose derivative appears as a factor.", "The inside of $\\cos(x^2)$ is $x^2$, with derivative $2x$. Is a multiple of that present?"], r`$du = 2x\,dx$ is present (up to a constant).`),
+    mc(2, r`$\int \frac{x}{x^2 + 9}\,dx$ equals…`, [r`$\frac{1}{3}\arctan\frac{x}{3} + C$`, r`$\frac{1}{2}\ln(x^2 + 9) + C$`, r`$\ln|x| + C$`, r`$x - 9\ln|x| + C$`], 1, ["The numerator $x$ is, up to a constant, the derivative of the denominator.", "Let $u = x^2 + 9$, so $du = 2x\\,dx$ and the integral becomes $\\frac{1}{2}\\int\\frac{du}{u}$."], r`$u = x^2 + 9$.`),
+    mc(3, r`$\int \frac{1}{x^2 + 9}\,dx$ equals…`, [r`$\frac{1}{3}\arctan\frac{x}{3} + C$`, r`$\frac{1}{2}\ln(x^2 + 9) + C$`, r`$\arctan x + C$`, r`$\frac{1}{9}\arctan x + C$`], 0, ["The numerator has no $x$, so $u$-substitution for a log won't work. This matches $\\int\\frac{dx}{x^2 + a^2}$.", "That form gives $\\frac{1}{a}\\arctan\\frac{x}{a} + C$. Here $a^2 = 9$, so what is $a$?"], r`Arctangent form with $a = 3$.`, "review"),
   ],
 });

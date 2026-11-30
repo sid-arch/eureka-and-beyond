@@ -33,11 +33,11 @@ export default lesson({
     callout("application", "Where this shows up", r`Zooming in on a photo, projecting a slide, enlarging a blueprint and printing a map at a different scale are all dilations.`),
   ],
   questions: [
-    short(1, r`Dilate $(6, -4)$ about the origin with $k = \tfrac{1}{2}$. Enter as (x,y).`, ["(3,-2)"], [], r`$(3, -2)$.`),
-    num(2, r`$P(2, 5)$ maps to $P'(8, 20)$ under a dilation centered at the origin. Find $k$.`, 4, {}, [], r`$8 \div 2 = 4$.`),
+    short(1, r`Dilate $(6, -4)$ about the origin with $k = \tfrac{1}{2}$. Enter as (x,y).`, ["(3,-2)"], ["A dilation about the origin multiplies each coordinate by $k$.", "Compute $\\frac{1}{2} \\times 6$ and $\\frac{1}{2} \\times (-4)$."], r`$(3, -2)$.`),
+    num(2, r`$P(2, 5)$ maps to $P'(8, 20)$ under a dilation centered at the origin. Find $k$.`, 4, {}, ["With center at the origin, each image coordinate is $k$ times the original coordinate.", "Solve $2k = 8$ (check it with $5k = 20$)."], r`$8 \div 2 = 4$.`),
     short(2, r`Dilate $(5, 7)$ about $(1, 3)$ with $k = 2$. Enter as (x,y).`, ["(9,11)"], ["The vector from the center is (4, 4)."], r`$(1, 3) + 2(4, 4) = (9, 11)$.`),
-    num(2, r`A rectangle with area 20 m² is dilated by scale factor 3. What is the image's area, in m²?`, 180, { unit: "m²" }, [], r`$3^2 \cdot 20 = 180$ m².`),
-    mc(2, r`Which is preserved by every dilation?`, ["Side lengths", "Angle measures", "Area", "Perimeter"], 1, [], r`Angles are preserved; lengths, perimeter and area change unless $k = 1$.`),
-    num(3, r`A segment of length 12 is dilated to length 8. What is the scale factor? Enter a fraction or decimal.`, 2 / 3, { tolerance: 1e-3 }, [], r`$8 \div 12 = \frac{2}{3}$, a reduction.`, "review"),
+    num(2, r`A rectangle with area 20 m² is dilated by scale factor 3. What is the image's area, in m²?`, 180, { unit: "m²" }, ["Lengths scale by $k$, but area scales by $k^2$.", "Compute $3^2 \\times 20$."], r`$3^2 \cdot 20 = 180$ m².`),
+    mc(2, r`Which is preserved by every dilation?`, ["Side lengths", "Angle measures", "Area", "Perimeter"], 1, ["A dilation produces a similar figure: same shape, possibly different size.", "Which listed measurement stays the same no matter how big or small the figure becomes?"], r`Angles are preserved; lengths, perimeter and area change unless $k = 1$.`),
+    num(3, r`A segment of length 12 is dilated to length 8. What is the scale factor? Enter a fraction or decimal.`, 2 / 3, { tolerance: 1e-3 }, ["The scale factor is image length ÷ original length.", "Compute $\\frac{8}{12}$ and simplify."], r`$8 \div 12 = \frac{2}{3}$, a reduction.`, "review"),
   ],
 });

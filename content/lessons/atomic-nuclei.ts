@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Isotopes power carbon dating, medical imaging and nuclear energy; neutron stars are essentially giant nuclei at nuclear density.`),
   ],
   questions: [
-    num(1, r`How many neutrons are in iron-56 (Z = 26)?`, 30, {}, [], r`$56 - 26$.`),
-    num(2, r`Estimate the radius of a lead-208 nucleus in fm, to one decimal place.`, 7.1, { tolerance: 0.05, unit: "fm" }, [], r`$1.2(208)^{1/3} \approx 7.1$.`),
-    mc(2, r`Carbon-12 and carbon-14 differ in their number of…`, ["protons", "electrons", "neutrons", "charge"], 2, [], r`Same element, same Z.`),
-    mc(3, r`The strong force acts…`, ["only between protons", "between all nucleons over very short distances", "at any distance", "only on electrons"], 1, [], r`About 2 fm range.`, "review"),
+    num(1, r`How many neutrons are in iron-56 (Z = 26)?`, 30, {}, ["The mass number A counts protons plus neutrons; the atomic number Z counts protons.", "Neutrons N = A − Z. Use A = 56 and Z = 26."], r`$56 - 26$.`),
+    num(2, r`Estimate the radius of a lead-208 nucleus in fm, to one decimal place.`, 7.1, { tolerance: 0.05, unit: "fm" }, ["Nuclear radius grows with mass number: $r \\approx r_0A^{1/3}$ with $r_0$ ≈ 1.2 fm.", "Evaluate $1.2(208)^{1/3}$; the cube root of 208 is a bit less than 6."], r`$1.2(208)^{1/3} \approx 7.1$.`),
+    mc(2, r`Carbon-12 and carbon-14 differ in their number of…`, ["protons", "electrons", "neutrons", "charge"], 2, ["Both are carbon. What determines which element an atom is?", "Same element means same number of protons (Z = 6). The mass numbers 12 and 14 differ, so which particle count must differ?"], r`Same element, same Z.`),
+    mc(3, r`The strong force acts…`, ["only between protons", "between all nucleons over very short distances", "at any distance", "only on electrons"], 1, ["The strong nuclear force holds the nucleus together against the protons' repulsion. Which particles does it bind?", "It acts between protons and neutrons alike, but its range is only about the size of a nucleon or two. How far does it reach?"], r`About 2 fm range.`, "review"),
   ],
 });

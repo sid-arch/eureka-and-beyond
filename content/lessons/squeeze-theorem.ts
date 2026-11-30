@@ -32,9 +32,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The limit $\frac{\sin x}{x} \to 1$ is why $\sin x \approx x$ for small angles, the approximation behind the simple-pendulum formula in physics.`),
   ],
   questions: [
-    num(1, r`$2 - x^2 \le f(x) \le 2 + x^2$ for all $x$. Find $\lim_{x \to 0} f(x)$.`, 2, {}, [], r`Both bounds approach 2.`),
+    num(1, r`$2 - x^2 \le f(x) \le 2 + x^2$ for all $x$. Find $\lim_{x \to 0} f(x)$.`, 2, {}, ["$f$ is trapped between two functions. Find what each bound approaches as $x \\to 0$.", "Evaluate $\\lim_{x \\to 0}(2 - x^2)$ and $\\lim_{x \\to 0}(2 + x^2)$. If they match, $f$ is squeezed to that value."], r`Both bounds approach 2.`),
     num(2, r`Find $\lim_{x \to 0} \dfrac{\sin 2x}{\sin 3x}$ as a decimal to three places.`, 0.667, { tolerance: 0.001 }, [r`Write it as $\frac{2}{3} \cdot \frac{\sin 2x}{2x} \cdot \frac{3x}{\sin 3x}$.`], r`$\frac{2}{3} \approx 0.667$.`),
-    num(2, r`Find $\lim_{x \to 0} x \cos\frac{1}{x}$.`, 0, {}, [], r`$-|x| \le x\cos\frac{1}{x} \le |x|$, and both bounds go to 0.`),
-    mc(3, r`Why can't you find $\lim_{x \to 0} \sin\frac{1}{x}$ with the Squeeze Theorem using bounds −1 and 1?`, ["The bounds have different limits", "sin is not continuous", "The bounds aren't functions", "It's at infinity"], 0, [], r`−1 and 1 don't share a limit, so nothing is forced; in fact this limit doesn't exist.`, "review"),
+    num(2, r`Find $\lim_{x \to 0} x \cos\frac{1}{x}$.`, 0, {}, ["$\\cos\\frac{1}{x}$ oscillates but always stays between −1 and 1. Use that to bound the product.", "Multiply through: $-|x| \\le x\\cos\\frac{1}{x} \\le |x|$. What do both bounds approach as $x \\to 0$?"], r`$-|x| \le x\cos\frac{1}{x} \le |x|$, and both bounds go to 0.`),
+    mc(3, r`Why can't you find $\lim_{x \to 0} \sin\frac{1}{x}$ with the Squeeze Theorem using bounds −1 and 1?`, ["The bounds have different limits", "sin is not continuous", "The bounds aren't functions", "It's at infinity"], 0, ["The Squeeze Theorem only works when the lower and upper bounds approach the same limit.", "What is the limit of the constant −1, and of the constant 1? Are they equal?"], r`−1 and 1 don't share a limit, so nothing is forced; in fact this limit doesn't exist.`, "review"),
   ],
 });

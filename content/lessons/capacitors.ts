@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Camera flashes dump stored energy in a millisecond, defibrillators store hundreds of joules, and touchscreens sense the change in capacitance from your finger.`),
   ],
   questions: [
-    num(2, r`Find the equivalent of 2 μF and 3 μF capacitors in series.`, 1.2, { unit: "μF" }, [], r`$\frac{1}{1/2 + 1/3}$.`),
-    num(2, r`A 5 μF capacitor holds 60 μC. Find its voltage.`, 12, { unit: "V" }, [], r`$\frac{Q}{C}$.`),
-    mc(2, r`Inserting a dielectric (κ = 3) into a capacitor connected to a battery…`, ["triples C and Q", "triples V", "cuts Q to a third", "changes nothing"], 0, [], r`V is fixed by the battery; C triples, so Q = CV triples.`),
-    mc(3, r`Doubling the voltage on a capacitor multiplies its stored energy by…`, ["2", "4", "½", "1"], 1, [], r`$U \propto V^2$.`, "review"),
+    num(2, r`Find the equivalent of 2 μF and 3 μF capacitors in series.`, 1.2, { unit: "μF" }, ["For capacitors in series, the reciprocals add: $\\frac{1}{C_{eq}} = \\frac{1}{C_1} + \\frac{1}{C_2}$.", "Compute $\\frac{1}{2} + \\frac{1}{3}$ in 1/μF, then take the reciprocal."], r`$\frac{1}{1/2 + 1/3}$.`),
+    num(2, r`A 5 μF capacitor holds 60 μC. Find its voltage.`, 12, { unit: "V" }, ["Capacitance relates charge and voltage: $C = \\frac{Q}{V}$, so $V = \\frac{Q}{C}$.", "Divide 60 μC by 5 μF; the micro prefixes cancel."], r`$\frac{Q}{C}$.`),
+    mc(2, r`Inserting a dielectric (κ = 3) into a capacitor connected to a battery…`, ["triples C and Q", "triples V", "cuts Q to a third", "changes nothing"], 0, ["A dielectric multiplies the capacitance by κ. While connected to the battery, which quantity is held fixed?", "The battery keeps V constant. With C multiplied by 3, what does $Q = CV$ do?"], r`V is fixed by the battery; C triples, so Q = CV triples.`),
+    mc(3, r`Doubling the voltage on a capacitor multiplies its stored energy by…`, ["2", "4", "½", "1"], 1, ["Write the stored energy in terms of voltage: $U = \\frac12 CV^2$.", "C stays the same. U depends on the square of V, so what is $2^2$?"], r`$U \propto V^2$.`, "review"),
   ],
 });

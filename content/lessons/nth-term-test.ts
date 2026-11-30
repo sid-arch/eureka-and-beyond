@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`A quick first check before any harder test: if the pieces you're adding don't shrink to nothing, the total can't settle down.`),
   ],
   questions: [
-    mc(1, r`$\sum_{n=1}^{\infty} \frac{n^2}{n^2 + 5}$…`, ["converges", "diverges by the nth term test", "the test is inconclusive", "converges to 1"], 1, [], r`Terms approach 1.`),
-    mc(2, r`$\sum_{n=1}^{\infty} \frac{1}{\sqrt{n}}$: what does the nth term test say?`, ["Converges", "Diverges", "Inconclusive", "Sum is 0"], 2, [], r`Terms → 0. (It's a divergent p-series, shown by another test.)`),
-    mc(2, r`$\sum_{n=1}^{\infty} \cos\frac{1}{n}$…`, ["converges", "diverges, since cos(1/n) → 1", "is inconclusive", "converges to 0"], 1, [], r`$\cos 0 = 1$.`),
-    mc(3, r`$\sum a_n$ converges. Which must be true?`, [r`$a_n \to 0$`, r`$a_n$ is decreasing`, r`$a_n > 0$`, r`$\sum |a_n|$ converges`], 0, [], r`This is the contrapositive of the nth term test.`, "review"),
+    mc(1, r`$\sum_{n=1}^{\infty} \frac{n^2}{n^2 + 5}$…`, ["converges", "diverges by the nth term test", "the test is inconclusive", "converges to 1"], 1, ["The nth term test: if $a_n$ does not approach 0, the series diverges.", "Find $\\lim_{n \\to \\infty} \\frac{n^2}{n^2 + 5}$ by dividing the top and bottom by $n^2$."], r`Terms approach 1.`),
+    mc(2, r`$\sum_{n=1}^{\infty} \frac{1}{\sqrt{n}}$: what does the nth term test say?`, ["Converges", "Diverges", "Inconclusive", "Sum is 0"], 2, ["The nth term test only gives a conclusion when $a_n$ does not approach 0.", "Find $\\lim \\frac{1}{\\sqrt{n}}$. If it is 0, what does the test tell you?"], r`Terms → 0. (It's a divergent p-series, shown by another test.)`),
+    mc(2, r`$\sum_{n=1}^{\infty} \cos\frac{1}{n}$…`, ["converges", "diverges, since cos(1/n) → 1", "is inconclusive", "converges to 0"], 1, ["Check the limit of the terms: as n → ∞, $\\frac{1}{n} \\to 0$.", "So $\\cos\\frac{1}{n} \\to \\cos 0$. Is that 0? What does the nth term test then say?"], r`$\cos 0 = 1$.`),
+    mc(3, r`$\sum a_n$ converges. Which must be true?`, [r`$a_n \to 0$`, r`$a_n$ is decreasing`, r`$a_n > 0$`, r`$\sum |a_n|$ converges`], 0, ["The nth term test says: if $a_n \\not\\to 0$, the series diverges. Turn that around.", "The contrapositive: if $\\sum a_n$ converges, what must happen to $a_n$? Check the others against an alternating series like $\\sum \\frac{(-1)^n}{n}$."], r`This is the contrapositive of the nth term test.`, "review"),
   ],
 });

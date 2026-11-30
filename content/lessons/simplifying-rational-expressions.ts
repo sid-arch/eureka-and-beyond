@@ -28,10 +28,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Average cost $\frac{C(x)}{x}$, rates of work, and lens and circuit formulas are rational expressions; simplifying makes them easier to evaluate and analyze.`),
   ],
   questions: [
-    short(1, r`Simplify $\dfrac{6x^3}{9x}$ for $x \ne 0$. Use the format 2x^2/3.`, ["2x^2/3", "(2/3)x^2"], [], r`$\frac{2x^2}{3}$.`),
-    short(2, r`Simplify $\dfrac{x^2 - 4x}{x^2 - 16}$. Use the format x/(x+4).`, ["x/(x+4)"], [], r`$\frac{x(x - 4)}{(x - 4)(x + 4)} = \frac{x}{x + 4}$.`),
-    short(2, r`Simplify $\dfrac{x^2 + x - 12}{x^2 - 9}$.`, ["(x+4)/(x+3)"], [], r`$\frac{(x + 4)(x - 3)}{(x - 3)(x + 3)} = \frac{x + 4}{x + 3}$.`),
-    mc(2, r`Which values are excluded from $\dfrac{x + 1}{x^2 - 5x + 6}$?`, ["−1", "2 and 3", "−2 and −3", "none"], 1, [], r`$(x - 2)(x - 3) = 0$ at 2 and 3.`),
-    short(3, r`Simplify $\dfrac{5 - x}{x^2 - 25}$. Use the format -1/(x+5).`, ["-1/(x+5)"], [], r`$\frac{-(x - 5)}{(x - 5)(x + 5)} = -\frac{1}{x + 5}$.`, "review"),
+    short(1, r`Simplify $\dfrac{6x^3}{9x}$ for $x \ne 0$. Use the format 2x^2/3.`, ["2x^2/3", "(2/3)x^2"], ["Simplify the numbers and the powers of x separately.", "Reduce $\\frac{6}{9}$, and use $\\frac{x^3}{x} = x^{3-1}$."], r`$\frac{2x^2}{3}$.`),
+    short(2, r`Simplify $\dfrac{x^2 - 4x}{x^2 - 16}$. Use the format x/(x+4).`, ["x/(x+4)"], ["Factor top and bottom: pull out x on top, and use a difference of squares on the bottom.", "You get $\\frac{x(x - 4)}{(x - 4)(x + 4)}$. Which factor cancels?"], r`$\frac{x(x - 4)}{(x - 4)(x + 4)} = \frac{x}{x + 4}$.`),
+    short(2, r`Simplify $\dfrac{x^2 + x - 12}{x^2 - 9}$.`, ["(x+4)/(x+3)"], ["Factor the numerator as a trinomial and the denominator as a difference of squares.", "$x^2 + x - 12 = (x + 4)(x - 3)$ and $x^2 - 9 = (x - 3)(x + 3)$. Cancel the shared factor."], r`$\frac{(x + 4)(x - 3)}{(x - 3)(x + 3)} = \frac{x + 4}{x + 3}$.`),
+    mc(2, r`Which values are excluded from $\dfrac{x + 1}{x^2 - 5x + 6}$?`, ["−1", "2 and 3", "−2 and −3", "none"], 1, ["Excluded values make the denominator zero.", "Factor $x^2 - 5x + 6$: two numbers multiply to 6 and add to −5. Set each factor to zero."], r`$(x - 2)(x - 3) = 0$ at 2 and 3.`),
+    short(3, r`Simplify $\dfrac{5 - x}{x^2 - 25}$. Use the format -1/(x+5).`, ["-1/(x+5)"], ["Factor the bottom as a difference of squares, $(x - 5)(x + 5)$.", "Rewrite the top as $5 - x = -(x - 5)$ so it matches a factor below.", "Cancel $x - 5$, keeping the −1 that you pulled out of the numerator."], r`$\frac{-(x - 5)}{(x - 5)(x + 5)} = -\frac{1}{x + 5}$.`, "review"),
   ],
 });

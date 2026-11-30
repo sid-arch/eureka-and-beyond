@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Integrals of $\frac{1}{x^2 + a^2}$ appear in electric field calculations for a wide charged sheet and in probability (the Cauchy distribution).`),
   ],
   questions: [
-    num(2, r`Evaluate $\int_{-2}^{-1} \dfrac{dx}{x^2 + 4x + 5}$ to three decimal places.`, 0.785, { tolerance: 0.001 }, [], r`$\arctan(1) - \arctan(0) = \frac{\pi}{4}$.`),
-    num(2, r`Evaluate $\int_0^2 \dfrac{dx}{x^2 + 4}$ to three decimal places.`, 0.393, { tolerance: 0.001 }, [], r`$\frac{1}{2}\arctan\frac{x}{2}\Big|_0^2 = \frac{1}{2}\cdot\frac{\pi}{4} = \frac{\pi}{8}$.`),
-    mc(2, r`$\dfrac{x^2}{x - 1}$ divides as…`, [r`$x + 1 + \frac{1}{x - 1}$`, r`$x - 1 + \frac{1}{x - 1}$`, r`$x + \frac{1}{x - 1}$`, r`$x + 1$`], 0, [], r`$(x - 1)(x + 1) = x^2 - 1$, remainder 1.`),
-    mc(3, r`Which method fits $\int \frac{2x + 4}{x^2 + 4x + 5}\,dx$?`, ["Completing the square for arctan", "u = x² + 4x + 5, giving ln(x² + 4x + 5) + C", "Long division", "Power rule"], 1, [], r`The numerator is exactly the derivative of the denominator.`, "review"),
+    num(2, r`Evaluate $\int_{-2}^{-1} \dfrac{dx}{x^2 + 4x + 5}$ to three decimal places.`, 0.785, { tolerance: 0.001 }, ["Complete the square: $x^2 + 4x + 5 = (x + 2)^2 + 1$.", "With $u = x + 2$, the antiderivative is $\\arctan(x + 2)$.", "Evaluate $\\arctan(1) - \\arctan(0)$ and give a decimal."], r`$\arctan(1) - \arctan(0) = \frac{\pi}{4}$.`),
+    num(2, r`Evaluate $\int_0^2 \dfrac{dx}{x^2 + 4}$ to three decimal places.`, 0.393, { tolerance: 0.001 }, ["Use $\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\arctan\\frac{x}{a} + C$ with $a = 2$.", "Evaluate $\\frac{1}{2}\\left[\\arctan\\frac{x}{2}\\right]_0^2 = \\frac{1}{2}(\\arctan 1 - \\arctan 0)$, then give a decimal."], r`$\frac{1}{2}\arctan\frac{x}{2}\Big|_0^2 = \frac{1}{2}\cdot\frac{\pi}{4} = \frac{\pi}{8}$.`),
+    mc(2, r`$\dfrac{x^2}{x - 1}$ divides as…`, [r`$x + 1 + \frac{1}{x - 1}$`, r`$x - 1 + \frac{1}{x - 1}$`, r`$x + \frac{1}{x - 1}$`, r`$x + 1$`], 0, ["Divide $x^2$ by $x - 1$ using long division.", "$(x - 1)(x + 1) = x^2 - 1$. How far is that from $x^2$? That difference is the remainder over $x - 1$."], r`$(x - 1)(x + 1) = x^2 - 1$, remainder 1.`),
+    mc(3, r`Which method fits $\int \frac{2x + 4}{x^2 + 4x + 5}\,dx$?`, ["Completing the square for arctan", "u = x² + 4x + 5, giving ln(x² + 4x + 5) + C", "Long division", "Power rule"], 1, ["Before completing the square, compare the numerator with the derivative of the denominator.", "$\\frac{d}{dx}(x^2 + 4x + 5) = 2x + 4$. What does that suggest for $u$?"], r`The numerator is exactly the derivative of the denominator.`, "review"),
   ],
 });

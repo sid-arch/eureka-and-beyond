@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Pilots compute a heading that corrects for wind (the "wind triangle"), and ships and swimmers in rip currents use the same reasoning.`),
   ],
   questions: [
-    num(2, r`A plane flies north at 200 km/h relative to the air, with a 50 km/h wind blowing east. Find its ground speed, to the nearest km/h.`, 206, { tolerance: 1, unit: "km/h" }, [], r`$\sqrt{200^2 + 50^2} \approx 206$.`),
-    num(1, r`You walk toward the back of a train at 2 m/s; the train moves forward at 25 m/s. Find your speed relative to the ground.`, 23, { unit: "m/s" }, [], r`$25 - 2$.`),
-    num(2, r`In the river example, how long does the boat aiming upstream (5 m/s) take to cross 80 m?`, 20, { unit: "s" }, [], r`Cross component 4 m/s: $\frac{80}{4}$.`),
-    mc(3, r`Increasing the current speed changes the straight-across crossing time (boat aimed straight across) by…`, ["making it longer", "making it shorter", "not at all", "doubling it"], 2, [], r`The current is perpendicular to the crossing direction; only the drift changes.`, "review"),
+    num(2, r`A plane flies north at 200 km/h relative to the air, with a 50 km/h wind blowing east. Find its ground speed, to the nearest km/h.`, 206, { tolerance: 1, unit: "km/h" }, ["The plane's air velocity (north) and the wind (east) are perpendicular, so add them as vectors.", "The ground speed is the hypotenuse: $\\sqrt{200^2 + 50^2}$. Round to the nearest km/h."], r`$\sqrt{200^2 + 50^2} \approx 206$.`),
+    num(1, r`You walk toward the back of a train at 2 m/s; the train moves forward at 25 m/s. Find your speed relative to the ground.`, 23, { unit: "m/s" }, ["Velocities relative to the ground add: $v_{you,ground} = v_{you,train} + v_{train,ground}$.", "Take forward as positive. Walking toward the back is −2 m/s, so compute $25 + (-2)$."], r`$25 - 2$.`),
+    num(2, r`In the river example, how long does the boat aiming upstream (5 m/s) take to cross 80 m?`, 20, { unit: "s" }, ["Only the cross-river component of the boat's velocity carries it across.", "Aimed upstream to cancel the 3 m/s current, the 5 m/s boat's cross component is $\\sqrt{5^2 - 3^2}$. Divide 80 m by it."], r`Cross component 4 m/s: $\frac{80}{4}$.`),
+    mc(3, r`Increasing the current speed changes the straight-across crossing time (boat aimed straight across) by…`, ["making it longer", "making it shorter", "not at all", "doubling it"], 2, ["Crossing time depends only on the velocity component straight across the river.", "The current flows along the river, perpendicular to that direction. Does it add anything to the cross-river component?"], r`The current is perpendicular to the crossing direction; only the drift changes.`, "review"),
   ],
 });

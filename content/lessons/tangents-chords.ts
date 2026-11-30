@@ -36,9 +36,9 @@ export default lesson({
   ],
   questions: [
     num(1, r`A tangent from $P$ touches circle $O$ at $T$. $OT = 8$ and $PT = 15$. Find $PO$.`, 17, {}, ["Right angle at T."], r`$\sqrt{64 + 225} = 17$.`),
-    num(2, r`Two tangent segments from the same point have lengths $3x + 1$ and $5x - 7$. Find the length.`, 13, {}, [], r`$x = 4$, length 13.`),
-    num(2, r`Chords meet inside a circle. One is split into 5 and 8; the other into 4 and $x$. Find $x$.`, 10, {}, [], r`$40 = 4x$, $x = 10$.`),
+    num(2, r`Two tangent segments from the same point have lengths $3x + 1$ and $5x - 7$. Find the length.`, 13, {}, ["Two tangent segments drawn to a circle from the same outside point are congruent.", "Solve $3x + 1 = 5x - 7$ for $x$.", "Substitute your $x$ into either expression to get the length."], r`$x = 4$, length 13.`),
+    num(2, r`Chords meet inside a circle. One is split into 5 and 8; the other into 4 and $x$. Find $x$.`, 10, {}, ["When two chords intersect inside a circle, the products of their segments are equal.", "Set up $5 \\times 8 = 4 \\times x$ and solve for $x$."], r`$40 = 4x$, $x = 10$.`),
     num(2, r`Two secants from point $P$: the first has outside part 3 and total length 12; the second has outside part 4. Find the second's total length.`, 9, {}, [r`$3 \cdot 12 = 4 \cdot w$.`], r`$w = 9$.`),
-    mc(3, r`A line is perpendicular to a radius at a point inside the circle (not on it). Is it a tangent?`, ["Yes", "No, it crosses the circle at two points", "Only if it's a diameter", "Only for small circles"], 1, [], r`The perpendicular must be at the radius's endpoint on the circle. At an interior point, the line is a chord's line and meets the circle twice.`, "review"),
+    mc(3, r`A line is perpendicular to a radius at a point inside the circle (not on it). Is it a tangent?`, ["Yes", "No, it crosses the circle at two points", "Only if it's a diameter", "Only for small circles"], 1, ["A tangent touches the circle at exactly one point, and it is perpendicular to the radius at that point.", "Here the perpendicular is drawn at a point inside the circle. How many times would that line meet the circle?"], r`The perpendicular must be at the radius's endpoint on the circle. At an interior point, the line is a chord's line and meets the circle twice.`, "review"),
   ],
 });

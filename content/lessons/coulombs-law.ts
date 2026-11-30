@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Static cling, lightning, photocopiers and laser printers (toner sticks to charged regions) and paint sprayers that charge droplets for an even coat.`),
   ],
   questions: [
-    num(2, r`Two +1 μC charges are 0.1 m apart. Find the force between them, in newtons.`, 0.899, { tolerance: 0.002, unit: "N" }, [], r`$\frac{8.99\times10^9 \cdot 10^{-12}}{0.01}$.`),
-    mc(2, r`The distance between two charges triples. The force becomes…`, ["3 times larger", "1/3 as large", "1/9 as large", "9 times larger"], 2, [], r`Inverse square: $\frac{1}{3^2}$.`),
-    num(2, r`How many electrons must be removed to give an object a charge of +3.2 × 10⁻¹⁸ C?`, 20, { unit: "electrons" }, [], r`$\frac{3.2\times10^{-18}}{1.6\times10^{-19}} = 20$.`),
-    mc(3, r`A charged balloon sticks to a neutral wall because…`, ["the wall is charged", "it induces a separation of charge in the wall's surface", "gravity", "magnetism"], 1, [], r`Opposite charges are pulled slightly closer than like charges (polarization).`, "review"),
+    num(2, r`Two +1 μC charges are 0.1 m apart. Find the force between them, in newtons.`, 0.899, { tolerance: 0.002, unit: "N" }, ["Use Coulomb's law: $F = \\frac{kq_1q_2}{r^2}$ with $k = 8.99 \\times 10^9$ N·m²/C².", "1 μC is $10^{-6}$ C, so $q_1q_2 = 10^{-12}$ C². Compute $\\frac{8.99 \\times 10^9 \\times 10^{-12}}{0.1^2}$."], r`$\frac{8.99\times10^9 \cdot 10^{-12}}{0.01}$.`),
+    mc(2, r`The distance between two charges triples. The force becomes…`, ["3 times larger", "1/3 as large", "1/9 as large", "9 times larger"], 2, ["Coulomb's law is an inverse-square law: $F \\propto \\frac{1}{r^2}$.", "Replace $r$ with $3r$. What factor is $\\frac{1}{3^2}$?"], r`Inverse square: $\frac{1}{3^2}$.`),
+    num(2, r`How many electrons must be removed to give an object a charge of +3.2 × 10⁻¹⁸ C?`, 20, { unit: "electrons" }, ["Each electron carries $1.6 \\times 10^{-19}$ C. Removing electrons leaves a positive charge.", "Divide the total charge by one electron's charge: $\\frac{3.2 \\times 10^{-18}}{1.6 \\times 10^{-19}}$."], r`$\frac{3.2\times10^{-18}}{1.6\times10^{-19}} = 20$.`),
+    mc(3, r`A charged balloon sticks to a neutral wall because…`, ["the wall is charged", "it induces a separation of charge in the wall's surface", "gravity", "magnetism"], 1, ["The wall is neutral overall, but its charges can shift slightly when a charged object comes near.", "If the balloon is negative, which charges in the wall's surface end up closer to it, and why does that give a net attraction?"], r`Opposite charges are pulled slightly closer than like charges (polarization).`, "review"),
   ],
 });

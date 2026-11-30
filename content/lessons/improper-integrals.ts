@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The escape velocity of a rocket comes from the work $\int_R^\infty \frac{GMm}{x^2}\,dx$, an improper integral that converges.`),
   ],
   questions: [
-    num(1, r`Evaluate $\int_1^\infty \dfrac{dx}{x^3}$.`, 0.5, { tolerance: 0.001 }, [], r`$\left[-\frac{1}{2x^2}\right]_1^\infty = \frac{1}{2}$.`),
-    num(2, r`Evaluate $\int_0^\infty e^{-x}\,dx$.`, 1, {}, [], r`$\lim (1 - e^{-b}) = 1$.`),
+    num(1, r`Evaluate $\int_1^\infty \dfrac{dx}{x^3}$.`, 0.5, { tolerance: 0.001 }, ["Write it as $\\lim_{b \\to \\infty} \\int_1^b x^{-3}\\,dx$; the antiderivative is $-\\frac{1}{2x^2}$.", "Evaluate $-\\frac{1}{2b^2} + \\frac{1}{2}$ and let b → ∞."], r`$\left[-\frac{1}{2x^2}\right]_1^\infty = \frac{1}{2}$.`),
+    num(2, r`Evaluate $\int_0^\infty e^{-x}\,dx$.`, 1, {}, ["Write it as $\\lim_{b \\to \\infty} \\int_0^b e^{-x}\\,dx$; the antiderivative is $-e^{-x}$.", "This gives $1 - e^{-b}$. What does $e^{-b}$ approach as b → ∞?"], r`$\lim (1 - e^{-b}) = 1$.`),
     num(2, r`Evaluate $\int_0^\infty xe^{-x^2}\,dx$.`, 0.5, { tolerance: 0.001 }, [r`$u = x^2$.`], r`$\left[-\frac{1}{2}e^{-x^2}\right]_0^\infty = \frac{1}{2}$.`),
-    mc(3, r`Which integral diverges?`, [r`$\int_1^\infty x^{-1.5}\,dx$`, r`$\int_0^1 x^{-0.5}\,dx$`, r`$\int_0^1 x^{-2}\,dx$`, r`$\int_0^\infty e^{-2x}\,dx$`], 2, [], r`$\int_0^1 \frac{dx}{x^p}$ needs $p < 1$.`, "review"),
+    mc(3, r`Which integral diverges?`, [r`$\int_1^\infty x^{-1.5}\,dx$`, r`$\int_0^1 x^{-0.5}\,dx$`, r`$\int_0^1 x^{-2}\,dx$`, r`$\int_0^\infty e^{-2x}\,dx$`], 2, ["Recall the p-test: $\\int_1^\\infty x^{-p}\\,dx$ converges for p > 1, and $\\int_0^1 x^{-p}\\,dx$ converges for p < 1.", "Check each option's p against the right rule for its interval. The exponential one converges since $e^{-2x}$ decays."], r`$\int_0^1 \frac{dx}{x^p}$ needs $p < 1$.`, "review"),
   ],
 });

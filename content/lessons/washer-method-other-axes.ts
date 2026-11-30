@@ -30,8 +30,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`Region between $y = \sqrt{x}$ and $y = 0$ on $[0, 4]$, revolved about $y = -1$. Volume to two decimal places.`, 58.64, { tolerance: 0.05 }, [r`$R = \sqrt{x} + 1$, $r = 1$.`], r`$\pi\int_0^4 (x + 2\sqrt{x})\,dx = \pi\left(8 + \frac{32}{3}\right) = \frac{56\pi}{3} \approx 58.64$.`),
-    mc(2, r`Region between $y = 1$ and $y = 3$, revolved about $y = 4$. The outer radius is…`, ["1", "3", "4", "2"], 1, [], r`The bottom curve $y = 1$ is farther: $4 - 1 = 3$.`),
-    mc(2, r`About $x = -2$, a curve $x = g(y)$ to the right of the axis has radius…`, [r`$g(y) - 2$`, r`$g(y) + 2$`, r`$2 - g(y)$`, r`$g(y)$`], 1, [], r`$g(y) - (-2)$.`),
+    mc(2, r`Region between $y = 1$ and $y = 3$, revolved about $y = 4$. The outer radius is…`, ["1", "3", "4", "2"], 1, ["Measure each radius as the distance from the curve to the axis $y = 4$.", "Distances: $4 - 3$ and $4 - 1$. The outer radius is the larger distance."], r`The bottom curve $y = 1$ is farther: $4 - 1 = 3$.`),
+    mc(2, r`About $x = -2$, a curve $x = g(y)$ to the right of the axis has radius…`, [r`$g(y) - 2$`, r`$g(y) + 2$`, r`$2 - g(y)$`, r`$g(y)$`], 1, ["The radius is the horizontal distance from the curve to the axis $x = -2$.", "Distance = (right $x$) − (left $x$) $= g(y) - (-2)$. Simplify."], r`$g(y) - (-2)$.`),
     num(3, r`Region between $y = x$ and $y = x^2$, revolved about $x = -1$. Volume to three decimal places.`, 1.571, { tolerance: 0.002 }, [r`In $y$: outer $\sqrt{y} + 1$, inner $y + 1$.`], r`$\pi\int_0^1 \left[(\sqrt{y} + 1)^2 - (y + 1)^2\right]dy = \pi\int_0^1 (2\sqrt{y} - y - y^2)\,dy = \pi\left(\frac{4}{3} - \frac{1}{2} - \frac{1}{3}\right) = \frac{\pi}{2}$.`, "review"),
   ],
 });

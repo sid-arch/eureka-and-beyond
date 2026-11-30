@@ -33,10 +33,10 @@ export default lesson({
     callout("application", "Where this shows up", r`An engineer uses vertex form for the maximum height of an arch, factored form for where it meets the ground, and standard form for its height at the center line (x = 0).`),
   ],
   questions: [
-    short(1, r`What is the vertex of $y = -3(x + 4)^2 + 7$? Enter as (h,k).`, ["(-4,7)"], [], r`$(-4, 7)$.`),
-    short(2, r`What are the zeros of $y = 5(x - 2)(x + 6)$? Enter both, smaller first.`, ["-6,2"], [], r`$-6$ and $2$.`),
-    short(2, r`Write $y = (x - 3)^2 - 4$ in standard form.`, ["x^2-6x+5"], [], r`$x^2 - 6x + 9 - 4 = x^2 - 6x + 5$.`),
-    short(2, r`Write $y = x^2 + 2x - 15$ in factored form.`, ["(x+5)(x-3)", "(x-3)(x+5)"], [], r`$(x + 5)(x - 3)$.`),
+    short(1, r`What is the vertex of $y = -3(x + 4)^2 + 7$? Enter as (h,k).`, ["(-4,7)"], ["In vertex form $y = a(x - h)^2 + k$, the vertex is $(h, k)$.", "Rewrite $x + 4$ as $x - (-4)$ to read off h; k is the number added at the end."], r`$(-4, 7)$.`),
+    short(2, r`What are the zeros of $y = 5(x - 2)(x + 6)$? Enter both, smaller first.`, ["-6,2"], ["A product is zero when one of its factors is zero.", "Set $x - 2 = 0$ and $x + 6 = 0$ and solve each. The 5 never makes the product zero."], r`$-6$ and $2$.`),
+    short(2, r`Write $y = (x - 3)^2 - 4$ in standard form.`, ["x^2-6x+5"], ["Expand the square first: $(x - 3)^2 = x^2 - 6x + 9$.", "Now subtract 4 from that expansion and combine the constants."], r`$x^2 - 6x + 9 - 4 = x^2 - 6x + 5$.`),
+    short(2, r`Write $y = x^2 + 2x - 15$ in factored form.`, ["(x+5)(x-3)", "(x-3)(x+5)"], ["Look for two numbers that multiply to −15 and add to 2.", "List the factor pairs of −15, with one negative number in each. Which pair adds to +2?"], r`$(x + 5)(x - 3)$.`),
     mc(3, r`A parabola has zeros 1 and 7 and vertex $(4, -18)$. What is $a$?`, ["1", "2", "−2", "−18"], 1, [r`$y = a(x - 1)(x - 7)$ at $x = 4$.`], r`$-18 = a(3)(-3)$, so $a = 2$.`, "review"),
   ],
 });

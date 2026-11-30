@@ -32,7 +32,7 @@ export default lesson({
   questions: [
     num(2, r`Compute the modulus of $(1 + i\sqrt{3})^5$.`, 32, {}, [r`$|1 + i\sqrt{3}| = 2$.`], r`$2^5 = 32$.`),
     mc(2, r`What is $i^{100}$ by De Moivre?`, ["1", "i", "−1", "−i"], 0, [r`$\cos(50\pi) + i\sin(50\pi)$.`], r`$50\pi$ is a multiple of $2\pi$: 1.`),
-    num(2, r`How many distinct fifth roots does any nonzero complex number have?`, 5, {}, [], r`5.`),
+    num(2, r`How many distinct fifth roots does any nonzero complex number have?`, 5, {}, ["A nonzero complex number has exactly n distinct nth roots, spaced evenly around a circle.", "Apply that with n = 5."], r`5.`),
     short(3, r`Find the square roots of $i$. Use the format ±(sqrt(3)/2+1/2i).`, ["±(sqrt(2)/2+sqrt(2)/2i)", "±(√2/2+√2/2i)"], [r`$i = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2}$; halve the angle.`], r`$\pm\left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i\right)$.`, "review"),
   ],
 });

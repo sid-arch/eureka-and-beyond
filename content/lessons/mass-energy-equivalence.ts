@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The Sun loses about 4 million tonnes of mass each second as it radiates energy; fission converts about 0.1% of the mass of the uranium that splits into energy.`),
   ],
   questions: [
-    num(2, r`How much energy is released when 0.001 u of mass converts entirely to energy? Give MeV, to two decimal places.`, 0.93, { tolerance: 0.01, unit: "MeV" }, [], r`$0.001 \times 931.5$.`),
-    num(2, r`How much mass converts to give 9 × 10¹⁶ J?`, 1, { unit: "kg" }, [], r`$\frac{E}{c^2}$.`),
-    mc(2, r`A bound nucleus has ___ mass than its separate nucleons.`, ["more", "less", "the same", "no"], 1, [], r`The missing mass is the binding energy.`),
-    mc(3, r`Fusing two light nuclei releases energy because the product has…`, ["less binding energy per nucleon", "more binding energy per nucleon", "more mass", "more protons only"], 1, [], r`Moving toward iron's peak releases energy.`, "review"),
+    num(2, r`How much energy is released when 0.001 u of mass converts entirely to energy? Give MeV, to two decimal places.`, 0.93, { tolerance: 0.01, unit: "MeV" }, ["One atomic mass unit is equivalent to about 931.5 MeV of energy.", "Multiply 0.001 u by 931.5 MeV/u and round to two decimal places."], r`$0.001 \times 931.5$.`),
+    num(2, r`How much mass converts to give 9 × 10¹⁶ J?`, 1, { unit: "kg" }, ["Rearrange $E = mc^2$ to $m = \\frac{E}{c^2}$.", "With c = 3 × 10⁸ m/s, $c^2 = 9\\times10^{16}$ m²/s². Divide E by it."], r`$\frac{E}{c^2}$.`),
+    mc(2, r`A bound nucleus has ___ mass than its separate nucleons.`, ["more", "less", "the same", "no"], 1, ["Separating a nucleus into nucleons requires adding energy, the binding energy.", "By $E = mc^2$, adding energy to pull the nucleons apart means the separated nucleons have more mass. How does the bound nucleus compare?"], r`The missing mass is the binding energy.`),
+    mc(3, r`Fusing two light nuclei releases energy because the product has…`, ["less binding energy per nucleon", "more binding energy per nucleon", "more mass", "more protons only"], 1, ["Energy is released when the products are more tightly bound than the reactants.", "Think of the binding-energy-per-nucleon curve, which rises from light nuclei up to a peak at iron. Which way does fusing light nuclei move?"], r`Moving toward iron's peak releases energy.`, "review"),
   ],
 });

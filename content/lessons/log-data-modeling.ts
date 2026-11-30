@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Earthquake magnitude, decibels and pH are logarithmic: each 1-unit step on the Richter scale is a 10-fold change in measured wave amplitude, and each 10 dB step is a 10-fold change in sound intensity.`),
   ],
   questions: [
-    num(1, r`Find the pH of a solution with $[\mathrm{H^+}] = 10^{-3}$.`, 3, {}, [], r`$-\log 10^{-3} = 3$.`),
-    num(2, r`Using $y = 2 + 3\log x$, find $y$ when $x = 100{,}000$.`, 17, {}, [], r`$\log 10^5 = 5$, so $y = 17$.`),
-    num(2, r`Two earthquakes differ by 2 on the Richter scale. How many times larger is the wave amplitude of the larger one?`, 100, {}, [], r`$10^2 = 100$.`),
+    num(1, r`Find the pH of a solution with $[\mathrm{H^+}] = 10^{-3}$.`, 3, {}, ["$\\text{pH} = -\\log[\\mathrm{H^+}]$.", "Compute $-\\log(10^{-3})$, using $\\log(10^n) = n$."], r`$-\log 10^{-3} = 3$.`),
+    num(2, r`Using $y = 2 + 3\log x$, find $y$ when $x = 100{,}000$.`, 17, {}, ["Write 100,000 as a power of 10 to find $\\log x$.", "$100{,}000 = 10^5$, so substitute $\\log x = 5$ into $y = 2 + 3\\log x$."], r`$\log 10^5 = 5$, so $y = 17$.`),
+    num(2, r`Two earthquakes differ by 2 on the Richter scale. How many times larger is the wave amplitude of the larger one?`, 100, {}, ["Each step of 1 on the Richter scale multiplies amplitude by 10.", "A difference of 2 means multiplying by 10 twice. Compute $10^2$."], r`$10^2 = 100$.`),
     mc(3, r`Which data set is best modeled by a logarithmic function?`, ["x: 1, 2, 3, 4; y: 3, 6, 12, 24", "x: 1, 2, 4, 8; y: 5, 7, 9, 11", "x: 1, 2, 3, 4; y: 1, 4, 9, 16", "x: 1, 2, 3, 4; y: 2, 4, 6, 8"], 1, ["Look for inputs that multiply while outputs add."], r`Doubling $x$ adds 2 to $y$: $y = 5 + 2\log_2 x$.`, "review"),
   ],
 });

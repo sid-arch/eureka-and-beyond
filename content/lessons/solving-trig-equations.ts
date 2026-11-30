@@ -33,8 +33,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Finding when the tide reaches a certain height, when a Ferris wheel car is at a given level, or when AC voltage crosses a threshold means solving trig equations.`),
   ],
   questions: [
-    short(1, r`Solve $\cos x = 0$ on $[0, 2\pi)$. Use the format pi/2,3pi/2.`, ["pi/2,3pi/2", "π/2,3π/2"], [], r`$\frac{\pi}{2}, \frac{3\pi}{2}$.`),
-    short(2, r`Solve $\tan x = 1$ on $[0, 2\pi)$. Use the format pi/4,5pi/4.`, ["pi/4,5pi/4", "π/4,5π/4"], [], r`$\frac{\pi}{4}, \frac{5\pi}{4}$.`),
+    short(1, r`Solve $\cos x = 0$ on $[0, 2\pi)$. Use the format pi/2,3pi/2.`, ["pi/2,3pi/2", "π/2,3π/2"], ["Cosine is the x-coordinate on the unit circle. Where is the x-coordinate 0?", "Look for the angles in $[0, 2\\pi)$ at the top and bottom of the circle."], r`$\frac{\pi}{2}, \frac{3\pi}{2}$.`),
+    short(2, r`Solve $\tan x = 1$ on $[0, 2\pi)$. Use the format pi/4,5pi/4.`, ["pi/4,5pi/4", "π/4,5π/4"], ["tan x = 1 when sin x and cos x are equal (same sign). Which reference angle gives that?", "The reference angle is $\\frac{\\pi}{4}$. Tangent is positive in Quadrants I and III; find the angle in each."], r`$\frac{\pi}{4}, \frac{5\pi}{4}$.`),
     short(2, r`Solve $2\sin^2 x = 1$ on $[0, 2\pi)$. List in order like pi/4,3pi/4,5pi/4,7pi/4.`, ["pi/4,3pi/4,5pi/4,7pi/4", "π/4,3π/4,5π/4,7π/4"], [r`$\sin x = \pm\frac{\sqrt{2}}{2}$.`], r`All four odd multiples of $\frac{\pi}{4}$.`),
     mc(3, r`How many solutions does $\sin 3x = 0$ have on $[0, 2\pi)$?`, ["3", "4", "6", "7"], 2, [r`$3x = k\pi$ for $0 \le 3x < 6\pi$.`], r`$k = 0, 1, \dots, 5$: six solutions.`, "review"),
   ],

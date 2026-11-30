@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Rutherford-style scattering is still used to analyze materials; mass spectrometers sort atoms by mass to identify substances.`),
   ],
   questions: [
-    num(1, r`How many neutrons are in iron-56 (Z = 26)?`, 30, {}, [], r`$56 - 26$.`),
-    num(2, r`How many electrons does the sulfide ion S²⁻ (Z = 16) have?`, 18, {}, [], r`Negative ions gain electrons: $16 + 2$.`),
-    mc(2, r`Rutherford's gold-foil experiment showed that atoms…`, ["are solid spheres", "have a small, dense, positive nucleus", "contain electrons", "have energy levels"], 1, [], r`Rare large-angle deflections.`),
-    mc(3, r`What identifies an element?`, ["its number of neutrons", "its mass number", "its number of protons", "its number of electrons"], 2, [], r`The atomic number Z.`, "review"),
+    num(1, r`How many neutrons are in iron-56 (Z = 26)?`, 30, {}, ["The mass number counts protons plus neutrons, and Z is the number of protons.", "Subtract the atomic number from the mass number: 56 − 26."], r`$56 - 26$.`),
+    num(2, r`How many electrons does the sulfide ion S²⁻ (Z = 16) have?`, 18, {}, ["A neutral sulfur atom has as many electrons as protons, Z = 16.", "A 2− charge means the ion has gained two extra electrons. Add them to 16."], r`Negative ions gain electrons: $16 + 2$.`),
+    mc(2, r`Rutherford's gold-foil experiment showed that atoms…`, ["are solid spheres", "have a small, dense, positive nucleus", "contain electrons", "have energy levels"], 1, ["Most alpha particles went straight through the foil, but a few bounced back at large angles.", "What would have to be inside the atom to deflect a positive alpha particle so strongly, while most of the atom is empty?"], r`Rare large-angle deflections.`),
+    mc(3, r`What identifies an element?`, ["its number of neutrons", "its mass number", "its number of protons", "its number of electrons"], 2, ["Neutron number varies between isotopes, and electron number changes when atoms form ions.", "Which particle count is the atomic number Z, which never changes for a given element?"], r`The atomic number Z.`, "review"),
   ],
 });

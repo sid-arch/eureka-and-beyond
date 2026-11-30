@@ -32,9 +32,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Regression is how analysts estimate the effect of one variable on another: price per square meter, calories burned per minute, or yield per unit of fertilizer.`),
   ],
   questions: [
-    num(2, r`$r = 0.8$, $s_x = 2$, $s_y = 5$. Find the slope $b$.`, 2, {}, [], r`$0.8 \cdot \frac{5}{2} = 2$.`),
-    num(2, r`With that slope, $\bar{x} = 10$ and $\bar{y} = 30$, find the intercept $a$.`, 10, {}, [], r`$30 - 2(10) = 10$.`),
-    num(2, r`Predict $y$ at $x = 12$ using $\hat{y} = 10 + 2x$.`, 34, {}, [], r`$10 + 24 = 34$.`),
-    mc(3, r`In $\widehat{\text{score}} = 52 + 4.5(\text{hours studied})$, the slope means…`, ["Each student scores 4.5", "Predicted score rises 4.5 points per additional hour studied", "Score rises 52 points per hour", "Studying causes 4.5 more points"], 1, [], r`Slope is the predicted change in $y$ per unit increase in $x$; it describes an association, not proven causation.`, "review"),
+    num(2, r`$r = 0.8$, $s_x = 2$, $s_y = 5$. Find the slope $b$.`, 2, {}, ["The least-squares slope is $b = r\\frac{s_y}{s_x}$.", "Substitute: $b = 0.8 \\cdot \\frac{5}{2}$."], r`$0.8 \cdot \frac{5}{2} = 2$.`),
+    num(2, r`With that slope, $\bar{x} = 10$ and $\bar{y} = 30$, find the intercept $a$.`, 10, {}, ["The regression line passes through $(\\bar{x}, \\bar{y})$, so $a = \\bar{y} - b\\bar{x}$.", "Use slope b = 2: $a = 30 - 2(10)$."], r`$30 - 2(10) = 10$.`),
+    num(2, r`Predict $y$ at $x = 12$ using $\hat{y} = 10 + 2x$.`, 34, {}, ["Substitute the x-value into the equation of the line.", "Compute $\\hat{y} = 10 + 2(12)$."], r`$10 + 24 = 34$.`),
+    mc(3, r`In $\widehat{\text{score}} = 52 + 4.5(\text{hours studied})$, the slope means…`, ["Each student scores 4.5", "Predicted score rises 4.5 points per additional hour studied", "Score rises 52 points per hour", "Studying causes 4.5 more points"], 1, ["The slope is the predicted change in y for each one-unit increase in x.", "Here x is hours studied and y is score. Remember a regression line describes an association, not proof of cause."], r`Slope is the predicted change in $y$ per unit increase in $x$; it describes an association, not proven causation.`, "review"),
   ],
 });

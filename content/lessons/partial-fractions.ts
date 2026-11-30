@@ -30,8 +30,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`Evaluate $\int_2^3 \dfrac{dx}{x^2 - 1}$ to four decimal places.`, 0.2027, { tolerance: 0.0005 }, [r`$\frac{1}{x^2 - 1} = \frac{1}{2}\left(\frac{1}{x - 1} - \frac{1}{x + 1}\right)$.`], r`$\frac{1}{2}\left[\ln\frac{x - 1}{x + 1}\right]_2^3 = \frac{1}{2}\ln\frac{3}{2} \approx 0.2027$.`),
-    mc(2, r`$\frac{5}{(x + 1)(x - 4)} = \frac{A}{x + 1} + \frac{B}{x - 4}$. Find $A$ and $B$.`, ["A = 1, B = −1", "A = −1, B = 1", "A = 5, B = 5", "A = 1, B = 1"], 1, [], r`$x = -1$: $5 = A(-5)$; $x = 4$: $5 = B(5)$.`),
-    num(2, r`Evaluate $\int_0^1 \dfrac{dx}{(x + 1)(x + 2)}$ to four decimal places.`, 0.2877, { tolerance: 0.0005 }, [], r`$\ln\frac{4}{3}$.`),
-    mc(3, r`Which needs long division before partial fractions?`, [r`$\frac{1}{x^2 - 9}$`, r`$\frac{x^2}{x^2 - 9}$`, r`$\frac{x}{x^2 - 9}$`, r`$\frac{3}{(x - 1)(x - 2)}$`], 1, [], r`Equal degrees: divide to get $1 + \frac{9}{x^2 - 9}$.`, "review"),
+    mc(2, r`$\frac{5}{(x + 1)(x - 4)} = \frac{A}{x + 1} + \frac{B}{x - 4}$. Find $A$ and $B$.`, ["A = 1, B = −1", "A = −1, B = 1", "A = 5, B = 5", "A = 1, B = 1"], 1, ["Multiply both sides by $(x + 1)(x - 4)$: $5 = A(x - 4) + B(x + 1)$.", "Substitute x = −1 to make the B term vanish, then x = 4 to make the A term vanish. Solve each for the constant."], r`$x = -1$: $5 = A(-5)$; $x = 4$: $5 = B(5)$.`),
+    num(2, r`Evaluate $\int_0^1 \dfrac{dx}{(x + 1)(x + 2)}$ to four decimal places.`, 0.2877, { tolerance: 0.0005 }, ["Split $\\frac{1}{(x + 1)(x + 2)} = \\frac{A}{x + 1} + \\frac{B}{x + 2}$; you should get A = 1 and B = −1.", "Integrate to get $\\ln|x + 1| - \\ln|x + 2| = \\ln\\frac{x + 1}{x + 2}$.", "Evaluate at 1 and 0: $\\ln\\frac{2}{3} - \\ln\\frac{1}{2}$, combine into one log and use a calculator."], r`$\ln\frac{4}{3}$.`),
+    mc(3, r`Which needs long division before partial fractions?`, [r`$\frac{1}{x^2 - 9}$`, r`$\frac{x^2}{x^2 - 9}$`, r`$\frac{x}{x^2 - 9}$`, r`$\frac{3}{(x - 1)(x - 2)}$`], 1, ["Partial fractions requires a proper fraction: the numerator's degree must be less than the denominator's.", "Compare the degree of each numerator with the degree of $x^2 - 9$. Which one is not smaller?"], r`Equal degrees: divide to get $1 + \frac{9}{x^2 - 9}$.`, "review"),
   ],
 });

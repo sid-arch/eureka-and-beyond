@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`If a profit function's derivative is positive, increasing production raises profit; where it turns negative, producing more starts to cost money.`),
   ],
   questions: [
-    mc(1, r`$f'(x) = (x - 4)(x + 1)$. On which interval is $f$ decreasing?`, [r`$(-\infty, -1)$`, r`$(-1, 4)$`, r`$(4, \infty)$`, r`$(-\infty, 4)$`], 1, [], r`$f'(0) = -4 < 0$.`),
-    num(2, r`$f(x) = xe^{-x}$. $f$ is increasing for $x < k$. Find $k$.`, 1, {}, [], r`$f' = e^{-x}(1 - x) > 0$ when $x < 1$.`),
-    mc(2, r`$f'(x) = x^2 + 1$. Then $f$ is…`, ["increasing everywhere", "decreasing everywhere", "increasing then decreasing", "constant"], 0, [], r`$f' > 0$ for all $x$.`),
-    mc(3, r`The graph of $f'$ is below the $x$-axis on $(1, 3)$. What does this tell you about $f$?`, ["f is negative on (1, 3)", "f is decreasing on (1, 3)", "f is concave down on (1, 3)", "f has a minimum at 1"], 1, [], r`The sign of $f'$ gives the direction of $f$, not its sign.`, "review"),
+    mc(1, r`$f'(x) = (x - 4)(x + 1)$. On which interval is $f$ decreasing?`, [r`$(-\infty, -1)$`, r`$(-1, 4)$`, r`$(4, \infty)$`, r`$(-\infty, 4)$`], 1, ["$f$ is decreasing where $f'(x) < 0$. The zeros of $f'$ are $x = 4$ and $x = -1$.", "Test one point in each interval, for example $f'(0) = (0 - 4)(0 + 1)$. Which interval gives a negative value?"], r`$f'(0) = -4 < 0$.`),
+    num(2, r`$f(x) = xe^{-x}$. $f$ is increasing for $x < k$. Find $k$.`, 1, {}, ["$f$ is increasing where $f'(x) > 0$. Use the product rule on $xe^{-x}$.", "$f'(x) = e^{-x} - xe^{-x} = e^{-x}(1 - x)$. Since $e^{-x} > 0$, when is $1 - x > 0$?"], r`$f' = e^{-x}(1 - x) > 0$ when $x < 1$.`),
+    mc(2, r`$f'(x) = x^2 + 1$. Then $f$ is…`, ["increasing everywhere", "decreasing everywhere", "increasing then decreasing", "constant"], 0, ["The sign of $f'$ tells you whether $f$ rises or falls.", "Can $x^2 + 1$ ever be zero or negative?"], r`$f' > 0$ for all $x$.`),
+    mc(3, r`The graph of $f'$ is below the $x$-axis on $(1, 3)$. What does this tell you about $f$?`, ["f is negative on (1, 3)", "f is decreasing on (1, 3)", "f is concave down on (1, 3)", "f has a minimum at 1"], 1, ["Being below the $x$-axis means $f'(x) < 0$ on $(1, 3)$.", "The sign of $f'$ tells you the direction of $f$ (rising or falling), not the sign of $f$ itself."], r`The sign of $f'$ gives the direction of $f$, not its sign.`, "review"),
   ],
 });

@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Optimization (maximum volume, minimum cost) means finding where the rate of change switches sign, the central idea of differential calculus.`),
   ],
   questions: [
-    mc(1, r`At a local maximum of a polynomial, the rate of change switches from…`, ["negative to positive", "positive to negative", "zero to positive", "it doesn't change"], 1, [], r`Rising then falling.`),
+    mc(1, r`At a local maximum of a polynomial, the rate of change switches from…`, ["negative to positive", "positive to negative", "zero to positive", "it doesn't change"], 1, ["At a local maximum the graph rises up to the peak, then falls away from it.", "Rising means a positive rate of change and falling means a negative one. Which comes first?"], r`Rising then falling.`),
     mc(2, r`Which polynomial has a global maximum?`, [r`$x^3$`, r`$-x^4 + 2x^2$`, r`$x^4$`, r`$x^5 - x$`], 1, ["Even degree with a negative leading coefficient."], r`Both ends go down, so it has a highest point.`),
-    mc(2, r`For a degree-4 polynomial with equal x-steps, which differences are constant?`, ["First", "Second", "Third", "Fourth"], 3, [], r`The nth differences of a degree-n polynomial are constant.`),
-    mc(3, r`How many inflection points can a cubic have?`, ["0", "Exactly 1", "2", "3"], 1, [], r`Every cubic has exactly one inflection point.`, "review"),
+    mc(2, r`For a degree-4 polynomial with equal x-steps, which differences are constant?`, ["First", "Second", "Third", "Fourth"], 3, ["For a linear function the first differences are constant; for a quadratic, the second differences are.", "Extend the pattern: for degree n, the nth differences are constant. What is n here?"], r`The nth differences of a degree-n polynomial are constant.`),
+    mc(3, r`How many inflection points can a cubic have?`, ["0", "Exactly 1", "2", "3"], 1, ["An inflection point is where concavity changes. A cubic's concavity is controlled by a linear expression.", "The rate of change of a cubic is a quadratic, whose own rate of change is linear. How many times can a non-constant linear expression change sign?"], r`Every cubic has exactly one inflection point.`, "review"),
   ],
 });

@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Average-speed cameras on highways use the MVT's logic: if your average speed between two cameras exceeded the limit, you were going faster than the limit at some instant.`),
   ],
   questions: [
-    num(1, r`For $f(x) = x^2$ on $[1, 3]$, find the $c$ guaranteed by the MVT.`, 2, {}, [], r`Average rate $\frac{9 - 1}{2} = 4 = 2c$.`),
-    num(2, r`For $f(x) = \sqrt{x}$ on $[0, 4]$, find $c$.`, 1, {}, [], r`Average rate $\frac{1}{2} = \frac{1}{2\sqrt{c}}$, so $c = 1$.`),
-    mc(2, r`$f$ is differentiable, $f(1) = 5$ and $f(4) = -1$. What must be true?`, ["f′(c) = −2 for some c in (1, 4)", "f′(c) = 0 for some c in (1, 4)", "f(c) = 0 for some c only", "f′(x) = −2 everywhere"], 0, [], r`Average rate $\frac{-1 - 5}{3} = -2$.`),
-    mc(3, r`Why doesn't the MVT apply to $f(x) = \frac{1}{x}$ on $[-1, 1]$?`, ["f(−1) ≠ f(1)", "f isn't continuous on [−1, 1]", "f is decreasing", "It does apply"], 1, [], r`$f$ is undefined at 0.`, "review"),
+    num(1, r`For $f(x) = x^2$ on $[1, 3]$, find the $c$ guaranteed by the MVT.`, 2, {}, ["The MVT says $f'(c)$ equals the average rate of change on $[1, 3]$.", "The average rate is $\\frac{9 - 1}{3 - 1} = 4$ and $f'(c) = 2c$. Solve $2c = 4$."], r`Average rate $\frac{9 - 1}{2} = 4 = 2c$.`),
+    num(2, r`For $f(x) = \sqrt{x}$ on $[0, 4]$, find $c$.`, 1, {}, ["Find the average rate of change on $[0, 4]$, then set $f'(c)$ equal to it.", "The average rate is $\\frac{2 - 0}{4} = \\frac{1}{2}$. Solve $\\frac{1}{2\\sqrt{c}} = \\frac{1}{2}$."], r`Average rate $\frac{1}{2} = \frac{1}{2\sqrt{c}}$, so $c = 1$.`),
+    mc(2, r`$f$ is differentiable, $f(1) = 5$ and $f(4) = -1$. What must be true?`, ["f′(c) = −2 for some c in (1, 4)", "f′(c) = 0 for some c in (1, 4)", "f(c) = 0 for some c only", "f′(x) = −2 everywhere"], 0, ["The MVT guarantees a point where the instantaneous rate equals the average rate on $[1, 4]$.", "Compute the average rate $\\frac{f(4) - f(1)}{4 - 1}$ with $f(1) = 5$, $f(4) = -1$."], r`Average rate $\frac{-1 - 5}{3} = -2$.`),
+    mc(3, r`Why doesn't the MVT apply to $f(x) = \frac{1}{x}$ on $[-1, 1]$?`, ["f(−1) ≠ f(1)", "f isn't continuous on [−1, 1]", "f is decreasing", "It does apply"], 1, ["The MVT requires $f$ to be continuous on $[a, b]$ and differentiable on $(a, b)$.", "Is there any point in $[-1, 1]$ where $\\frac{1}{x}$ is undefined?"], r`$f$ is undefined at 0.`, "review"),
   ],
 });

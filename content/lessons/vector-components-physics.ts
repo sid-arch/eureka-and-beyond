@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Engineers resolve cable tensions on bridges into horizontal and vertical parts; video games move characters by adding velocity components each frame.`),
   ],
   questions: [
-    num(1, r`Find the horizontal component of a 20 m/s velocity at 60° above horizontal.`, 10, { tolerance: 0.01, unit: "m/s" }, [], r`$20\cos 60° = 10$.`),
-    num(2, r`Components are $A_x = 6$ and $A_y = 8$. Find the magnitude.`, 10, {}, [], r`$\sqrt{36 + 64}$.`),
-    num(2, r`For those components, find the angle above the $+x$-axis, in degrees, to one decimal place.`, 53.1, { tolerance: 0.1, unit: "°" }, [], r`$\tan^{-1}\frac{8}{6} \approx 53.1°$.`),
-    mc(3, r`A vector has $A_x = -3$ and $A_y = 3$. Its direction is…`, ["45°", "135°", "−45°", "225°"], 1, [], r`Second quadrant: $180° - 45°$.`, "review"),
+    num(1, r`Find the horizontal component of a 20 m/s velocity at 60° above horizontal.`, 10, { tolerance: 0.01, unit: "m/s" }, ["The horizontal component is adjacent to the 60° angle, so use cosine.", "Compute $20\\cos 60°$."], r`$20\cos 60° = 10$.`),
+    num(2, r`Components are $A_x = 6$ and $A_y = 8$. Find the magnitude.`, 10, {}, ["The components are perpendicular legs of a right triangle; the magnitude is the hypotenuse.", "Compute $\\sqrt{6^2 + 8^2}$."], r`$\sqrt{36 + 64}$.`),
+    num(2, r`For those components, find the angle above the $+x$-axis, in degrees, to one decimal place.`, 53.1, { tolerance: 0.1, unit: "°" }, ["The angle above the $+x$-axis satisfies $\\tan\\theta = \\frac{A_y}{A_x}$.", "Compute $\\tan^{-1}\\frac{8}{6}$ with your calculator in degree mode, then round to one decimal."], r`$\tan^{-1}\frac{8}{6} \approx 53.1°$.`),
+    mc(3, r`A vector has $A_x = -3$ and $A_y = 3$. Its direction is…`, ["45°", "135°", "−45°", "225°"], 1, ["Negative $x$ and positive $y$ put the vector in the second quadrant.", "The reference angle is 45° since the components have equal size. Measure from the $+x$-axis: $180° - 45°$."], r`Second quadrant: $180° - 45°$.`, "review"),
   ],
 });

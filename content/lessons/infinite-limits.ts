@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The cost of removing the last few percent of a pollutant often follows a model like $C(p) = \frac{k p}{100 - p}$, which grows without bound as $p \to 100^-$.`),
   ],
   questions: [
-    mc(1, r`$\lim_{x \to 0^+} \dfrac{1}{x^2}$ is…`, ["0", "1", r`$+\infty$`, r`$-\infty$`], 2, [], r`The denominator is a small positive number.`),
-    mc(2, r`$\lim_{x \to 2^-} \dfrac{3}{x - 2}$ is…`, [r`$+\infty$`, r`$-\infty$`, "0", "3"], 1, [], r`$x - 2$ is small and negative.`),
-    mc(2, r`Where does $f(x) = \dfrac{x - 2}{x^2 - 4}$ have a vertical asymptote?`, ["x = 2 and x = −2", "x = −2 only", "x = 2 only", "None"], 1, [], r`$\frac{x - 2}{(x - 2)(x + 2)} = \frac{1}{x + 2}$: a hole at 2, an asymptote at −2.`),
+    mc(1, r`$\lim_{x \to 0^+} \dfrac{1}{x^2}$ is…`, ["0", "1", r`$+\infty$`, r`$-\infty$`], 2, ["Think about the size and sign of $x^2$ when $x$ is a tiny positive number.", "1 divided by a very small positive number is large. Which direction does it grow?"], r`The denominator is a small positive number.`),
+    mc(2, r`$\lim_{x \to 2^-} \dfrac{3}{x - 2}$ is…`, [r`$+\infty$`, r`$-\infty$`, "0", "3"], 1, ["Look at the sign of $x - 2$ when $x$ is slightly less than 2.", "For $x = 1.99$, $x - 2 = -0.01$. What is 3 divided by a tiny negative number like that?"], r`$x - 2$ is small and negative.`),
+    mc(2, r`Where does $f(x) = \dfrac{x - 2}{x^2 - 4}$ have a vertical asymptote?`, ["x = 2 and x = −2", "x = −2 only", "x = 2 only", "None"], 1, ["Simplify first: factor $x^2 - 4$ and cancel any common factor.", "$\\frac{x - 2}{(x - 2)(x + 2)}$ reduces to $\\frac{1}{x + 2}$. A cancelled factor gives a hole; a remaining zero in the denominator gives an asymptote."], r`$\frac{x - 2}{(x - 2)(x + 2)} = \frac{1}{x + 2}$: a hole at 2, an asymptote at −2.`),
     mc(3, r`$\lim_{x \to 0^-} e^{1/x}$ is…`, ["0", "1", r`$+\infty$`, r`$-\infty$`], 0, [r`What does $\frac{1}{x}$ do as $x \to 0^-$?`], r`$\frac{1}{x} \to -\infty$, so $e^{1/x} \to 0$. (From the right it goes to $+\infty$.)`, "review"),
   ],
 });

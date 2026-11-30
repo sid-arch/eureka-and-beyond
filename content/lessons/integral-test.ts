@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Computer scientists bound sums like $\sum \frac{1}{k}$ (the cost of some algorithms) by integrals, which is how $\ln n$ appears in running times.`),
   ],
   questions: [
-    mc(1, r`Which hypothesis is NOT required for the integral test?`, ["f is positive", "f is decreasing", "f is continuous", "f(n) is an integer"], 3, [], r`Only positivity, continuity and decrease.`),
+    mc(1, r`Which hypothesis is NOT required for the integral test?`, ["f is positive", "f is decreasing", "f is continuous", "f(n) is an integer"], 3, ["The integral test compares $\\sum f(n)$ with $\\int f(x)\\,dx$; recall the conditions f must meet.", "The required conditions describe the function's sign, its continuity and its trend. Which option is not one of those?"], r`Only positivity, continuity and decrease.`),
     mc(2, r`Using the integral test, $\sum_{n=1}^{\infty} \frac{n}{e^{n^2}}$…`, ["converges", "diverges", "is inconclusive", "sums to 1/2"], 0, [r`$\int_1^\infty xe^{-x^2}\,dx = \frac{1}{2e}$.`], r`The integral converges, so the series converges (its sum isn't $\frac{1}{2e}$).`),
-    num(2, r`Bound the error $S - S_{10}$ for $\sum \frac{1}{n^2}$ from above using $\int_{10}^\infty \frac{dx}{x^2}$.`, 0.1, { tolerance: 0.001 }, [], r`$\frac{1}{10}$.`),
-    mc(3, r`$\int_1^\infty \frac{dx}{x^2} = 1$. Then $\sum_{n=1}^{\infty} \frac{1}{n^2}$…`, ["equals 1", "converges, but not necessarily to 1", "diverges", "equals 2"], 1, [], r`It converges, to $\frac{\pi^2}{6} \approx 1.645$.`, "review"),
+    num(2, r`Bound the error $S - S_{10}$ for $\sum \frac{1}{n^2}$ from above using $\int_{10}^\infty \frac{dx}{x^2}$.`, 0.1, { tolerance: 0.001 }, ["For positive decreasing terms, the remainder satisfies $S - S_{10} \\le \\int_{10}^\\infty \\frac{dx}{x^2}$.", "An antiderivative of $x^{-2}$ is $-\\frac{1}{x}$. Evaluate from 10 to ∞."], r`$\frac{1}{10}$.`),
+    mc(3, r`$\int_1^\infty \frac{dx}{x^2} = 1$. Then $\sum_{n=1}^{\infty} \frac{1}{n^2}$…`, ["equals 1", "converges, but not necessarily to 1", "diverges", "equals 2"], 1, ["The integral test tells you whether a series converges, not what it converges to.", "Compare: the sum's first term alone is 1, and the other terms are positive. Can the sum equal the integral?"], r`It converges, to $\frac{\pi^2}{6} \approx 1.645$.`, "review"),
   ],
 });

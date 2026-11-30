@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Rusting, batteries, bleach, photosynthesis and respiration are all redox; this reaction (permanganate with iron) is a classic titration for iron content.`),
   ],
   questions: [
-    num(2, r`Find the oxidation number of Cr in Cr₂O₇²⁻.`, 6, {}, [], r`$2\text{Cr} + 7(-2) = -2$.`),
-    mc(2, r`In Zn + Cu²⁺ → Zn²⁺ + Cu, the oxidizing agent is…`, ["Zn", "Cu²⁺", "Zn²⁺", "Cu"], 1, [], r`It gets reduced.`),
-    num(3, r`Balance Cu + NO₃⁻ → Cu²⁺ + NO in acid. How many H⁺ appear in the balanced equation (lowest whole numbers)?`, 8, {}, [], r`$3\text{Cu} + 2\text{NO}_3^- + 8\text{H}^+ \to 3\text{Cu}^{2+} + 2\text{NO} + 4\text{H}_2\text{O}$.`),
-    mc(3, r`Which change is a reduction?`, ["Fe²⁺ → Fe³⁺", "Cl⁻ → Cl₂", "O₂ → O²⁻", "Na → Na⁺"], 2, [], r`Oxidation number falls from 0 to −2.`, "review"),
+    num(2, r`Find the oxidation number of Cr in Cr₂O₇²⁻.`, 6, {}, ["Oxygen is −2, and the oxidation numbers must add up to the ion's charge, −2.", "Solve $2x + 7(-2) = -2$ for x, the oxidation number of Cr."], r`$2\text{Cr} + 7(-2) = -2$.`),
+    mc(2, r`In Zn + Cu²⁺ → Zn²⁺ + Cu, the oxidizing agent is…`, ["Zn", "Cu²⁺", "Zn²⁺", "Cu"], 1, ["The oxidizing agent causes oxidation by being reduced itself, gaining electrons.", "Which reactant gains electrons in this reaction? Compare its charge before and after."], r`It gets reduced.`),
+    num(3, r`Balance Cu + NO₃⁻ → Cu²⁺ + NO in acid. How many H⁺ appear in the balanced equation (lowest whole numbers)?`, 8, {}, ["Write half-reactions: Cu → Cu²⁺ + 2e⁻, and NO₃⁻ → NO balanced with H₂O for O and H⁺ for H.", "The reduction half is NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O. Make the electrons equal: multiply Cu by 3 and the nitrate half by 2.", "Count the H⁺ after multiplying the nitrate half by 2."], r`$3\text{Cu} + 2\text{NO}_3^- + 8\text{H}^+ \to 3\text{Cu}^{2+} + 2\text{NO} + 4\text{H}_2\text{O}$.`),
+    mc(3, r`Which change is a reduction?`, ["Fe²⁺ → Fe³⁺", "Cl⁻ → Cl₂", "O₂ → O²⁻", "Na → Na⁺"], 2, ["Reduction is a gain of electrons, so the oxidation number goes down.", "Find the oxidation number before and after in each option. In which does it fall?"], r`Oxidation number falls from 0 to −2.`, "review"),
   ],
 });

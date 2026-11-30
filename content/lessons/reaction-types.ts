@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Water softening (precipitating calcium), galvanizing steel with zinc (the more active metal corrodes first), and every flame from gas stoves to rockets.`),
   ],
   questions: [
-    mc(1, r`2H₂O → 2H₂ + O₂ is…`, ["synthesis", "decomposition", "combustion", "single replacement"], 1, [], r`One reactant breaks apart.`),
-    mc(2, r`Will copper metal react with zinc sulfate solution?`, ["yes, forming CuSO₄", "no, copper is less active than zinc", "yes, producing H₂", "only when heated"], 1, [], r`Check the activity series.`),
-    mc(2, r`Which pair of solutions forms a precipitate?`, ["NaCl + KNO₃", "AgNO₃ + KCl", "NaNO₃ + KCl", "NH₄Cl + NaNO₃"], 1, [], r`AgCl is insoluble.`),
-    mc(3, r`What are the products of burning methane completely?`, ["C + H₂O", "CO + H₂", "CO₂ + H₂O", "CO₂ + H₂"], 2, [], r`Complete hydrocarbon combustion.`, "review"),
+    mc(1, r`2H₂O → 2H₂ + O₂ is…`, ["synthesis", "decomposition", "combustion", "single replacement"], 1, ["Look at how many reactants and products there are.", "Here a single compound turns into two simpler substances. Which reaction type is that?"], r`One reactant breaks apart.`),
+    mc(2, r`Will copper metal react with zinc sulfate solution?`, ["yes, forming CuSO₄", "no, copper is less active than zinc", "yes, producing H₂", "only when heated"], 1, ["A metal replaces another metal's ion only if it is higher (more active) on the activity series.", "Compare copper and zinc on the activity series. Can copper push zinc out of ZnSO₄?"], r`Check the activity series.`),
+    mc(2, r`Which pair of solutions forms a precipitate?`, ["NaCl + KNO₃", "AgNO₃ + KCl", "NaNO₃ + KCl", "NH₄Cl + NaNO₃"], 1, ["A precipitate forms when swapping partners makes an insoluble product.", "Most chlorides are soluble, with exceptions such as AgCl. Swap the ions in each pair and check for an insoluble compound."], r`AgCl is insoluble.`),
+    mc(3, r`What are the products of burning methane completely?`, ["C + H₂O", "CO + H₂", "CO₂ + H₂O", "CO₂ + H₂"], 2, ["Complete combustion of a hydrocarbon uses plenty of oxygen, so every atom ends up fully oxidized.", "With enough oxygen, carbon ends up in which oxide and hydrogen in which compound?"], r`Complete hydrocarbon combustion.`, "review"),
   ],
 });

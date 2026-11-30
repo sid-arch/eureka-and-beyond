@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Eddy-current brakes on roller coasters and trains, metal detectors, and guitar pickups all depend on changing flux.`),
   ],
   questions: [
-    num(2, r`A 0.1 m² loop is perpendicular to a 0.3 T field. Find the flux.`, 0.03, { tolerance: 0.0001, unit: "Wb" }, [], r`$\theta = 0$, $\cos 0 = 1$.`),
-    num(2, r`A 0.5 m wing of a toy plane flies at 20 m/s through a 5 × 10⁻⁵ T vertical field. Find the emf, in mV.`, 0.5, { tolerance: 0.001, unit: "mV" }, [], r`$BLv = 5\times10^{-5}(0.5)(20)$.`),
-    mc(2, r`A magnet's north pole is pushed toward a loop. The induced current makes the loop's near face…`, ["a south pole", "a north pole, repelling the magnet", "neutral", "alternating"], 1, [], r`It opposes the approach.`),
-    mc(3, r`A loop is rotated until its plane is parallel to B. The flux becomes…`, ["maximum", "zero", "negative", "unchanged"], 1, [], r`$\cos 90° = 0$.`, "review"),
+    num(2, r`A 0.1 m² loop is perpendicular to a 0.3 T field. Find the flux.`, 0.03, { tolerance: 0.0001, unit: "Wb" }, ["Magnetic flux is $\\Phi = BA\\cos\\theta$, where θ is the angle between B and the loop's normal.", "The loop is perpendicular to the field, so its normal is along B and θ = 0. Multiply 0.3 T by 0.1 m²."], r`$\theta = 0$, $\cos 0 = 1$.`),
+    num(2, r`A 0.5 m wing of a toy plane flies at 20 m/s through a 5 × 10⁻⁵ T vertical field. Find the emf, in mV.`, 0.5, { tolerance: 0.001, unit: "mV" }, ["A conductor moving through a field has a motional emf $\\varepsilon = BLv$.", "Compute $(5\\times10^{-5})(0.5)(20)$ in volts, then convert to millivolts."], r`$BLv = 5\times10^{-5}(0.5)(20)$.`),
+    mc(2, r`A magnet's north pole is pushed toward a loop. The induced current makes the loop's near face…`, ["a south pole", "a north pole, repelling the magnet", "neutral", "alternating"], 1, ["Lenz's law: the induced current creates a field that opposes the change in flux.", "The approaching north pole increases the flux. To push back against the magnet, what kind of pole should the loop's near face become?"], r`It opposes the approach.`),
+    mc(3, r`A loop is rotated until its plane is parallel to B. The flux becomes…`, ["maximum", "zero", "negative", "unchanged"], 1, ["Use $\\Phi = BA\\cos\\theta$, where θ is measured between B and the loop's normal, not its plane.", "If the plane is parallel to B, the normal is perpendicular to B, so θ = 90°. What is $\\cos 90°$?"], r`$\cos 90° = 0$.`, "review"),
   ],
 });

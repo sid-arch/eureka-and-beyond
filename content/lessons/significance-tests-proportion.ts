@@ -30,8 +30,8 @@ export default lesson({
   ],
   questions: [
     num(2, r`$H_0: p = 0.4$, $n = 150$, $\hat{p} = 0.48$. Find $z$.`, 2, { tolerance: 0.01 }, [r`$\sqrt{0.4 \cdot 0.6/150} = 0.04$.`], r`$\frac{0.08}{0.04} = 2$.`),
-    num(2, r`For $H_a: p > p_0$ and $z = 2$, find the P-value to four decimal places.`, 0.0228, { tolerance: 0.0002 }, [], r`$P(Z \ge 2) \approx 0.0228$.`),
-    mc(2, r`Why is $p_0$ used in the standard deviation of the test statistic?`, ["It's always larger", "The P-value is computed assuming H₀ is true", "p̂ is unknown", "It makes z positive"], 1, [], r`Everything in the calculation assumes the null value.`),
-    mc(3, r`A two-sided test of $H_0: p = 0.5$ gives P-value 0.03. A 95% confidence interval from the same data would…`, ["contain 0.5", "not contain 0.5", "be centered at 0.5", "be impossible to compute"], 1, [], r`Rejecting at 0.05 matches 0.5 lying outside the 95% interval.`, "review"),
+    num(2, r`For $H_a: p > p_0$ and $z = 2$, find the P-value to four decimal places.`, 0.0228, { tolerance: 0.0002 }, ["For $H_a: p > p_0$, the P-value is the area to the right of the test statistic.", "Find $P(Z \\ge 2) = 1 - P(Z < 2)$ using a z-table or calculator."], r`$P(Z \ge 2) \approx 0.0228$.`),
+    mc(2, r`Why is $p_0$ used in the standard deviation of the test statistic?`, ["It's always larger", "The P-value is computed assuming H₀ is true", "p̂ is unknown", "It makes z positive"], 1, ["Ask what the whole P-value calculation assumes about p.", "The test asks how unusual $\\hat{p}$ would be if $H_0$ were true. Which value of p should the standard deviation use then?"], r`Everything in the calculation assumes the null value.`),
+    mc(3, r`A two-sided test of $H_0: p = 0.5$ gives P-value 0.03. A 95% confidence interval from the same data would…`, ["contain 0.5", "not contain 0.5", "be centered at 0.5", "be impossible to compute"], 1, ["A two-sided test at α = 0.05 and a 95% confidence interval give matching conclusions.", "The P-value 0.03 is below 0.05, so $H_0$ is rejected. What does that mean for 0.5 being a plausible value?"], r`Rejecting at 0.05 matches 0.5 lying outside the 95% interval.`, "review"),
   ],
 });

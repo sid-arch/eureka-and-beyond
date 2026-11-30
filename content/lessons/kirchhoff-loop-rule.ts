@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Jump-starting a car connects batteries in a loop, and the loop rule shows why reversing the cables is dangerous: the emfs add instead of cancelling.`),
   ],
   questions: [
-    num(2, r`A 9 V battery drives current through 1 Ω, 2 Ω and 6 Ω in series. Find the voltage drop across the 6 Ω resistor.`, 6, { unit: "V" }, [], r`$I = 1$ A, so $1 \times 6$.`),
-    num(3, r`Two 6 V batteries are connected in series, but one is accidentally reversed, with a 4 Ω resistor. Find the current.`, 0, { unit: "A" }, [], r`The emfs cancel.`),
-    mc(2, r`Walking through a resistor opposite to the current direction, the potential…`, ["drops by IR", "rises by IR", "doesn't change", "drops by ε"], 1, [], r`Current flows from high to low potential.`),
-    mc(3, r`The loop rule is a statement of conservation of…`, ["charge", "energy", "momentum", "mass"], 1, [], r`Potential is energy per charge.`, "review"),
+    num(2, r`A 9 V battery drives current through 1 Ω, 2 Ω and 6 Ω in series. Find the voltage drop across the 6 Ω resistor.`, 6, { unit: "V" }, ["In a series circuit, the same current flows through every resistor. Find it from the total resistance.", "$R_{eq}$ = 1 + 2 + 6 Ω, so $I = \\frac{9}{R_{eq}}$. Then the drop across the 6 Ω resistor is $I \\times 6$."], r`$I = 1$ A, so $1 \times 6$.`),
+    num(3, r`Two 6 V batteries are connected in series, but one is accidentally reversed, with a 4 Ω resistor. Find the current.`, 0, { unit: "A" }, ["Apply the loop rule: add the emfs around the loop with signs, since a reversed battery's emf counts as negative.", "One battery gives +6 V and the reversed one −6 V. What is the net emf driving current through the 4 Ω resistor?"], r`The emfs cancel.`),
+    mc(2, r`Walking through a resistor opposite to the current direction, the potential…`, ["drops by IR", "rises by IR", "doesn't change", "drops by ε"], 1, ["Current flows from higher to lower potential through a resistor, so going with the current the potential drops by IR.", "You're walking against the current, from the low-potential end toward the high-potential end. How does V change?"], r`Current flows from high to low potential.`),
+    mc(3, r`The loop rule is a statement of conservation of…`, ["charge", "energy", "momentum", "mass"], 1, ["The loop rule says the potential changes around any closed loop add to zero.", "Potential is energy per unit charge. A charge returning to its starting point must end with the same what?"], r`Potential is energy per charge.`, "review"),
   ],
 });

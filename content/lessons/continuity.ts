@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Root-finding algorithms (bisection) rely on the IVT, and physical quantities like temperature are modeled as continuous: to go from 10° to 20°, it must pass through 15°.`),
   ],
   questions: [
-    mc(1, r`$f(x) = \frac{x^2 - 1}{x - 1}$ has what kind of discontinuity at $x = 1$?`, ["Removable", "Jump", "Infinite", "None"], 0, [], r`The limit is 2 but $f(1)$ is undefined: a hole.`),
-    mc(2, r`$g(x) = \frac{1}{(x - 3)^2}$ has what kind of discontinuity at $x = 3$?`, ["Removable", "Jump", "Infinite", "None"], 2, [], r`A vertical asymptote.`),
+    mc(1, r`$f(x) = \frac{x^2 - 1}{x - 1}$ has what kind of discontinuity at $x = 1$?`, ["Removable", "Jump", "Infinite", "None"], 0, ["Check two things at x = 1: is f(1) defined, and does the limit exist?", "Factor: $\\frac{(x - 1)(x + 1)}{x - 1}$. After canceling for x ≠ 1, what does f approach as x → 1?"], r`The limit is 2 but $f(1)$ is undefined: a hole.`),
+    mc(2, r`$g(x) = \frac{1}{(x - 3)^2}$ has what kind of discontinuity at $x = 3$?`, ["Removable", "Jump", "Infinite", "None"], 2, ["What happens to $\\frac{1}{(x - 3)^2}$ when x gets very close to 3?", "The denominator approaches 0 while staying positive. Does the function approach a finite number, or grow without bound?"], r`A vertical asymptote.`),
     num(2, r`Find $k$ so that $f(x) = \begin{cases} 2x + k, & x < 1 \\ 4 - x, & x \ge 1 \end{cases}$ is continuous.`, 1, {}, [r`$2 + k = 3$.`], r`$k = 1$.`),
-    mc(3, r`$f$ is continuous on $[1, 5]$ with $f(1) = -2$ and $f(5) = 6$. Which must be true?`, ["f(3) = 2", "f(c) = 0 for some c in (1, 5)", "f is increasing", "f(c) = 7 for some c in (1, 5)"], 1, [], r`0 is between −2 and 6, so by the IVT some $c$ gives $f(c) = 0$.`, "review"),
+    mc(3, r`$f$ is continuous on $[1, 5]$ with $f(1) = -2$ and $f(5) = 6$. Which must be true?`, ["f(3) = 2", "f(c) = 0 for some c in (1, 5)", "f is increasing", "f(c) = 7 for some c in (1, 5)"], 1, ["Think of the Intermediate Value Theorem: a continuous function takes every value between f(1) and f(5).", "Here f goes from −2 to 6. Which option names a value in that range that f must hit?"], r`0 is between −2 and 6, so by the IVT some $c$ gives $f(c) = 0$.`, "review"),
   ],
 });

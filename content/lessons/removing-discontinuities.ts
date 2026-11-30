@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The function $\frac{\sin x}{x}$, extended with value 1 at 0, is the "sinc" function used in signal processing.`),
   ],
   questions: [
-    num(1, r`What value should $h(5)$ have so $h(x) = \dfrac{x^2 - 25}{x - 5}$ is continuous at 5?`, 10, {}, [], r`$x + 5 \to 10$.`),
+    num(1, r`What value should $h(5)$ have so $h(x) = \dfrac{x^2 - 25}{x - 5}$ is continuous at 5?`, 10, {}, ["To remove the hole, $h(5)$ must equal $\\lim_{x \\to 5} h(x)$.", "Factor $x^2 - 25 = (x - 5)(x + 5)$, cancel $x - 5$, and substitute $x = 5$."], r`$x + 5 \to 10$.`),
     num(2, r`What value makes $f(x) = \dfrac{\sqrt{x + 4} - 2}{x}$ continuous at 0? Give a decimal.`, 0.25, { tolerance: 0.001 }, [r`Rationalize.`], r`$\frac{1}{\sqrt{x + 4} + 2} \to \frac{1}{4}$.`),
-    mc(2, r`Which discontinuity is removable?`, [r`$\frac{1}{x}$ at 0`, r`$\frac{x^2 - x}{x}$ at 0`, r`$\frac{|x|}{x}$ at 0`, r`$\tan x$ at $\frac{\pi}{2}$`], 1, [], r`$\frac{x^2 - x}{x} = x - 1$ for $x \ne 0$; the limit is −1.`),
-    mc(3, r`$\lim_{x \to 2^-} f(x) = 1$, $\lim_{x \to 2^+} f(x) = 5$. Can redefining $f(2)$ make $f$ continuous at 2?`, ["Yes, set f(2) = 3", "Yes, set f(2) = 1", "No: the two-sided limit doesn't exist", "Yes, set f(2) = 5"], 2, [], r`A jump can't be removed.`, "review"),
+    mc(2, r`Which discontinuity is removable?`, [r`$\frac{1}{x}$ at 0`, r`$\frac{x^2 - x}{x}$ at 0`, r`$\frac{|x|}{x}$ at 0`, r`$\tan x$ at $\frac{\pi}{2}$`], 1, ["A discontinuity is removable when the limit exists there (a hole), not a jump or vertical asymptote.", "Try simplifying each expression for $x \\ne 0$. Which one becomes a polynomial with a finite limit at 0?"], r`$\frac{x^2 - x}{x} = x - 1$ for $x \ne 0$; the limit is −1.`),
+    mc(3, r`$\lim_{x \to 2^-} f(x) = 1$, $\lim_{x \to 2^+} f(x) = 5$. Can redefining $f(2)$ make $f$ continuous at 2?`, ["Yes, set f(2) = 3", "Yes, set f(2) = 1", "No: the two-sided limit doesn't exist", "Yes, set f(2) = 5"], 2, ["Redefining one value can only fix a hole, where the two-sided limit exists.", "Here the left limit is 1 and the right limit is 5. Does $\\lim_{x \\to 2} f(x)$ exist?"], r`A jump can't be removed.`, "review"),
   ],
 });

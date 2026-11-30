@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Anti-lock brakes keep tires rolling so static friction (larger) acts instead of kinetic friction, keeping steering control and usually shortening stopping distances on paved roads.`),
   ],
   questions: [
-    num(1, r`A 50 N push doesn't move a box. What is the static friction force, in newtons?`, 50, { unit: "N" }, [], r`It matches the push.`),
-    num(2, r`A 10 kg sled slides on snow with $\mu_k = 0.1$. What is the kinetic friction force, in newtons?`, 9.8, { tolerance: 0.01, unit: "N" }, [], r`$0.1 \times 98$.`),
-    num(2, r`That sled is pulled horizontally with 30 N. Find its acceleration.`, 2.02, { tolerance: 0.01, unit: "m/s²" }, [], r`$\frac{30 - 9.8}{10} = 2.02$.`),
-    mc(3, r`A car skids to a stop. Doubling its mass (same tires and road) makes the deceleration…`, ["half as large", "the same", "twice as large", "four times as large"], 1, [], r`$a = \frac{\mu_k mg}{m} = \mu_k g$.`, "review"),
+    num(1, r`A 50 N push doesn't move a box. What is the static friction force, in newtons?`, 50, { unit: "N" }, ["The box doesn't move, so the net force on it is zero.", "Static friction adjusts to balance the push. How big must it be?"], r`It matches the push.`),
+    num(2, r`A 10 kg sled slides on snow with $\mu_k = 0.1$. What is the kinetic friction force, in newtons?`, 9.8, { tolerance: 0.01, unit: "N" }, ["Kinetic friction is $f_k = \\mu_k N$, and on level ground $N = mg$.", "Compute $0.1 \\times (10 \\times 9.8)$."], r`$0.1 \times 98$.`),
+    num(2, r`That sled is pulled horizontally with 30 N. Find its acceleration.`, 2.02, { tolerance: 0.01, unit: "m/s²" }, ["The net force is the pull minus kinetic friction (9.8 N from the last question).", "Use $a = \\frac{F_{net}}{m} = \\frac{30 - 9.8}{10}$."], r`$\frac{30 - 9.8}{10} = 2.02$.`),
+    mc(3, r`A car skids to a stop. Doubling its mass (same tires and road) makes the deceleration…`, ["half as large", "the same", "twice as large", "four times as large"], 1, ["The friction force is $\\mu_k mg$, and the deceleration is that force divided by $m$.", "Write $a = \\frac{\\mu_k mg}{m}$ and simplify. Does mass still appear?"], r`$a = \frac{\mu_k mg}{m} = \mu_k g$.`, "review"),
   ],
 });

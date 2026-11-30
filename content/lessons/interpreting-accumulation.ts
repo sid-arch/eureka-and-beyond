@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Water in a reservoir is the accumulation of inflow minus outflow; the reservoir is fullest exactly when net inflow turns from positive to negative.`),
   ],
   questions: [
-    num(1, r`Using $f(t) = 2 - t$, find $g(5) = \int_0^5 f(t)\,dt$.`, -2.5, { tolerance: 0.001 }, [], r`$2 - \frac{1}{2}(3)(3) = 2 - 4.5 = -2.5$.`),
-    mc(2, r`$g(x) = \int_0^x f(t)\,dt$, and $f$ is positive and decreasing on $(1, 3)$. On $(1, 3)$, $g$ is…`, ["increasing, concave up", "increasing, concave down", "decreasing, concave up", "decreasing, concave down"], 1, [], r`$g' = f > 0$; $g'' = f' < 0$.`),
-    mc(2, r`Where does $g(x) = \int_0^x \sin t\,dt$ have its relative maximum on $(0, 2\pi)$?`, [r`$\frac{\pi}{2}$`, r`$\pi$`, r`$\frac{3\pi}{2}$`, r`$2\pi$`], 1, [], r`$\sin t$ changes from positive to negative at $\pi$.`),
-    num(3, r`Find $g(\pi)$ for $g(x) = \int_0^x \sin t\,dt$.`, 2, {}, [], r`$1 - \cos\pi = 2$.`, "review"),
+    num(1, r`Using $f(t) = 2 - t$, find $g(5) = \int_0^5 f(t)\,dt$.`, -2.5, { tolerance: 0.001 }, ["$\\int_0^5 (2 - t)\\,dt$ is the signed area between the line and the axis; the line crosses at $t = 2$.", "Above the axis on $[0, 2]$: a triangle of area $\\frac{1}{2}(2)(2)$. Below on $[2, 5]$: base 3, height 3.", "Subtract the area below the axis from the area above."], r`$2 - \frac{1}{2}(3)(3) = 2 - 4.5 = -2.5$.`),
+    mc(2, r`$g(x) = \int_0^x f(t)\,dt$, and $f$ is positive and decreasing on $(1, 3)$. On $(1, 3)$, $g$ is…`, ["increasing, concave up", "increasing, concave down", "decreasing, concave up", "decreasing, concave down"], 1, ["By the FTC, $g' = f$ and $g'' = f'$.", "$f > 0$ gives the sign of $g'$; $f$ decreasing gives the sign of $g''$. Translate each into a property of $g$."], r`$g' = f > 0$; $g'' = f' < 0$.`),
+    mc(2, r`Where does $g(x) = \int_0^x \sin t\,dt$ have its relative maximum on $(0, 2\pi)$?`, [r`$\frac{\pi}{2}$`, r`$\pi$`, r`$\frac{3\pi}{2}$`, r`$2\pi$`], 1, ["$g'(x) = \\sin x$. A relative maximum is where $g'$ changes from positive to negative.", "On $(0, 2\\pi)$, where does $\\sin x$ go from positive to negative?"], r`$\sin t$ changes from positive to negative at $\pi$.`),
+    num(3, r`Find $g(\pi)$ for $g(x) = \int_0^x \sin t\,dt$.`, 2, {}, ["An antiderivative of $\\sin t$ is $-\\cos t$.", "Evaluate $[-\\cos t]_0^\\pi = -\\cos\\pi + \\cos 0$."], r`$1 - \cos\pi = 2$.`, "review"),
   ],
 });

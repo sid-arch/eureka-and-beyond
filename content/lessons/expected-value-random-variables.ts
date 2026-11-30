@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Insurance premiums and casino games are priced from expected values: the insurer's expected payout per policy is less than the premium, which is how the business stays solvent.`),
   ],
   questions: [
-    num(1, r`$X$ takes values 1, 2, 3 with probabilities 0.2, 0.5, 0.3. Find $\mu_X$.`, 2.1, { tolerance: 0.001 }, [], r`$0.2 + 1.0 + 0.9 = 2.1$.`),
+    num(1, r`$X$ takes values 1, 2, 3 with probabilities 0.2, 0.5, 0.3. Find $\mu_X$.`, 2.1, { tolerance: 0.001 }, ["The mean of a discrete random variable is $\\mu_X = \\sum x \\cdot P(x)$.", "Compute $1(0.2) + 2(0.5) + 3(0.3)$."], r`$0.2 + 1.0 + 0.9 = 2.1$.`),
     num(2, r`$X$ takes values 0 and 10, each with probability 0.5. Find $\sigma_X$.`, 5, { tolerance: 0.001 }, [r`$\mu_X = 5$.`], r`$\sigma_X^2 = 25(0.5) + 25(0.5) = 25$, $\sigma_X = 5$.`),
-    mc(2, r`Which is a valid probability distribution?`, ["0.3, 0.3, 0.3", "0.5, 0.6, −0.1", "0.2, 0.3, 0.5", "0.4, 0.4, 0.4"], 2, [], r`Probabilities must be between 0 and 1 and sum to 1.`),
-    num(3, r`A game costs 2 dollars. You win 10 dollars with probability 0.15, otherwise nothing. What is your expected net gain per game, in dollars?`, -0.5, { tolerance: 0.001, unit: "dollars" }, [], r`$10(0.15) - 2 = -0.5$.`, "review"),
+    mc(2, r`Which is a valid probability distribution?`, ["0.3, 0.3, 0.3", "0.5, 0.6, −0.1", "0.2, 0.3, 0.5", "0.4, 0.4, 0.4"], 2, ["A valid probability distribution has every probability between 0 and 1, and the probabilities add to 1.", "Add up each list and look for any negative value. Which list passes both checks?"], r`Probabilities must be between 0 and 1 and sum to 1.`),
+    num(3, r`A game costs 2 dollars. You win 10 dollars with probability 0.15, otherwise nothing. What is your expected net gain per game, in dollars?`, -0.5, { tolerance: 0.001, unit: "dollars" }, ["Expected net gain = expected winnings − cost to play.", "Expected winnings are $10(0.15)$. Subtract the 2-dollar cost."], r`$10(0.15) - 2 = -0.5$.`, "review"),
   ],
 });

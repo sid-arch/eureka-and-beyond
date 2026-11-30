@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Highway curves are banked and given speed limits so that friction plus the tilted normal force can supply $\frac{mv^2}{r}$; centrifuges spin samples to separate them.`),
   ],
   questions: [
-    num(1, r`Find the centripetal acceleration of a point moving at 6 m/s on a circle of radius 3 m.`, 12, { unit: "m/s²" }, [], r`$\frac{36}{3}$.`),
-    mc(2, r`If the speed doubles on the same circle, the centripetal force…`, ["doubles", "quadruples", "halves", "stays the same"], 1, [], r`$F \propto v^2$.`),
-    num(2, r`A 0.2 kg stone whirls at 5 m/s on a 0.5 m string (horizontal circle). Find the tension, in newtons.`, 10, { unit: "N" }, [], r`$\frac{0.2 \cdot 25}{0.5}$.`),
-    mc(3, r`What supplies the centripetal force for the Moon orbiting Earth?`, ["Tension", "Friction", "Earth's gravity", "The Moon's inertia"], 2, [], r`Gravity points toward Earth's center.`, "review"),
+    num(1, r`Find the centripetal acceleration of a point moving at 6 m/s on a circle of radius 3 m.`, 12, { unit: "m/s²" }, ["Centripetal acceleration is $a_c = \\frac{v^2}{r}$.", "Substitute $v = 6$ m/s and $r = 3$ m: $\\frac{6^2}{3}$."], r`$\frac{36}{3}$.`),
+    mc(2, r`If the speed doubles on the same circle, the centripetal force…`, ["doubles", "quadruples", "halves", "stays the same"], 1, ["Centripetal force is $F = \\frac{mv^2}{r}$. How does it depend on $v$?", "Since $F \\propto v^2$, replace $v$ with $2v$ and see what factor comes out."], r`$F \propto v^2$.`),
+    num(2, r`A 0.2 kg stone whirls at 5 m/s on a 0.5 m string (horizontal circle). Find the tension, in newtons.`, 10, { unit: "N" }, ["The string's tension provides the centripetal force: $T = \\frac{mv^2}{r}$.", "Substitute: $T = \\frac{0.2 \\times 5^2}{0.5}$."], r`$\frac{0.2 \cdot 25}{0.5}$.`),
+    mc(3, r`What supplies the centripetal force for the Moon orbiting Earth?`, ["Tension", "Friction", "Earth's gravity", "The Moon's inertia"], 2, ["The centripetal force must be a real force pulling the Moon toward Earth's center.", "There's no string and no surface between Earth and the Moon. Which force acts across empty space?"], r`Gravity points toward Earth's center.`, "review"),
   ],
 });

@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Every real process, from friction to mixing cream into coffee, increases total entropy. It's why perpetual-motion machines are impossible and why heat pumps need an energy input, such as electricity, to move heat from cold to hot.`),
   ],
   questions: [
-    num(2, r`Find the maximum COP of a freezer at 268 K in a 298 K kitchen, to two decimal places.`, 8.93, { tolerance: 0.02 }, [], r`$\frac{268}{30}$.`),
-    num(2, r`500 J of heat leaves a 250 K object. Find its entropy change.`, -2, { unit: "J/K" }, [], r`$-\frac{500}{250}$.`),
-    mc(2, r`A refrigerator cools its inside, decreasing that entropy. This doesn't violate the second law because…`, ["fridges are exempt", "it dumps more entropy into the room", "entropy can't decrease", "the food is cold"], 1, [], r`Total entropy still rises.`),
-    mc(3, r`Which has higher entropy?`, ["1 mol of ice at 0 °C", "1 mol of water at 0 °C", "1 mol of water vapor at 100 °C", "They're equal"], 2, [], r`Gas molecules have by far the most arrangements.`, "review"),
+    num(2, r`Find the maximum COP of a freezer at 268 K in a 298 K kitchen, to two decimal places.`, 8.93, { tolerance: 0.02 }, ["The best possible refrigerator is a Carnot refrigerator: $COP_{max} = \\frac{T_C}{T_H - T_C}$, using kelvin temperatures.", "Here $T_C$ = 268 K and $T_H$ = 298 K, so the denominator is 30 K. Evaluate $\\frac{268}{30}$."], r`$\frac{268}{30}$.`),
+    num(2, r`500 J of heat leaves a 250 K object. Find its entropy change.`, -2, { unit: "J/K" }, ["For heat transferred at a constant temperature, $\\Delta S = \\frac{Q}{T}$.", "Heat leaves the object, so Q is negative: use Q = −500 J and T = 250 K."], r`$-\frac{500}{250}$.`),
+    mc(2, r`A refrigerator cools its inside, decreasing that entropy. This doesn't violate the second law because…`, ["fridges are exempt", "it dumps more entropy into the room", "entropy can't decrease", "the food is cold"], 1, ["The second law is about the total entropy of the system plus its surroundings, not one part alone.", "Where does the heat removed from inside go, along with the work done by the compressor? What does that do to the room's entropy?"], r`Total entropy still rises.`),
+    mc(3, r`Which has higher entropy?`, ["1 mol of ice at 0 °C", "1 mol of water at 0 °C", "1 mol of water vapor at 100 °C", "They're equal"], 2, ["Entropy measures the number of ways particles can be arranged. Compare the phases: solid, liquid, gas.", "Particles in which phase are spread out and free to move almost anywhere, giving the most possible arrangements?"], r`Gas molecules have by far the most arrangements.`, "review"),
   ],
 });

@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Double-pane windows trap a gas layer, cooking pans pair a copper base with a wooden handle, and insulation is sold by R-value, which is proportional to $\frac{L}{k}$.`),
   ],
   questions: [
-    num(2, r`A copper rod (k = 400) of cross-section 1 cm² and length 0.5 m has ends 100 °C apart. Find the heat flow.`, 8, { unit: "W" }, [], r`$\frac{400(10^{-4})(100)}{0.5}$.`),
-    mc(2, r`Doubling a wall's thickness changes the heat loss by a factor of…`, ["2", "½", "4", "1"], 1, [], r`$P \propto \frac{1}{L}$.`),
-    num(2, r`How much heat warms 0.2 kg of copper by 50 °C?`, 3850, { unit: "J" }, [], r`$0.2(385)(50)$.`),
-    mc(3, r`Why does a puffy jacket keep you warm?`, ["It generates heat", "It traps still air, which conducts poorly", "Feathers are hot", "It reflects all radiation"], 1, [], r`Air's $k$ is tiny if it can't circulate.`, "review"),
+    num(2, r`A copper rod (k = 400) of cross-section 1 cm² and length 0.5 m has ends 100 °C apart. Find the heat flow.`, 8, { unit: "W" }, ["Use the conduction rate $P = \\frac{kA\\Delta T}{L}$.", "Convert the area: 1 cm² = $10^{-4}$ m². Then substitute k = 400, ΔT = 100 °C and L = 0.5 m."], r`$\frac{400(10^{-4})(100)}{0.5}$.`),
+    mc(2, r`Doubling a wall's thickness changes the heat loss by a factor of…`, ["2", "½", "4", "1"], 1, ["Write the conduction rate $P = \\frac{kA\\Delta T}{L}$. Where does the thickness L appear?", "P is inversely proportional to L. If L doubles while everything else stays fixed, what happens to P?"], r`$P \propto \frac{1}{L}$.`),
+    num(2, r`How much heat warms 0.2 kg of copper by 50 °C?`, 3850, { unit: "J" }, ["Use $Q = mc\\Delta T$ with copper's specific heat, about 385 J/(kg·°C).", "Substitute m = 0.2 kg, c = 385 and ΔT = 50 °C and multiply."], r`$0.2(385)(50)$.`),
+    mc(3, r`Why does a puffy jacket keep you warm?`, ["It generates heat", "It traps still air, which conducts poorly", "Feathers are hot", "It reflects all radiation"], 1, ["A jacket doesn't produce heat; it slows the loss of your body heat. Which material has a very low thermal conductivity?", "Still air conducts heat very poorly, but moving air carries heat away by convection. What do the puffy feathers or fibers do to the air?"], r`Air's $k$ is tiny if it can't circulate.`, "review"),
   ],
 });

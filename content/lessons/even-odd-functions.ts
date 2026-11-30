@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Symmetry halves the work in calculus (integrals of odd functions over $[-a, a]$ are 0) and in physics and signal processing, where signals split into even and odd parts.`),
   ],
   questions: [
-    mc(1, r`Which function is even?`, [r`$x^5$`, r`$x^2 + 7$`, r`$x^3 - x$`, r`$2x + 1$`], 1, [], r`Only even powers.`),
+    mc(1, r`Which function is even?`, [r`$x^5$`, r`$x^2 + 7$`, r`$x^3 - x$`, r`$2x + 1$`], 1, ["An even function satisfies $f(-x) = f(x)$, so its graph is symmetric about the y-axis.", "Replace x with −x in each option. Which one stays exactly the same?"], r`Only even powers.`),
     mc(2, r`Classify $f(x) = \frac{x}{x^2 + 1}$.`, ["Even", "Odd", "Neither", "Both"], 1, [r`Compute $f(-x)$.`], r`$f(-x) = \frac{-x}{x^2 + 1} = -f(x)$.`),
-    mc(2, r`An odd function has $f(3) = 7$. What is $f(-3)$?`, ["7", "−7", "3", "Cannot tell"], 1, [], r`$f(-3) = -f(3) = -7$.`),
+    mc(2, r`An odd function has $f(3) = 7$. What is $f(-3)$?`, ["7", "−7", "3", "Cannot tell"], 1, ["An odd function satisfies $f(-x) = -f(x)$.", "Apply that rule with x = 3, using $f(3) = 7$."], r`$f(-3) = -f(3) = -7$.`),
     mc(3, r`Which is true of every odd function defined at 0?`, [r`$f(0) = 1$`, r`$f(0) = 0$`, "f(0) is undefined", "Nothing"], 1, [r`$f(0) = -f(0)$.`], r`Only 0 equals its own negative.`, "review"),
   ],
 });

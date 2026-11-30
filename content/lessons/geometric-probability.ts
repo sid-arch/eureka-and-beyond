@@ -31,7 +31,7 @@ export default lesson({
     callout("application", "Where this shows up", r`Estimating π by throwing random points (Monte Carlo methods), the chance a meteor hits land (about 29% of Earth's surface), and traffic-light waiting times use geometric probability.`),
   ],
   questions: [
-    num(1, r`A point is chosen on a segment from 0 to 20. What is P(it is greater than 15)?`, 0.25, {}, [], r`$5 / 20 = 0.25$.`),
+    num(1, r`A point is chosen on a segment from 0 to 20. What is P(it is greater than 15)?`, 0.25, {}, ["For a point on a segment, probability = length of the favorable part ÷ total length.", "The favorable part runs from 15 to 20. Divide its length by the total length 20."], r`$5 / 20 = 0.25$.`),
     num(2, r`A circle of radius 2 is inside a square of side 8. A random point in the square is chosen. What is P(inside the circle), to three decimals?`, 0.196, { tolerance: 0.0006 }, [r`$4\pi / 64$.`], r`$\frac{\pi}{16} \approx 0.196$.`),
     num(2, r`A traffic light is green 40 s, yellow 5 s and red 30 s per cycle. What is P(arriving on green)? Round to three decimals.`, 0.533, { tolerance: 0.0006 }, [r`$40 / 75$.`], r`$0.533$.`),
     num(3, r`A point is chosen in a circle of radius 10. What is P(it is within 5 of the center)?`, 0.25, {}, [r`$\frac{\pi \cdot 25}{\pi \cdot 100}$.`], r`$0.25$: half the radius gives a quarter of the area.`, "review"),

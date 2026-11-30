@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`LCD screens, 3D movie glasses, photographers' filters, and the proof that sound (longitudinal) can't be polarized while light can.`),
   ],
   questions: [
-    num(2, r`Polarized light of 80 W/m² meets a polarizer at 30° to its polarization. Find the transmitted intensity.`, 60, { unit: "W/m²" }, [], r`$80\cos^2 30° = 80(0.75)$.`),
-    mc(2, r`A pulse travels from a light rope into a heavy rope. The reflected pulse is…`, ["upright", "inverted", "absent", "faster"], 1, [], r`Slower medium: inverted reflection.`),
-    mc(2, r`Two polarizers are crossed at 90°. The light that gets through is…`, ["half", "a quarter", "none", "all"], 2, [], r`$\cos 90° = 0$.`),
-    mc(3, r`Which wave cannot be polarized?`, ["light", "radio waves", "a wave on a string", "sound in air"], 3, [], r`Sound in air is longitudinal.`, "review"),
+    num(2, r`Polarized light of 80 W/m² meets a polarizer at 30° to its polarization. Find the transmitted intensity.`, 60, { unit: "W/m²" }, ["For already-polarized light passing a polarizer, use Malus's law: $I = I_0\\cos^2\\theta$.", "Here $\\cos 30° = \\frac{\\sqrt3}{2}$, so $\\cos^2 30° = 0.75$. Multiply by 80 W/m²."], r`$80\cos^2 30° = 80(0.75)$.`),
+    mc(2, r`A pulse travels from a light rope into a heavy rope. The reflected pulse is…`, ["upright", "inverted", "absent", "faster"], 1, ["At a boundary, the reflected pulse's orientation depends on whether the second medium is slower (heavier) or faster (lighter).", "A heavy rope acts like a nearly fixed end. How does a pulse reflect from a fixed end?"], r`Slower medium: inverted reflection.`),
+    mc(2, r`Two polarizers are crossed at 90°. The light that gets through is…`, ["half", "a quarter", "none", "all"], 2, ["Light leaving the first polarizer is polarized along its axis. Apply Malus's law at the second: $I = I_0\\cos^2\\theta$.", "The angle between the axes is 90°. What is $\\cos^2 90°$?"], r`$\cos 90° = 0$.`),
+    mc(3, r`Which wave cannot be polarized?`, ["light", "radio waves", "a wave on a string", "sound in air"], 3, ["Polarization means restricting the direction of oscillation perpendicular to travel. Which kind of wave has such a direction to restrict?", "Only transverse waves can be polarized. Which wave in the list is longitudinal, oscillating along its direction of travel?"], r`Sound in air is longitudinal.`, "review"),
   ],
 });

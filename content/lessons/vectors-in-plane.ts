@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Physics treats forces, velocities and accelerations as vectors; game engines move characters with velocity vectors; GPS navigation combines vectors constantly.`),
   ],
   questions: [
-    num(1, r`Find the magnitude of $\langle -6, 8 \rangle$.`, 10, {}, [], r`$\sqrt{36 + 64} = 10$.`),
-    short(2, r`Find $2\langle 3, -1 \rangle - \langle 4, 5 \rangle$. Use the format <a,b>.`, ["<2,-7>", "⟨2,-7⟩"], [], r`$\langle 6 - 4, -2 - 5 \rangle = \langle 2, -7 \rangle$.`),
-    short(2, r`Find the unit vector in the direction of $\langle 5, 12 \rangle$. Use the format <5/13,12/13>.`, ["<5/13,12/13>", "⟨5/13,12/13⟩"], [], r`Divide by 13.`),
+    num(1, r`Find the magnitude of $\langle -6, 8 \rangle$.`, 10, {}, ["The magnitude of $\\langle a, b \\rangle$ is $\\sqrt{a^2 + b^2}$.", "Compute $\\sqrt{(-6)^2 + 8^2}$."], r`$\sqrt{36 + 64} = 10$.`),
+    short(2, r`Find $2\langle 3, -1 \rangle - \langle 4, 5 \rangle$. Use the format <a,b>.`, ["<2,-7>", "⟨2,-7⟩"], ["First scale: multiply each component of $\\langle 3, -1 \\rangle$ by 2.", "Then subtract componentwise: $\\langle 6 - 4, -2 - 5 \\rangle$."], r`$\langle 6 - 4, -2 - 5 \rangle = \langle 2, -7 \rangle$.`),
+    short(2, r`Find the unit vector in the direction of $\langle 5, 12 \rangle$. Use the format <5/13,12/13>.`, ["<5/13,12/13>", "⟨5/13,12/13⟩"], ["A unit vector in the same direction is the vector divided by its magnitude.", "Find $|\\langle 5, 12 \\rangle| = \\sqrt{25 + 144}$, then divide each component by it."], r`Divide by 13.`),
     num(3, r`A force of 50 N acts at $30^\circ$ above horizontal. Find its horizontal component to the nearest tenth.`, 43.3, { unit: "N", tolerance: 0.06 }, [r`$50\cos 30^\circ$.`], r`$25\sqrt{3} \approx 43.3$ N.`, "review"),
   ],
 });

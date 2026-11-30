@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Vinegar, citric acid and the carbonic acid in blood are weak acids; aspirin's pKa decides where in your digestive tract it's absorbed.`),
   ],
   questions: [
-    num(2, r`Find the pH of 0.050 M HF (Ka = 6.8 × 10⁻⁴), solving exactly. Two decimal places.`, 2.26, { tolerance: 0.01 }, [], r`$x^2 + 6.8\times10^{-4}x - 3.4\times10^{-5} = 0$ gives $x \approx 5.5\times10^{-3}$.`),
-    num(2, r`Find Kb of acetate (acetic acid Ka = 1.8 × 10⁻⁵), in units of $10^{-10}$, to two decimal places.`, 5.56, { tolerance: 0.01 }, [], r`$\frac{10^{-14}}{1.8\times10^{-5}}$.`),
-    num(3, r`Find the percent ionization of 0.010 M acetic acid, to one decimal place.`, 4.2, { tolerance: 0.1, unit: "%" }, [], r`$x = \sqrt{1.8\times10^{-7}} = 4.24\times10^{-4}$, about 4.2% (higher than at 0.10 M).`),
-    mc(3, r`Diluting a weak acid makes its percent ionization…`, ["decrease", "increase", "stay the same", "zero"], 1, [], r`Le Châtelier: more particles in solution are favored.`, "review"),
+    num(2, r`Find the pH of 0.050 M HF (Ka = 6.8 × 10⁻⁴), solving exactly. Two decimal places.`, 2.26, { tolerance: 0.01 }, ["Set up $K_a = \\frac{x^2}{0.050 - x}$ with x = [H⁺], and solve the quadratic without the approximation.", "Rearranged: $x^2 + 6.8\\times10^{-4}x - 3.4\\times10^{-5} = 0$. Use the quadratic formula and keep the positive root.", "Then pH = −log x."], r`$x^2 + 6.8\times10^{-4}x - 3.4\times10^{-5} = 0$ gives $x \approx 5.5\times10^{-3}$.`),
+    num(2, r`Find Kb of acetate (acetic acid Ka = 1.8 × 10⁻⁵), in units of $10^{-10}$, to two decimal places.`, 5.56, { tolerance: 0.01 }, ["For a conjugate acid–base pair, $K_aK_b = K_w = 1.0\\times10^{-14}$.", "Compute $K_b = \\frac{1.0\\times10^{-14}}{1.8\\times10^{-5}}$ and express it as a multiple of $10^{-10}$."], r`$\frac{10^{-14}}{1.8\times10^{-5}}$.`),
+    num(3, r`Find the percent ionization of 0.010 M acetic acid, to one decimal place.`, 4.2, { tolerance: 0.1, unit: "%" }, ["Use $K_a = 1.8\\times10^{-5}$ and the approximation $x = \\sqrt{K_aC}$.", "$x = \\sqrt{(1.8\\times10^{-5})(0.010)} = \\sqrt{1.8\\times10^{-7}}$.", "Percent ionization = $\\frac{x}{0.010}\\times100$."], r`$x = \sqrt{1.8\times10^{-7}} = 4.24\times10^{-4}$, about 4.2% (higher than at 0.10 M).`),
+    mc(3, r`Diluting a weak acid makes its percent ionization…`, ["decrease", "increase", "stay the same", "zero"], 1, ["Ionization HA ⇌ H⁺ + A⁻ turns one particle into two.", "Diluting is like lowering the concentrations of all species. By Le Châtelier, which side, with more particles or fewer, is favored?"], r`Le Châtelier: more particles in solution are favored.`, "review"),
   ],
 });

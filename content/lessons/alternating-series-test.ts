@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Many series for π and logarithms alternate; their slow zigzag explains why some of them need thousands of terms for a few digits.`),
   ],
   questions: [
-    mc(1, r`$\sum (-1)^{n} \frac{1}{\sqrt{n}}$…`, ["converges by the alternating series test", "diverges", "diverges by the nth term test", "is not alternating"], 0, [], r`$\frac{1}{\sqrt{n}}$ decreases to 0.`),
-    mc(2, r`$\sum (-1)^n \frac{n^2}{n^2 + 1}$…`, ["converges", "diverges"], 1, [], r`Terms don't approach 0.`),
-    mc(2, r`Which condition might fail for $b_n = \frac{2 + (-1)^n}{n}$?`, ["b_n > 0", "b_n → 0", "b_n decreasing", "None"], 2, [], r`$b_n$ goes $\frac{1}{1}, \frac{3}{2}, \frac{1}{3}, \frac{3}{4}, \ldots$: not decreasing.`),
-    mc(3, r`If an alternating series satisfies the test, its sum $S$ lies…`, ["above every partial sum", "between any two consecutive partial sums", "below every partial sum", "at S₁"], 1, [], r`The partial sums alternate around $S$.`, "review"),
+    mc(1, r`$\sum (-1)^{n} \frac{1}{\sqrt{n}}$…`, ["converges by the alternating series test", "diverges", "diverges by the nth term test", "is not alternating"], 0, ["The alternating series test needs $b_n = \\frac{1}{\\sqrt{n}}$ to be decreasing and to approach 0.", "Is $\\frac{1}{\\sqrt{n}}$ decreasing? What is its limit as n → ∞?"], r`$\frac{1}{\sqrt{n}}$ decreases to 0.`),
+    mc(2, r`$\sum (-1)^n \frac{n^2}{n^2 + 1}$…`, ["converges", "diverges"], 1, ["Before using the alternating series test, check the nth term test: do the terms approach 0?", "Find $\\lim \\frac{n^2}{n^2 + 1}$. If the size of the terms doesn't go to 0, what happens?"], r`Terms don't approach 0.`),
+    mc(2, r`Which condition might fail for $b_n = \frac{2 + (-1)^n}{n}$?`, ["b_n > 0", "b_n → 0", "b_n decreasing", "None"], 2, ["Write out the first few values of $b_n = \\frac{2 + (-1)^n}{n}$ for n = 1, 2, 3, 4.", "With n = 1 to 4 you get $\\frac{1}{1}, \\frac{3}{2}, \\frac{1}{3}, \\frac{3}{4}$. Check each listed condition against these values."], r`$b_n$ goes $\frac{1}{1}, \frac{3}{2}, \frac{1}{3}, \frac{3}{4}, \ldots$: not decreasing.`),
+    mc(3, r`If an alternating series satisfies the test, its sum $S$ lies…`, ["above every partial sum", "between any two consecutive partial sums", "below every partial sum", "at S₁"], 1, ["For a series that passes the alternating series test, partial sums overshoot and undershoot the sum in turn.", "Picture $S_1, S_2, S_3, \\ldots$ zig-zagging toward S. Where does S sit relative to two neighbors $S_n$ and $S_{n+1}$?"], r`The partial sums alternate around $S$.`, "review"),
   ],
 });

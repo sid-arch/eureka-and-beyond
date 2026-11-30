@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Banks quote annual rates but compound monthly; drug labels give half-lives in hours while doses are daily. Rewriting exponentials converts between these units.`),
   ],
   questions: [
-    short(1, r`Rewrite $3^{x + 2}$ in the form a·3^x. Use the format 9*3^x.`, ["9*3^x", "9·3^x", "9(3^x)"], [], r`$3^2 \cdot 3^x = 9 \cdot 3^x$.`),
-    mc(2, r`Which is equivalent to $2^{-x}$?`, [r`$-2^x$`, r`$\left(\frac{1}{2}\right)^x$`, r`$2^{1/x}$`, r`$-\frac{1}{2^x}$`], 1, [], r`$2^{-x} = (2^{-1})^x$.`),
-    short(2, r`A quantity grows 10% per year. Write its monthly growth factor as a power of 1.1. Use the format 1.1^(1/12).`, ["1.1^(1/12)"], [], r`$1.1^{1/12} \approx 1.008$.`),
+    short(1, r`Rewrite $3^{x + 2}$ in the form a·3^x. Use the format 9*3^x.`, ["9*3^x", "9·3^x", "9(3^x)"], ["Use the product rule backwards: $3^{x + 2} = 3^x \\cdot 3^2$.", "Evaluate $3^2$ and write it as the coefficient in front of $3^x$."], r`$3^2 \cdot 3^x = 9 \cdot 3^x$.`),
+    mc(2, r`Which is equivalent to $2^{-x}$?`, [r`$-2^x$`, r`$\left(\frac{1}{2}\right)^x$`, r`$2^{1/x}$`, r`$-\frac{1}{2^x}$`], 1, ["A negative exponent means a reciprocal: $2^{-x} = (2^{-1})^x$.", "What is $2^{-1}$ as a fraction? Raise that to the power x and compare with the options."], r`$2^{-x} = (2^{-1})^x$.`),
+    short(2, r`A quantity grows 10% per year. Write its monthly growth factor as a power of 1.1. Use the format 1.1^(1/12).`, ["1.1^(1/12)"], ["The yearly factor is 1.1, and a year is 12 months.", "If m is the monthly factor, then $m^{12} = 1.1$. Which power of 1.1 solves that?"], r`$1.1^{1/12} \approx 1.008$.`),
     mc(3, r`$f(x) = 16 \cdot 2^x$ is a horizontal shift of $2^x$ by…`, ["4 left", "4 right", "16 left", "16 up"], 0, [r`$16 = 2^4$.`], r`$2^{x + 4}$: 4 units left.`, "review"),
   ],
 });

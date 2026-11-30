@@ -35,7 +35,7 @@ export default lesson({
   questions: [
     num(1, r`In the expansion of $(x + 1)^3$, what is the coefficient of $x$?`, 3, {}, ["Row 1, 3, 3, 1 of Pascal's triangle."], r`$x^3 + 3x^2 + 3x + 1$.`),
     mc(2, r`$\dfrac{2x^2 + 3x - 5}{x - 1}$ simplifies to…`, [r`$2x + 5$, for $x \ne 1$`, r`$2x - 5$`, r`$2x + 1 + \frac{4}{x - 1}$`, r`$2x^2 + 5$`], 0, ["Try factoring the numerator."], r`$2x^2 + 3x - 5 = (2x + 5)(x - 1)$, so the quotient is $2x + 5$ with a hole at $x = 1$.`),
-    mc(2, r`Which form of $f(x) = x^2 - 6x + 8$ shows its zeros directly?`, [r`$x^2 - 6x + 8$`, r`$(x - 3)^2 - 1$`, r`$(x - 2)(x - 4)$`, r`$x(x - 6) + 8$`], 2, [], r`Factored form: zeros 2 and 4. (Vertex form shows the vertex (3, −1).)`),
+    mc(2, r`Which form of $f(x) = x^2 - 6x + 8$ shows its zeros directly?`, [r`$x^2 - 6x + 8$`, r`$(x - 3)^2 - 1$`, r`$(x - 2)(x - 4)$`, r`$x(x - 6) + 8$`], 2, ["Zeros are the x-values where $f(x) = 0$.", "Which form lets you set each piece equal to zero and read off x without any work?"], r`Factored form: zeros 2 and 4. (Vertex form shows the vertex (3, −1).)`),
     num(3, r`In the expansion of $(x - 3)^4$, what is the coefficient of $x^2$?`, 54, {}, [r`$\binom{4}{2}x^2(-3)^2$.`], r`$6 \cdot 9 = 54$.`, "review"),
   ],
 });

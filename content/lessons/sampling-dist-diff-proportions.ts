@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Comparing two polls, two treatment groups or two web designs always involves a difference of proportions and its variability.`),
   ],
   questions: [
-    num(1, r`$p_1 = 0.7$, $p_2 = 0.55$. Find the mean of $\hat{p}_1 - \hat{p}_2$.`, 0.15, { tolerance: 0.001 }, [], r`$0.7 - 0.55 = 0.15$.`),
-    num(2, r`$p_1 = p_2 = 0.5$, $n_1 = n_2 = 100$. Find the SD of $\hat{p}_1 - \hat{p}_2$ to four decimal places.`, 0.0707, { tolerance: 0.0002 }, [], r`$\sqrt{0.0025 + 0.0025} = \sqrt{0.005} \approx 0.0707$.`),
-    mc(2, r`Why do the variances add for a difference?`, ["Because p₁ > p₂", "Because the samples are independent, and both sources of variability remain", "They don't", "Because n is large"], 1, [], r`The variance of a difference of independent variables is the sum of variances.`),
-    mc(3, r`$n_1 = 40$, $p_1 = 0.1$; $n_2 = 200$, $p_2 = 0.3$. Is the normal model reasonable?`, ["Yes", "No: n₁p₁ = 4 < 10", "No: n₂p₂ < 10", "Only if p₁ = p₂"], 1, [], r`One group fails the Large Counts condition.`, "review"),
+    num(1, r`$p_1 = 0.7$, $p_2 = 0.55$. Find the mean of $\hat{p}_1 - \hat{p}_2$.`, 0.15, { tolerance: 0.001 }, ["The mean of $\\hat{p}_1 - \\hat{p}_2$ is $p_1 - p_2$.", "Compute $0.7 - 0.55$."], r`$0.7 - 0.55 = 0.15$.`),
+    num(2, r`$p_1 = p_2 = 0.5$, $n_1 = n_2 = 100$. Find the SD of $\hat{p}_1 - \hat{p}_2$ to four decimal places.`, 0.0707, { tolerance: 0.0002 }, ["Use $\\sigma = \\sqrt{\\frac{p_1(1-p_1)}{n_1} + \\frac{p_2(1-p_2)}{n_2}}$.", "Each term is $\\frac{0.5 \\cdot 0.5}{100} = 0.0025$. Take $\\sqrt{0.0025 + 0.0025}$ and round to four decimal places."], r`$\sqrt{0.0025 + 0.0025} = \sqrt{0.005} \approx 0.0707$.`),
+    mc(2, r`Why do the variances add for a difference?`, ["Because p₁ > p₂", "Because the samples are independent, and both sources of variability remain", "They don't", "Because n is large"], 1, ["Think about where the variability in $\\hat{p}_1 - \\hat{p}_2$ comes from.", "Each sample proportion varies on its own. When the samples are independent, does subtracting cancel either source of variation?"], r`The variance of a difference of independent variables is the sum of variances.`),
+    mc(3, r`$n_1 = 40$, $p_1 = 0.1$; $n_2 = 200$, $p_2 = 0.3$. Is the normal model reasonable?`, ["Yes", "No: n₁p₁ = 4 < 10", "No: n₂p₂ < 10", "Only if p₁ = p₂"], 1, ["The normal model needs Large Counts in both groups: $np \\ge 10$ and $n(1-p) \\ge 10$.", "Compute $n_1p_1 = 40(0.1)$ and $n_2p_2 = 200(0.3)$. Which, if any, is below 10?"], r`One group fails the Large Counts condition.`, "review"),
   ],
 });

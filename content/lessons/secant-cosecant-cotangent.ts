@@ -28,10 +28,10 @@ export default lesson({
     callout("application", "Where this shows up", r`In surveying and optics, the secant of an angle gives the slant distance per unit of horizontal distance, for example the length of a ramp per meter of floor it covers.`),
   ],
   questions: [
-    num(1, r`Find $\sec 0$.`, 1, {}, [], r`$\frac{1}{\cos 0} = 1$.`),
-    num(1, r`Find $\csc\frac{\pi}{6}$.`, 2, {}, [], r`$\sin\frac{\pi}{6} = \frac{1}{2}$, so $\csc = 2$.`),
-    num(2, r`If $\sin\theta = 0.4$, find $\csc\theta$.`, 2.5, { tolerance: 0.001 }, [], r`$\frac{1}{0.4} = 2.5$.`),
-    mc(2, r`Where does $y = \cot x$ have vertical asymptotes?`, [r`$x = \frac{\pi}{2} + k\pi$`, r`$x = k\pi$`, r`$x = 2k\pi$`, "Nowhere"], 1, [], r`$\cot x = \frac{\cos x}{\sin x}$ is undefined where $\sin x = 0$.`),
-    mc(3, r`Which value can $\sec\theta$ never equal?`, ["−3", "1", "0.5", "2"], 2, [], r`$|\sec\theta| \ge 1$ always.`, "review"),
+    num(1, r`Find $\sec 0$.`, 1, {}, ["$\\sec\\theta = \\frac{1}{\\cos\\theta}$.", "What is $\\cos 0$? Take its reciprocal."], r`$\frac{1}{\cos 0} = 1$.`),
+    num(1, r`Find $\csc\frac{\pi}{6}$.`, 2, {}, ["$\\csc\\theta = \\frac{1}{\\sin\\theta}$.", "$\\sin\\frac{\\pi}{6} = \\frac{1}{2}$. Take the reciprocal."], r`$\sin\frac{\pi}{6} = \frac{1}{2}$, so $\csc = 2$.`),
+    num(2, r`If $\sin\theta = 0.4$, find $\csc\theta$.`, 2.5, { tolerance: 0.001 }, ["Cosecant is the reciprocal of sine.", "Compute $\\frac{1}{0.4}$."], r`$\frac{1}{0.4} = 2.5$.`),
+    mc(2, r`Where does $y = \cot x$ have vertical asymptotes?`, [r`$x = \frac{\pi}{2} + k\pi$`, r`$x = k\pi$`, r`$x = 2k\pi$`, "Nowhere"], 1, ["$\\cot x = \\frac{\\cos x}{\\sin x}$. Asymptotes occur where the denominator is zero.", "Where is $\\sin x = 0$? List those angles and find the option that describes all of them."], r`$\cot x = \frac{\cos x}{\sin x}$ is undefined where $\sin x = 0$.`),
+    mc(3, r`Which value can $\sec\theta$ never equal?`, ["−3", "1", "0.5", "2"], 2, ["$\\sec\\theta = \\frac{1}{\\cos\\theta}$, and $\\cos\\theta$ is always between −1 and 1.", "The reciprocal of a number between −1 and 1 has absolute value at least 1. Check each option against that."], r`$|\sec\theta| \ge 1$ always.`, "review"),
   ],
 });

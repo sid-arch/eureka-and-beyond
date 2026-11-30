@@ -31,7 +31,7 @@ export default lesson({
     callout("application", "Where this shows up", r`Stacked objects (cans in a pyramid display), savings plans with steadily increasing deposits, and the distance a car travels while accelerating evenly second by second.`),
   ],
   questions: [
-    num(1, r`Find $1 + 2 + 3 + \cdots + 50$.`, 1275, {}, [], r`$\frac{50 \cdot 51}{2} = 1275$.`),
+    num(1, r`Find $1 + 2 + 3 + \cdots + 50$.`, 1275, {}, ["Pair the first and last terms: $1 + 50$, $2 + 49$, and so on. Each pair has the same sum.", "Use $S = \\frac{n(n + 1)}{2}$ with $n = 50$."], r`$\frac{50 \cdot 51}{2} = 1275$.`),
     num(2, r`Find the sum of the first 20 terms of 3, 8, 13, …`, 1010, {}, [r`$a_{20} = 98$.`], r`$\frac{20(3 + 98)}{2} = 1010$.`),
     num(2, r`Find the sum of the odd numbers from 1 to 99.`, 2500, {}, ["50 terms."], r`$\frac{50(1 + 99)}{2} = 2500$.`),
     num(3, r`An arithmetic series has $a_1 = 4$, $d = 3$ and $S_n = 175$. Find $n$.`, 10, {}, [r`$\frac{n}{2}[8 + 3(n - 1)] = 175$.`], r`$3n^2 + 5n - 350 = 0$, $n = 10$.`, "review"),

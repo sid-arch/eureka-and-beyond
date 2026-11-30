@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Real models combine pieces: a damped vibration $e^{-0.1t}\cos(2t)$ needs both the Product and Chain Rules to find its velocity.`),
   ],
   questions: [
-    num(1, r`Find $\frac{d}{dx}\ln(x^2 + 1)$ at $x = 1$.`, 1, {}, [], r`$\frac{2x}{x^2 + 1} = 1$.`),
-    num(2, r`Find $\frac{d}{dx}\sin^2 x$ at $x = \frac{\pi}{4}$.`, 1, { tolerance: 0.001 }, [], r`$2\sin x\cos x = \sin 2x = 1$.`),
-    num(2, r`Find $\frac{d}{dt}\left[e^{-0.1t}\cos 2t\right]$ at $t = 0$.`, -0.1, { tolerance: 0.001 }, [], r`$-0.1e^{-0.1t}\cos 2t - 2e^{-0.1t}\sin 2t = -0.1$ at 0.`),
-    mc(3, r`What is the outermost rule for $\dfrac{x}{(x^2 + 1)^3}$?`, ["Chain Rule", "Quotient Rule (or Product Rule with a negative power)", "Power Rule", "Sum Rule"], 1, [], r`It's a quotient; the Chain Rule appears inside for $(x^2 + 1)^3$.`, "review"),
+    num(1, r`Find $\frac{d}{dx}\ln(x^2 + 1)$ at $x = 1$.`, 1, {}, ["Chain rule: $\\frac{d}{dx}\\ln u = \\frac{u'}{u}$ with $u = x^2 + 1$.", "The derivative is $\\frac{2x}{x^2 + 1}$. Substitute $x = 1$."], r`$\frac{2x}{x^2 + 1} = 1$.`),
+    num(2, r`Find $\frac{d}{dx}\sin^2 x$ at $x = \frac{\pi}{4}$.`, 1, { tolerance: 0.001 }, ["$\\sin^2 x$ means $(\\sin x)^2$: a power of a function, so use the chain rule.", "The derivative is $2\\sin x\\cos x$. At $x = \\frac{\\pi}{4}$ both $\\sin$ and $\\cos$ equal $\\frac{\\sqrt{2}}{2}$."], r`$2\sin x\cos x = \sin 2x = 1$.`),
+    num(2, r`Find $\frac{d}{dt}\left[e^{-0.1t}\cos 2t\right]$ at $t = 0$.`, -0.1, { tolerance: 0.001 }, ["This is a product of $e^{-0.1t}$ and $\\cos 2t$, and each factor needs the chain rule.", "The derivative is $-0.1e^{-0.1t}\\cos 2t - 2e^{-0.1t}\\sin 2t$.", "Substitute $t = 0$, using $e^0 = 1$, $\\cos 0 = 1$, $\\sin 0 = 0$."], r`$-0.1e^{-0.1t}\cos 2t - 2e^{-0.1t}\sin 2t = -0.1$ at 0.`),
+    mc(3, r`What is the outermost rule for $\dfrac{x}{(x^2 + 1)^3}$?`, ["Chain Rule", "Quotient Rule (or Product Rule with a negative power)", "Power Rule", "Sum Rule"], 1, ["Look at the overall structure of the expression: what is the last operation you'd do to evaluate it?", "It is one expression divided by another. The power $(x^2 + 1)^3$ sits inside that."], r`It's a quotient; the Chain Rule appears inside for $(x^2 + 1)^3$.`, "review"),
   ],
 });

@@ -27,9 +27,9 @@ export default lesson({
     callout("tip", "Try this", r`Compare the two CO₂ structures. Both use 16 electrons, but only one gives every atom a formal charge of zero.`, "experiment"),
   ],
   questions: [
-    num(1, r`How many valence electrons are in NH₃?`, 8, {}, [], r`$5 + 3(1)$.`),
-    num(2, r`How many lone pairs are on the oxygen in H₂O?`, 2, {}, [], r`8 electrons: 2 bonds and 2 lone pairs.`),
-    mc(2, r`N₂ contains a…`, ["single bond", "double bond", "triple bond", "ionic bond"], 2, [], r`10 valence electrons: N≡N with one lone pair on each N.`),
-    mc(3, r`Which bond is strongest?`, ["C–C", "C=C", "C≡C", "all equal"], 2, [], r`More shared pairs.`, "review"),
+    num(1, r`How many valence electrons are in NH₃?`, 8, {}, ["Add up the valence electrons of every atom in the molecule.", "Nitrogen (group 15) brings 5 and each hydrogen brings 1. There are three hydrogens."], r`$5 + 3(1)$.`),
+    num(2, r`How many lone pairs are on the oxygen in H₂O?`, 2, {}, ["Oxygen has 6 valence electrons and wants an octet of 8 around it.", "Two of oxygen's electron pairs are used in the O–H bonds. How many pairs of its 8 electrons are left over?"], r`8 electrons: 2 bonds and 2 lone pairs.`),
+    mc(2, r`N₂ contains a…`, ["single bond", "double bond", "triple bond", "ionic bond"], 2, ["N₂ has 2 × 5 = 10 valence electrons, and each N needs an octet.", "Put one lone pair on each N. How many shared pairs are then needed so each N counts 8 electrons?"], r`10 valence electrons: N≡N with one lone pair on each N.`),
+    mc(3, r`Which bond is strongest?`, ["C–C", "C=C", "C≡C", "all equal"], 2, ["Bond strength depends on how many electron pairs the two carbons share.", "Count the shared pairs in a single, a double and a triple bond. More shared pairs hold atoms together more tightly."], r`More shared pairs.`, "review"),
   ],
 });

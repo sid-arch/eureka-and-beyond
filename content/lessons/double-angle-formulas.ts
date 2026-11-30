@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`A projectile's range $R = \frac{v^2\sin 2\theta}{g}$ uses a double angle; it's largest when $2\theta = 90^\circ$, so a $45^\circ$ launch goes farthest (ignoring air resistance).`),
   ],
   questions: [
-    mc(1, r`Which equals $2\sin 15^\circ\cos 15^\circ$?`, [r`$\sin 30^\circ$`, r`$\cos 30^\circ$`, r`$\sin 15^\circ$`, r`$2\sin 30^\circ$`], 0, [], r`$\sin 30^\circ = \frac{1}{2}$.`),
+    mc(1, r`Which equals $2\sin 15^\circ\cos 15^\circ$?`, [r`$\sin 30^\circ$`, r`$\cos 30^\circ$`, r`$\sin 15^\circ$`, r`$2\sin 30^\circ$`], 0, ["Recall the double-angle formula $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.", "Here θ = 15°. What is 2θ?"], r`$\sin 30^\circ = \frac{1}{2}$.`),
     short(2, r`$\cos\theta = \frac{5}{13}$, θ in Quadrant I. Find $\sin 2\theta$.`, ["120/169"], [r`$\sin\theta = \frac{12}{13}$.`], r`$2 \cdot \frac{12}{13} \cdot \frac{5}{13} = \frac{120}{169}$.`),
-    short(2, r`With the same θ, find $\cos 2\theta$.`, ["-119/169"], [], r`$\frac{25 - 144}{169} = -\frac{119}{169}$.`),
-    mc(3, r`Simplify $1 - 2\sin^2(3x)$.`, [r`$\cos 6x$`, r`$\cos 3x$`, r`$\sin 6x$`, r`$\cos^2 3x$`], 0, [], r`$\cos(2 \cdot 3x)$.`, "review"),
+    short(2, r`With the same θ, find $\cos 2\theta$.`, ["-119/169"], ["From the previous question, $\\cos\\theta = \\frac{5}{13}$ and $\\sin\\theta = \\frac{12}{13}$.", "Use $\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{25}{169} - \\frac{144}{169}$, then simplify."], r`$\frac{25 - 144}{169} = -\frac{119}{169}$.`),
+    mc(3, r`Simplify $1 - 2\sin^2(3x)$.`, [r`$\cos 6x$`, r`$\cos 3x$`, r`$\sin 6x$`, r`$\cos^2 3x$`], 0, ["One form of the cosine double-angle formula is $\\cos 2\\theta = 1 - 2\\sin^2\\theta$.", "Match the pattern with θ = 3x. What is 2θ?"], r`$\cos(2 \cdot 3x)$.`, "review"),
   ],
 });

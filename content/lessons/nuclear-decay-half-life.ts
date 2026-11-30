@@ -34,9 +34,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Carbon dating, smoke detectors (americium alpha source), medical tracers like technetium-99m (6-hour half-life) and cancer radiotherapy.`),
   ],
   questions: [
-    num(2, r`What fraction of a sample remains after 4 half-lives? Give a decimal.`, 0.0625, { tolerance: 0.0001 }, [], r`$\left(\frac12\right)^4 = \frac{1}{16}$.`),
-    num(2, r`A sample drops from 64 mg to 4 mg in 20 hours. Find the half-life.`, 5, { unit: "h" }, [], r`$\frac{64}{4} = 16 = 2^4$: four half-lives in 20 h.`),
-    mc(2, r`Polonium-210 ($Z = 84$) undergoes alpha decay. The product is…`, ["Pb-206 (Z = 82)", "Pb-210 (Z = 82)", "Rn-214 (Z = 86)", "Bi-210 (Z = 83)"], 0, [], r`Mass −4, atomic number −2.`),
-    mc(3, r`Which radiation needs the most shielding?`, ["alpha", "beta", "gamma", "all equal"], 2, [], r`Gamma rays are uncharged, high-energy photons.`, "review"),
+    num(2, r`What fraction of a sample remains after 4 half-lives? Give a decimal.`, 0.0625, { tolerance: 0.0001 }, ["Each half-life leaves half of what was there before.", "After 4 half-lives, the fraction is $\\left(\\frac{1}{2}\\right)^4$. Write it as a decimal."], r`$\left(\frac12\right)^4 = \frac{1}{16}$.`),
+    num(2, r`A sample drops from 64 mg to 4 mg in 20 hours. Find the half-life.`, 5, { unit: "h" }, ["Count how many times 64 mg must be halved to reach 4 mg.", "$\\frac{64}{4} = 16 = 2^4$, so that's 4 half-lives. Divide the 20 hours among them."], r`$\frac{64}{4} = 16 = 2^4$: four half-lives in 20 h.`),
+    mc(2, r`Polonium-210 ($Z = 84$) undergoes alpha decay. The product is…`, ["Pb-206 (Z = 82)", "Pb-210 (Z = 82)", "Rn-214 (Z = 86)", "Bi-210 (Z = 83)"], 0, ["An alpha particle is a helium nucleus: 2 protons and 2 neutrons.", "Alpha decay lowers the mass number by 4 and the atomic number by 2. Apply that to Po-210 with $Z = 84$."], r`Mass −4, atomic number −2.`),
+    mc(3, r`Which radiation needs the most shielding?`, ["alpha", "beta", "gamma", "all equal"], 2, ["Charged radiation interacts strongly with matter and is stopped quickly; uncharged radiation passes through more easily.", "Recall what each type is made of: which ones carry electric charge, and which is a high-energy photon?"], r`Gamma rays are uncharged, high-energy photons.`, "review"),
   ],
 });

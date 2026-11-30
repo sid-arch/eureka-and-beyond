@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Airbags, crumple zones, helmets and gym mats all extend the stopping time, so the same change in momentum happens with a smaller force.`),
   ],
   questions: [
-    num(1, r`Find the momentum of a 1200 kg car at 15 m/s, in kg·m/s.`, 18000, { unit: "kg·m/s" }, [], r`$1200 \times 15$.`),
-    num(2, r`A 0.5 kg ball's velocity changes from 6 m/s to −4 m/s. Find the impulse, in N·s.`, -5, { unit: "N·s" }, [], r`$0.5(-4 - 6)$.`),
-    num(2, r`A 2000 N force acts on a 1000 kg car for 3 s from rest. Find its final speed.`, 6, { unit: "m/s" }, [], r`$\Delta p = 6000$, so $v = 6$.`),
-    mc(3, r`Why do you bend your knees when landing from a jump?`, ["To reduce your momentum change", "To increase the stopping time and reduce the force", "To increase the impulse", "To lower your mass"], 1, [], r`Same impulse over a longer time means less force.`, "review"),
+    num(1, r`Find the momentum of a 1200 kg car at 15 m/s, in kg·m/s.`, 18000, { unit: "kg·m/s" }, ["Momentum is mass times velocity: $p = mv$.", "Multiply 1200 kg by 15 m/s."], r`$1200 \times 15$.`),
+    num(2, r`A 0.5 kg ball's velocity changes from 6 m/s to −4 m/s. Find the impulse, in N·s.`, -5, { unit: "N·s" }, ["Impulse equals the change in momentum: $J = m(v_f - v_i)$.", "Substitute with signs: $0.5(-4 - 6)$."], r`$0.5(-4 - 6)$.`),
+    num(2, r`A 2000 N force acts on a 1000 kg car for 3 s from rest. Find its final speed.`, 6, { unit: "m/s" }, ["Impulse $F\\Delta t$ equals the change in momentum.", "The impulse is $2000 \\times 3$ N·s. Starting from rest, set it equal to $1000v$ and solve."], r`$\Delta p = 6000$, so $v = 6$.`),
+    mc(3, r`Why do you bend your knees when landing from a jump?`, ["To reduce your momentum change", "To increase the stopping time and reduce the force", "To increase the impulse", "To lower your mass"], 1, ["Your momentum change when you stop is fixed by your speed at landing; you can't change it.", "Impulse is $F\\Delta t$. With the same impulse, what happens to the force if the time gets longer?"], r`Same impulse over a longer time means less force.`, "review"),
   ],
 });

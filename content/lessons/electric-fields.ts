@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Old CRT TVs and particle accelerators steer charged beams with fields, and a car's metal body shields you in a lightning storm because the field inside a conductor is zero.`),
   ],
   questions: [
-    num(2, r`A 2 μC charge feels a 0.01 N force. Find the field strength, in N/C.`, 5000, { unit: "N/C" }, [], r`$\frac{0.01}{2\times10^{-6}}$.`),
-    num(2, r`Find the field 0.3 m from a 1 μC charge, to the nearest 10 N/C.`, 99900, { tolerance: 50, unit: "N/C" }, [], r`$\frac{8.99\times10^9\cdot10^{-6}}{0.09} \approx 9.99\times10^4$.`),
-    mc(2, r`A proton is released in a uniform field pointing east. It accelerates…`, ["east", "west", "north", "not at all"], 0, [], r`Positive charges are pushed along the field.`),
-    mc(3, r`Two equal positive charges. At the midpoint between them, the field is…`, ["twice one charge's field", "zero", "pointing toward one charge", "infinite"], 1, [], r`Equal and opposite contributions cancel.`, "review"),
+    num(2, r`A 2 μC charge feels a 0.01 N force. Find the field strength, in N/C.`, 5000, { unit: "N/C" }, ["Electric field is force per unit charge: $E = \\frac{F}{q}$.", "2 μC is $2 \\times 10^{-6}$ C. Compute $\\frac{0.01}{2 \\times 10^{-6}}$."], r`$\frac{0.01}{2\times10^{-6}}$.`),
+    num(2, r`Find the field 0.3 m from a 1 μC charge, to the nearest 10 N/C.`, 99900, { tolerance: 50, unit: "N/C" }, ["The field of a point charge is $E = \\frac{kq}{r^2}$.", "Substitute: $\\frac{8.99 \\times 10^9 \\times 10^{-6}}{0.3^2}$, with $0.3^2 = 0.09$. Round to the nearest 10 N/C."], r`$\frac{8.99\times10^9\cdot10^{-6}}{0.09} \approx 9.99\times10^4$.`),
+    mc(2, r`A proton is released in a uniform field pointing east. It accelerates…`, ["east", "west", "north", "not at all"], 0, ["The field direction is defined as the direction of force on a positive charge.", "A proton is positive. Released from rest, it accelerates in the direction of the force on it."], r`Positive charges are pushed along the field.`),
+    mc(3, r`Two equal positive charges. At the midpoint between them, the field is…`, ["twice one charge's field", "zero", "pointing toward one charge", "infinite"], 1, ["Each positive charge makes a field pointing away from itself. Add the two fields as vectors.", "At the midpoint, the distances are equal, so the two fields have equal size. Which directions do they point?"], r`Equal and opposite contributions cancel.`, "review"),
   ],
 });

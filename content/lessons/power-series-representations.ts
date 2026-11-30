@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Series for arctan are how mathematicians computed π to millions of digits; Machin's formula combines two of them.`),
   ],
   questions: [
-    mc(1, r`Differentiating $\frac{1}{1 - x} = \sum x^n$ gives a series for…`, [r`$\frac{1}{(1 - x)^2}$`, r`$\ln(1 - x)$`, r`$\frac{-1}{(1 - x)^2}$`, r`$\frac{x}{1 - x}$`], 0, [], r`$\sum nx^{n-1} = \frac{1}{(1 - x)^2}$.`),
-    num(2, r`Use three terms of the series for $\arctan x$ to approximate $\arctan 0.5$, to four decimal places.`, 0.4646, { tolerance: 0.0002 }, [], r`$0.5 - \frac{0.125}{3} + \frac{0.03125}{5} \approx 0.4646$ (actual 0.4636).`),
-    num(2, r`Find $\lim_{x \to 0} \dfrac{\sin x - x}{x^3}$, to four decimal places.`, -0.1667, { tolerance: 0.0002 }, [], r`$\frac{-x^3/6 + \cdots}{x^3} \to -\frac{1}{6}$.`),
-    num(3, r`Using $\int_0^{0.5} \frac{dx}{1 + x^2}$ with the first two terms of the integrated series, estimate the integral to four decimal places.`, 0.4583, { tolerance: 0.0002 }, [], r`$0.5 - \frac{0.125}{3} \approx 0.4583$.`, "review"),
+    mc(1, r`Differentiating $\frac{1}{1 - x} = \sum x^n$ gives a series for…`, [r`$\frac{1}{(1 - x)^2}$`, r`$\ln(1 - x)$`, r`$\frac{-1}{(1 - x)^2}$`, r`$\frac{x}{1 - x}$`], 0, ["Differentiate both sides: the left side's derivative is $\\frac{d}{dx}(1 - x)^{-1}$.", "Use the chain rule: $-1 \\cdot (1 - x)^{-2} \\cdot (-1)$. Simplify the signs."], r`$\sum nx^{n-1} = \frac{1}{(1 - x)^2}$.`),
+    num(2, r`Use three terms of the series for $\arctan x$ to approximate $\arctan 0.5$, to four decimal places.`, 0.4646, { tolerance: 0.0002 }, ["$\\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\cdots$.", "Substitute x = 0.5: compute $0.5 - \\frac{0.125}{3} + \\frac{0.03125}{5}$ and round to four decimals."], r`$0.5 - \frac{0.125}{3} + \frac{0.03125}{5} \approx 0.4646$ (actual 0.4636).`),
+    num(2, r`Find $\lim_{x \to 0} \dfrac{\sin x - x}{x^3}$, to four decimal places.`, -0.1667, { tolerance: 0.0002 }, ["Replace sin x with its Maclaurin series $x - \\frac{x^3}{6} + \\frac{x^5}{120} - \\cdots$.", "Then $\\sin x - x = -\\frac{x^3}{6} + \\cdots$. Divide by $x^3$ and let x → 0."], r`$\frac{-x^3/6 + \cdots}{x^3} \to -\frac{1}{6}$.`),
+    num(3, r`Using $\int_0^{0.5} \frac{dx}{1 + x^2}$ with the first two terms of the integrated series, estimate the integral to four decimal places.`, 0.4583, { tolerance: 0.0002 }, ["$\\frac{1}{1 + x^2} = 1 - x^2 + x^4 - \\cdots$; integrate term by term.", "The first two integrated terms are $x - \\frac{x^3}{3}$. Evaluate at 0.5 and at 0, then round."], r`$0.5 - \frac{0.125}{3} \approx 0.4583$.`, "review"),
   ],
 });

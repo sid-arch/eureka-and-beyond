@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Sound waves, alternating current, tides, daylight hours over a year and circular motion are all modeled by sine and cosine.`),
   ],
   questions: [
-    num(1, r`What is the period of $y = \sin x$, as a multiple of π? Enter the coefficient (for 2π, enter 2).`, 2, {}, [], r`$2\pi$.`),
-    mc(2, r`Where on $[0, 2\pi)$ does $\cos x = 0$?`, [r`$0, \pi$`, r`$\frac{\pi}{2}, \frac{3\pi}{2}$`, r`$\frac{\pi}{4}, \frac{5\pi}{4}$`, r`$\pi$ only`], 1, [], r`At the top and bottom of the unit circle.`),
-    mc(2, r`Which is true?`, [r`$\sin x = \cos\left(x - \frac{\pi}{2}\right)$`, r`$\sin x = \cos x$ for all x`, r`$\cos x = -\sin x$`, r`$\sin(-x) = \sin x$`], 0, [], r`Cosine shifted right by $\frac{\pi}{2}$ is sine.`),
+    num(1, r`What is the period of $y = \sin x$, as a multiple of π? Enter the coefficient (for 2π, enter 2).`, 2, {}, ["The period is how far x moves before the graph repeats.", "One full trip around the unit circle brings sine back to its starting value. What angle is one full trip?"], r`$2\pi$.`),
+    mc(2, r`Where on $[0, 2\pi)$ does $\cos x = 0$?`, [r`$0, \pi$`, r`$\frac{\pi}{2}, \frac{3\pi}{2}$`, r`$\frac{\pi}{4}, \frac{5\pi}{4}$`, r`$\pi$ only`], 1, ["On the unit circle, $\\cos x$ is the x-coordinate.", "Where on the unit circle is the x-coordinate 0? Name those angles between 0 and $2\\pi$."], r`At the top and bottom of the unit circle.`),
+    mc(2, r`Which is true?`, [r`$\sin x = \cos\left(x - \frac{\pi}{2}\right)$`, r`$\sin x = \cos x$ for all x`, r`$\cos x = -\sin x$`, r`$\sin(-x) = \sin x$`], 0, ["Test each option at a convenient angle such as $x = 0$ or $x = \\frac{\\pi}{2}$.", "Remember that sine and cosine have the same shape, just shifted by a quarter period, $\\frac{\\pi}{2}$."], r`Cosine shifted right by $\frac{\pi}{2}$ is sine.`),
     num(3, r`What is the maximum value of $y = \cos x$ on $[0, 2\pi]$, and at how many points does it occur? Enter the number of points.`, 2, {}, ["Max 1 at x = 0 and x = 2π."], r`Two points: $0$ and $2\pi$.`, "review"),
   ],
 });

@@ -35,10 +35,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Indirect measurement with shadows or mirrors goes back to Thales measuring the Great Pyramid. Cameras, pinhole projectors and the human eye form similar triangles between object and image.`),
   ],
   questions: [
-    mc(1, r`Two triangles each have angles of $35^\circ$ and $80^\circ$. Are they similar?`, ["Yes, by AA", "No", "Only if a side matches", "Yes, by SSS"], 0, [], r`Two pairs of congruent angles: AA.`),
+    mc(1, r`Two triangles each have angles of $35^\circ$ and $80^\circ$. Are they similar?`, ["Yes, by AA", "No", "Only if a side matches", "Yes, by SSS"], 0, ["Two angles of a triangle determine the third, since they sum to 180°.", "The AA criterion needs two pairs of congruent angles. Do these triangles have them?"], r`Two pairs of congruent angles: AA.`),
     mc(2, r`Which pair of triangles is similar? (Side lengths given.)`, ["4, 6, 8 and 6, 9, 12", "3, 4, 5 and 4, 5, 6", "5, 5, 8 and 10, 10, 12", "2, 3, 4 and 4, 6, 9"], 0, ["Check that all three ratios are equal."], r`$\frac{6}{4} = \frac{9}{6} = \frac{12}{8} = 1.5$.`),
     num(2, r`In $\triangle ABC$, $\overline{DE} \parallel \overline{BC}$ with $AD = 4$, $DB = 6$, $DE = 5$. Find $BC$.`, 12.5, {}, ["AB = 10.", r`$\frac{BC}{DE} = \frac{AB}{AD}$.`], r`$BC = 5 \cdot \frac{10}{4} = 12.5$.`),
-    num(2, r`A 2 m pole casts a 3 m shadow when a building casts a 45 m shadow. How tall is the building?`, 30, { unit: "m" }, [], r`$45 \cdot \frac{2}{3} = 30$ m.`),
+    num(2, r`A 2 m pole casts a 3 m shadow when a building casts a 45 m shadow. How tall is the building?`, 30, { unit: "m" }, ["The sun's rays hit both at the same angle, so the pole and the building form similar triangles with their shadows.", "Set up $\\frac{2}{3} = \\frac{h}{45}$ and solve for $h$."], r`$45 \cdot \frac{2}{3} = 30$ m.`),
     mc(3, r`$\triangle PQR$ has $PQ = 8$, $PR = 12$, $\angle P = 50^\circ$. $\triangle XYZ$ has $XY = 10$, $XZ = 15$, $\angle X = 50^\circ$. Are they similar?`, ["Yes, SAS~", "Yes, SSS~", "No", "Yes, AA"], 0, [r`$\frac{10}{8} = \frac{15}{12}$?`], r`Both ratios are 1.25 and the included angles are equal: SAS~.`, "review"),
   ],
 });

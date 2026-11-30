@@ -31,10 +31,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Animation and video games move sprites with translation vectors every frame. Wallpaper and tile patterns repeat a motif by translation.`),
   ],
   questions: [
-    short(1, r`Translate $(4, -2)$ by $(x, y) \to (x - 3, y + 5)$. Enter as (x,y).`, ["(1,3)"], [], r`$(4 - 3, -2 + 5) = (1, 3)$.`),
+    short(1, r`Translate $(4, -2)$ by $(x, y) \to (x - 3, y + 5)$. Enter as (x,y).`, ["(1,3)"], ["The rule says subtract 3 from the x-coordinate and add 5 to the y-coordinate.", "Compute $4 - 3$ and $-2 + 5$."], r`$(4 - 3, -2 + 5) = (1, 3)$.`),
     short(2, r`$A(-6, 2)$ maps to $A'(1, -4)$. Write the translation vector as <a,b>.`, ["<7,-6>", "⟨7,-6⟩", "(7,-6)"], ["Subtract preimage from image."], r`$\langle 1 - (-6), -4 - 2 \rangle = \langle 7, -6 \rangle$.`),
-    short(2, r`Under the same translation, where does $B(0, 0)$ go? Enter as (x,y).`, ["(7,-6)"], [], r`$(7, -6)$.`),
-    mc(2, r`Which property is NOT preserved by every translation?`, ["Side lengths", "Angle measures", "Position on the plane", "Orientation"], 2, [], r`A translation moves the figure, so its position changes; lengths, angles and orientation stay the same.`),
+    short(2, r`A translation maps $A(-6, 2)$ to $A'(1, -4)$. Where does the same translation send $B(0, 0)$? Enter as (x,y).`, ["(7,-6)"], ["Find the translation vector first: subtract A's coordinates from A′'s.", "The vector is $\\langle 1 - (-6), -4 - 2 \\rangle$. Add it to $B(0, 0)$."], r`The vector is $\langle 7, -6 \rangle$, so $B(0, 0) \to (0 + 7, 0 - 6) = (7, -6)$.`),
+    mc(2, r`Which property is NOT preserved by every translation?`, ["Side lengths", "Angle measures", "Position on the plane", "Orientation"], 2, ["A translation slides every point the same distance in the same direction, without turning or flipping.", "Ask which listed feature changes when you slide a shape across the page."], r`A translation moves the figure, so its position changes; lengths, angles and orientation stay the same.`),
     short(3, r`A translation maps $(2, 5)$ to $(-1, 9)$. Where does it map $(-3, -3)$? Enter as (x,y).`, ["(-6,1)"], ["The vector is ⟨−3, 4⟩."], r`$(-3 - 3, -3 + 4) = (-6, 1)$.`, "review"),
   ],
 });

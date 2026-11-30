@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Before running a study, researchers use this distribution to see how likely they are to detect a real difference in means with the sample sizes they can afford.`),
   ],
   questions: [
-    num(1, r`$\mu_1 = 75$, $\mu_2 = 70$. Find the mean of $\bar{x}_1 - \bar{x}_2$.`, 5, {}, [], r`$75 - 70 = 5$.`),
-    num(2, r`$\sigma_1 = 10$, $n_1 = 25$, $\sigma_2 = 12$, $n_2 = 36$. Find the SD of $\bar{x}_1 - \bar{x}_2$ to two decimal places.`, 2.83, { tolerance: 0.01 }, [], r`$\sqrt{4 + 4} = \sqrt{8} \approx 2.83$.`),
-    mc(2, r`Both populations are skewed, with $n_1 = 50$ and $n_2 = 12$. Is $\bar{x}_1 - \bar{x}_2$ approximately normal?`, ["Yes", "Not necessarily: n₂ is small and that population is skewed", "Only if μ₁ = μ₂", "Always"], 1, [], r`Both samples need to be large (or their populations normal).`),
-    mc(3, r`Why is the SD of the difference larger than either group's SD of $\bar{x}$?`, ["Rounding", "Variability from both independent samples adds", "Because μ₁ > μ₂", "It isn't"], 1, [], r`Variances add.`, "review"),
+    num(1, r`$\mu_1 = 75$, $\mu_2 = 70$. Find the mean of $\bar{x}_1 - \bar{x}_2$.`, 5, {}, ["The mean of $\\bar{x}_1 - \\bar{x}_2$ is $\\mu_1 - \\mu_2$.", "Compute $75 - 70$."], r`$75 - 70 = 5$.`),
+    num(2, r`$\sigma_1 = 10$, $n_1 = 25$, $\sigma_2 = 12$, $n_2 = 36$. Find the SD of $\bar{x}_1 - \bar{x}_2$ to two decimal places.`, 2.83, { tolerance: 0.01 }, ["Use $\\sigma = \\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}}$.", "$\\frac{10^2}{25} = 4$ and $\\frac{12^2}{36} = 4$. Take $\\sqrt{4 + 4}$ and round to two decimal places."], r`$\sqrt{4 + 4} = \sqrt{8} \approx 2.83$.`),
+    mc(2, r`Both populations are skewed, with $n_1 = 50$ and $n_2 = 12$. Is $\bar{x}_1 - \bar{x}_2$ approximately normal?`, ["Yes", "Not necessarily: n₂ is small and that population is skewed", "Only if μ₁ = μ₂", "Always"], 1, ["The difference is approximately normal when each $\\bar{x}$ is: each population normal or each sample size at least 30.", "Check each sample. With skewed populations, is $n_1 = 50$ large enough? Is $n_2 = 12$?"], r`Both samples need to be large (or their populations normal).`),
+    mc(3, r`Why is the SD of the difference larger than either group's SD of $\bar{x}$?`, ["Rounding", "Variability from both independent samples adds", "Because μ₁ > μ₂", "It isn't"], 1, ["The SD of the difference is $\\sqrt{\\sigma^2_{\\bar{x}_1} + \\sigma^2_{\\bar{x}_2}}$.", "What happens to variances when you combine two independent sources of variation, even by subtracting?"], r`Variances add.`, "review"),
   ],
 });

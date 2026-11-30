@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`The area covered by one antenna but not another, both with polar coverage patterns, is an area between polar curves.`),
   ],
   questions: [
-    num(1, r`Find the area inside $r = 2$ and outside $r = 1$, to three decimal places.`, 9.425, { tolerance: 0.002 }, [], r`$\frac{1}{2}\int_0^{2\pi}(4 - 1)\,d\theta = 3\pi$.`),
-    mc(2, r`Where do $r = 1$ and $r = 2\cos\theta$ intersect (for $-\pi < \theta \le \pi$)?`, [r`$\theta = \pm\frac{\pi}{6}$`, r`$\theta = \pm\frac{\pi}{3}$`, r`$\theta = \pm\frac{\pi}{4}$`, r`$\theta = 0$`], 1, [], r`$\cos\theta = \frac{1}{2}$.`),
+    num(1, r`Find the area inside $r = 2$ and outside $r = 1$, to three decimal places.`, 9.425, { tolerance: 0.002 }, ["Area between polar curves is $\\frac{1}{2}\\int (R^2 - r^2)\\,d\\theta$, with R the outer curve.", "Here R = 2 and r = 1 for the full circle: compute $\\frac{1}{2}\\int_0^{2\\pi}(4 - 1)\\,d\\theta$."], r`$\frac{1}{2}\int_0^{2\pi}(4 - 1)\,d\theta = 3\pi$.`),
+    mc(2, r`Where do $r = 1$ and $r = 2\cos\theta$ intersect (for $-\pi < \theta \le \pi$)?`, [r`$\theta = \pm\frac{\pi}{6}$`, r`$\theta = \pm\frac{\pi}{3}$`, r`$\theta = \pm\frac{\pi}{4}$`, r`$\theta = 0$`], 1, ["Curves intersect where their r-values are equal: set $2\\cos\\theta = 1$.", "Solve $\\cos\\theta = \\frac{1}{2}$ for θ in $(-\\pi, \\pi]$."], r`$\cos\theta = \frac{1}{2}$.`),
     num(2, r`Find the area inside $r = 2\cos\theta$ and outside $r = 1$, to three decimal places.`, 1.913, { tolerance: 0.002 }, [r`$\frac{1}{2}\int_{-\pi/3}^{\pi/3}(4\cos^2\theta - 1)\,d\theta$.`], r`$\frac{\pi}{3} + \frac{\sqrt{3}}{2} \approx 1.913$.`),
-    mc(3, r`In $\frac{1}{2}\int (R^2 - r^2)\,d\theta$, a student writes $\frac{1}{2}\int (R - r)^2\,d\theta$. The error is…`, ["wrong limits", "squaring the difference instead of subtracting squares", "missing the ½", "nothing"], 1, [], r`Same mistake as with washers.`, "review"),
+    mc(3, r`In $\frac{1}{2}\int (R^2 - r^2)\,d\theta$, a student writes $\frac{1}{2}\int (R - r)^2\,d\theta$. The error is…`, ["wrong limits", "squaring the difference instead of subtracting squares", "missing the ½", "nothing"], 1, ["Compare $R^2 - r^2$ with $(R - r)^2$. Are they equal in general?", "Expand $(R - r)^2 = R^2 - 2Rr + r^2$. Which step of the setup did the student change?"], r`Same mistake as with washers.`, "review"),
   ],
 });

@@ -26,9 +26,9 @@ export default lesson({
     callout("tip", "Try this", r`Step through Z = 5 to 10 and watch Hund's rule: the 2p electrons spread out before they pair. Then try Z = 24 and 29.`, "experiment"),
   ],
   questions: [
-    num(2, r`How many unpaired electrons does nitrogen (1s² 2s² 2p³) have?`, 3, {}, [], r`Hund's rule: one in each 2p orbital.`),
-    num(2, r`How many valence electrons does phosphorus ([Ne] 3s² 3p³) have?`, 5, {}, [], r`$2 + 3$.`),
-    mc(2, r`Which is the correct configuration for sulfur (16 e⁻)?`, ["1s² 2s² 2p⁶ 3s² 3p⁴", "1s² 2s² 2p⁶ 3s⁶", "1s² 2s² 2p⁸ 3s² 3p²", "[Ar] 3s² 3p⁴"], 0, [], r`Fill in order to 16.`),
-    mc(3, r`Which rule says two electrons in one orbital must have opposite spins?`, ["Aufbau", "Hund's rule", "Pauli exclusion", "octet rule"], 2, [], r`No two electrons share all quantum numbers.`, "review"),
+    num(2, r`How many unpaired electrons does nitrogen (1s² 2s² 2p³) have?`, 3, {}, ["Hund's rule: electrons spread out singly over orbitals of equal energy before pairing up.", "The 2p sublevel has three orbitals. Place nitrogen's three 2p electrons one at a time and count the unpaired ones."], r`Hund's rule: one in each 2p orbital.`),
+    num(2, r`How many valence electrons does phosphorus ([Ne] 3s² 3p³) have?`, 5, {}, ["Valence electrons are those in the highest energy level, here n = 3.", "Add the electrons in 3s and 3p from [Ne] 3s² 3p³."], r`$2 + 3$.`),
+    mc(2, r`Which is the correct configuration for sulfur (16 e⁻)?`, ["1s² 2s² 2p⁶ 3s² 3p⁴", "1s² 2s² 2p⁶ 3s⁶", "1s² 2s² 2p⁸ 3s² 3p²", "[Ar] 3s² 3p⁴"], 0, ["Fill sublevels in order 1s, 2s, 2p, 3s, 3p, with at most 2 electrons per s and 6 per p.", "Check each option: are the capacities respected, and do the superscripts add to 16? [Ar] alone already holds 18."], r`Fill in order to 16.`),
+    mc(3, r`Which rule says two electrons in one orbital must have opposite spins?`, ["Aufbau", "Hund's rule", "Pauli exclusion", "octet rule"], 2, ["Three of the options are about how electrons fill orbitals; this one is about the two electrons sharing a single orbital.", "Which principle says no two electrons in an atom can have the same set of four quantum numbers?"], r`No two electrons share all quantum numbers.`, "review"),
   ],
 });

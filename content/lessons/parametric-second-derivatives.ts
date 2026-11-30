@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Concavity of a parametric path tells which way a vehicle is turning, which matters in designing safe road and track curves.`),
   ],
   questions: [
-    num(1, r`$x = t$, $y = t^3$. Find $\frac{d^2y}{dx^2}$ at $t = 2$.`, 12, {}, [], r`With $x = t$, it's just $6t$.`),
-    num(2, r`$x = 2t$, $y = t^2$. Find $\frac{d^2y}{dx^2}$.`, 0.5, { tolerance: 0.001 }, [], r`$\frac{dy}{dx} = t$; $\frac{1}{2}$.`),
+    num(1, r`$x = t$, $y = t^3$. Find $\frac{d^2y}{dx^2}$ at $t = 2$.`, 12, {}, ["Since x = t, derivatives with respect to x are the same as with respect to t.", "Differentiate $y = t^3$ twice, then substitute t = 2."], r`With $x = t$, it's just $6t$.`),
+    num(2, r`$x = 2t$, $y = t^2$. Find $\frac{d^2y}{dx^2}$.`, 0.5, { tolerance: 0.001 }, ["First find $\\frac{dy}{dx} = \\frac{2t}{2} = t$.", "Then $\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(dy/dx)}{dx/dt}$. Differentiate t and divide by dx/dt = 2."], r`$\frac{dy}{dx} = t$; $\frac{1}{2}$.`),
     num(2, r`$x = \cos t$, $y = \sin t$. Find $\frac{d^2y}{dx^2}$ at $t = \frac{\pi}{2}$.`, -1, {}, [r`$\frac{dy}{dx} = -\cot t$.`], r`$\frac{\csc^2 t}{-\sin t} = -\csc^3 t = -1$: the top of the circle is concave down.`),
-    mc(3, r`If $\frac{d}{dt}\left(\frac{dy}{dx}\right) > 0$ and $\frac{dx}{dt} < 0$, the curve is…`, ["concave up", "concave down", "linear", "can't tell"], 1, [], r`Positive divided by negative.`, "review"),
+    mc(3, r`If $\frac{d}{dt}\left(\frac{dy}{dx}\right) > 0$ and $\frac{dx}{dt} < 0$, the curve is…`, ["concave up", "concave down", "linear", "can't tell"], 1, ["The parametric second derivative is $\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(dy/dx)}{dx/dt}$.", "What sign do you get when dividing a positive number by a negative one? What does that sign say about concavity?"], r`Positive divided by negative.`, "review"),
   ],
 });

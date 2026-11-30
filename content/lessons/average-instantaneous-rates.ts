@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`A car's trip computer reports average speed; its speedometer reports instantaneous speed. Calculus is the bridge between the two.`),
   ],
   questions: [
-    num(1, r`Find the average rate of change of $f(x) = x^3$ on $[1, 3]$.`, 13, {}, [], r`$\frac{27 - 1}{2} = 13$.`),
-    num(2, r`Water volume is $V(t) = 200 - 4t^2$ liters. Find the average rate of change on $[0, 5]$, in liters per minute.`, -20, { unit: "L/min" }, [], r`$\frac{100 - 200}{5} = -20$.`),
+    num(1, r`Find the average rate of change of $f(x) = x^3$ on $[1, 3]$.`, 13, {}, ["Average rate of change on $[a, b]$ is $\\frac{f(b) - f(a)}{b - a}$.", "Compute $\\frac{3^3 - 1^3}{3 - 1}$."], r`$\frac{27 - 1}{2} = 13$.`),
+    num(2, r`Water volume is $V(t) = 200 - 4t^2$ liters. Find the average rate of change on $[0, 5]$, in liters per minute.`, -20, { unit: "L/min" }, ["Use $\\frac{V(5) - V(0)}{5 - 0}$.", "$V(0) = 200$ and $V(5) = 200 - 4(25)$. Subtract and divide by 5."], r`$\frac{100 - 200}{5} = -20$.`),
     num(2, r`Use the limit to find the instantaneous rate of change of $f(x) = x^3$ at $x = 2$.`, 12, {}, [r`$(2 + h)^3 = 8 + 12h + 6h^2 + h^3$.`], r`$\frac{12h + 6h^2 + h^3}{h} \to 12$.`),
-    num(3, r`For $s(t) = 16t^2$, find the average velocity on $[2, 2.1]$, in ft/s.`, 65.6, { tolerance: 0.01, unit: "ft/s" }, [], r`$64 + 16(0.1) = 65.6$, close to the instantaneous 64.`, "review"),
+    num(3, r`For $s(t) = 16t^2$, find the average velocity on $[2, 2.1]$, in ft/s.`, 65.6, { tolerance: 0.01, unit: "ft/s" }, ["Average velocity is $\\frac{s(2.1) - s(2)}{2.1 - 2}$.", "$s(2) = 64$ and $s(2.1) = 16(2.1)^2 = 16(4.41)$. Find the difference and divide by 0.1."], r`$64 + 16(0.1) = 65.6$, close to the instantaneous 64.`, "review"),
   ],
 });

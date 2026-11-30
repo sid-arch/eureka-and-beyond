@@ -22,9 +22,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Silicon, a metalloid, became the basis of computer chips; noble gases' stability makes them useful in lighting and welding.`),
   ],
   questions: [
-    mc(1, r`Elements in the same group have the same…`, ["mass", "number of valence electrons", "number of energy levels", "number of neutrons"], 1, [], r`That's why they react alike.`),
-    mc(2, r`Which is a halogen?`, ["sodium", "neon", "bromine", "calcium"], 2, [], r`Group 17.`),
-    num(2, r`In which period is potassium ([Ar] 4s¹)?`, 4, {}, [], r`Its outermost level is n = 4.`),
-    mc(3, r`Which element is a metalloid?`, ["Al", "Si", "P", "Mg"], 1, [], r`On the staircase.`, "review"),
+    mc(1, r`Elements in the same group have the same…`, ["mass", "number of valence electrons", "number of energy levels", "number of neutrons"], 1, ["Elements in a column react in similar ways. What part of the atom controls reactivity?", "Moving down a group adds energy levels and mass, but which electron count stays the same?"], r`That's why they react alike.`),
+    mc(2, r`Which is a halogen?`, ["sodium", "neon", "bromine", "calcium"], 2, ["Halogens are the elements of group 17.", "Locate each option: which groups hold sodium, neon and calcium? Which one sits in group 17?"], r`Group 17.`),
+    num(2, r`In which period is potassium ([Ar] 4s¹)?`, 4, {}, ["An element's period number equals the principal energy level of its outermost electrons.", "In [Ar] 4s¹, what is the value of n for the outermost electron?"], r`Its outermost level is n = 4.`),
+    mc(3, r`Which element is a metalloid?`, ["Al", "Si", "P", "Mg"], 1, ["Metalloids sit along the staircase line between metals and nonmetals: B, Si, Ge, As, Sb, Te.", "Al is usually counted as a metal and P as a nonmetal. Check which option is in the staircase list."], r`On the staircase.`, "review"),
   ],
 });

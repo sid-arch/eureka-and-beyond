@@ -34,9 +34,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Engineers limit "jerk", the third derivative of position, in elevators and trains because sudden changes in acceleration feel uncomfortable.`),
   ],
   questions: [
-    num(1, r`If $f(x) = x^5$, find $f'''(1)$.`, 60, {}, [], r`$f''' = 60x^2$.`),
-    num(2, r`If $f(x) = e^{2x}$, find $f''(0)$.`, 4, {}, [], r`$f'' = 4e^{2x}$.`),
+    num(1, r`If $f(x) = x^5$, find $f'''(1)$.`, 60, {}, ["Differentiate $x^5$ three times with the power rule.", "$f' = 5x^4$, $f'' = 20x^3$. Differentiate once more and substitute $x = 1$."], r`$f''' = 60x^2$.`),
+    num(2, r`If $f(x) = e^{2x}$, find $f''(0)$.`, 4, {}, ["Each derivative of $e^{2x}$ brings down a factor of 2 (chain rule).", "$f' = 2e^{2x}$. Differentiate again, then substitute $x = 0$."], r`$f'' = 4e^{2x}$.`),
     mc(2, r`$\frac{d^{30}}{dx^{30}}\cos x$ is…`, [r`$\cos x$`, r`$-\cos x$`, r`$\sin x$`, r`$-\sin x$`], 1, [r`$30 = 4 \cdot 7 + 2$.`], r`The second derivative of $\cos x$ is $-\cos x$.`),
-    num(3, r`For $x^2 + y^2 = 25$, $y'' = -\frac{25}{y^3}$. Find $y''$ at $(0, 5)$.`, -0.2, { tolerance: 0.001 }, [], r`$-\frac{25}{125} = -0.2$: the top of the circle is concave down.`, "review"),
+    num(3, r`For $x^2 + y^2 = 25$, $y'' = -\frac{25}{y^3}$. Find $y''$ at $(0, 5)$.`, -0.2, { tolerance: 0.001 }, ["You're given $y'' = -\\frac{25}{y^3}$; only $y$ matters here.", "At $(0, 5)$, $y = 5$, so compute $-\\frac{25}{5^3}$."], r`$-\frac{25}{125} = -0.2$: the top of the circle is concave down.`, "review"),
   ],
 });

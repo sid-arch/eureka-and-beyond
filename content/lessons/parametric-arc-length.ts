@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`A car's odometer reports the arc length of its path, while the displacement shown by GPS is the straight-line change in position.`),
   ],
   questions: [
-    num(1, r`Find the length of $x = 3t$, $y = 4t$ for $0 \le t \le 2$.`, 10, {}, [], r`Speed 5, time 2.`),
-    num(2, r`Find the distance traveled by $x = 2\cos t$, $y = 2\sin t$ for $0 \le t \le \pi$, to three decimal places.`, 6.283, { tolerance: 0.002 }, [], r`Speed 2, time $\pi$: $2\pi$.`),
-    mc(2, r`Which integral gives the length of $x = e^t$, $y = t$ on $[0, 1]$?`, [r`$\int_0^1 \sqrt{e^{2t} + 1}\,dt$`, r`$\int_0^1 (e^t + 1)\,dt$`, r`$\int_0^1 \sqrt{e^t + t}\,dt$`, r`$\int_0^1 \sqrt{1 + e^t}\,dt$`], 0, [], r`$x' = e^t$, $y' = 1$.`),
-    num(3, r`A particle moves with $x = \cos t$, $y = \sin t$ for $0 \le t \le 4\pi$. What total distance does it travel? Three decimal places.`, 12.566, { tolerance: 0.003 }, [], r`Twice around: $4\pi$ (the curve itself has length $2\pi$).`, "review"),
+    num(1, r`Find the length of $x = 3t$, $y = 4t$ for $0 \le t \le 2$.`, 10, {}, ["Parametric length is $\\int \\sqrt{(dx/dt)^2 + (dy/dt)^2}\\,dt$.", "dx/dt = 3 and dy/dt = 4, so the speed is constant at $\\sqrt{9 + 16}$. Multiply by the time interval."], r`Speed 5, time 2.`),
+    num(2, r`Find the distance traveled by $x = 2\cos t$, $y = 2\sin t$ for $0 \le t \le \pi$, to three decimal places.`, 6.283, { tolerance: 0.002 }, ["Distance traveled is $\\int_0^\\pi \\sqrt{(x')^2 + (y')^2}\\,dt$.", "$x' = -2\\sin t$ and $y' = 2\\cos t$, so the speed is $\\sqrt{4\\sin^2 t + 4\\cos^2 t} = 2$. Multiply by the length of the interval."], r`Speed 2, time $\pi$: $2\pi$.`),
+    mc(2, r`Which integral gives the length of $x = e^t$, $y = t$ on $[0, 1]$?`, [r`$\int_0^1 \sqrt{e^{2t} + 1}\,dt$`, r`$\int_0^1 (e^t + 1)\,dt$`, r`$\int_0^1 \sqrt{e^t + t}\,dt$`, r`$\int_0^1 \sqrt{1 + e^t}\,dt$`], 0, ["Parametric length is $\\int_0^1 \\sqrt{(x')^2 + (y')^2}\\,dt$.", "Find $x' $ for $x = e^t$ and $y'$ for y = t, square each, and match the integrand."], r`$x' = e^t$, $y' = 1$.`),
+    num(3, r`A particle moves with $x = \cos t$, $y = \sin t$ for $0 \le t \le 4\pi$. What total distance does it travel? Three decimal places.`, 12.566, { tolerance: 0.003 }, ["Distance traveled integrates speed over the whole time, even if the path repeats.", "The speed is $\\sqrt{\\sin^2 t + \\cos^2 t} = 1$. Multiply by the length of $[0, 4\\pi]$."], r`Twice around: $4\pi$ (the curve itself has length $2\pi$).`, "review"),
   ],
 });

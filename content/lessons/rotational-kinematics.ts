@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`A car's speedometer counts wheel rotations and multiplies by the wheel radius; oversized tires make it read too low.`),
   ],
   questions: [
-    num(1, r`Convert 33.3 rpm (a vinyl record) to rad/s.`, 3.49, { tolerance: 0.01, unit: "rad/s" }, [], r`$33.3 \cdot \frac{2\pi}{60}$.`),
-    num(2, r`Find the centripetal acceleration at r = 0.3 m when ω = 10 rad/s.`, 30, { unit: "m/s²" }, [], r`$r\omega^2 = 0.3(100)$.`),
-    num(2, r`A fan at 20 rad/s slows uniformly to rest in 4 s. Find α.`, -5, { unit: "rad/s²" }, [], r`$\frac{0 - 20}{4}$.`),
-    mc(3, r`On a spinning merry-go-round, a child at the rim compared with one halfway out has…`, ["the same ω and twice the speed", "twice ω and the same speed", "the same ω and speed", "half the speed"], 0, [], r`$v = r\omega$ with $\omega$ shared.`, "review"),
+    num(1, r`Convert 33.3 rpm (a vinyl record) to rad/s.`, 3.49, { tolerance: 0.01, unit: "rad/s" }, ["One revolution is $2\\pi$ radians, and one minute is 60 seconds.", "Compute $33.3 \\times \\frac{2\\pi}{60}$."], r`$33.3 \cdot \frac{2\pi}{60}$.`),
+    num(2, r`Find the centripetal acceleration at r = 0.3 m when ω = 10 rad/s.`, 30, { unit: "m/s²" }, ["With angular speed, centripetal acceleration is $a_c = r\\omega^2$.", "Substitute: $0.3 \\times 10^2$."], r`$r\omega^2 = 0.3(100)$.`),
+    num(2, r`A fan at 20 rad/s slows uniformly to rest in 4 s. Find α.`, -5, { unit: "rad/s²" }, ["Angular acceleration is the change in angular velocity over time: $\\alpha = \\frac{\\omega_f - \\omega_i}{t}$.", "Substitute: $\\frac{0 - 20}{4}$. Expect a negative sign since it slows."], r`$\frac{0 - 20}{4}$.`),
+    mc(3, r`On a spinning merry-go-round, a child at the rim compared with one halfway out has…`, ["the same ω and twice the speed", "twice ω and the same speed", "the same ω and speed", "half the speed"], 0, ["Every point on a rigid spinning object turns through the same angle in the same time. What does that say about ω?", "Linear speed is $v = r\\omega$. Compare $r$ for the two children."], r`$v = r\omega$ with $\omega$ shared.`, "review"),
   ],
 });

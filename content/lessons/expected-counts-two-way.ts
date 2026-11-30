@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Expected counts are the benchmark for every chi-square test of homogeneity or independence.`),
   ],
   questions: [
-    num(1, r`Row total 50, column total 80, table total 200. Find the expected count.`, 20, {}, [], r`$\frac{50 \cdot 80}{200} = 20$.`),
-    num(2, r`How many degrees of freedom does a 3 × 4 table have?`, 6, {}, [], r`$2 \cdot 3 = 6$.`),
-    mc(2, r`Expected counts represent…`, ["the observed data", "counts if there were no association", "counts in a random sample", "the largest counts"], 1, [], r`They are computed assuming $H_0$.`),
+    num(1, r`Row total 50, column total 80, table total 200. Find the expected count.`, 20, {}, ["Expected count = (row total × column total) ÷ table total.", "Compute $\\frac{50 \\cdot 80}{200}$."], r`$\frac{50 \cdot 80}{200} = 20$.`),
+    num(2, r`How many degrees of freedom does a 3 × 4 table have?`, 6, {}, ["For a two-way table, df = (rows − 1)(columns − 1).", "A 3 × 4 table has 3 rows and 4 columns. Compute (3 − 1)(4 − 1)."], r`$2 \cdot 3 = 6$.`),
+    mc(2, r`Expected counts represent…`, ["the observed data", "counts if there were no association", "counts in a random sample", "the largest counts"], 1, ["Expected counts are calculated assuming the null hypothesis is true.", "In a two-way table test, what does $H_0$ say about the relationship between the two variables?"], r`They are computed assuming $H_0$.`),
     num(3, r`A 2 × 2 table has total 400; row 1 total 150; column 1 total 240. Find the expected count in row 2, column 1.`, 150, {}, [r`Row 2 total is 250.`], r`$\frac{250 \cdot 240}{400} = 150$.`, "review"),
   ],
 });

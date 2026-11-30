@@ -34,10 +34,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Every derivative from the definition is a 0/0 limit, so these rewriting skills are used constantly in the rest of the course.`),
   ],
   questions: [
-    num(1, r`Find $\lim_{x \to 2} (x^3 - x)$.`, 6, {}, [], r`Substitute: $8 - 2 = 6$.`),
-    num(2, r`Find $\lim_{x \to -3} \dfrac{x^2 - 9}{x + 3}$.`, -6, {}, [], r`$\frac{(x - 3)(x + 3)}{x + 3} = x - 3 \to -6$.`),
-    num(2, r`Find $\lim_{x \to 0} \dfrac{\sin 5x}{2x}$.`, 2.5, { tolerance: 0.001 }, [], r`$\frac{5}{2} \cdot \frac{\sin 5x}{5x} \to 2.5$.`),
+    num(1, r`Find $\lim_{x \to 2} (x^3 - x)$.`, 6, {}, ["$x^3 - x$ is a polynomial, so direct substitution works.", "Evaluate $2^3 - 2$."], r`Substitute: $8 - 2 = 6$.`),
+    num(2, r`Find $\lim_{x \to -3} \dfrac{x^2 - 9}{x + 3}$.`, -6, {}, ["Substituting $x = -3$ gives $\\frac{0}{0}$, so simplify first. $x^2 - 9$ is a difference of squares.", "Factor $x^2 - 9 = (x - 3)(x + 3)$, cancel $x + 3$, then substitute $x = -3$."], r`$\frac{(x - 3)(x + 3)}{x + 3} = x - 3 \to -6$.`),
+    num(2, r`Find $\lim_{x \to 0} \dfrac{\sin 5x}{2x}$.`, 2.5, { tolerance: 0.001 }, ["Use $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$. You need the argument $5x$ in the denominator too.", "Rewrite $\\frac{\\sin 5x}{2x} = \\frac{5}{2} \\cdot \\frac{\\sin 5x}{5x}$. What does the second factor approach?"], r`$\frac{5}{2} \cdot \frac{\sin 5x}{5x} \to 2.5$.`),
     num(2, r`Find $\lim_{x \to 4} \dfrac{x - 4}{\sqrt{x} - 2}$.`, 4, {}, [r`$x - 4 = (\sqrt{x} - 2)(\sqrt{x} + 2)$.`], r`$\sqrt{x} + 2 \to 4$.`),
-    mc(3, r`Substituting into $\lim_{x \to 2} \frac{x + 1}{x - 2}$ gives $\frac{3}{0}$. What can you conclude?`, ["The limit is 0", "The limit is infinite or does not exist; check one-sided signs", "The limit is 3", "Factor and cancel"], 1, [], r`From the right it goes to $+\infty$, from the left to $-\infty$, so the two-sided limit does not exist.`, "review"),
+    mc(3, r`Substituting into $\lim_{x \to 2} \frac{x + 1}{x - 2}$ gives $\frac{3}{0}$. What can you conclude?`, ["The limit is 0", "The limit is infinite or does not exist; check one-sided signs", "The limit is 3", "Factor and cancel"], 1, ["A nonzero number over 0 means the function blows up near $x = 2$; it is not a $\\frac{0}{0}$ form.", "Check the sign of $\\frac{x+1}{x-2}$ just left and just right of 2. Do the two sides go the same way?"], r`From the right it goes to $+\infty$, from the left to $-\infty$, so the two-sided limit does not exist.`, "review"),
   ],
 });

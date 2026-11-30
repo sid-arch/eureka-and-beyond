@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Manufacturers estimate mean product lifetimes, and researchers report mean blood pressure changes, with t intervals.`),
   ],
   questions: [
-    num(1, r`Find the standard error $\frac{s}{\sqrt{n}}$ for $s = 10$ and $n = 25$.`, 2, {}, [], r`$\frac{10}{5} = 2$.`),
-    mc(2, r`For the same confidence level, $t^*$ with 5 degrees of freedom is…`, [r`smaller than $z^*$`, r`larger than $z^*$`, r`equal to $z^*$`, "negative"], 1, [], r`Heavier tails mean larger critical values.`),
-    num(2, r`A 95% t interval uses $t^* = 2.064$, $\bar{x} = 30$ and $SE = 1.5$. Find the upper bound to two decimal places.`, 33.1, { tolerance: 0.01 }, [], r`$30 + 2.064(1.5) = 33.096 \approx 33.10$.`),
-    mc(3, r`A sample of 12 has a strongly skewed dot plot with an outlier. Is a t interval appropriate?`, ["Yes, always", "No: the Normal/Large Sample condition isn't met", "Yes, because n < 30", "Only at 99% confidence"], 1, [], r`With a small sample, strong skew and outliers make the t procedure unreliable.`, "review"),
+    num(1, r`Find the standard error $\frac{s}{\sqrt{n}}$ for $s = 10$ and $n = 25$.`, 2, {}, ["Substitute into $\\frac{s}{\\sqrt{n}}$.", "$\\sqrt{25} = 5$, so compute $\\frac{10}{5}$."], r`$\frac{10}{5} = 2$.`),
+    mc(2, r`For the same confidence level, $t^*$ with 5 degrees of freedom is…`, [r`smaller than $z^*$`, r`larger than $z^*$`, r`equal to $z^*$`, "negative"], 1, ["t distributions have heavier tails than the standard normal, especially with few degrees of freedom.", "With heavier tails, do you need to go farther out or less far to capture the same middle area?"], r`Heavier tails mean larger critical values.`),
+    num(2, r`A 95% t interval uses $t^* = 2.064$, $\bar{x} = 30$ and $SE = 1.5$. Find the upper bound to two decimal places.`, 33.1, { tolerance: 0.01 }, ["The upper bound is $\\bar{x} + t^* \\cdot SE$.", "Compute $30 + 2.064(1.5)$ and round to two decimal places."], r`$30 + 2.064(1.5) = 33.096 \approx 33.10$.`),
+    mc(3, r`A sample of 12 has a strongly skewed dot plot with an outlier. Is a t interval appropriate?`, ["Yes, always", "No: the Normal/Large Sample condition isn't met", "Yes, because n < 30", "Only at 99% confidence"], 1, ["A t interval needs the Normal/Large Sample condition: n ≥ 30, or a roughly symmetric sample with no outliers.", "Here n = 12, under 30. Does a strongly skewed dot plot with an outlier meet the condition?"], r`With a small sample, strong skew and outliers make the t procedure unreliable.`, "review"),
   ],
 });

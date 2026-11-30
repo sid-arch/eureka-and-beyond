@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`PET scans detect the gamma rays from positron–electron annihilation, and smoke detectors use americium-241, an alpha emitter.`),
   ],
   questions: [
-    num(2, r`Thorium-232 (Z = 90) decays to lead-208 (Z = 82). How many alpha decays occur?`, 6, {}, [], r`$\frac{232 - 208}{4}$.`),
-    num(3, r`How many beta-minus decays in that series?`, 4, {}, [], r`$90 - 12 = 78$, and $82 - 78 = 4$.`),
-    mc(2, r`Which decay leaves both A and Z unchanged?`, ["alpha", "beta-minus", "beta-plus", "gamma"], 3, [], r`A gamma ray is just a photon.`),
-    mc(3, r`Cobalt-60 (Z = 27) undergoes β⁻ decay. The product is…`, ["iron-60 (Z = 26)", "nickel-60 (Z = 28)", "cobalt-59", "manganese-56"], 1, [], r`Z + 1, same A.`, "review"),
+    num(2, r`Thorium-232 (Z = 90) decays to lead-208 (Z = 82). How many alpha decays occur?`, 6, {}, ["Only alpha decay changes the mass number, reducing A by 4 each time. Beta decays leave A unchanged.", "The total drop in A is 232 − 208. Divide by 4."], r`$\frac{232 - 208}{4}$.`),
+    num(3, r`How many beta-minus decays in that series?`, 4, {}, ["Each alpha decay lowers Z by 2; each beta-minus decay raises Z by 1. Use the 6 alpha decays from the previous question.", "Six alphas take Z from 90 down to 90 − 12. How many +1 steps are needed to reach lead's Z = 82?"], r`$90 - 12 = 78$, and $82 - 78 = 4$.`),
+    mc(2, r`Which decay leaves both A and Z unchanged?`, ["alpha", "beta-minus", "beta-plus", "gamma"], 3, ["Recall what each decay emits: alpha (helium nucleus), β⁻ (electron), β⁺ (positron), gamma (photon).", "Which emission carries no mass number and no charge, so the nucleus only loses energy?"], r`A gamma ray is just a photon.`),
+    mc(3, r`Cobalt-60 (Z = 27) undergoes β⁻ decay. The product is…`, ["iron-60 (Z = 26)", "nickel-60 (Z = 28)", "cobalt-59", "manganese-56"], 1, ["In β⁻ decay a neutron turns into a proton and an electron is emitted. How do A and Z change?", "Z goes from 27 to 27 + 1 while A stays 60. Which element has that new atomic number?"], r`Z + 1, same A.`, "review"),
   ],
 });

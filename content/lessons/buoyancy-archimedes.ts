@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Steel ships float because their hulls enclose air, making the average density low; submarines and fish adjust buoyancy by taking in or releasing water or gas.`),
   ],
   questions: [
-    num(2, r`A 3 L rock of density 2500 kg/m³ lies underwater. Find its apparent weight.`, 44.1, { tolerance: 0.1, unit: "N" }, [], r`$(2500 - 1000)(0.003)(9.8)$.`),
-    num(1, r`Wood of density 800 kg/m³ floats in water. What percent is submerged?`, 80, { unit: "%" }, [], r`$\frac{800}{1000}$.`),
-    mc(2, r`A ship sails from a river (fresh water) into the sea. It…`, ["sinks lower", "rises slightly", "stays at the same level", "sinks"], 1, [], r`Seawater is denser, so less volume is needed to displace the ship's weight.`),
-    mc(3, r`Two blocks of equal volume, one aluminum and one lead, are fully submerged in water. The buoyant force is…`, ["larger on lead", "larger on aluminum", "the same on both", "zero on lead"], 2, [], r`$F_b$ depends only on the displaced volume.`, "review"),
+    num(2, r`A 3 L rock of density 2500 kg/m³ lies underwater. Find its apparent weight.`, 44.1, { tolerance: 0.1, unit: "N" }, ["Apparent weight is the true weight minus the buoyant force (the weight of water displaced).", "Volume is 3 L = 0.003 m³. Weight is $2500(0.003)(9.8)$; buoyant force is $1000(0.003)(9.8)$.", "Subtract: $(2500 - 1000)(0.003)(9.8)$."], r`$(2500 - 1000)(0.003)(9.8)$.`),
+    num(1, r`Wood of density 800 kg/m³ floats in water. What percent is submerged?`, 80, { unit: "%" }, ["A floating object displaces its own weight of water, so the fraction submerged is $\\frac{\\rho_{object}}{\\rho_{water}}$.", "Compute $\\frac{800}{1000}$ and write it as a percent."], r`$\frac{800}{1000}$.`),
+    mc(2, r`A ship sails from a river (fresh water) into the sea. It…`, ["sinks lower", "rises slightly", "stays at the same level", "sinks"], 1, ["A floating ship displaces water equal to its own weight, which doesn't change.", "Seawater is denser than fresh water. Does it take more or less volume of seawater to weigh the same?"], r`Seawater is denser, so less volume is needed to displace the ship's weight.`),
+    mc(3, r`Two blocks of equal volume, one aluminum and one lead, are fully submerged in water. The buoyant force is…`, ["larger on lead", "larger on aluminum", "the same on both", "zero on lead"], 2, ["Archimedes' principle: the buoyant force equals the weight of fluid displaced.", "A fully submerged block displaces its own volume of water. Does the block's material change that volume?"], r`$F_b$ depends only on the displaced volume.`, "review"),
   ],
 });

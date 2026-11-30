@@ -35,7 +35,7 @@ export default lesson({
     callout("application", "Where this shows up", r`Navigation (bearings), the pitch of a roof from its rise and run, a ramp's angle from building codes, and the angle a camera must tilt to frame a building are all solved with inverse trig.`),
   ],
   questions: [
-    num(1, r`Find $A$ to the nearest tenth of a degree if $\sin A = 0.5$.`, 30, { unit: "°", tolerance: 0.06 }, [], r`$\sin^{-1}(0.5) = 30^\circ$.`),
+    num(1, r`Find $A$ to the nearest tenth of a degree if $\sin A = 0.5$.`, 30, { unit: "°", tolerance: 0.06 }, ["To find an angle from its sine, use the inverse sine: $A = \\sin^{-1}(0.5)$.", "Which special angle has a sine of exactly $\\frac{1}{2}$? Think of the 30-60-90 triangle."], r`$\sin^{-1}(0.5) = 30^\circ$.`),
     num(2, r`A right triangle has legs 5 and 12. Find the angle opposite the side of length 5, to the nearest tenth of a degree.`, 22.6, { unit: "°", tolerance: 0.06 }, [r`$\tan^{-1}(5/12)$.`], r`$\tan^{-1}(0.4167) \approx 22.6^\circ$.`),
     num(2, r`A right triangle has hypotenuse 20 and a leg of 13. Find the angle adjacent to that leg, to the nearest tenth of a degree.`, 49.5, { unit: "°", tolerance: 0.06 }, [r`$\cos^{-1}(13/20)$.`], r`$\cos^{-1}(0.65) \approx 49.5^\circ$.`),
     num(2, r`A roof rises 4 ft over a horizontal run of 12 ft. What angle does it make with the horizontal, to the nearest tenth?`, 18.4, { unit: "°", tolerance: 0.06 }, [r`$\tan^{-1}(4/12)$.`], r`$\approx 18.4^\circ$.`),

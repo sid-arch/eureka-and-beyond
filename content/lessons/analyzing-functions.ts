@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Average speed is the average rate of change of position, and economists describe growth "per year" over a period. Instantaneous rates (calculus) come from shrinking the interval.`),
   ],
   questions: [
-    short(1, r`Write the domain of $f(x) = \sqrt{6 - x}$ in interval notation. Use the format (-inf,6].`, ["(-inf,6]", "(-∞,6]"], [], r`$6 - x \ge 0$, so $(-\infty, 6]$.`),
+    short(1, r`Write the domain of $f(x) = \sqrt{6 - x}$ in interval notation. Use the format (-inf,6].`, ["(-inf,6]", "(-∞,6]"], ["A square root needs a non-negative radicand. What must be true of $6 - x$?", "Solve $6 - x \\ge 0$ for x, then write that set of x-values as an interval."], r`$6 - x \ge 0$, so $(-\infty, 6]$.`),
     short(2, r`Find the average rate of change of $f(x) = 2x^2 - x$ on $[0, 3]$.`, ["5"], [r`$f(3) = 15$, $f(0) = 0$.`], r`$15 / 3 = 5$.`),
     mc(2, r`$g(x) = -(x - 2)^2 + 5$ is increasing on…`, [r`$(2, \infty)$`, r`$(-\infty, 2)$`, r`$(-\infty, 5)$`, r`$(5, \infty)$`], 1, ["Opens down; vertex at x = 2."], r`It rises until the vertex: $(-\infty, 2)$.`),
-    short(3, r`What is the range of $h(x) = 3 - |x + 1|$? Use the format (-inf,3].`, ["(-inf,3]", "(-∞,3]"], [], r`The maximum is 3 at $x = -1$, so $(-\infty, 3]$.`, "review"),
+    short(3, r`What is the range of $h(x) = 3 - |x + 1|$? Use the format (-inf,3].`, ["(-inf,3]", "(-∞,3]"], ["Since $|x + 1| \\ge 0$, the largest value of $3 - |x + 1|$ happens when $|x + 1|$ is as small as possible.", "Find that maximum value at $x = -1$; as |x| grows, how low can h(x) go?"], r`The maximum is 3 at $x = -1$, so $(-\infty, 3]$.`, "review"),
   ],
 });

@@ -33,7 +33,7 @@ export default lesson({
   questions: [
     num(2, r`Evaluate $\int_0^{\pi/2} \cos x\,\sin^2 x\,dx$ to three decimal places.`, 0.333, { tolerance: 0.001 }, [r`$u = \sin x$.`], r`$\int_0^1 u^2\,du = \frac{1}{3}$.`),
     num(2, r`Evaluate $\int_0^1 \frac{1}{2x + 1}\,dx$ to three decimal places.`, 0.549, { tolerance: 0.001 }, [r`$u = 2x + 1$.`], r`$\frac{1}{2}\ln 3 \approx 0.549$.`),
-    mc(2, r`For $\int \frac{\ln x}{x}\,dx$, the best substitution is…`, [r`$u = x$`, r`$u = \ln x$`, r`$u = \frac{1}{x}$`, r`$u = x\ln x$`], 1, [], r`$du = \frac{1}{x}dx$; the answer is $\frac{(\ln x)^2}{2} + C$.`),
+    mc(2, r`For $\int \frac{\ln x}{x}\,dx$, the best substitution is…`, [r`$u = x$`, r`$u = \ln x$`, r`$u = \frac{1}{x}$`, r`$u = x\ln x$`], 1, ["Look for a function whose derivative also appears in the integrand.", "The derivative of $\\ln x$ is $\\frac{1}{x}$. Is $\\frac{1}{x}\\,dx$ present?"], r`$du = \frac{1}{x}dx$; the answer is $\frac{(\ln x)^2}{2} + C$.`),
     num(3, r`Evaluate $\int_1^2 x\sqrt{x^2 - 1}\,dx$ to three decimal places.`, 1.732, { tolerance: 0.001 }, [r`$u = x^2 - 1$, from 0 to 3.`], r`$\frac{1}{2}\cdot\frac{2}{3}u^{3/2}\Big|_0^3 = \frac{1}{3}\cdot 3\sqrt{3} = \sqrt{3}$.`, "review"),
   ],
 });

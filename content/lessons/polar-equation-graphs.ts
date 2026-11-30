@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Many microphone pickup patterns are cardioids, antennas have rose-like radiation lobes, and spirals describe shells, galaxies and record grooves.`),
   ],
   questions: [
-    num(1, r`How many petals does $r = 5\cos(3\theta)$ have?`, 3, {}, [], r`Odd n: 3 petals.`),
-    num(2, r`How many petals does $r = 2\sin(4\theta)$ have?`, 8, {}, [], r`Even n: 8 petals.`),
-    mc(2, r`Classify $r = 2 + 5\cos\theta$.`, ["Cardioid", "Limaçon with inner loop", "Dimpled limaçon", "Circle"], 1, [], r`$a = 2 < b = 5$: inner loop.`),
-    num(3, r`What is the maximum value of r for $r = 4 - 4\cos\theta$?`, 8, {}, [], r`At $\theta = \pi$: $4 + 4 = 8$.`, "review"),
+    num(1, r`How many petals does $r = 5\cos(3\theta)$ have?`, 3, {}, ["For a rose $r = a\\cos(n\\theta)$: if n is odd there are n petals; if n is even there are 2n.", "Here n = 3. Is it odd or even?"], r`Odd n: 3 petals.`),
+    num(2, r`How many petals does $r = 2\sin(4\theta)$ have?`, 8, {}, ["For a rose $r = a\\sin(n\\theta)$: odd n gives n petals, even n gives 2n petals.", "Here n = 4, which is even. Apply the rule."], r`Even n: 8 petals.`),
+    mc(2, r`Classify $r = 2 + 5\cos\theta$.`, ["Cardioid", "Limaçon with inner loop", "Dimpled limaçon", "Circle"], 1, ["For $r = a + b\\cos\\theta$, compare a and b: a = b is a cardioid, a < b gives an inner loop, and b < a < 2b gives a dimple.", "Here a = 2 and b = 5. Which comparison holds?"], r`$a = 2 < b = 5$: inner loop.`),
+    num(3, r`What is the maximum value of r for $r = 4 - 4\cos\theta$?`, 8, {}, ["r = 4 − 4cos θ is largest when cos θ is as small as possible.", "The smallest value of cos θ is −1 (at θ = π). Substitute it."], r`At $\theta = \pi$: $4 + 4 = 8$.`, "review"),
   ],
 });

@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`IV saline (0.154 M NaCl), blood tests reported in mmol/L, and lab stock solutions diluted for each experiment.`),
   ],
   questions: [
-    num(2, r`How many grams of NaOH (40.00 g/mol) make 500. mL of 0.200 M solution?`, 4, { tolerance: 0.01, unit: "g" }, [], r`$0.200(0.500)(40.00)$.`),
-    num(2, r`25.0 mL of 6.0 M H₂SO₄ is diluted to 300. mL. Find the new molarity.`, 0.5, { unit: "M" }, [], r`$\frac{6.0(25.0)}{300}$.`),
-    num(2, r`How many moles of solute are in 75.0 mL of 0.40 M KCl?`, 0.03, { tolerance: 0.0001, unit: "mol" }, [], r`$0.40 \times 0.0750$.`),
-    mc(3, r`Dissolving 1 mol of sugar in 1 L of water gives a concentration that is…`, ["exactly 1 M", "slightly less than 1 M", "slightly more than 1 M", "2 M"], 1, [], r`The final volume is more than 1 L.`, "review"),
+    num(2, r`How many grams of NaOH (40.00 g/mol) make 500. mL of 0.200 M solution?`, 4, { tolerance: 0.01, unit: "g" }, ["Moles of solute = molarity × volume in liters, then grams = moles × molar mass.", "Moles = 0.200 M × 0.500 L. Multiply that by 40.00 g/mol."], r`$0.200(0.500)(40.00)$.`),
+    num(2, r`25.0 mL of 6.0 M H₂SO₄ is diluted to 300. mL. Find the new molarity.`, 0.5, { unit: "M" }, ["Dilution keeps the moles of solute the same: $M_1V_1 = M_2V_2$.", "Solve $M_2 = \\frac{(6.0)(25.0)}{300.}$; the volume units cancel."], r`$\frac{6.0(25.0)}{300}$.`),
+    num(2, r`How many moles of solute are in 75.0 mL of 0.40 M KCl?`, 0.03, { tolerance: 0.0001, unit: "mol" }, ["Moles = molarity × volume in liters.", "Convert 75.0 mL to 0.0750 L, then multiply by 0.40 mol/L."], r`$0.40 \times 0.0750$.`),
+    mc(3, r`Dissolving 1 mol of sugar in 1 L of water gives a concentration that is…`, ["exactly 1 M", "slightly less than 1 M", "slightly more than 1 M", "2 M"], 1, ["Molarity is moles per liter of solution, not per liter of solvent.", "When sugar dissolves in 1 L of water, is the final volume of the solution exactly 1 L?"], r`The final volume is more than 1 L.`, "review"),
   ],
 });

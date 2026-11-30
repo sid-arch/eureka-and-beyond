@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Medication dosing in mg/kg, and the 1999 Mars Climate Orbiter, lost because one team used pound-seconds and another newton-seconds.`),
   ],
   questions: [
-    num(1, r`How many significant figures are in 0.004050?`, 4, {}, [], r`4, 0, 5 and the trailing 0.`),
-    num(2, r`Find 12.0 × 3.1, rounded correctly.`, 37, {}, [], r`37.2 rounds to 2 significant figures.`),
-    num(2, r`A 25.0 mL sample has a mass of 19.7 g. Find its density, in g/mL.`, 0.788, { tolerance: 0.001, unit: "g/mL" }, [], r`$\frac{19.7}{25.0}$ (it's ethanol).`),
-    mc(3, r`2.50 L in mL, with correct significant figures, is…`, ["2500 mL", "2.50 × 10³ mL", "250 mL", "2.5 × 10³ mL"], 1, [], r`Scientific notation keeps 3 significant figures.`, "review"),
+    num(1, r`How many significant figures are in 0.004050?`, 4, {}, ["Leading zeros are never significant; zeros between nonzero digits and trailing zeros after a decimal point are.", "In 0.004050, skip the zeros before the 4, then count the 4, the 0, the 5 and the final 0."], r`4, 0, 5 and the trailing 0.`),
+    num(2, r`Find 12.0 × 3.1, rounded correctly.`, 37, {}, ["When multiplying, the answer keeps as many significant figures as the factor with the fewest.", "12.0 has 3 significant figures and 3.1 has 2. Compute 12.0 × 3.1, then round to 2 significant figures."], r`37.2 rounds to 2 significant figures.`),
+    num(2, r`A 25.0 mL sample has a mass of 19.7 g. Find its density, in g/mL.`, 0.788, { tolerance: 0.001, unit: "g/mL" }, ["Density is mass divided by volume.", "Compute $\\frac{19.7\\text{ g}}{25.0\\text{ mL}}$ and keep three significant figures."], r`$\frac{19.7}{25.0}$ (it's ethanol).`),
+    mc(3, r`2.50 L in mL, with correct significant figures, is…`, ["2500 mL", "2.50 × 10³ mL", "250 mL", "2.5 × 10³ mL"], 1, ["1 L = 1000 mL, and 2.50 has three significant figures, which the answer must keep.", "Writing the number with trailing zeros makes its significant figures ambiguous. Which form shows exactly three?"], r`Scientific notation keeps 3 significant figures.`, "review"),
   ],
 });

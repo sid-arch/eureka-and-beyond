@@ -29,7 +29,7 @@ export default lesson({
   ],
   questions: [
     num(1, r`For $\frac{x^2}{36} + \frac{y^2}{20} = 1$, find $c$.`, 4, {}, [r`$c^2 = 36 - 20$.`], r`$c = 4$.`),
-    short(2, r`What are the vertices of $\frac{x^2}{36} + \frac{y^2}{20} = 1$? Enter like (-6,0),(6,0).`, ["(-6,0),(6,0)"], [], r`$(\pm 6, 0)$.`),
+    short(2, r`What are the vertices of $\frac{x^2}{36} + \frac{y^2}{20} = 1$? Enter like (-6,0),(6,0).`, ["(-6,0),(6,0)"], ["The larger denominator, 36, is under $x^2$, so the major axis is horizontal and $a^2 = 36$.", "The vertices are at $(\\pm a, 0)$. What is a?"], r`$(\pm 6, 0)$.`),
     short(2, r`Write the ellipse centered at the origin with vertices $(\pm 5, 0)$ and foci $(\pm 3, 0)$. Use the format x^2/25+y^2/16=1.`, ["x^2/25+y^2/16=1"], [r`$b^2 = 25 - 9$.`], r`$\frac{x^2}{25} + \frac{y^2}{16} = 1$.`),
     num(3, r`Find the eccentricity of $\frac{x^2}{100} + \frac{y^2}{64} = 1$.`, 0.6, {}, [r`$c = 6$, $a = 10$.`], r`$0.6$.`, "review"),
   ],

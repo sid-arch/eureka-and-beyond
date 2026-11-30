@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Curves like orbits and level curves of a temperature map are often given by equations in $x$ and $y$ that can't be solved for $y$; implicit differentiation still gives their slopes.`),
   ],
   questions: [
-    num(1, r`For $xy = 6$, find $\frac{dy}{dx}$ at $(2, 3)$.`, -1.5, { tolerance: 0.001 }, [], r`$y + xy' = 0 \Rightarrow y' = -\frac{y}{x} = -1.5$.`),
-    num(2, r`For $x^2 + 3y^2 = 21$, find $\frac{dy}{dx}$ at $(3, 2)$.`, -0.5, { tolerance: 0.001 }, [], r`$2x + 6yy' = 0 \Rightarrow y' = -\frac{x}{3y} = -\frac{3}{6}$.`),
-    mc(2, r`$\frac{d}{dx}(y^2)$ is…`, [r`$2y$`, r`$2y\frac{dy}{dx}$`, r`$2x$`, r`$y^2\frac{dy}{dx}$`], 1, [], r`Chain Rule: $y$ is a function of $x$.`),
-    mc(3, r`On $x^2 + y^2 = 25$, where are the tangent lines vertical?`, ["(0, ±5)", "(±5, 0)", "(3, 4)", "Nowhere"], 1, [], r`$\frac{dy}{dx} = -\frac{x}{y}$ is undefined when $y = 0$ (and $x \ne 0$).`, "review"),
+    num(1, r`For $xy = 6$, find $\frac{dy}{dx}$ at $(2, 3)$.`, -1.5, { tolerance: 0.001 }, ["Differentiate both sides with respect to $x$; the left side needs the product rule.", "$y + x\\frac{dy}{dx} = 0$, so $\\frac{dy}{dx} = -\\frac{y}{x}$. Substitute $(2, 3)$."], r`$y + xy' = 0 \Rightarrow y' = -\frac{y}{x} = -1.5$.`),
+    num(2, r`For $x^2 + 3y^2 = 21$, find $\frac{dy}{dx}$ at $(3, 2)$.`, -0.5, { tolerance: 0.001 }, ["Differentiate both sides, remembering $\\frac{d}{dx}(3y^2) = 6y\\frac{dy}{dx}$.", "$2x + 6y\\frac{dy}{dx} = 0$ gives $\\frac{dy}{dx} = -\\frac{x}{3y}$. Substitute $x = 3$, $y = 2$."], r`$2x + 6yy' = 0 \Rightarrow y' = -\frac{x}{3y} = -\frac{3}{6}$.`),
+    mc(2, r`$\frac{d}{dx}(y^2)$ is…`, [r`$2y$`, r`$2y\frac{dy}{dx}$`, r`$2x$`, r`$y^2\frac{dy}{dx}$`], 1, ["$y$ is a function of $x$, so differentiating $y^2$ needs the chain rule.", "The outside $u^2$ gives $2y$; then multiply by the derivative of the inside, $y$."], r`Chain Rule: $y$ is a function of $x$.`),
+    mc(3, r`On $x^2 + y^2 = 25$, where are the tangent lines vertical?`, ["(0, ±5)", "(±5, 0)", "(3, 4)", "Nowhere"], 1, ["Find $\\frac{dy}{dx}$ implicitly: $2x + 2y\\frac{dy}{dx} = 0$.", "$\\frac{dy}{dx} = -\\frac{x}{y}$. A vertical tangent happens where this is undefined: where is the denominator 0 on the circle?"], r`$\frac{dy}{dx} = -\frac{x}{y}$ is undefined when $y = 0$ (and $x \ne 0$).`, "review"),
   ],
 });

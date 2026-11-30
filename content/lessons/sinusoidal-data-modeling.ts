@@ -32,9 +32,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Utilities forecast electricity demand with sinusoidal models (daily and yearly cycles), and biologists model circadian rhythms the same way.`),
   ],
   questions: [
-    num(1, r`A sinusoid has period 12. Find $b$ to four decimal places.`, 0.5236, { tolerance: 0.0001 }, [], r`$\frac{2\pi}{12} = \frac{\pi}{6} \approx 0.5236$.`),
-    num(2, r`Water depth at a dock varies between 2 m and 10 m. What is the amplitude, in meters?`, 4, { unit: "m" }, [], r`$\frac{10 - 2}{2} = 4$.`),
-    num(2, r`Using $D(t) = 3\cos\left(\frac{2\pi}{365}(t - 172)\right) + 12$, how many hours of daylight are there on day 172?`, 15, { unit: "h" }, [], r`$\cos 0 = 1$: $3 + 12 = 15$.`),
+    num(1, r`A sinusoid has period 12. Find $b$ to four decimal places.`, 0.5236, { tolerance: 0.0001 }, ["For a sinusoid, period $= \\frac{2\\pi}{b}$, so $b = \\frac{2\\pi}{\\text{period}}$.", "Compute $\\frac{2\\pi}{12}$ on a calculator and round to four decimal places."], r`$\frac{2\pi}{12} = \frac{\pi}{6} \approx 0.5236$.`),
+    num(2, r`Water depth at a dock varies between 2 m and 10 m. What is the amplitude, in meters?`, 4, { unit: "m" }, ["Amplitude is half the difference between the maximum and the minimum.", "Compute $\\frac{10 - 2}{2}$."], r`$\frac{10 - 2}{2} = 4$.`),
+    num(2, r`Using $D(t) = 3\cos\left(\frac{2\pi}{365}(t - 172)\right) + 12$, how many hours of daylight are there on day 172?`, 15, { unit: "h" }, ["Substitute $t = 172$ into the model.", "The angle becomes $\\frac{2\\pi}{365} \\cdot 0 = 0$. Use $\\cos 0 = 1$, then compute $3 \\cdot 1 + 12$."], r`$\cos 0 = 1$: $3 + 12 = 15$.`),
     mc(3, r`A buoy bobs between 1 m and 3 m above the sea floor, reaching the top at $t = 0$ s and again at $t = 4$ s. Which model fits?`, [r`$y = \cos\left(\frac{\pi}{2}t\right) + 2$`, r`$y = 2\cos(4t) + 1$`, r`$y = \sin\left(\frac{\pi}{2}t\right) + 2$`, r`$y = \cos(2\pi t) + 2$`], 0, ["Period 4, so b = 2π/4."], r`$a = 1$, $k = 2$, $b = \frac{\pi}{2}$, and cosine starts at its maximum.`, "review"),
   ],
 });

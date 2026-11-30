@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Combustion analysis identifies new compounds in pharmaceutical labs, and fertilizer bags list percent N, P and K.`),
   ],
   questions: [
-    num(2, r`Find the percent oxygen in CO₂, to one decimal place.`, 72.7, { tolerance: 0.1, unit: "%" }, [], r`$\frac{32.00}{44.01}$.`),
-    mc(2, r`A compound is 75% C and 25% H by mass. Its empirical formula is…`, ["CH₂", "CH₃", "CH₄", "C₂H₅"], 2, [], r`$\frac{75}{12.01} = 6.24$, $\frac{25}{1.008} = 24.8$: ratio 1 : 4.`),
-    num(3, r`A compound with empirical formula CH₂ has molar mass 84.16 g/mol. How many carbon atoms are in its molecular formula?`, 6, {}, [], r`$\frac{84.16}{14.03} = 6$: C₆H₁₂.`),
-    mc(3, r`Which pair has the same empirical formula?`, ["C₂H₂ and C₆H₆", "CO and CO₂", "H₂O and H₂O₂", "CH₄ and C₂H₆"], 0, [], r`Both reduce to CH.`, "review"),
+    num(2, r`Find the percent oxygen in CO₂, to one decimal place.`, 72.7, { tolerance: 0.1, unit: "%" }, ["Percent of an element = (mass of that element in one mole ÷ molar mass) × 100.", "Oxygen contributes 2(16.00) = 32.00 g out of 44.01 g. Compute $\\frac{32.00}{44.01}\\times100$."], r`$\frac{32.00}{44.01}$.`),
+    mc(2, r`A compound is 75% C and 25% H by mass. Its empirical formula is…`, ["CH₂", "CH₃", "CH₄", "C₂H₅"], 2, ["Assume 100 g, so you have 75 g C and 25 g H, then convert each to moles.", "Moles: $\\frac{75}{12.01}$ C and $\\frac{25}{1.008}$ H. Divide both by the smaller value to get the whole-number ratio."], r`$\frac{75}{12.01} = 6.24$, $\frac{25}{1.008} = 24.8$: ratio 1 : 4.`),
+    num(3, r`A compound with empirical formula CH₂ has molar mass 84.16 g/mol. How many carbon atoms are in its molecular formula?`, 6, {}, ["The molecular formula is a whole-number multiple of the empirical formula.", "The molar mass of CH₂ is 12.01 + 2(1.008) = 14.03 g/mol. Divide 84.16 by 14.03 to find the multiple.", "Multiply the single carbon in CH₂ by that multiple."], r`$\frac{84.16}{14.03} = 6$: C₆H₁₂.`),
+    mc(3, r`Which pair has the same empirical formula?`, ["C₂H₂ and C₆H₆", "CO and CO₂", "H₂O and H₂O₂", "CH₄ and C₂H₆"], 0, ["An empirical formula is the simplest whole-number ratio of atoms.", "Reduce each formula's subscripts by their greatest common factor. Which pair gives the same ratio?"], r`Both reduce to CH.`, "review"),
   ],
 });

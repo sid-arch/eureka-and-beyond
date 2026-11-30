@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Researchers compare the distribution of political party, product preference or side effects across several groups.`),
   ],
   questions: [
-    mc(1, r`Random samples are taken from three high schools and students report their favorite subject. Which test?`, ["Goodness of fit", "Homogeneity", "Independence", "Two-sample t"], 1, [], r`Several samples, one categorical variable.`),
-    num(2, r`Observed 45, expected 36. Find the component of $\chi^2$.`, 2.25, { tolerance: 0.001 }, [], r`$\frac{81}{36} = 2.25$.`),
-    num(2, r`A homogeneity test compares 4 groups on a 3-category variable. Find df.`, 6, {}, [], r`$(3 - 1)(4 - 1) = 6$.`),
-    mc(3, r`A homogeneity test gives P-value 0.30. Conclusion?`, ["The distributions are identical", "No convincing evidence the distributions differ", "Reject H₀", "The groups are biased"], 1, [], r`Large P-value: fail to reject.`, "review"),
+    mc(1, r`Random samples are taken from three high schools and students report their favorite subject. Which test?`, ["Goodness of fit", "Homogeneity", "Independence", "Two-sample t"], 1, ["Count the samples and the categorical variables.", "Three separate random samples (one per school), compared on one categorical variable. Which chi-square test compares distributions across groups?"], r`Several samples, one categorical variable.`),
+    num(2, r`Observed 45, expected 36. Find the component of $\chi^2$.`, 2.25, { tolerance: 0.001 }, ["Each component is $\\frac{(O - E)^2}{E}$.", "Substitute: $\\frac{(45 - 36)^2}{36}$."], r`$\frac{81}{36} = 2.25$.`),
+    num(2, r`A homogeneity test compares 4 groups on a 3-category variable. Find df.`, 6, {}, ["For a two-way table, df = (rows − 1)(columns − 1).", "The table has 3 categories by 4 groups. Compute (3 − 1)(4 − 1)."], r`$(3 - 1)(4 - 1) = 6$.`),
+    mc(3, r`A homogeneity test gives P-value 0.30. Conclusion?`, ["The distributions are identical", "No convincing evidence the distributions differ", "Reject H₀", "The groups are biased"], 1, ["Compare the P-value with a usual significance level such as 0.05.", "0.30 is large, so you fail to reject $H_0$. Does that prove the distributions are identical, or just that the evidence isn't convincing?"], r`Large P-value: fail to reject.`, "review"),
   ],
 });

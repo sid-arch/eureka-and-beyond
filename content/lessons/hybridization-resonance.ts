@@ -31,9 +31,9 @@ export default lesson({
     callout("tip", "Try this", r`Switch between ozone's two structures: the formal charges just trade places. Then look at nitrate, whose double bond can sit on any of three oxygens.`, "experiment"),
   ],
   questions: [
-    num(2, r`How many π bonds are in CO₂?`, 2, {}, [], r`Two C=O double bonds.`),
-    mc(2, r`What is the hybridization of N in NH₃?`, ["sp", "sp²", "sp³", "sp³d"], 2, [], r`4 domains (3 bonds + 1 lone pair).`),
-    num(3, r`Find the C–O bond order in carbonate, CO₃²⁻ (3 resonance structures). Give two decimal places.`, 1.33, { tolerance: 0.01 }, [], r`4 bonding pairs over 3 bonds.`),
-    mc(3, r`In resonance, the molecule…`, ["flips between structures", "is a single average of the structures", "exists as a mixture of molecules", "has unequal bonds"], 1, [], r`The structures are representations, not different molecules.`, "review"),
+    num(2, r`How many π bonds are in CO₂?`, 2, {}, ["A single bond is one σ bond; a double bond is one σ plus one π bond.", "Draw CO₂: the carbon makes a double bond to each oxygen. Count the π bonds."], r`Two C=O double bonds.`),
+    mc(2, r`What is the hybridization of N in NH₃?`, ["sp", "sp²", "sp³", "sp³d"], 2, ["Hybridization matches the number of electron domains on the central atom: 2 sp, 3 sp², 4 sp³.", "N in NH₃ has 3 bonds to H plus 1 lone pair. How many domains is that?"], r`4 domains (3 bonds + 1 lone pair).`),
+    num(3, r`Find the C–O bond order in carbonate, CO₃²⁻ (3 resonance structures). Give two decimal places.`, 1.33, { tolerance: 0.01 }, ["In a resonance hybrid, the bond order is the total number of bonding pairs divided by the number of bonds.", "Each resonance structure has one C=O and two C–O: 4 bonding pairs shared among 3 C–O bonds. Compute $\\frac{4}{3}$."], r`4 bonding pairs over 3 bonds.`),
+    mc(3, r`In resonance, the molecule…`, ["flips between structures", "is a single average of the structures", "exists as a mixture of molecules", "has unequal bonds"], 1, ["Resonance structures are different drawings of the same electron arrangement, none of which is complete on its own.", "Measured bonds in species like carbonate are all identical. What does that say about the real molecule?"], r`The structures are representations, not different molecules.`, "review"),
   ],
 });

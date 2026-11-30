@@ -28,9 +28,9 @@ export default lesson({
     callout("application", "Where this shows up", r`If a camera tracks a car moving along a road, the car's position is often $d\tan\theta$, and the tracking speed involves $\sec^2\theta$.`),
   ],
   questions: [
-    num(1, r`Find the derivative of $\tan x$ at $x = \frac{\pi}{4}$.`, 2, {}, [], r`$\sec^2\frac{\pi}{4} = (\sqrt{2})^2 = 2$.`),
-    num(1, r`Find the derivative of $\sec x$ at $x = 0$.`, 0, {}, [], r`$\sec 0 \tan 0 = 0$.`),
-    mc(2, r`$\frac{d}{dx}\cot x$ is…`, [r`$\csc^2 x$`, r`$-\csc^2 x$`, r`$-\csc x\cot x$`, r`$\sec^2 x$`], 1, [], r`Minus sign for the co-function.`),
-    num(3, r`Find $\frac{d}{dx}[x\tan x]$ at $x = 0$.`, 0, {}, [], r`$\tan x + x\sec^2 x = 0$ at 0.`, "review"),
+    num(1, r`Find the derivative of $\tan x$ at $x = \frac{\pi}{4}$.`, 2, {}, ["$\\frac{d}{dx}\\tan x = \\sec^2 x$.", "$\\sec\\frac{\\pi}{4} = \\frac{1}{\\cos(\\pi/4)} = \\sqrt{2}$. Square it."], r`$\sec^2\frac{\pi}{4} = (\sqrt{2})^2 = 2$.`),
+    num(1, r`Find the derivative of $\sec x$ at $x = 0$.`, 0, {}, ["$\\frac{d}{dx}\\sec x = \\sec x\\tan x$.", "Evaluate $\\sec 0 \\cdot \\tan 0$. What is $\\tan 0$?"], r`$\sec 0 \tan 0 = 0$.`),
+    mc(2, r`$\frac{d}{dx}\cot x$ is…`, [r`$\csc^2 x$`, r`$-\csc^2 x$`, r`$-\csc x\cot x$`, r`$\sec^2 x$`], 1, ["Compare with $\\frac{d}{dx}\\tan x = \\sec^2 x$; cotangent is the co-function of tangent.", "Write $\\cot x = \\frac{\\cos x}{\\sin x}$, apply the quotient rule, and simplify with $\\sin^2 x + \\cos^2 x = 1$."], r`Minus sign for the co-function.`),
+    num(3, r`Find $\frac{d}{dx}[x\tan x]$ at $x = 0$.`, 0, {}, ["Use the product rule on $x \\cdot \\tan x$.", "The derivative is $\\tan x + x\\sec^2 x$. Substitute $x = 0$."], r`$\tan x + x\sec^2 x = 0$ at 0.`, "review"),
   ],
 });

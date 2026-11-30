@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Ingredient labels (sodium bicarbonate, calcium carbonate), fertilizers (ammonium nitrate) and the iron(II) sulfate in iron supplements.`),
   ],
   questions: [
-    mc(1, r`Name K₂O.`, ["potassium oxide", "dipotassium oxide", "potassium(II) oxide", "potassium oxygen"], 0, [], r`Group 1 has only one charge.`),
-    mc(2, r`Name Fe₂O₃.`, ["iron(II) oxide", "iron(III) oxide", "diiron trioxide", "iron oxide(III)"], 1, [], r`3(−2) = −6 shared by 2 Fe: +3 each.`),
-    mc(2, r`What is the formula of ammonium sulfate?`, ["NH₄SO₄", "(NH₄)₂SO₄", "NH₄(SO₄)₂", "(NH₄)₃SO₄"], 1, [], r`Two +1 ions balance one −2 ion.`),
-    mc(3, r`Which needs a Roman numeral in its name?`, ["NaCl", "MgO", "CuCl₂", "Al₂O₃"], 2, [], r`Copper can be +1 or +2.`, "review"),
+    mc(1, r`Name K₂O.`, ["potassium oxide", "dipotassium oxide", "potassium(II) oxide", "potassium oxygen"], 0, ["Ionic compounds are named metal first, then the nonmetal with an -ide ending.", "Potassium is in group 1 and has only one possible charge. Do ionic names use prefixes like di-, or a Roman numeral here?"], r`Group 1 has only one charge.`),
+    mc(2, r`Name Fe₂O₃.`, ["iron(II) oxide", "iron(III) oxide", "diiron trioxide", "iron oxide(III)"], 1, ["Iron can have more than one charge, so the name needs a Roman numeral showing its charge.", "Three oxide ions give 3(−2) = −6. Split that charge over the two Fe ions to find each one's charge."], r`3(−2) = −6 shared by 2 Fe: +3 each.`),
+    mc(2, r`What is the formula of ammonium sulfate?`, ["NH₄SO₄", "(NH₄)₂SO₄", "NH₄(SO₄)₂", "(NH₄)₃SO₄"], 1, ["Ammonium is NH₄⁺ and sulfate is SO₄²⁻. The total charge must be zero.", "How many NH₄⁺ ions balance one SO₄²⁻? Use parentheses when a polyatomic ion appears more than once."], r`Two +1 ions balance one −2 ion.`),
+    mc(3, r`Which needs a Roman numeral in its name?`, ["NaCl", "MgO", "CuCl₂", "Al₂O₃"], 2, ["A Roman numeral is needed only for metals that can form more than one charge, mostly transition metals.", "Na, Mg and Al each have a single charge. Which compound contains a transition metal?"], r`Copper can be +1 or +2.`, "review"),
   ],
 });

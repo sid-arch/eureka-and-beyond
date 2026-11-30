@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Agricultural trials compare mean yields of two varieties; studies of training programs compare before-and-after scores with paired t procedures.`),
   ],
   questions: [
-    num(1, r`$\bar{x}_1 = 54$ and $\bar{x}_2 = 49$. Find the observed difference $\bar{x}_1 - \bar{x}_2$.`, 5, {}, [], r`$54 - 49 = 5$.`),
-    num(2, r`$s_1 = 4$, $n_1 = 16$, $s_2 = 3$, $n_2 = 9$. Find the standard error to three decimal places.`, 1.414, { tolerance: 0.001 }, [], r`$\sqrt{\frac{16}{16} + \frac{9}{9}} = \sqrt{2} \approx 1.414$.`),
-    mc(2, r`Each of 20 students takes a test before and after tutoring. Which procedure fits?`, ["Two-sample t", "Paired t on the differences", "Two-proportion z", "Binomial"], 1, [], r`The measurements are paired by student.`),
-    mc(3, r`A 95% interval for $\mu_1 - \mu_2$ is (2.1, 9.8). Which is true?`, ["The means are equal", "μ₁ is plausibly larger by about 2 to 10 units", "μ₂ is larger", "The test would fail to reject"], 1, [], r`The interval lies entirely above 0.`, "review"),
+    num(1, r`$\bar{x}_1 = 54$ and $\bar{x}_2 = 49$. Find the observed difference $\bar{x}_1 - \bar{x}_2$.`, 5, {}, ["Subtract the second mean from the first.", "Compute $54 - 49$."], r`$54 - 49 = 5$.`),
+    num(2, r`$s_1 = 4$, $n_1 = 16$, $s_2 = 3$, $n_2 = 9$. Find the standard error to three decimal places.`, 1.414, { tolerance: 0.001 }, ["The standard error is $\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}$.", "Substitute: $\\sqrt{\\frac{4^2}{16} + \\frac{3^2}{9}}$, then round to three decimal places."], r`$\sqrt{\frac{16}{16} + \frac{9}{9}} = \sqrt{2} \approx 1.414$.`),
+    mc(2, r`Each of 20 students takes a test before and after tutoring. Which procedure fits?`, ["Two-sample t", "Paired t on the differences", "Two-proportion z", "Binomial"], 1, ["Are the before and after scores from separate groups, or from the same students?", "When each student gives two linked measurements, are the before and after scores really independent samples?"], r`The measurements are paired by student.`),
+    mc(3, r`A 95% interval for $\mu_1 - \mu_2$ is (2.1, 9.8). Which is true?`, ["The means are equal", "μ₁ is plausibly larger by about 2 to 10 units", "μ₂ is larger", "The test would fail to reject"], 1, ["Check whether the interval contains 0, and which side of 0 it lies on.", "Both endpoints, 2.1 and 9.8, are positive. What does that say about $\\mu_1 - \\mu_2$?"], r`The interval lies entirely above 0.`, "review"),
   ],
 });

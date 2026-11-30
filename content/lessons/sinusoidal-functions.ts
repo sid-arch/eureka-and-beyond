@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Rates of change matter in context: a sinusoid changes fastest at the midline and slowest at its peaks, which is why tides rise fastest halfway between low and high tide.`),
   ],
   questions: [
-    mc(1, r`What is the period of $y = \cos\theta$?`, [r`$\pi$`, r`$2\pi$`, r`$\frac{\pi}{2}$`, "1"], 1, [], r`$2\pi$.`),
-    mc(2, r`On which interval is $y = \cos\theta$ decreasing?`, [r`$[0, \pi]$`, r`$[\pi, 2\pi]$`, r`$\left[\frac{\pi}{2}, \frac{3\pi}{2}\right]$`, r`$\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$`], 0, [], r`Cosine falls from 1 at 0 to −1 at $\pi$.`),
+    mc(1, r`What is the period of $y = \cos\theta$?`, [r`$\pi$`, r`$2\pi$`, r`$\frac{\pi}{2}$`, "1"], 1, ["The period is how far θ must move before the graph repeats.", "Cosine is the x-coordinate on the unit circle. How far around must you go to return to the same point?"], r`$2\pi$.`),
+    mc(2, r`On which interval is $y = \cos\theta$ decreasing?`, [r`$[0, \pi]$`, r`$[\pi, 2\pi]$`, r`$\left[\frac{\pi}{2}, \frac{3\pi}{2}\right]$`, r`$\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$`], 0, ["Cosine starts at its maximum, 1, at θ = 0.", "Where does cosine reach its minimum, −1? It decreases all the way between those two angles."], r`Cosine falls from 1 at 0 to −1 at $\pi$.`),
     mc(2, r`Which equals $\cos\theta$ for all $\theta$?`, [r`$\sin\left(\theta - \frac{\pi}{2}\right)$`, r`$\sin\left(\theta + \frac{\pi}{2}\right)$`, r`$-\sin\theta$`, r`$\sin(2\theta)$`], 1, ["Check θ = 0."], r`$\sin\frac{\pi}{2} = 1 = \cos 0$, and the shift works for all $\theta$.`),
-    mc(3, r`Where is $y = \sin\theta$ changing fastest?`, ["At its maximum", "At its minimum", "Where it crosses the midline", "It changes at a constant rate"], 2, [], r`The graph is steepest at the midline crossings (slope ±1) and flat at the extremes.`, "review"),
+    mc(3, r`Where is $y = \sin\theta$ changing fastest?`, ["At its maximum", "At its minimum", "Where it crosses the midline", "It changes at a constant rate"], 2, ["Look at how steep the sine graph is at different points.", "At the maximum and minimum the graph is flat for a moment. Where is it steepest?"], r`The graph is steepest at the midline crossings (slope ±1) and flat at the extremes.`, "review"),
   ],
 });

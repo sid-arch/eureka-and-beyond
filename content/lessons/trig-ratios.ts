@@ -38,11 +38,11 @@ export default lesson({
     callout("application", "Where this shows up", r`Road grades, wheelchair-ramp codes, roof pitch, GPS and robotics all use these ratios. Engineers specify ramps by angle and compute heights with sine.`),
   ],
   questions: [
-    short(1, r`In a right triangle with legs 3 and 4 and hypotenuse 5, what is $\sin\theta$ for the angle opposite the side of length 3? Enter a fraction.`, ["3/5", "0.6"], [], r`$\frac{3}{5}$.`),
+    short(1, r`In a right triangle with legs 3 and 4 and hypotenuse 5, what is $\sin\theta$ for the angle opposite the side of length 3? Enter a fraction.`, ["3/5", "0.6"], ["Sine is opposite over hypotenuse: $\\sin\\theta = \\frac{\\text{opp}}{\\text{hyp}}$.", "The side opposite θ is 3 and the hypotenuse is 5. Write the ratio."], r`$\frac{3}{5}$.`),
     num(2, r`Find $x$ to the nearest hundredth: $\tan 28^\circ = \frac{x}{10}$.`, 5.32, { tolerance: 0.006 }, [r`$x = 10\tan 28^\circ$.`], r`$10(0.5317) \approx 5.32$.`),
     num(2, r`A 12 ft ladder leans against a wall at a $70^\circ$ angle with the ground. How high up the wall does it reach? Round to the nearest tenth.`, 11.3, { unit: "ft", tolerance: 0.06 }, [r`$12\sin 70^\circ$.`], r`$12(0.9397) \approx 11.3$ ft.`),
     num(2, r`In a right triangle, an acute angle is $25^\circ$ and the opposite leg is 7. Find the hypotenuse to the nearest tenth.`, 16.6, { tolerance: 0.06 }, [r`$\sin 25^\circ = \frac{7}{c}$.`], r`$c = 7 / 0.4226 \approx 16.6$.`),
     mc(2, r`If $\sin A = 0.6$ in a right triangle with acute angles $A$ and $B$, what is $\cos B$?`, ["0.4", "0.6", "0.8", "Cannot tell"], 1, ["A and B are complementary."], r`$\cos B = \sin(90^\circ - B) = \sin A = 0.6$.`),
-    mc(3, r`Why is $\tan 45^\circ = 1$?`, ["Because 45 is half of 90", "In a 45-45-90 triangle the legs are equal, so opp/adj = 1", "Because sin 45° = 1", "It's a definition"], 1, [], r`The opposite and adjacent legs are congruent.`, "review"),
+    mc(3, r`Why is $\tan 45^\circ = 1$?`, ["Because 45 is half of 90", "In a 45-45-90 triangle the legs are equal, so opp/adj = 1", "Because sin 45° = 1", "It's a definition"], 1, ["Tangent is opposite over adjacent: $\\tan\\theta = \\frac{\\text{opp}}{\\text{adj}}$.", "In a right triangle with a 45° angle, how do the two legs compare in length?"], r`The opposite and adjacent legs are congruent.`, "review"),
   ],
 });

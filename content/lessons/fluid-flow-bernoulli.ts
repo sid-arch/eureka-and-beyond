@@ -32,9 +32,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Putting your thumb over a hose, perfume atomizers, carburetors and a shower curtain drawn inward by the moving spray.`),
   ],
   questions: [
-    num(2, r`A pipe's radius halves. By what factor does the water speed change?`, 4, {}, [], r`Area scales as $r^2$, so the area is ¼ and the speed ×4.`),
-    num(2, r`Find the drain speed from a hole 1.25 m below the water surface.`, 4.95, { tolerance: 0.02, unit: "m/s" }, [], r`$\sqrt{2(9.8)(1.25)} \approx 4.95$.`),
-    num(3, r`Air (ρ = 1.2 kg/m³) flows over a wing at 70 m/s and under it at 60 m/s. Find the pressure difference.`, 780, { tolerance: 1, unit: "Pa" }, [], r`$\frac12(1.2)(4900 - 3600) = 780$ Pa.`),
-    mc(3, r`Two ships sailing close side by side tend to…`, ["drift apart", "be pushed together", "speed up", "sink lower"], 1, [], r`Water between them moves faster, so its pressure is lower.`, "review"),
+    num(2, r`A pipe's radius halves. By what factor does the water speed change?`, 4, {}, ["Continuity: $A_1v_1 = A_2v_2$, and a pipe's area is $\\pi r^2$.", "Halving $r$ multiplies the area by $\\left(\\frac{1}{2}\\right)^2$. The speed changes by the reciprocal of that factor."], r`Area scales as $r^2$, so the area is ¼ and the speed ×4.`),
+    num(2, r`Find the drain speed from a hole 1.25 m below the water surface.`, 4.95, { tolerance: 0.02, unit: "m/s" }, ["Torricelli's law: water drains from a hole a depth $h$ below the surface at $v = \\sqrt{2gh}$.", "Compute $\\sqrt{2(9.8)(1.25)}$."], r`$\sqrt{2(9.8)(1.25)} \approx 4.95$.`),
+    num(3, r`Air (ρ = 1.2 kg/m³) flows over a wing at 70 m/s and under it at 60 m/s. Find the pressure difference.`, 780, { tolerance: 1, unit: "Pa" }, ["By Bernoulli's equation at roughly equal heights, faster air has lower pressure: $\\Delta P = \\frac{1}{2}\\rho(v_1^2 - v_2^2)$.", "Substitute: $\\frac{1}{2}(1.2)(70^2 - 60^2)$, with $70^2 = 4900$ and $60^2 = 3600$."], r`$\frac12(1.2)(4900 - 3600) = 780$ Pa.`),
+    mc(3, r`Two ships sailing close side by side tend to…`, ["drift apart", "be pushed together", "speed up", "sink lower"], 1, ["Water squeezed through the narrow gap between the ships has to flow faster than water on their outer sides.", "Bernoulli's principle: where fluid moves faster, its pressure is lower. Compare the pressure between the ships with the pressure outside."], r`Water between them moves faster, so its pressure is lower.`, "review"),
   ],
 });

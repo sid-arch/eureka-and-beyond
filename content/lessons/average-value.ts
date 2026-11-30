@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Average daily temperature, average concentration of a drug over a dosing interval, and average power in an AC circuit are all average values.`),
   ],
   questions: [
-    num(1, r`Find the average value of $f(x) = 2x$ on $[1, 4]$.`, 5, {}, [], r`$\frac{1}{3}[x^2]_1^4 = \frac{15}{3} = 5$.`),
-    num(2, r`Find the average value of $\sin x$ on $[0, \pi]$, to three decimal places.`, 0.637, { tolerance: 0.001 }, [], r`$\frac{1}{\pi}\cdot 2 = \frac{2}{\pi}$.`),
-    num(2, r`A car's velocity is $v(t) = 3t^2$ m/s for $0 \le t \le 2$. What is its average velocity, in m/s?`, 4, { unit: "m/s" }, [], r`$\frac{1}{2}\int_0^2 3t^2\,dt = \frac{8}{2} = 4$.`),
-    mc(3, r`$\int_2^6 g(x)\,dx = 20$. The average value of $g$ on $[2, 6]$ is…`, ["20", "5", "4", "80"], 1, [], r`$\frac{20}{6 - 2} = 5$.`, "review"),
+    num(1, r`Find the average value of $f(x) = 2x$ on $[1, 4]$.`, 5, {}, ["Average value is $\\frac{1}{b - a}\\int_a^b f(x)\\,dx$.", "Compute $\\frac{1}{3}\\int_1^4 2x\\,dx = \\frac{1}{3}[x^2]_1^4$."], r`$\frac{1}{3}[x^2]_1^4 = \frac{15}{3} = 5$.`),
+    num(2, r`Find the average value of $\sin x$ on $[0, \pi]$, to three decimal places.`, 0.637, { tolerance: 0.001 }, ["Average value is $\\frac{1}{\\pi - 0}\\int_0^\\pi \\sin x\\,dx$.", "$\\int_0^\\pi \\sin x\\,dx = [-\\cos x]_0^\\pi = 2$. Divide by $\\pi$ and round."], r`$\frac{1}{\pi}\cdot 2 = \frac{2}{\pi}$.`),
+    num(2, r`A car's velocity is $v(t) = 3t^2$ m/s for $0 \le t \le 2$. What is its average velocity, in m/s?`, 4, { unit: "m/s" }, ["Average velocity is the average value of $v$: $\\frac{1}{2 - 0}\\int_0^2 v(t)\\,dt$.", "$\\int_0^2 3t^2\\,dt = [t^3]_0^2$. Divide that by 2."], r`$\frac{1}{2}\int_0^2 3t^2\,dt = \frac{8}{2} = 4$.`),
+    mc(3, r`$\int_2^6 g(x)\,dx = 20$. The average value of $g$ on $[2, 6]$ is…`, ["20", "5", "4", "80"], 1, ["Average value = (integral) ÷ (length of the interval).", "The interval $[2, 6]$ has length $6 - 2$. Divide 20 by it."], r`$\frac{20}{6 - 2} = 5$.`, "review"),
   ],
 });

@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Car headlights dim while the starter motor runs: the large current makes $Ir$ large, so the terminal voltage drops. Fuses protect against short circuits.`),
   ],
   questions: [
-    num(2, r`A 9 V battery reads 8.4 V while delivering 0.3 A. Find its internal resistance.`, 2, { unit: "Ω" }, [], r`$r = \frac{9 - 8.4}{0.3}$.`),
-    num(2, r`A 6 V battery with r = 1 Ω powers a 2 Ω resistor. Find the current.`, 2, { unit: "A" }, [], r`$\frac{6}{3}$.`),
-    mc(2, r`A voltmeter accidentally connected in series with a bulb causes…`, ["the bulb to burn brighter", "almost no current, so the bulb goes out", "a short circuit", "no change"], 1, [], r`Its huge resistance blocks current.`),
-    mc(3, r`When does a battery's terminal voltage equal its emf?`, ["when shorted", "when no current flows", "always", "when the load is small"], 1, [], r`$V_T = \varepsilon - Ir$ with $I = 0$.`, "review"),
+    num(2, r`A 9 V battery reads 8.4 V while delivering 0.3 A. Find its internal resistance.`, 2, { unit: "Ω" }, ["Terminal voltage is $V_T = \\varepsilon - Ir$: the drop below the emf is lost across the internal resistance.", "The lost voltage is 9 − 8.4 = 0.6 V. Divide it by the current, 0.3 A."], r`$r = \frac{9 - 8.4}{0.3}$.`),
+    num(2, r`A 6 V battery with r = 1 Ω powers a 2 Ω resistor. Find the current.`, 2, { unit: "A" }, ["The internal resistance acts in series with the external resistor, so $I = \\frac{\\varepsilon}{R + r}$.", "The total resistance is 2 Ω + 1 Ω. Divide 6 V by it."], r`$\frac{6}{3}$.`),
+    mc(2, r`A voltmeter accidentally connected in series with a bulb causes…`, ["the bulb to burn brighter", "almost no current, so the bulb goes out", "a short circuit", "no change"], 1, ["An ideal voltmeter has an extremely large resistance so it barely draws current when placed in parallel.", "In series, all the bulb's current must pass through that huge resistance. What does that do to the current, by Ohm's law?"], r`Its huge resistance blocks current.`),
+    mc(3, r`When does a battery's terminal voltage equal its emf?`, ["when shorted", "when no current flows", "always", "when the load is small"], 1, ["Write the terminal voltage as $V_T = \\varepsilon - Ir$.", "For $V_T$ to equal ε, the $Ir$ term must vanish. Which condition on the current makes that happen?"], r`$V_T = \varepsilon - Ir$ with $I = 0$.`, "review"),
   ],
 });

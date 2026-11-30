@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Door handles sit far from the hinges, cranes carry counterweights, and engineers check $\sum\tau = 0$ for every bridge and balcony.`),
   ],
   questions: [
-    num(2, r`A 30 kg child sits 2 m from a seesaw's pivot. How far on the other side must a 40 kg child sit to balance?`, 1.5, { unit: "m" }, [], r`$30(2) = 40d$.`),
-    num(2, r`A 50 N force pushes at 30° to a 0.4 m lever. Find the torque.`, 10, { unit: "N·m" }, [], r`$0.4(50)\sin 30°$.`),
-    num(3, r`A uniform 4 m, 10 kg plank rests on supports at its ends. A 20 kg box sits 1 m from the left end. Find the force from the right support (g = 9.8).`, 98, { tolerance: 0.1, unit: "N" }, [], r`Torques about the left end: $F_R(4) = 98(2) + 196(1)$, so $F_R = 98$ N.`),
-    mc(3, r`Why is a door hard to open if you push near the hinges?`, ["The force is smaller", "The lever arm is small, so the torque is small", "Friction is greater there", "The door is heavier there"], 1, [], r`$\tau = rF$.`, "review"),
+    num(2, r`A 30 kg child sits 2 m from a seesaw's pivot. How far on the other side must a 40 kg child sit to balance?`, 1.5, { unit: "m" }, ["To balance, the torques on the two sides of the pivot must be equal: weight × distance.", "Set $30 \\times 2 = 40d$ (g cancels) and solve for $d$."], r`$30(2) = 40d$.`),
+    num(2, r`A 50 N force pushes at 30° to a 0.4 m lever. Find the torque.`, 10, { unit: "N·m" }, ["Torque is $\\tau = rF\\sin\\theta$, with θ the angle between the force and the lever.", "Substitute: $0.4 \\times 50 \\times \\sin 30°$."], r`$0.4(50)\sin 30°$.`),
+    num(3, r`A uniform 4 m, 10 kg plank rests on supports at its ends. A 20 kg box sits 1 m from the left end. Find the force from the right support (g = 9.8).`, 98, { tolerance: 0.1, unit: "N" }, ["Take torques about the left support so its force drops out. The plank's weight acts at its center.", "The plank weighs $98$ N at 2 m and the box $196$ N at 1 m. Balance these with $F_R$ at 4 m.", "Solve $4F_R = 98(2) + 196(1)$ for $F_R$."], r`Torques about the left end: $F_R(4) = 98(2) + 196(1)$, so $F_R = 98$ N.`),
+    mc(3, r`Why is a door hard to open if you push near the hinges?`, ["The force is smaller", "The lever arm is small, so the torque is small", "Friction is greater there", "The door is heavier there"], 1, ["Torque is $\\tau = rF$, where $r$ is the distance from the hinge (the pivot).", "Pushing near the hinges makes $r$ small. With the same push, what happens to the torque?"], r`$\tau = rF$.`, "review"),
   ],
 });

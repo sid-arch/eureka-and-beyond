@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Speed cameras that time cars between two points measure average speed; radar guns measure instantaneous speed.`),
   ],
   questions: [
-    num(1, r`A cyclist moves from $x = 20$ m to $x = 80$ m in 12 s. Find the average velocity.`, 5, { unit: "m/s" }, [], r`$\frac{60}{12}$.`),
-    num(2, r`A car drives 30 km east in 0.5 h, then 10 km west in 0.25 h. Find its average velocity in km/h (east positive).`, 26.67, { tolerance: 0.02, unit: "km/h" }, [], r`$\frac{20}{0.75} \approx 26.67$.`),
-    num(2, r`For that trip, find the average speed in km/h.`, 53.33, { tolerance: 0.02, unit: "km/h" }, [], r`$\frac{40}{0.75} \approx 53.33$.`),
-    mc(3, r`A position-time graph is a horizontal line. The object is…`, ["moving at constant speed", "at rest", "accelerating", "moving backward"], 1, [], r`Zero slope: zero velocity.`, "review"),
+    num(1, r`A cyclist moves from $x = 20$ m to $x = 80$ m in 12 s. Find the average velocity.`, 5, { unit: "m/s" }, ["Average velocity is displacement divided by time: $v = \\frac{\\Delta x}{\\Delta t}$.", "The displacement is $80 - 20$ m, and the time is 12 s."], r`$\frac{60}{12}$.`),
+    num(2, r`A car drives 30 km east in 0.5 h, then 10 km west in 0.25 h. Find its average velocity in km/h (east positive).`, 26.67, { tolerance: 0.02, unit: "km/h" }, ["Average velocity uses net displacement (west counts as negative) divided by total time.", "Displacement is $30 - 10$ km and total time is $0.5 + 0.25$ h. Divide."], r`$\frac{20}{0.75} \approx 26.67$.`),
+    num(2, r`For that trip, find the average speed in km/h.`, 53.33, { tolerance: 0.02, unit: "km/h" }, ["Average speed is total distance divided by total time; direction doesn't matter.", "Total distance is $30 + 10$ km and total time is $0.5 + 0.25$ h. Divide."], r`$\frac{40}{0.75} \approx 53.33$.`),
+    mc(3, r`A position-time graph is a horizontal line. The object is…`, ["moving at constant speed", "at rest", "accelerating", "moving backward"], 1, ["The slope of a position-time graph is the velocity.", "What is the slope of a horizontal line, and what does that say about how position changes?"], r`Zero slope: zero velocity.`, "review"),
   ],
 });

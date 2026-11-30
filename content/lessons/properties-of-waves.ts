@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Ultrasound imaging, earthquake detection (P-waves are longitudinal, S-waves transverse) and every musical instrument rely on these properties.`),
   ],
   questions: [
-    num(1, r`A wave has frequency 5 Hz and wavelength 2 m. Find its speed.`, 10, { unit: "m/s" }, [], r`$5 \times 2$.`),
-    num(1, r`Find the period of a 4 Hz wave.`, 0.25, { tolerance: 0.001, unit: "s" }, [], r`$\frac{1}{4}$.`),
-    mc(2, r`Sound is a…`, ["transverse wave", "longitudinal wave", "electromagnetic wave", "standing wave only"], 1, [], r`Air compresses and expands along the direction of travel.`),
-    mc(3, r`A wave moves from one medium into another and slows down. Its frequency…`, ["increases", "decreases", "stays the same", "becomes zero"], 2, [], r`Frequency is set by the source; the wavelength shortens instead.`, "review"),
+    num(1, r`A wave has frequency 5 Hz and wavelength 2 m. Find its speed.`, 10, { unit: "m/s" }, ["Wave speed is frequency times wavelength: $v = f\\lambda$.", "Multiply 5 Hz by 2 m."], r`$5 \times 2$.`),
+    num(1, r`Find the period of a 4 Hz wave.`, 0.25, { tolerance: 0.001, unit: "s" }, ["Period and frequency are reciprocals: $T = \\frac{1}{f}$.", "Compute $\\frac{1}{4}$ s."], r`$\frac{1}{4}$.`),
+    mc(2, r`Sound is a…`, ["transverse wave", "longitudinal wave", "electromagnetic wave", "standing wave only"], 1, ["Compare the direction the medium vibrates with the direction the wave travels.", "In sound, air molecules squeeze together and spread apart. Is that back and forth along the travel direction or across it?"], r`Air compresses and expands along the direction of travel.`),
+    mc(3, r`A wave moves from one medium into another and slows down. Its frequency…`, ["increases", "decreases", "stays the same", "becomes zero"], 2, ["What sets a wave's frequency: the source or the medium?", "In $v = f\\lambda$, if $v$ drops and the source keeps vibrating at the same rate, which quantity must adjust?"], r`Frequency is set by the source; the wavelength shortens instead.`, "review"),
   ],
 });

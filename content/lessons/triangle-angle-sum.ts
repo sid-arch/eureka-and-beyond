@@ -34,11 +34,11 @@ export default lesson({
     callout("application", "Where this shows up", r`Roof trusses, bridge frames and navigation by triangulation rely on these angle facts: knowing two angles always gives you the third.`),
   ],
   questions: [
-    num(1, r`Two angles of a triangle measure $47^\circ$ and $78^\circ$. Find the third.`, 55, { unit: "°" }, [], r`$180 - 47 - 78 = 55^\circ$.`),
-    num(1, r`One acute angle of a right triangle is $34^\circ$. Find the other.`, 56, { unit: "°" }, [], r`$90 - 34 = 56^\circ$.`),
-    num(2, r`The remote interior angles of an exterior angle are $52^\circ$ and $61^\circ$. Find the exterior angle.`, 113, { unit: "°" }, [], r`$52 + 61 = 113^\circ$.`),
+    num(1, r`Two angles of a triangle measure $47^\circ$ and $78^\circ$. Find the third.`, 55, { unit: "°" }, ["The three angles of a triangle add up to 180°.", "Compute $180 - 47 - 78$."], r`$180 - 47 - 78 = 55^\circ$.`),
+    num(1, r`One acute angle of a right triangle is $34^\circ$. Find the other.`, 56, { unit: "°" }, ["The right angle is 90°, so the two acute angles together make 90°.", "Compute $90 - 34$."], r`$90 - 34 = 56^\circ$.`),
+    num(2, r`The remote interior angles of an exterior angle are $52^\circ$ and $61^\circ$. Find the exterior angle.`, 113, { unit: "°" }, ["The Exterior Angle Theorem: an exterior angle equals the sum of its two remote interior angles.", "Add $52 + 61$."], r`$52 + 61 = 113^\circ$.`),
     num(2, r`A triangle's angles are in the ratio $2 : 3 : 4$. Find the largest angle.`, 80, { unit: "°" }, [r`$2x + 3x + 4x = 180$.`], r`$x = 20$, so the angles are $40^\circ$, $60^\circ$, $80^\circ$.`),
-    mc(2, r`A triangle has angles $30^\circ$, $60^\circ$, $90^\circ$ and sides of three different lengths. Classify it.`, ["Acute scalene", "Right scalene", "Right isosceles", "Obtuse scalene"], 1, [], r`One right angle and no congruent sides: right scalene.`),
+    mc(2, r`A triangle has angles $30^\circ$, $60^\circ$, $90^\circ$ and sides of three different lengths. Classify it.`, ["Acute scalene", "Right scalene", "Right isosceles", "Obtuse scalene"], 1, ["Classify twice: once by the largest angle and once by the side lengths.", "A 90° angle tells you the angle type. Three different side lengths tells you the side type."], r`One right angle and no congruent sides: right scalene.`),
     num(3, r`An exterior angle of a triangle is $(4x + 2)^\circ$. Its remote interior angles are $(x + 20)^\circ$ and $(2x + 7)^\circ$. Find the exterior angle.`, 102, { unit: "°" }, [r`$4x + 2 = 3x + 27$.`], r`$x = 25$, so the exterior angle is $4(25) + 2 = 102^\circ$. Check: the remote angles are $45^\circ$ and $57^\circ$, which sum to $102^\circ$.`, "review"),
   ],
 });

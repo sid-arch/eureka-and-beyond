@@ -25,9 +25,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Seat belts exist because of inertia: in a sudden stop, your body keeps moving forward until a force (the belt, ideally) stops it.`),
   ],
   questions: [
-    mc(1, r`A spacecraft far from any star or planet turns off its engines. It will…`, ["slow down and stop", "keep moving at constant velocity", "speed up", "fall"], 1, [], r`No net force, no change in velocity.`),
-    num(2, r`A lamp hangs at rest from a cord. Its weight is 30 N. What is the tension in the cord, in newtons?`, 30, { unit: "N" }, [], r`Equilibrium: tension balances weight.`),
-    mc(2, r`Which has more inertia?`, ["A 2 kg ball moving fast", "A 10 kg ball at rest", "They're equal", "Depends on speed"], 1, [], r`Inertia depends only on mass.`),
-    mc(3, r`A car moves at a constant 25 m/s on a straight highway. The net force on it is…`, ["forward", "backward", "zero", "equal to its weight"], 2, [], r`Constant velocity means equilibrium; engine force balances drag and friction.`, "review"),
+    mc(1, r`A spacecraft far from any star or planet turns off its engines. It will…`, ["slow down and stop", "keep moving at constant velocity", "speed up", "fall"], 1, ["Newton's first law: with no net force, an object's velocity doesn't change.", "Far from any planet, gravity and air resistance are negligible. What happens to a moving object with no force on it?"], r`No net force, no change in velocity.`),
+    num(2, r`A lamp hangs at rest from a cord. Its weight is 30 N. What is the tension in the cord, in newtons?`, 30, { unit: "N" }, ["The lamp is at rest, so the net force on it is zero.", "Only two forces act: tension up and weight down. They must be equal in size."], r`Equilibrium: tension balances weight.`),
+    mc(2, r`Which has more inertia?`, ["A 2 kg ball moving fast", "A 10 kg ball at rest", "They're equal", "Depends on speed"], 1, ["Inertia is resistance to a change in motion. Which property of an object measures it?", "Inertia depends only on mass, not on speed. Compare the masses."], r`Inertia depends only on mass.`),
+    mc(3, r`A car moves at a constant 25 m/s on a straight highway. The net force on it is…`, ["forward", "backward", "zero", "equal to its weight"], 2, ["Constant speed in a straight line means constant velocity, so the acceleration is zero.", "By Newton's second law, zero acceleration means the forces balance. What is the net force then?"], r`Constant velocity means equilibrium; engine force balances drag and friction.`, "review"),
   ],
 });

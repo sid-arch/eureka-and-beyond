@@ -29,9 +29,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Windshield-wiper delays, camera flashes and blinking LEDs can all be timed by RC circuits.`),
   ],
   questions: [
-    num(2, r`Find τ for 2 kΩ and 50 μF.`, 0.1, { unit: "s" }, [], r`$2000 \times 5\times10^{-5}$.`),
-    num(2, r`A capacitor discharging with τ = 2 s starts at 10 V. Find V after 2 s, to two decimal places.`, 3.68, { tolerance: 0.01, unit: "V" }, [], r`$10e^{-1}$.`),
-    mc(2, r`Long after the switch closes in a charging RC circuit, the current is…`, ["V₀/R", "zero", "maximum", "V₀/(RC)"], 1, [], r`A full capacitor blocks steady current.`),
-    mc(3, r`Right after the switch closes, the voltage across the uncharged capacitor is…`, ["V₀", "zero", "V₀/2", "infinite"], 1, [], r`It has no charge yet, so $V = \frac{Q}{C} = 0$.`, "review"),
+    num(2, r`Find τ for 2 kΩ and 50 μF.`, 0.1, { unit: "s" }, ["The time constant of an RC circuit is $\\tau = RC$.", "Convert to SI units: 2 kΩ = 2000 Ω and 50 μF = 5 × 10⁻⁵ F. Multiply."], r`$2000 \times 5\times10^{-5}$.`),
+    num(2, r`A capacitor discharging with τ = 2 s starts at 10 V. Find V after 2 s, to two decimal places.`, 3.68, { tolerance: 0.01, unit: "V" }, ["A discharging capacitor's voltage decays exponentially: $V = V_0e^{-t/\\tau}$.", "Here t = τ = 2 s, so the exponent is −1. Evaluate $10e^{-1}$."], r`$10e^{-1}$.`),
+    mc(2, r`Long after the switch closes in a charging RC circuit, the current is…`, ["V₀/R", "zero", "maximum", "V₀/(RC)"], 1, ["As the capacitor charges, its voltage rises toward the battery voltage. What happens to the voltage across the resistor?", "Once the capacitor is fully charged, $V_C = V_0$, leaving no voltage across R. What current does $I = \\frac{V_R}{R}$ give?"], r`A full capacitor blocks steady current.`),
+    mc(3, r`Right after the switch closes, the voltage across the uncharged capacitor is…`, ["V₀", "zero", "V₀/2", "infinite"], 1, ["A capacitor's voltage is $V = \\frac{Q}{C}$. How much charge does it hold at the instant the switch closes?", "Charge takes time to flow onto the plates. With Q still at its starting value, what is $\\frac{Q}{C}$?"], r`It has no charge yet, so $V = \frac{Q}{C} = 0$.`, "review"),
   ],
 });

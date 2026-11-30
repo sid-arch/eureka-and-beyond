@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Rainbows, mirages, fiber optics and the shimmer above hot roads all come from refraction.`),
   ],
   questions: [
-    num(1, r`Find the speed of light in water (n = 1.33), in units of $10^8$ m/s, to two decimal places.`, 2.26, { tolerance: 0.01 }, [], r`$\frac{3}{1.33}$.`),
-    num(2, r`633 nm laser light enters glass (n = 1.5). Find its wavelength inside, in nm.`, 422, { unit: "nm" }, [], r`$\frac{633}{1.5}$.`),
-    mc(2, r`When light enters glass from air, which stays the same?`, ["speed", "wavelength", "frequency", "direction"], 2, [], r`The source sets the frequency.`),
-    mc(3, r`Total internal reflection can happen when light goes from…`, ["air to water", "water to glass", "glass to air", "any medium to any medium"], 2, [], r`It needs a move to a lower index.`, "review"),
+    num(1, r`Find the speed of light in water (n = 1.33), in units of $10^8$ m/s, to two decimal places.`, 2.26, { tolerance: 0.01 }, ["The index of refraction is $n = \\frac{c}{v}$, so $v = \\frac{c}{n}$.", "With c = 3 × 10⁸ m/s, evaluate $\\frac{3}{1.33}$ to two decimal places."], r`$\frac{3}{1.33}$.`),
+    num(2, r`633 nm laser light enters glass (n = 1.5). Find its wavelength inside, in nm.`, 422, { unit: "nm" }, ["In a medium, the frequency stays the same but speed drops by a factor of n, so wavelength does too: $\\lambda_n = \\frac{\\lambda}{n}$.", "Divide 633 nm by 1.5."], r`$\frac{633}{1.5}$.`),
+    mc(2, r`When light enters glass from air, which stays the same?`, ["speed", "wavelength", "frequency", "direction"], 2, ["Use $v = f\\lambda$. Which of these is set by the light source itself rather than by the medium?", "The wave crests arriving at the boundary must leave at the same rate, so the number of crests per second can't change."], r`The source sets the frequency.`),
+    mc(3, r`Total internal reflection can happen when light goes from…`, ["air to water", "water to glass", "glass to air", "any medium to any medium"], 2, ["Total internal reflection needs a critical angle, $\\sin\\theta_c = \\frac{n_2}{n_1}$, which exists only when this ratio is less than 1.", "So light must travel from a higher index to a lower one. Compare the indices: air ≈ 1.00, water ≈ 1.33, glass ≈ 1.5."], r`It needs a move to a lower index.`, "review"),
   ],
 });

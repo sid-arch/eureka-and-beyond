@@ -26,9 +26,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Orbits and level curves of physical quantities are implicit; their highest and lowest points come from horizontal tangents.`),
   ],
   questions: [
-    num(1, r`For $x^2 + xy + y^2 = 3$, find $\frac{dy}{dx}$ at $(1, 1)$.`, -1, {}, [], r`$-\frac{2 + 1}{1 + 2} = -1$.`),
-    mc(2, r`For $x^2 + y^2 = 16$, horizontal tangents occur at…`, ["(±4, 0)", "(0, ±4)", "(4, 4)", "none"], 1, [], r`$y' = -\frac{x}{y} = 0$ when $x = 0$.`),
-    num(2, r`For $y^2 = x^3$, find $\frac{dy}{dx}$ at $(1, 1)$.`, 1.5, { tolerance: 0.001 }, [], r`$2yy' = 3x^2 \Rightarrow y' = \frac{3}{2}$.`),
-    mc(3, r`For $y^2 = x^3$, what happens at $(0, 0)$?`, ["Horizontal tangent", "Vertical tangent", "dy/dx = 0/0: inconclusive (the curve has a cusp there)", "dy/dx = 1"], 2, [], r`$y' = \frac{3x^2}{2y}$ gives $\frac{0}{0}$; the curve has a cusp.`, "review"),
+    num(1, r`For $x^2 + xy + y^2 = 3$, find $\frac{dy}{dx}$ at $(1, 1)$.`, -1, {}, ["Differentiate implicitly; $xy$ needs the product rule and $y^2$ the chain rule.", "$2x + y + xy' + 2yy' = 0$, so $y' = -\\frac{2x + y}{x + 2y}$. Substitute $(1, 1)$."], r`$-\frac{2 + 1}{1 + 2} = -1$.`),
+    mc(2, r`For $x^2 + y^2 = 16$, horizontal tangents occur at…`, ["(±4, 0)", "(0, ±4)", "(4, 4)", "none"], 1, ["Implicit differentiation gives $\\frac{dy}{dx} = -\\frac{x}{y}$.", "A horizontal tangent needs $\\frac{dy}{dx} = 0$ with $y \\ne 0$. What must $x$ be, and which points on the circle have that $x$?"], r`$y' = -\frac{x}{y} = 0$ when $x = 0$.`),
+    num(2, r`For $y^2 = x^3$, find $\frac{dy}{dx}$ at $(1, 1)$.`, 1.5, { tolerance: 0.001 }, ["Differentiate both sides: $2y\\frac{dy}{dx} = 3x^2$.", "Solve for $\\frac{dy}{dx} = \\frac{3x^2}{2y}$ and substitute $(1, 1)$."], r`$2yy' = 3x^2 \Rightarrow y' = \frac{3}{2}$.`),
+    mc(3, r`For $y^2 = x^3$, what happens at $(0, 0)$?`, ["Horizontal tangent", "Vertical tangent", "dy/dx = 0/0: inconclusive (the curve has a cusp there)", "dy/dx = 1"], 2, ["Substitute $(0, 0)$ into $\\frac{dy}{dx} = \\frac{3x^2}{2y}$.", "Both numerator and denominator are 0. Can a $\\frac{0}{0}$ value tell you the slope?"], r`$y' = \frac{3x^2}{2y}$ gives $\frac{0}{0}$; the curve has a cusp.`, "review"),
   ],
 });

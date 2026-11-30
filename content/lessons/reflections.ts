@@ -30,8 +30,8 @@ export default lesson({
     callout("application", "Where this shows up", r`Mirrors, symmetric logos and the left-right symmetry of the human face are reflections. Light reflecting from a flat mirror follows the same perpendicular-bisector rule.`),
   ],
   questions: [
-    short(1, r`Reflect $(4, 7)$ across the $x$-axis. Enter as (x,y).`, ["(4,-7)"], [], r`$(4, -7)$.`),
-    short(1, r`Reflect $(-5, 2)$ across the $y$-axis. Enter as (x,y).`, ["(5,2)"], [], r`$(5, 2)$.`),
+    short(1, r`Reflect $(4, 7)$ across the $x$-axis. Enter as (x,y).`, ["(4,-7)"], ["Reflecting across the x-axis keeps x the same and changes the sign of y: $(x, y) \\to (x, -y)$.", "Apply it to $(4, 7)$."], r`$(4, -7)$.`),
+    short(1, r`Reflect $(-5, 2)$ across the $y$-axis. Enter as (x,y).`, ["(5,2)"], ["Reflecting across the y-axis keeps y the same and changes the sign of x: $(x, y) \\to (-x, y)$.", "Apply it to $(-5, 2)$."], r`$(5, 2)$.`),
     short(2, r`Reflect $(6, -1)$ across $y = -x$. Enter as (x,y).`, ["(1,-6)"], [r`$(x, y) \to (-y, -x)$.`], r`$(-(-1), -6) = (1, -6)$.`),
     short(2, r`Reflect $(2, 4)$ across the line $y = 1$. Enter as (x,y).`, ["(2,-2)"], ["The point is 3 above the line."], r`3 below the line: $(2, -2)$.`),
     mc(2, r`How many lines of symmetry does a regular hexagon have?`, ["2", "3", "6", "12"], 2, ["Lines through opposite vertices and through midpoints of opposite sides."], r`3 through opposite vertices and 3 through opposite side midpoints: 6.`),

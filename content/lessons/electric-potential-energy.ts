@@ -30,9 +30,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Chemical bond energies, battery energy storage and the energy released when ions combine are all electric potential energy.`),
   ],
   questions: [
-    num(2, r`Find U for +1 μC and −1 μC charges 0.3 m apart, to three decimal places.`, -0.03, { tolerance: 0.0002, unit: "J" }, [], r`$\frac{8.99\times10^9(-10^{-12})}{0.3} \approx -0.030$.`),
-    num(2, r`Convert 5 eV to joules, in units of $10^{-19}$ J.`, 8.01, { tolerance: 0.01 }, [], r`$5 \times 1.602$.`),
-    mc(2, r`Two electrons are released from rest near each other. As they fly apart, the system's potential energy…`, ["increases", "decreases, becoming kinetic energy", "stays the same", "becomes negative"], 1, [], r`Like charges: U falls as r grows.`),
-    mc(3, r`Three charges at the corners of a triangle. How many terms are in the total U?`, ["1", "2", "3", "6"], 2, [], r`One for each pair.`, "review"),
+    num(2, r`Find U for +1 μC and −1 μC charges 0.3 m apart, to three decimal places.`, -0.03, { tolerance: 0.0002, unit: "J" }, ["Use the potential energy of a pair of charges, $U = \\frac{kq_1q_2}{r}$, keeping the signs.", "Here $q_1q_2 = (10^{-6})(-10^{-6}) = -10^{-12}$ C². Substitute with k = 8.99 × 10⁹ and r = 0.3 m."], r`$\frac{8.99\times10^9(-10^{-12})}{0.3} \approx -0.030$.`),
+    num(2, r`Convert 5 eV to joules, in units of $10^{-19}$ J.`, 8.01, { tolerance: 0.01 }, ["One electron-volt is the energy an electron gains across 1 V: 1 eV = 1.602 × 10⁻¹⁹ J.", "Multiply 5 by 1.602 × 10⁻¹⁹ J and give the coefficient of $10^{-19}$."], r`$5 \times 1.602$.`),
+    mc(2, r`Two electrons are released from rest near each other. As they fly apart, the system's potential energy…`, ["increases", "decreases, becoming kinetic energy", "stays the same", "becomes negative"], 1, ["For two like charges, $U = \\frac{kq_1q_2}{r}$ is positive. What happens to it as r gets larger?", "Energy is conserved: the electrons start at rest and speed up. Where is their growing kinetic energy coming from?"], r`Like charges: U falls as r grows.`),
+    mc(3, r`Three charges at the corners of a triangle. How many terms are in the total U?`, ["1", "2", "3", "6"], 2, ["The total potential energy of a group of charges is a sum over pairs, one term $\\frac{kq_iq_j}{r_{ij}}$ per pair.", "Label the charges A, B and C and list every distinct pair, counting each pair only once."], r`One for each pair.`, "review"),
   ],
 });

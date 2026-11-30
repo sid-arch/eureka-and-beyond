@@ -31,9 +31,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Converting Celsius to Fahrenheit and back, decrypting a coded message, and reading a value off a calibration curve all use inverse functions.`),
   ],
   questions: [
-    short(1, r`Find $f^{-1}(x)$ for $f(x) = x + 9$.`, ["x-9"], [], r`$x - 9$.`),
-    short(2, r`Find $f^{-1}(x)$ for $f(x) = 4x - 3$. Write it like (x+3)/4.`, ["(x+3)/4", "x/4+3/4"], [], r`$\frac{x + 3}{4}$.`),
-    num(2, r`If $f(5) = 12$, what is $f^{-1}(12)$?`, 5, {}, [], r`5.`),
+    short(1, r`Find $f^{-1}(x)$ for $f(x) = x + 9$.`, ["x-9"], ["The inverse undoes what f does. What does f do to x?", "f adds 9, so the inverse should do the opposite operation with 9."], r`$x - 9$.`),
+    short(2, r`Find $f^{-1}(x)$ for $f(x) = 4x - 3$. Write it like (x+3)/4.`, ["(x+3)/4", "x/4+3/4"], ["Write $y = 4x - 3$, swap x and y, then solve for y.", "From $x = 4y - 3$, add 3 to both sides, then divide both sides by 4."], r`$\frac{x + 3}{4}$.`),
+    num(2, r`If $f(5) = 12$, what is $f^{-1}(12)$?`, 5, {}, ["An inverse swaps inputs and outputs.", "f sends 5 to 12, so $f^{-1}$ sends 12 back to which number?"], r`5.`),
     mc(2, r`Which function has an inverse that is a function?`, [r`$y = x^2$`, r`$y = |x|$`, r`$y = x^3$`, r`$y = x^2 - 4$`], 2, ["Horizontal line test."], r`$x^3$ is one-to-one.`),
     short(3, r`Find $f^{-1}(x)$ for $f(x) = \sqrt{x - 2}$, $x \ge 2$. Write it like x^2+2.`, ["x^2+2"], ["Swap and square."], r`$x = \sqrt{y - 2}$ gives $y = x^2 + 2$ for $x \ge 0$.`, "review"),
   ],

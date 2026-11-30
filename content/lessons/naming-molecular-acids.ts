@@ -24,9 +24,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Nitrous oxide (N₂O) is laughing gas; carbon monoxide is a deadly pollutant; sulfuric acid is one of the most-produced industrial chemicals in the world.`),
   ],
   questions: [
-    mc(1, r`Name N₂O₄.`, ["nitrogen oxide", "dinitrogen tetroxide", "nitrogen(IV) oxide", "dinitrogen oxide"], 1, [], r`Prefixes for both elements.`),
-    mc(2, r`Name HBr dissolved in water.`, ["bromic acid", "hydrobromic acid", "hydrogen bromate", "bromous acid"], 1, [], r`A binary acid.`),
-    mc(2, r`Name HNO₂ (from nitrite).`, ["nitric acid", "nitrous acid", "hydronitric acid", "hydronitrous acid"], 1, [], r`-ite → -ous.`),
-    mc(3, r`What is the formula of phosphoric acid (from phosphate, PO₄³⁻)?`, ["HPO₄", "H₂PO₄", "H₃PO₄", "H₃PO₃"], 2, [], r`Three H⁺ balance −3.`, "review"),
+    mc(1, r`Name N₂O₄.`, ["nitrogen oxide", "dinitrogen tetroxide", "nitrogen(IV) oxide", "dinitrogen oxide"], 1, ["N₂O₄ is two nonmetals, so name it with Greek prefixes for each element.", "Use the prefix for 2 on nitrogen and the prefix for 4 on oxygen, ending the second name in -ide."], r`Prefixes for both elements.`),
+    mc(2, r`Name HBr dissolved in water.`, ["bromic acid", "hydrobromic acid", "hydrogen bromate", "bromous acid"], 1, ["HBr has no oxygen, so it is a binary acid.", "Binary acids are named hydro- + stem + -ic acid. Apply that to bromine."], r`A binary acid.`),
+    mc(2, r`Name HNO₂ (from nitrite).`, ["nitric acid", "nitrous acid", "hydronitric acid", "hydronitrous acid"], 1, ["HNO₂ comes from the nitrite ion and contains oxygen, so it is an oxyacid: no hydro- prefix.", "For oxyacids, -ate ions give -ic acids and -ite ions give -ous acids."], r`-ite → -ous.`),
+    mc(3, r`What is the formula of phosphoric acid (from phosphate, PO₄³⁻)?`, ["HPO₄", "H₂PO₄", "H₃PO₄", "H₃PO₃"], 2, ["An acid from a polyatomic ion has enough H⁺ ions to balance the ion's charge.", "Phosphate is PO₄³⁻. How many H⁺ ions make the formula neutral, and keep the four oxygens."], r`Three H⁺ balance −3.`, "review"),
   ],
 });

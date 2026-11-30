@@ -27,9 +27,9 @@ export default lesson({
     callout("application", "Where this shows up", r`Wi-Fi (2.4 and 5 GHz), microwave ovens, TV remotes (infrared), medical X-rays and sunscreen (UV protection) each use a different band.`),
   ],
   questions: [
-    num(1, r`Find the wavelength of 2.4 GHz Wi-Fi, in meters.`, 0.125, { tolerance: 0.001, unit: "m" }, [], r`$\frac{3 \times 10^8}{2.4 \times 10^9}$.`),
-    mc(2, r`Which has the highest frequency?`, ["Radio", "Infrared", "Ultraviolet", "Microwave"], 2, [], r`Shortest wavelength of the four.`),
-    mc(2, r`In a vacuum, red light and blue light have the same…`, ["frequency", "wavelength", "speed", "photon energy"], 2, [], r`All EM waves travel at c.`),
-    num(3, r`Light takes about 500 s to travel from the Sun to Earth. Estimate the distance, in units of $10^{11}$ m.`, 1.5, { tolerance: 0.01 }, [], r`$3 \times 10^8 \times 500 = 1.5 \times 10^{11}$ m.`, "review"),
+    num(1, r`Find the wavelength of 2.4 GHz Wi-Fi, in meters.`, 0.125, { tolerance: 0.001, unit: "m" }, ["Radio waves travel at $c = 3 \\times 10^8$ m/s, and $\\lambda = \\frac{c}{f}$.", "2.4 GHz is $2.4 \\times 10^9$ Hz. Compute $\\frac{3 \\times 10^8}{2.4 \\times 10^9}$."], r`$\frac{3 \times 10^8}{2.4 \times 10^9}$.`),
+    mc(2, r`Which has the highest frequency?`, ["Radio", "Infrared", "Ultraviolet", "Microwave"], 2, ["The spectrum runs from radio waves (lowest frequency) to gamma rays (highest). Place each option relative to visible light.", "Higher frequency means shorter wavelength. Which option sits furthest along that order?"], r`Shortest wavelength of the four.`),
+    mc(2, r`In a vacuum, red light and blue light have the same…`, ["frequency", "wavelength", "speed", "photon energy"], 2, ["Red and blue light differ in color, which is set by frequency and wavelength.", "What do all electromagnetic waves share when they travel through a vacuum?"], r`All EM waves travel at c.`),
+    num(3, r`Light takes about 500 s to travel from the Sun to Earth. Estimate the distance, in units of $10^{11}$ m.`, 1.5, { tolerance: 0.01 }, ["Distance is speed times time, and light travels at $3 \\times 10^8$ m/s.", "Compute $3 \\times 10^8 \\times 500$ and write it as a number times $10^{11}$."], r`$3 \times 10^8 \times 500 = 1.5 \times 10^{11}$ m.`, "review"),
   ],
 });

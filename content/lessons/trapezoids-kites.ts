@@ -34,10 +34,10 @@ export default lesson({
     callout("application", "Where this shows up", r`Bridge supports, handbag shapes and the sides of a lampshade viewed head-on are trapezoids; the midsegment rule finds the width of a shelf placed halfway up a tapered bookcase. Kites (the toy) have perpendicular spars because of the kite's diagonal property.`),
   ],
   questions: [
-    num(1, r`A trapezoid has bases 9 and 15. Find the length of its midsegment.`, 12, {}, [], r`$(9 + 15) / 2 = 12$.`),
-    num(2, r`The midsegment of a trapezoid is 20 and one base is 26. Find the other base.`, 14, {}, [], r`$2 \cdot 20 - 26 = 14$.`),
-    num(2, r`In an isosceles trapezoid, one base angle measures $72^\circ$. Find the measure of each of the obtuse angles.`, 108, { unit: "°" }, [], r`$180 - 72 = 108^\circ$.`),
+    num(1, r`A trapezoid has bases 9 and 15. Find the length of its midsegment.`, 12, {}, ["The midsegment of a trapezoid is the average of the two bases.", "Compute $\\frac{9 + 15}{2}$."], r`$(9 + 15) / 2 = 12$.`),
+    num(2, r`The midsegment of a trapezoid is 20 and one base is 26. Find the other base.`, 14, {}, ["Midsegment = $\\frac{b_1 + b_2}{2}$, so the two bases add up to twice the midsegment.", "Set up $\\frac{26 + b}{2} = 20$, so $26 + b = 40$. Solve for $b$."], r`$2 \cdot 20 - 26 = 14$.`),
+    num(2, r`In an isosceles trapezoid, one base angle measures $72^\circ$. Find the measure of each of the obtuse angles.`, 108, { unit: "°" }, ["Along each leg, a base angle and the angle at the other base are same-side interior angles between the parallel bases.", "Those two angles are supplementary. Compute $180 - 72$."], r`$180 - 72 = 108^\circ$.`),
     num(2, r`In kite $WXYZ$, $\angle X$ and $\angle Z$ are the congruent opposite angles, $m\angle W = 70^\circ$ and $m\angle Y = 110^\circ$. Find $m\angle X$.`, 90, { unit: "°" }, ["The four angles sum to 360°."], r`$(360 - 70 - 110) \div 2 = 90^\circ$.`),
-    mc(3, r`Which statement is true for every kite?`, ["Diagonals bisect each other", "Diagonals are perpendicular", "Diagonals are congruent", "Opposite sides are parallel"], 1, [], r`A kite's diagonals are perpendicular; only one of them bisects the other.`, "review"),
+    mc(3, r`Which statement is true for every kite?`, ["Diagonals bisect each other", "Diagonals are perpendicular", "Diagonals are congruent", "Opposite sides are parallel"], 1, ["Picture a kite: two pairs of congruent adjacent sides, like a classic diamond-shaped kite.", "Look at how the long cross-stick meets the short one. What angle do the diagonals form?"], r`A kite's diagonals are perpendicular; only one of them bisects the other.`, "review"),
   ],
 });

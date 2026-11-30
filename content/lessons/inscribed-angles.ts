@@ -31,10 +31,10 @@ export default lesson({
     callout("application", "Where this shows up", r`A photographer standing anywhere on a circular arc through two points sees them at the same angle, which is why theater seating and camera placement use circles. Carpenters find a circle's center by inscribing a right angle (the semicircle corollary).`),
   ],
   questions: [
-    num(1, r`An inscribed angle intercepts a $140^\circ$ arc. Find the angle.`, 70, { unit: "°" }, [], r`$70^\circ$.`),
-    num(1, r`An inscribed angle measures $28^\circ$. Find its intercepted arc.`, 56, { unit: "°" }, [], r`$56^\circ$.`),
+    num(1, r`An inscribed angle intercepts a $140^\circ$ arc. Find the angle.`, 70, { unit: "°" }, ["An inscribed angle is half the measure of its intercepted arc.", "Compute $\\frac{140}{2}$."], r`$70^\circ$.`),
+    num(1, r`An inscribed angle measures $28^\circ$. Find its intercepted arc.`, 56, { unit: "°" }, ["An inscribed angle is half its intercepted arc, so the arc is twice the angle.", "Compute $2 \\times 28$."], r`$56^\circ$.`),
     num(2, r`$\triangle ABC$ is inscribed in a circle with $\overline{AB}$ a diameter and $m\angle A = 33^\circ$. Find $m\angle B$.`, 57, { unit: "°" }, ["Angle C is inscribed in a semicircle."], r`$\angle C = 90^\circ$, so $m\angle B = 90 - 33 = 57^\circ$.`),
-    num(2, r`A quadrilateral inscribed in a circle has $m\angle B = 104^\circ$. Find $m\angle D$.`, 76, { unit: "°" }, [], r`$180 - 104 = 76^\circ$.`),
+    num(2, r`A quadrilateral inscribed in a circle has $m\angle B = 104^\circ$. Find $m\angle D$.`, 76, { unit: "°" }, ["In a quadrilateral inscribed in a circle, opposite angles are supplementary.", "∠B and ∠D are opposite angles. Compute $180 - 104$."], r`$180 - 104 = 76^\circ$.`),
     mc(3, r`Two inscribed angles intercept the same arc. One is $(5x - 4)^\circ$ and the other is $(3x + 16)^\circ$. What is each angle?`, ["10°", "46°", "92°", "36°"], 1, ["They are congruent."], r`$x = 10$, so each is $46^\circ$.`, "review"),
   ],
 });
