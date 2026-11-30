@@ -11,7 +11,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { LessonSource } from "../content/lib.ts";
-import { FORMULAS } from "../content/formulas.ts";
+import { FORMULAS as BASE_FORMULAS, TOPIC_OF, type FormulaSource } from "../content/formulas.ts";
+import { FORMULA_TOPICS } from "../content/formula-topics.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 // Generated migrations that are already applied somewhere. They are frozen:
@@ -19,11 +20,36 @@ const ROOT = join(import.meta.dirname, "..");
 // don't already contain into TARGET. When a batch ships, move TARGET into
 // FROZEN and name the next batch.
 const FROZEN = ["0005_curriculum_outlines.sql", "0006_lessons_batch_1.sql", "0007_lessons_batch_2.sql", "0008_lessons_batch_3.sql", "0009_lessons_batch_4.sql", "0010_lessons_batch_5.sql", "0011_lessons_batch_6.sql", "0012_lessons_batch_7.sql", "0013_lessons_batch_8.sql", "0014_lessons_batch_9.sql", "0015_lessons_batch_10.sql", "0016_lessons_batch_11.sql", "0017_lessons_batch_12.sql", "0018_lessons_batch_13.sql", "0019_lessons_batch_14.sql", "0020_lessons_batch_15.sql", "0021_lessons_batch_16.sql", "0022_lessons_batch_17.sql", "0023_lessons_batch_18.sql", "0024_lessons_batch_19.sql", "0025_lessons_batch_20.sql", "0026_lessons_batch_21.sql", "0027_lessons_batch_22.sql", "0028_lessons_batch_23.sql", "0029_lessons_batch_24.sql", "0030_lessons_batch_25.sql", "0031_lessons_batch_26.sql", "0032_lessons_batch_27.sql"];
-const TARGET = "0033_lessons_batch_28.sql";
+const TARGET = "0034_lessons_batch_28.sql";
 const ACTIVITY_IDS = (await import("../shared/activities.ts")).ACTIVITY_IDS as string[];
 
 // Formulas that were seeded by migration 0003.
 const EXISTING_FORMULAS = ["slope", "quadratic-formula", "pythagorean-theorem", "velocity-constant-acceleration", "newtons-second-law", "ideal-gas-law"];
+
+// Topic files in content/formulas/ each export one FormulaSource[] array.
+const FORMULA_DIR = join(ROOT, "content", "formulas");
+const FORMULAS: FormulaSource[] = [...BASE_FORMULAS];
+if (existsSync(FORMULA_DIR)) {
+  for (const f of readdirSync(FORMULA_DIR).filter((x) => x.endsWith(".ts")).sort()) {
+    const mod = (await import(join(FORMULA_DIR, f))) as Record<string, unknown>;
+    for (const v of Object.values(mod)) if (Array.isArray(v)) FORMULAS.push(...(v as FormulaSource[]));
+  }
+}
+const formulaErrors: string[] = [];
+{
+  const topicSubject = new Map(FORMULA_TOPICS.map((t) => [t.id, t.subject]));
+  const seen = new Set<string>(EXISTING_FORMULAS);
+  for (const f of FORMULAS) {
+    if (seen.has(f.slug)) formulaErrors.push(`formula ${f.slug}: duplicate slug`);
+    seen.add(f.slug);
+    const t = f.topic ?? TOPIC_OF[f.slug];
+    if (!t) formulaErrors.push(`formula ${f.slug}: no topic`);
+    else if (topicSubject.get(t) !== f.subject) formulaErrors.push(`formula ${f.slug}: topic ${t} is not a ${f.subject} topic`);
+    if (!f.name || !f.latex || !f.description) formulaErrors.push(`formula ${f.slug}: name, latex and description are required`);
+    if (/\$/.test(f.latex)) formulaErrors.push(`formula ${f.slug}: latex must not contain $`);
+  }
+  for (const s of EXISTING_FORMULAS) if (!TOPIC_OF[s]) formulaErrors.push(`formula ${s}: no topic`);
+}
 
 const h = (s: string) => createHash("sha1").update(s).digest("hex").slice(0, 14);
 const q = (s: string | number | null | undefined) =>
@@ -119,6 +145,7 @@ for (const [c, units] of courses) {
 }
 for (const slug of lessons.keys()) if (!linked.has(slug)) errors.push(`lesson ${slug} is not placed in any outline`);
 
+errors.push(...formulaErrors);
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
@@ -164,6 +191,11 @@ const formulas = FORMULAS.map(
   (f) =>
     `INSERT OR IGNORE INTO formulas (id, subject_id, slug, name, latex, description, variables, status) VALUES (${q(`frm_${h(f.slug)}`)}, ${q(f.subject)}, ${q(f.slug)}, ${q(f.name)}, ${q(f.latex)}, ${q(f.description)}, ${q(JSON.stringify(f.variables))}, 'published');`,
 );
+// Topics only fill an empty column, so a topic changed in the admin console is kept.
+const formulaTopics = [
+  ...EXISTING_FORMULAS.map((s) => [s, TOPIC_OF[s]] as const),
+  ...FORMULAS.map((f) => [f.slug, f.topic ?? TOPIC_OF[f.slug]] as const),
+].map(([s, t]) => `UPDATE formulas SET topic = ${q(t)} WHERE slug = ${q(s)} AND topic = '';`);
 
 const lessonIdOf = (l: LessonSource) => l.existingId ?? `les_${h(l.slug)}`;
 const lessonStmts = new Map<string, string[]>();
@@ -218,7 +250,7 @@ for (const [c, units] of courses) for (const u of units) for (const ch of u.chap
 // INSERT OR IGNORE. Emit a guarded UPDATE instead: it only applies if the row
 // still holds exactly the shipped value, so edits made in the admin console win.
 const shippedById = new Map<string, string>();
-const rowRe = /^INSERT OR IGNORE INTO (lessons|lesson_blocks|practice_questions|lesson_objectives) \(([^)]*)\) VALUES \((.*)\);$/;
+const rowRe = /^INSERT OR IGNORE INTO (lessons|lesson_blocks|practice_questions|lesson_objectives|formulas) \(([^)]*)\) VALUES \((.*)\);$/;
 const splitValues = (v: string) => {
   const out: string[] = [];
   let cur = "", inStr = false;
@@ -236,7 +268,7 @@ const splitValues = (v: string) => {
 };
 // Track each shipped row's latest value: its INSERT, then any guarded
 // corrections shipped in later frozen batches (in file order).
-const updRe = /^UPDATE (lessons|lesson_blocks|practice_questions|lesson_objectives) SET (.*) WHERE id = ('(?:[^']|'')*') AND (.*);$/;
+const updRe = /^UPDATE (lessons|lesson_blocks|practice_questions|lesson_objectives|formulas) SET (.*) WHERE id = ('(?:[^']|'')*') AND (.*);$/;
 // Split "a = 'x' AND b = 'y'" on top-level " AND " (outside quoted strings).
 const splitAnd = (v: string) => {
   const out: string[] = [];
@@ -307,6 +339,7 @@ const section = (title: string, xs: string[]) => {
 };
 section("Outline additions", outline);
 section("Formulas", formulas);
+section("Formula topics", formulaTopics);
 const newLessons: string[] = [];
 for (const [slug, xs] of lessonStmts) if (section(`Lesson: ${slug}`, xs)) newLessons.push(slug);
 section("Placements: each linked outline entry places its lesson in that chapter.", placements);

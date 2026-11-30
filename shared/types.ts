@@ -168,6 +168,8 @@ export interface Formula {
   description: string;
   variables: { symbol: string; meaning: string; unit?: string }[];
   subject: { slug: string; name: string };
+  /** Topic id from shared/formula-topics.ts; empty if not yet assigned. */
+  topic: string;
 }
 
 export interface PlatformStats {

@@ -1,0 +1,77 @@
+// Topics that organize the formula reference, in display order within each subject.
+// Every formula has exactly one topic id from this list.
+
+export interface FormulaTopic {
+  id: string;
+  subject: "subj_math" | "subj_phys" | "subj_chem";
+  name: string;
+}
+
+export const FORMULA_TOPICS: FormulaTopic[] = [
+  // Mathematics
+  { id: "math-arithmetic", subject: "subj_math", name: "Arithmetic, fractions and percents" },
+  { id: "math-exponents-radicals", subject: "subj_math", name: "Exponents and radicals" },
+  { id: "math-linear", subject: "subj_math", name: "Lines and linear equations" },
+  { id: "math-systems-inequalities", subject: "subj_math", name: "Systems and inequalities" },
+  { id: "math-polynomials", subject: "subj_math", name: "Polynomials and factoring" },
+  { id: "math-quadratics", subject: "subj_math", name: "Quadratics" },
+  { id: "math-functions", subject: "subj_math", name: "Functions and transformations" },
+  { id: "math-exp-log", subject: "subj_math", name: "Exponentials and logarithms" },
+  { id: "math-rational", subject: "subj_math", name: "Rational and radical functions" },
+  { id: "math-sequences", subject: "subj_math", name: "Sequences and series" },
+  { id: "math-geometry-2d", subject: "subj_math", name: "Plane geometry: angles, triangles, polygons" },
+  { id: "math-geometry-circles", subject: "subj_math", name: "Circles" },
+  { id: "math-geometry-coordinate", subject: "subj_math", name: "Coordinate geometry and transformations" },
+  { id: "math-geometry-3d", subject: "subj_math", name: "Area, surface area and volume" },
+  { id: "math-trig", subject: "subj_math", name: "Trigonometric ratios and the unit circle" },
+  { id: "math-trig-identities", subject: "subj_math", name: "Trigonometric identities" },
+  { id: "math-trig-triangles", subject: "subj_math", name: "Laws of sines and cosines" },
+  { id: "math-complex", subject: "subj_math", name: "Complex numbers" },
+  { id: "math-vectors-matrices", subject: "subj_math", name: "Vectors and matrices" },
+  { id: "math-polar-parametric", subject: "subj_math", name: "Polar and parametric" },
+  { id: "math-conics", subject: "subj_math", name: "Conic sections" },
+  { id: "math-probability", subject: "subj_math", name: "Probability and counting" },
+  { id: "math-statistics", subject: "subj_math", name: "Descriptive statistics and regression" },
+  { id: "math-distributions", subject: "subj_math", name: "Probability distributions" },
+  { id: "math-inference", subject: "subj_math", name: "Statistical inference" },
+  { id: "math-limits", subject: "subj_math", name: "Limits and continuity" },
+  { id: "math-derivatives", subject: "subj_math", name: "Derivatives" },
+  { id: "math-derivative-apps", subject: "subj_math", name: "Applications of derivatives" },
+  { id: "math-integrals", subject: "subj_math", name: "Integrals" },
+  { id: "math-integral-apps", subject: "subj_math", name: "Applications of integrals" },
+  { id: "math-series", subject: "subj_math", name: "Infinite series and Taylor series" },
+  { id: "math-differential-equations", subject: "subj_math", name: "Differential equations" },
+  // Physics
+  { id: "phys-kinematics", subject: "subj_phys", name: "Kinematics" },
+  { id: "phys-forces", subject: "subj_phys", name: "Forces and Newton's laws" },
+  { id: "phys-energy", subject: "subj_phys", name: "Work, energy and power" },
+  { id: "phys-momentum", subject: "subj_phys", name: "Momentum and collisions" },
+  { id: "phys-circular-gravity", subject: "subj_phys", name: "Circular motion and gravitation" },
+  { id: "phys-rotation", subject: "subj_phys", name: "Rotation" },
+  { id: "phys-oscillations", subject: "subj_phys", name: "Oscillations" },
+  { id: "phys-waves-sound", subject: "subj_phys", name: "Waves and sound" },
+  { id: "phys-fluids", subject: "subj_phys", name: "Fluids" },
+  { id: "phys-thermal", subject: "subj_phys", name: "Heat and thermodynamics" },
+  { id: "phys-electrostatics", subject: "subj_phys", name: "Electric charge, field and potential" },
+  { id: "phys-capacitance", subject: "subj_phys", name: "Capacitance" },
+  { id: "phys-circuits", subject: "subj_phys", name: "Current and circuits" },
+  { id: "phys-magnetism", subject: "subj_phys", name: "Magnetic fields and forces" },
+  { id: "phys-induction-ac", subject: "subj_phys", name: "Induction, inductance and AC" },
+  { id: "phys-optics", subject: "subj_phys", name: "Light and optics" },
+  { id: "phys-modern", subject: "subj_phys", name: "Modern and nuclear physics" },
+  { id: "phys-constants", subject: "subj_phys", name: "Physical constants" },
+  // Chemistry
+  { id: "chem-measurement", subject: "subj_chem", name: "Measurement and units" },
+  { id: "chem-atomic", subject: "subj_chem", name: "Atomic structure and light" },
+  { id: "chem-stoichiometry", subject: "subj_chem", name: "Moles and stoichiometry" },
+  { id: "chem-solutions", subject: "subj_chem", name: "Solutions and concentration" },
+  { id: "chem-gases", subject: "subj_chem", name: "Gases" },
+  { id: "chem-thermochemistry", subject: "subj_chem", name: "Thermochemistry" },
+  { id: "chem-kinetics", subject: "subj_chem", name: "Kinetics" },
+  { id: "chem-equilibrium", subject: "subj_chem", name: "Equilibrium" },
+  { id: "chem-acids-bases", subject: "subj_chem", name: "Acids, bases and buffers" },
+  { id: "chem-thermodynamics", subject: "subj_chem", name: "Entropy and free energy" },
+  { id: "chem-electrochemistry", subject: "subj_chem", name: "Electrochemistry" },
+  { id: "chem-nuclear", subject: "subj_chem", name: "Nuclear chemistry" },
+  { id: "chem-constants", subject: "subj_chem", name: "Chemistry constants" },
+];

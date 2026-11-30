@@ -319,7 +319,7 @@ export async function getUnit(db: D1Database, courseSlug: string, unitSlug: stri
 
 interface FormulaRow {
   id: string; slug: string; name: string; latex: string; description: string; variables: string;
-  subject_slug: string; subject_name: string;
+  subject_slug: string; subject_name: string; topic?: string;
 }
 
 function toFormula(r: FormulaRow): Formula {
@@ -331,6 +331,7 @@ function toFormula(r: FormulaRow): Formula {
     description: r.description,
     variables: safeJson(r.variables, []),
     subject: { slug: r.subject_slug, name: r.subject_name },
+    topic: r.topic ?? "",
   };
 }
 
@@ -461,7 +462,7 @@ export async function listFormulas(db: D1Database, subject?: string): Promise<Fo
   }
   const { results } = await db
     .prepare(
-      `SELECT f.id, f.slug, f.name, f.latex, f.description, f.variables, s.slug AS subject_slug, s.name AS subject_name
+      `SELECT f.id, f.slug, f.name, f.latex, f.description, f.variables, f.topic, s.slug AS subject_slug, s.name AS subject_name
        FROM formulas f JOIN subjects s ON s.id = f.subject_id
        WHERE ${where.join(" AND ")} ORDER BY s.position, f.name`,
     )

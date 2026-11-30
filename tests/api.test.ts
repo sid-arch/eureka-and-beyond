@@ -122,6 +122,14 @@ describe("visibility of unpublished content", () => {
     const formulas = (await anon.get("/api/formulas")).body;
     expect(formulas.some((f: any) => f.slug === "draft-formula")).toBe(false);
   });
+
+  it("gives every published formula a known topic", async () => {
+    const { FORMULA_TOPICS } = await import("../shared/formula-topics");
+    const ids = new Set(FORMULA_TOPICS.map((t) => t.id));
+    const formulas = (await anon.get("/api/formulas")).body as { slug: string; topic: string }[];
+    expect(formulas.length).toBeGreaterThan(100);
+    expect(formulas.filter((f) => !ids.has(f.topic)).map((f) => f.slug)).toEqual([]);
+  });
 });
 
 describe("search", () => {

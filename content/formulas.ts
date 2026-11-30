@@ -6,6 +6,8 @@ const r = String.raw;
 export interface FormulaSource {
   slug: string;
   subject: "subj_math" | "subj_phys" | "subj_chem";
+  /** Topic id from content/formula-topics.ts. Optional only for the original entries, which get it from TOPIC_OF below. */
+  topic?: string;
   name: string;
   latex: string;
   description: string;
@@ -638,3 +640,49 @@ export const FORMULAS: FormulaSource[] = [
     variables: [{ symbol: "A", meaning: "absorbance" }, { symbol: "b", meaning: "path length", unit: "cm" }, { symbol: "c", meaning: "concentration", unit: "M" }],
   },
 ];
+
+/** Topics for the entries above and for the six formulas seeded by migration 0003. */
+export const TOPIC_OF: Record<string, string> = {
+  // seeded in 0003
+  "slope": "math-linear", "quadratic-formula": "math-quadratics", "pythagorean-theorem": "math-geometry-2d",
+  "velocity-constant-acceleration": "phys-kinematics", "newtons-second-law": "phys-forces", "ideal-gas-law": "chem-gases",
+  // mathematics
+  "slope-intercept-form": "math-linear", "point-slope-form": "math-linear", "standard-form-line": "math-linear",
+  "vertex-form": "math-quadratics", "discriminant": "math-quadratics", "special-products": "math-polynomials", "binomial-theorem": "math-polynomials",
+  "percent-change": "math-arithmetic", "exponent-rules": "math-exponents-radicals",
+  "distance-formula": "math-geometry-coordinate", "midpoint-formula": "math-geometry-coordinate", "circle-equation": "math-geometry-circles",
+  "triangle-area": "math-geometry-2d", "trapezoid-area": "math-geometry-2d", "polygon-angle-sum": "math-geometry-2d",
+  "circle-area": "math-geometry-circles", "arc-length-sector": "math-geometry-circles",
+  "prism-cylinder-volume": "math-geometry-3d", "pyramid-cone-sphere": "math-geometry-3d",
+  "pythagorean-identity": "math-trig-identities", "trig-identities": "math-trig-identities",
+  "trig-ratios": "math-trig", "special-right-triangles": "math-trig", "sinusoid": "math-trig",
+  "arithmetic-sequence": "math-sequences", "geometric-sequence": "math-sequences", "series-sums": "math-sequences",
+  "exponential-function": "math-exp-log", "log-properties": "math-exp-log", "continuous-growth": "math-exp-log",
+  "complex-numbers": "math-complex", "de-moivre": "math-complex", "dot-product": "math-vectors-matrices",
+  "conic-equations": "math-conics", "polar-conversion": "math-polar-parametric",
+  "z-score": "math-statistics", "mean": "math-statistics", "standard-deviation": "math-statistics", "least-squares-line": "math-statistics",
+  "permutations-combinations": "math-probability", "probability-rules": "math-probability",
+  "expected-value": "math-distributions", "binomial-probability": "math-distributions",
+  "margin-of-error": "math-inference", "proportion-interval": "math-inference",
+  "special-trig-limits": "math-limits",
+  "derivative-definition": "math-derivatives", "power-rule": "math-derivatives", "derivative-rules": "math-derivatives", "chain-rule": "math-derivatives",
+  "trig-derivatives": "math-derivatives", "exp-log-derivatives": "math-derivatives", "inverse-derivatives": "math-derivatives",
+  "riemann-sum": "math-integrals", "ftc": "math-integrals",
+  "taylor-series": "math-series", "series-error-bounds": "math-series",
+  // physics
+  "displacement-constant-acceleration": "phys-kinematics", "projectile-range": "phys-kinematics", "kinematic-equations": "phys-kinematics", "calculus-mechanics": "phys-kinematics",
+  "kinetic-friction": "phys-forces", "hookes-law": "phys-forces",
+  "kinetic-energy": "phys-energy", "spring-potential-energy": "phys-energy", "work-energy": "phys-energy",
+  "momentum-impulse": "phys-momentum", "centripetal-acceleration": "phys-circular-gravity", "universal-gravitation": "phys-circular-gravity",
+  "rotational-dynamics": "phys-rotation", "calculus-rotation": "phys-rotation", "spring-period": "phys-oscillations",
+  "fluids": "phys-fluids", "wave-speed": "phys-waves-sound", "interference": "phys-optics", "optics-equations": "phys-optics",
+  "heat-thermodynamics": "phys-thermal", "coulombs-law": "phys-electrostatics", "gauss-ampere": "phys-electrostatics",
+  "electric-potential": "phys-capacitance", "ohms-law": "phys-circuits", "resistors-series-parallel": "phys-circuits", "electric-power": "phys-circuits", "dc-circuits": "phys-circuits",
+  "magnetism-induction": "phys-magnetism", "induction-circuits": "phys-induction-ac",
+  "photon-energy": "phys-modern", "modern-physics": "phys-modern",
+  // chemistry
+  "molar-mass-moles": "chem-stoichiometry", "percent-yield": "chem-stoichiometry", "combined-gas-law": "chem-gases", "celsius-to-kelvin": "chem-measurement",
+  "molarity-dilution": "chem-solutions", "colligative": "chem-solutions", "beer-lambert": "chem-solutions", "heat-enthalpy": "chem-thermochemistry",
+  "ph-scale": "chem-acids-bases", "weak-acids-buffers": "chem-acids-bases", "equilibrium-constant": "chem-equilibrium",
+  "electrochemistry": "chem-electrochemistry", "rate-laws": "chem-kinetics", "free-energy": "chem-thermodynamics",
+};

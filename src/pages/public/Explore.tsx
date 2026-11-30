@@ -1,7 +1,8 @@
-import { Bookmark, BookmarkCheck, Search as SearchIcon, SearchX } from "lucide-react";
+import { Bookmark, BookmarkCheck, ChevronDown, Search as SearchIcon, SearchX } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { ACTIVITY_DEFS } from "../../../shared/activities";
+import { FORMULA_TOPICS, type FormulaTopic } from "../../../shared/formula-topics";
 import { LEVEL_LABELS, type CourseLevel, type Formula, type SearchResult, type SearchResultType } from "../../../shared/types";
 import { Sim } from "../../components/sims/registry";
 import { Badge, Button, Container, EmptyState, ErrorState, LevelBadge, Loading, PageHeader, Select, SubjectMark, cx } from "../../components/ui";
@@ -79,73 +80,136 @@ export function LabsPage() {
   );
 }
 
+const SUBJECT_OF_SLUG: Record<string, FormulaTopic["subject"]> = { mathematics: "subj_math", physics: "subj_phys", chemistry: "subj_chem" };
+const SUBJECT_SLUG: Record<FormulaTopic["subject"], string> = { subj_math: "mathematics", subj_phys: "physics", subj_chem: "chemistry" };
+const TOPIC_BY_ID = new Map(FORMULA_TOPICS.map((t) => [t.id, t]));
+const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+
+function FormulaCard({ f, highlighted, saved, onToggle }: { f: Formula; highlighted: boolean; saved?: boolean; onToggle?: () => void }) {
+  return (
+    <li id={f.slug} className={cx("card scroll-mt-24 flex min-w-0 flex-col p-5", highlighted && "ring-2 ring-primary")}>
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="text-base">{f.name}</h3>
+        {onToggle && (
+          <button type="button" onClick={onToggle} aria-pressed={saved} aria-label={saved ? `Remove ${f.name} from saved` : `Save ${f.name}`} className="-m-1 rounded p-1 text-muted hover:text-primary">
+            {saved ? <BookmarkCheck aria-hidden className="size-5 text-primary" /> : <Bookmark aria-hidden className="size-5" />}
+          </button>
+        )}
+      </div>
+      <div className="my-4 overflow-x-auto rounded-lg bg-sunken px-3 py-4 text-center text-lg"><Tex display latex={f.latex} /></div>
+      <p className="text-sm text-muted">{f.description}</p>
+      {f.variables.length > 0 && (
+        <table className="mt-3 w-full text-sm">
+          <caption className="sr-only">Symbols in {f.name}</caption>
+          <tbody className="divide-y divide-line">
+            {f.variables.map((v) => (
+              <tr key={v.symbol}>
+                <th scope="row" className="w-24 py-1.5 pr-2 text-left align-top font-normal"><Tex latex={v.symbol} /></th>
+                <td className="py-1.5 align-top">{v.meaning}</td>
+                <td className="py-1.5 pl-2 text-right align-top text-muted">{v.unit ?? ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </li>
+  );
+}
+
 export function FormulasPage() {
   useTitle("Formula library");
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const subject = params.get("subject") ?? "";
   const [q, setQ] = useState("");
+  const [open, setOpen] = useState<Set<string>>(new Set());
   const formulas = useApi<Formula[]>("/formulas");
   const saved = useApi<{ formulas: { id: string }[] }>(user?.emailVerified ? "/me/bookmarks" : null);
   const savedIds = new Set(saved.data?.formulas.map((f) => f.id));
   const { hash } = useLocation();
+  const all = formulas.data ?? [];
+  // A link to #slug opens that formula's topic and scrolls to it.
   useEffect(() => {
-    if (formulas.status === "success" && hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" });
+    if (formulas.status !== "success" || !hash) return;
+    const f = all.find((x) => x.slug === hash.slice(1));
+    if (f) setOpen((o) => new Set(o).add(f.topic || "other"));
+    requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formulas.status, hash]);
   const toggle = async (f: Formula) => {
     if (savedIds.has(f.id)) await api.del(`/me/bookmarks/formula/${f.id}`);
     else await api.put("/me/bookmarks", { kind: "formula", targetId: f.id });
     saved.reload();
   };
-  const list = (formulas.data ?? []).filter((f) => (!subject || f.subject.slug === subject) && (!q || `${f.name} ${f.description}`.toLowerCase().includes(q.toLowerCase())));
+  const terms = norm(q.trim()).split(/\s+/).filter(Boolean);
+  const searching = terms.length > 0;
+  const list = all.filter((f) => {
+    if (subject && f.subject.slug !== subject) return false;
+    if (!searching) return true;
+    const hay = norm(`${f.name} ${f.description} ${TOPIC_BY_ID.get(f.topic)?.name ?? ""} ${f.variables.map((v) => v.meaning).join(" ")}`);
+    return terms.every((t) => hay.includes(t));
+  });
+  const groups = new Map<string, Formula[]>();
+  for (const f of list) {
+    const k = TOPIC_BY_ID.has(f.topic) ? f.topic : "other";
+    groups.set(k, [...(groups.get(k) ?? []), f]);
+  }
+  const order = [...FORMULA_TOPICS.filter((t) => !subject || t.subject === SUBJECT_OF_SLUG[subject]).map((t) => t.id), "other"].filter((id) => groups.has(id));
+  const allOpen = order.every((id) => open.has(id));
+  const setAll = (v: boolean) => setOpen(v ? new Set(order) : new Set());
+  const flip = (id: string) => setOpen((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  let lastSubject = "";
   return (
     <Container>
-      <PageHeader title="Formula library" lead="Every symbol and unit spelled out, with the conditions under which each formula holds." />
+      <PageHeader title="Formula library" lead={`${all.length || "Hundreds of"} formulas across mathematics, physics and chemistry. Every symbol and unit spelled out, with the conditions under which each formula holds.`} />
       <div className="card mb-6 flex flex-wrap items-center gap-3 p-4">
-        <input aria-label="Filter formulas" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter by name…" className="h-10 min-w-48 flex-1 rounded-md border border-line bg-surface px-3 text-sm" />
-        <Select aria-label="Subject" value={subject} onChange={(e) => setParams(e.target.value ? { subject: e.target.value } : {}, { replace: true })} className="w-48">
+        <input type="search" aria-label="Search formulas" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search, e.g. “kinetic energy” or “half-life”" className="h-10 min-w-0 flex-1 basis-56 rounded-md border border-line bg-surface px-3 text-sm" />
+        <Select aria-label="Subject" value={subject} onChange={(e) => setParams(e.target.value ? { subject: e.target.value } : {}, { replace: true })} className="w-full sm:w-48">
           <option value="">All subjects</option>
           <option value="mathematics">Mathematics</option>
           <option value="physics">Physics</option>
           <option value="chemistry">Chemistry</option>
         </Select>
+        {!searching && order.length > 0 && (
+          <Button variant="secondary" size="sm" onClick={() => setAll(!allOpen)}>{allOpen ? "Collapse all" : "Expand all"}</Button>
+        )}
       </div>
       {formulas.status === "loading" && <Loading rows={4} />}
       {formulas.status === "error" && <ErrorState error={formulas.error} onRetry={formulas.retry} />}
-      {formulas.status === "success" && list.length === 0 && <EmptyState icon={<SearchX />} title="No formulas match" />}
-      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {list.map((f) => {
-          const st = subjectStyle(f.subject.slug);
+      {formulas.status === "success" && list.length === 0 && <EmptyState icon={<SearchX />} title="No formulas match">Try fewer words, or search for a quantity such as “pressure” or “derivative”.</EmptyState>}
+      {searching && list.length > 0 && <p className="mb-4 text-sm text-muted" aria-live="polite">{list.length} {list.length === 1 ? "formula matches" : "formulas match"}.</p>}
+      <div className="space-y-3">
+        {order.map((id) => {
+          const topic = TOPIC_BY_ID.get(id);
+          const subj = topic ? SUBJECT_SLUG[topic.subject] : "";
+          const st = subjectStyle(subj || undefined);
+          const heading = subj && subj !== lastSubject && !subject ? subj : "";
+          if (subj) lastSubject = subj;
+          const items = groups.get(id)!;
+          const expanded = searching || open.has(id);
           return (
-            <li key={f.slug} id={f.slug} className={cx("card scroll-mt-24 flex flex-col p-5", hash === `#${f.slug}` && "ring-2 ring-primary")}>
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2"><span aria-hidden className={cx("size-2.5 rounded-full", st.bg)} /><h2 className="text-base">{f.name}</h2></div>
-                {user?.emailVerified && (
-                  <button type="button" onClick={() => toggle(f)} aria-pressed={savedIds.has(f.id)} aria-label={savedIds.has(f.id) ? `Remove ${f.name} from saved` : `Save ${f.name}`} className="text-muted hover:text-primary">
-                    {savedIds.has(f.id) ? <BookmarkCheck aria-hidden className="size-5 text-primary" /> : <Bookmark aria-hidden className="size-5" />}
-                  </button>
-                )}
-              </div>
-              <div className="my-4 rounded-lg bg-sunken px-3 py-4 text-center text-xl"><Tex display latex={f.latex} /></div>
-              <p className="text-sm text-muted">{f.description}</p>
-              {f.variables.length > 0 && (
-                <table className="mt-3 w-full text-sm">
-                  <caption className="sr-only">Symbols in {f.name}</caption>
-                  <tbody className="divide-y divide-line">
-                    {f.variables.map((v) => (
-                      <tr key={v.symbol}>
-                        <th scope="row" className="w-24 py-1.5 pr-2 text-left font-normal"><Tex latex={v.symbol} /></th>
-                        <td className="py-1.5">{v.meaning}</td>
-                        <td className="py-1.5 text-right text-muted">{v.unit ?? ""}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <section key={id} aria-labelledby={`t-${id}`}>
+              {heading && <h2 className="mb-3 mt-8 text-xl capitalize first:mt-0">{heading}</h2>}
+              <h3 id={`t-${id}`} className="text-base">
+                <button type="button" onClick={() => flip(id)} aria-expanded={expanded} disabled={searching}
+                  className="card flex w-full items-center gap-3 px-4 py-3 text-left hover:border-primary/40 disabled:cursor-default">
+                  <span aria-hidden className={cx("size-2.5 shrink-0 rounded-full", st.bg)} />
+                  <span className="flex-1 font-semibold">{topic?.name ?? "Other formulas"}</span>
+                  <span className="text-sm font-normal text-muted">{items.length}</span>
+                  {!searching && <ChevronDown aria-hidden className={cx("size-4 text-muted transition-transform", expanded && "rotate-180")} />}
+                </button>
+              </h3>
+              {expanded && (
+                <ul className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  {items.map((f) => (
+                    <FormulaCard key={f.slug} f={f} highlighted={hash === `#${f.slug}`} saved={savedIds.has(f.id)} onToggle={user?.emailVerified ? () => toggle(f) : undefined} />
+                  ))}
+                </ul>
               )}
-            </li>
+            </section>
           );
         })}
-      </ul>
+      </div>
     </Container>
   );
 }
