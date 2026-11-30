@@ -13,9 +13,9 @@ for a human; `aNN-log.tsv` has one evidence line per lesson.
 | Practice questions solved independently (before reading the key) | 2,944 |
 | Answer keys found wrong | 1 (em-energy-conservation: 5.88 → 5.87 ×10⁵ m/s) |
 | Other errors fixed by the helpers | 214 (about 180 are math/notation display; the rest are content: wrong or overstated claims, missing givens in prompts, solution/key mismatches, a definition error, accepted-answer gaps) |
-| Further fixes made by the coordinator from the reports | 22 (listed below) |
+| Further fixes made by the coordinator from the reports | 19 (listed below) |
 | Data values checked against a source that was actually opened | 3 (speed of light: NIST; earthquake magnitude scale: USGS; carbon-14 half-life: NIST) |
-| Items left for human (teacher) review | 63 across the reports |
+| Items left for human (teacher) review | 62 across the reports |
 
 ## How checks are classified
 
@@ -37,4 +37,4 @@ for a human; `aNN-log.tsv` has one evidence line per lesson.
 ## Open (needs the owner or a teacher)
 
 1. **Source check of tabulated data.** Needs approval for web access (NIST CODATA table, NIST WebBook, OpenStax Chemistry 2e appendices). Values to check first: physical constants used in physics lessons; Ka/pKa, Kb, Ksp tables; standard reduction potentials; ΔH°f and S° tables in AP Chemistry.
-2. **Teacher review** of the 63 "for a human" items and a sample of hints.
+2. **Teacher review** of the 62 "for a human" items and a sample of hints.
