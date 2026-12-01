@@ -4,7 +4,9 @@ import { api } from "./api";
 
 export interface CurrentUser {
   id: string;
+  /** Empty for username-only accounts. */
   email: string;
+  username: string | null;
   displayName: string;
   role: Role;
   emailVerified: boolean;

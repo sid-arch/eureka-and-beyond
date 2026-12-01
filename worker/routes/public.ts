@@ -46,15 +46,13 @@ publicRoutes.get("/site", async (c) => {
   const { results } = await c.env.DB.prepare(`SELECT key, value FROM site_settings WHERE key IN ('announcement', 'registration')`).all<{ key: string; value: string }>();
   const map = Object.fromEntries(results.map((r) => [r.key, safeJson<Record<string, unknown>>(r.value, {})]));
   const emailOn = mailMode(c.env) !== "disabled";
-  const regOpen = emailOn && (map.registration as { open?: boolean } | undefined)?.open !== false;
+  // Without email, accounts use a username and a recovery code, so sign-up stays open.
+  const regOpen = (map.registration as { open?: boolean } | undefined)?.open !== false;
   const config: SiteConfig = {
     announcement: { enabled: false, message: "", tone: "info", ...(map.announcement as object) } as SiteConfig["announcement"],
     registrationOpen: regOpen,
-    registrationMessage: regOpen
-      ? null
-      : emailOn
-        ? "New sign-ups are paused right now. Every lesson is free to use without an account."
-        : "Account sign-up opens once email delivery is set up. Every lesson is free to use without an account.",
+    registrationMessage: regOpen ? null : "New sign-ups are paused right now. Every lesson is free to use without an account.",
+    accountMode: emailOn ? "email" : "username",
     turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? null,
   };
   return c.json(config, 200, { "Cache-Control": "no-store" });

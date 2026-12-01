@@ -92,7 +92,7 @@ function AccountMenu() {
         </button>
         {open && (
           <div role="menu" className="card absolute right-0 top-11 z-50 w-56 p-1.5">
-            <p className="truncate px-3 py-2 text-xs text-muted">{user.email}</p>
+            <p className="truncate px-3 py-2 text-xs text-muted">{user.username ?? user.email}</p>
             <Link role="menuitem" to="/dashboard" className={item}><LayoutDashboard aria-hidden className="size-4" /> Dashboard</Link>
             <Link role="menuitem" to="/my-courses" className={item}><BookOpen aria-hidden className="size-4" /> My courses</Link>
             <Link role="menuitem" to="/settings" className={item}><Settings aria-hidden className="size-4" /> Settings</Link>

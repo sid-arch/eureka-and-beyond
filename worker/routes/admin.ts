@@ -70,9 +70,9 @@ admin.get("/users", async (c) => {
   const where = ["1 = 1"];
   const binds: (string | number)[] = [];
   if (q) {
-    where.push("(email LIKE ? ESCAPE '\\' OR display_name LIKE ? ESCAPE '\\')");
+    where.push("(email LIKE ? ESCAPE '\\' OR display_name LIKE ? ESCAPE '\\' OR username LIKE ? ESCAPE '\\')");
     const p = `%${q.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
-    binds.push(p, p);
+    binds.push(p, p, p);
   }
   if (role && (ROLES as readonly string[]).includes(role)) {
     where.push("role = ?");
@@ -84,7 +84,7 @@ admin.get("/users", async (c) => {
   }
   const [rows, total] = await c.env.DB.batch([
     c.env.DB.prepare(
-      `SELECT id, email, display_name, role, status, email_verified_at IS NOT NULL AS verified, created_at, last_login_at
+      `SELECT id, CASE WHEN email LIKE '%@accounts.invalid' THEN '@' || COALESCE(username, '') ELSE email END AS email, display_name, role, status, email_verified_at IS NOT NULL AS verified, created_at, last_login_at
        FROM users WHERE ${where.join(" AND ")} ORDER BY created_at DESC LIMIT 25 OFFSET ?`,
     ).bind(...binds, (page - 1) * 25),
     c.env.DB.prepare(`SELECT COUNT(*) AS n FROM users WHERE ${where.join(" AND ")}`).bind(...binds),
@@ -97,7 +97,7 @@ admin.get("/users/:id", async (c) => {
   const id = c.req.param("id");
   // Never select password fields.
   const u = await c.env.DB.prepare(
-    `SELECT id, email, display_name, role, status, email_verified_at, created_at, last_login_at,
+    `SELECT id, CASE WHEN email LIKE '%@accounts.invalid' THEN '@' || COALESCE(username, '') ELSE email END AS email, display_name, role, status, email_verified_at, created_at, last_login_at,
             (SELECT COUNT(*) FROM enrollments WHERE user_id = users.id) AS enrollments,
             (SELECT COUNT(*) FROM lesson_progress WHERE user_id = users.id AND status = 'completed') AS completed_lessons,
             (SELECT COUNT(*) FROM practice_attempts WHERE user_id = users.id) AS attempts,

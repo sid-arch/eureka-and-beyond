@@ -7,6 +7,7 @@ import { api, useAction, useApi } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { fmtDate, fmtDateTime } from "../../lib/subjects";
 import { useTitle } from "../usePageTitle";
+import { RecoveryCodeBox } from "../auth/Auth";
 import type { CourseLevel } from "../../../shared/types";
 
 interface Dashboard {
@@ -259,17 +260,17 @@ export function SettingsPage() {
   };
   return (
     <div className="space-y-6">
-      <PageHeader className="!pt-0" title="Account settings" lead={`Signed in as ${user?.email}`} />
+      <PageHeader className="!pt-0" title="Account settings" lead={`Signed in as ${user?.username ?? user?.email}`} />
       <Section title="Profile" description="Your display name appears on discussion posts. Profiles are private; nobody can browse them.">
         <form onSubmit={saveProfile.run} className="flex flex-wrap items-end gap-3">
           <Field label="Display name" className="min-w-60 flex-1" error={saveProfile.error?.fields.displayName}>{(p) => <Input {...p} maxLength={60} value={name ?? profile.data?.displayName ?? ""} onChange={(e) => { setName(e.target.value); setSaved(false); }} />}</Field>
           <Button type="submit" loading={saveProfile.pending}>Save</Button>
         </form>
         {saved && <p className="mt-2 text-sm text-success">Saved.</p>}
-        <label className="mt-4 flex items-center gap-2 text-sm">
+        {user?.email && <label className="mt-4 flex items-center gap-2 text-sm">
           <input type="checkbox" className="size-4 accent-[var(--primary)]" checked={profile.data?.emailNotifications ?? true} onChange={async (e) => { await api.patch("/me/profile", { emailNotifications: e.target.checked }); profile.reload(); }} />
           Email me when staff reply to my questions or requests
-        </label>
+        </label>}
       </Section>
       <Section title="Password" description="Changing your password signs out your other devices.">
         <form onSubmit={changePw.run} className="grid max-w-md gap-3">
@@ -279,6 +280,7 @@ export function SettingsPage() {
           <Button type="submit" loading={changePw.pending} className="justify-self-start">Change password</Button>
         </form>
       </Section>
+      {user?.username && !user.email && <RecoveryCodeSection username={user.username} />}
       <Section title="Signed-in devices">
         <ul className="divide-y divide-line">
           {sessions.data?.map((s) => (
@@ -413,5 +415,30 @@ export function SupportDetailPage() {
         </form>
       ) : <Alert tone="info">This request is closed. Start a new one if you still need help.</Alert>}
     </div>
+  );
+}
+
+/** Username accounts: replace the recovery code (the old one stops working). */
+function RecoveryCodeSection({ username }: { username: string }) {
+  const [password, setPassword] = useState("");
+  const [code, setCode] = useState<string | null>(null);
+  const rotate = useAction(async (e: FormEvent) => {
+    e.preventDefault();
+    const res = await api.post<{ recoveryCode: string }>("/auth/recovery-code", { password });
+    setPassword("");
+    setCode(res.recoveryCode);
+  });
+  return (
+    <Section title="Recovery code" description="Your account has no email, so this code is the only way to reset a forgotten password. Get a new one if you've lost it or think someone else has seen it; the old one stops working.">
+      {code ? (
+        <div className="max-w-md"><RecoveryCodeBox code={code} username={username} doneLabel="Done" onDone={() => setCode(null)} /></div>
+      ) : (
+        <form onSubmit={rotate.run} className="grid max-w-md gap-3">
+          <Field label="Enter your password to confirm" error={rotate.error?.fields.password}>{(p) => <Input {...p} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />}</Field>
+          {rotate.error && !rotate.error.fields.password && <FormError error={rotate.error} />}
+          <Button type="submit" variant="secondary" loading={rotate.pending} className="justify-self-start">Get a new recovery code</Button>
+        </form>
+      )}
+    </Section>
   );
 }

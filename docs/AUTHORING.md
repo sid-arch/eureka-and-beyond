@@ -19,7 +19,7 @@ Sign in as a Content Editor, Administrator or Owner and open **Admin → Curricu
 - Formulas: `content/formulas.ts`.
 - Run `npm run content:check` to validate, then `npm run content:build` to write the current batch migration (`TARGET` in `scripts/build-content.ts`).
 
-**Important: batches.** Migrations listed in `FROZEN` at the top of `scripts/build-content.ts` are never rewritten. Each build writes only the statements those files don't already contain into `TARGET` (currently `0038_lessons_batch_32.sql`). Once `TARGET` has been applied to any shared database (staging or production), add it to `FROZEN` and name the next batch (`0039_…`); otherwise new content would be silently skipped there, because D1 never re-runs an applied migration.
+**Important: batches.** Migrations listed in `FROZEN` at the top of `scripts/build-content.ts` are never rewritten. Each build writes only the statements those files don't already contain into `TARGET` (currently `0039_lessons_batch_32.sql`). Once `TARGET` has been applied to any shared database (staging or production), add it to `FROZEN` and name the next batch (`0040_…`); otherwise new content would be silently skipped there, because D1 never re-runs an applied migration.
 
 If you edit a lesson that already shipped, the builder emits a guarded `UPDATE … WHERE id = … AND <column> = <shipped value>`, so the fix applies only if nobody has changed that row in the admin console since. Also run the KaTeX check before shipping: every `$…$` segment must render (inline math only; `$$…$$` is not supported).
 

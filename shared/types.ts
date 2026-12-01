@@ -199,5 +199,7 @@ export interface SiteConfig {
   announcement: { enabled: boolean; message: string; tone: "info" | "success" | "warning" };
   registrationOpen: boolean;
   registrationMessage: string | null;
+  /** "username" when the site can't send email: sign-up uses a username and a recovery code. */
+  accountMode: "username" | "email";
   turnstileSiteKey: string | null;
 }

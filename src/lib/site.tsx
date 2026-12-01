@@ -6,6 +6,7 @@ const fallback: SiteConfig = {
   announcement: { enabled: false, message: "", tone: "info" },
   registrationOpen: false,
   registrationMessage: null,
+  accountMode: "username",
   turnstileSiteKey: null,
 };
 

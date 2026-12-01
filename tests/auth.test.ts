@@ -144,16 +144,66 @@ describe("when email isn't configured", () => {
   });
   afterAll(() => off?.dispose());
 
-  it("keeps sign-up closed and says why", async () => {
+  it("opens username sign-up, and an administrator can still pause sign-ups", async () => {
     const site = await off.client().get("/api/site");
-    expect(site.body.registrationOpen).toBe(false);
-    const r = await off.client().post("/api/auth/register", { email: "x@example.com", password: PASSWORD, displayName: "X", ageConfirmed: true });
+    expect(site.body).toMatchObject({ registrationOpen: true, accountMode: "username" });
+    expect((await off.client().post("/api/auth/register", { email: "x@example.com", password: PASSWORD, displayName: "X", ageConfirmed: true })).status).toBe(400);
+    await off.env.DB.prepare(`INSERT OR REPLACE INTO site_settings (key, value) VALUES ('registration', '{"open":false}')`).run();
+    expect((await off.client().get("/api/site")).body.registrationOpen).toBe(false);
+    const r = await off.client().post("/api/auth/register", { username: "paused_user", password: PASSWORD, displayName: "X", ageConfirmed: true });
     expect(r.status).toBe(403);
   });
 
-  it("never uses the log driver in production", async () => {
+  it("never uses the log driver in production; without email, accounts use usernames and recovery codes", async () => {
     const prod = await createTestEnv({ MAIL_DRIVER: "log", APP_ENV: "production" });
-    expect((await prod.client().get("/api/site")).body.registrationOpen).toBe(false);
+    const c = prod.client();
+    const site = (await c.get("/api/site")).body;
+    expect(site).toMatchObject({ registrationOpen: true, accountMode: "username" });
+
+    // Email-style sign-up isn't accepted in username mode.
+    expect((await c.post("/api/auth/register", { email: "x@example.com", password: PASSWORD, displayName: "X", ageConfirmed: true })).status).toBe(400);
+    expect((await c.post("/api/auth/register", { username: "no", password: PASSWORD, displayName: "X", ageConfirmed: true })).status).toBe(400);
+
+    const r = await c.post("/api/auth/register", { username: "Creator_Sid", password: PASSWORD, displayName: "Sid", ageConfirmed: true });
+    expect(r.status).toBe(201);
+    const code1: string = r.body.recoveryCode;
+    expect(code1).toMatch(/^[A-Z2-9]{4}(-[A-Z2-9]{4}){3}$/);
+    const me = (await c.get("/api/auth/me")).body.user;
+    expect(me).toMatchObject({ username: "Creator_Sid", email: "", emailVerified: true, role: "student" });
+    expect((await c.put("/api/me/enrollments/algebra-1")).status).toBe(200); // features work without email
+    const stored = await prod.env.DB.prepare(`SELECT email, recovery_hash FROM users WHERE username = 'Creator_Sid'`).first<{ email: string; recovery_hash: string }>();
+    expect(stored!.email).toMatch(/@accounts\.invalid$/);
+    expect(stored!.recovery_hash).not.toContain(code1.replace(/-/g, "")); // only a hash is stored
+    const outbox = await prod.env.DB.prepare(`SELECT COUNT(*) AS n FROM email_outbox`).first<{ n: number }>();
+    expect(outbox!.n).toBe(0); // nothing is ever sent to the placeholder address
+
+    // Usernames are unique regardless of case.
+    const dup = await prod.client().post("/api/auth/register", { username: "creator_sid", password: PASSWORD, displayName: "Y", ageConfirmed: true });
+    expect(dup.status).toBe(409);
+    expect(dup.body.error.fields.username).toMatch(/taken/);
+
+    // Sign in by username (any case); the placeholder email can't be used to sign in.
+    const c2 = prod.client();
+    expect((await c2.post("/api/auth/login", { login: "CREATOR_SID", password: PASSWORD })).status).toBe(200);
+    expect((await prod.client().post("/api/auth/login", { login: stored!.email, password: PASSWORD })).status).toBe(401);
+
+    // Recovery: a wrong code fails; the right code resets the password, signs out every session and issues a new code.
+    expect((await prod.client().post("/api/auth/recover", { username: "Creator_Sid", recoveryCode: "AAAA-BBBB-CCCC-DDDD", password: NEW_PW })).status).toBe(400);
+    const rec = await prod.client().post("/api/auth/recover", { username: "creator_sid", recoveryCode: code1.toLowerCase().replace(/-/g, " "), password: NEW_PW });
+    expect(rec.status).toBe(200);
+    const code2: string = rec.body.recoveryCode;
+    expect(code2).not.toBe(code1);
+    expect((await c2.get("/api/auth/me")).body.user).toBeNull();
+    expect((await prod.client().post("/api/auth/recover", { username: "Creator_Sid", recoveryCode: code1, password: PASSWORD })).status).toBe(400); // old code is dead
+    const c3 = prod.client();
+    expect((await c3.post("/api/auth/login", { login: "Creator_Sid", password: NEW_PW })).status).toBe(200);
+
+    // A signed-in user can replace the code after confirming the password.
+    expect((await c3.post("/api/auth/recovery-code", { password: "wrong password!" })).status).toBe(401);
+    const rot = await c3.post("/api/auth/recovery-code", { password: NEW_PW });
+    expect(rot.status).toBe(200);
+    expect((await prod.client().post("/api/auth/recover", { username: "Creator_Sid", recoveryCode: code2, password: PASSWORD })).status).toBe(400);
+    expect((await prod.client().post("/api/auth/recover", { username: "Creator_Sid", recoveryCode: rot.body.recoveryCode, password: PASSWORD })).status).toBe(200);
     await prod.dispose();
   }, 180_000); // builds a fresh database from every migration inside the test
 });

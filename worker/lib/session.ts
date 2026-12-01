@@ -4,6 +4,7 @@ import { can, type Permission, type Role } from "../../shared/permissions";
 import type { AppEnv, SessionUser } from "../env";
 import { randomHex, sha256Hex } from "./crypto";
 import { ApiHttpError, inFuture, now } from "./http";
+import { isPlaceholderEmail } from "./mail";
 
 const SESSION_DAYS = 30;
 const TOUCH_INTERVAL_MS = 60 * 60 * 1000;
@@ -42,6 +43,7 @@ interface SessionRow {
   last_seen_at: string;
   id: string;
   email: string;
+  username: string | null;
   display_name: string;
   role: Role;
   email_verified_at: string | null;
@@ -56,7 +58,7 @@ export const loadSession: MiddlewareHandler<AppEnv> = async (c, next) => {
   if (token && /^[0-9a-f]{64}$/.test(token)) {
     const sid = await sha256Hex(token);
     const row = await c.env.DB.prepare(
-      `SELECT s.id AS sid, s.expires_at, s.last_seen_at, u.id, u.email, u.display_name, u.role, u.email_verified_at, u.status
+      `SELECT s.id AS sid, s.expires_at, s.last_seen_at, u.id, u.email, u.username, u.display_name, u.role, u.email_verified_at, u.status
        FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?`,
     )
       .bind(sid)
@@ -65,7 +67,8 @@ export const loadSession: MiddlewareHandler<AppEnv> = async (c, next) => {
       c.set("sessionId", row.sid);
       c.set("user", {
         id: row.id,
-        email: row.email,
+        email: isPlaceholderEmail(row.email) ? "" : row.email,
+        username: row.username ?? null,
         displayName: row.display_name,
         role: row.role,
         emailVerified: !!row.email_verified_at,

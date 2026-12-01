@@ -4,7 +4,7 @@ import type { AppEnv, Env } from "../env";
 import { audit } from "../lib/audit";
 import { hashPassword, newId, PBKDF2_ITERATIONS, randomHex, sha256Hex, verifyPassword } from "../lib/crypto";
 import { ApiHttpError, body, inFuture, now } from "../lib/http";
-import { mailMode, sendMail, siteUrl } from "../lib/mail";
+import { mailMode, PLACEHOLDER_DOMAIN, sendMail, siteUrl } from "../lib/mail";
 import { clientIp, rateLimit } from "../lib/rate-limit";
 import { createSession, destroySession, requireUser } from "../lib/session";
 import { checkTurnstile } from "../lib/turnstile";
@@ -15,14 +15,37 @@ export const passwordRule = z
   .min(10, "Use at least 10 characters.")
   .max(200, "Use at most 200 characters.");
 const displayName = z.string().trim().min(1, "Enter a display name.").max(60, "Use at most 60 characters.");
+export const usernameRule = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z0-9_-]{3,30}$/, "Use 3–30 letters, numbers, underscores or hyphens.");
+
+/** Accounts use usernames when the site can't send email; with email, they use addresses. */
+export const accountMode = (env: Env): "username" | "email" => (mailMode(env) === "disabled" ? "username" : "email");
+
+// Recovery codes: 16 characters from an alphabet without look-alikes (80 bits), shown as XXXX-XXXX-XXXX-XXXX.
+const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+export function newRecoveryCode() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const chars = [...bytes].map((b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join("");
+  return chars.match(/.{4}/g)!.join("-");
+}
+const normalizeCode = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+/** Stores a fresh recovery code for the user (hashed) and returns it; it is shown once. */
+export async function rotateRecoveryCode(env: Env, userId: string) {
+  const code = newRecoveryCode();
+  const h = await hashPassword(normalizeCode(code));
+  await env.DB.prepare(`UPDATE users SET recovery_hash = ?, recovery_salt = ?, recovery_iterations = ?, updated_at = ? WHERE id = ?`)
+    .bind(h.hash, h.salt, h.iterations, now(), userId)
+    .run();
+  return code;
+}
 
 const VERIFY_TTL = 24 * 3600_000;
 const RESET_TTL = 60 * 60_000;
 
 async function registrationOpen(env: Env): Promise<{ open: boolean; reason?: string }> {
-  if (mailMode(env) === "disabled") {
-    return { open: false, reason: "Account sign-up opens once email delivery is set up. Every lesson is free to use without an account." };
-  }
   const row = await env.DB.prepare(`SELECT value FROM site_settings WHERE key = 'registration'`).first<{ value: string }>();
   const open = row ? (JSON.parse(row.value) as { open?: boolean }).open !== false : true;
   return open ? { open } : { open, reason: "New sign-ups are paused right now. Every lesson is free to use without an account." };
@@ -78,6 +101,7 @@ auth.get("/config", async (c) => {
   return c.json({
     registrationOpen: reg.open,
     registrationMessage: reg.reason ?? null,
+    accountMode: accountMode(c.env),
     turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? null,
   });
 });
@@ -90,6 +114,35 @@ auth.get("/me", (c) => {
 auth.post("/register", async (c) => {
   const ip = clientIp(c.req.raw);
   await rateLimit(c.env.DB, `register:ip:${await sha256Hex(ip)}`, 5, 3600);
+  if (accountMode(c.env) === "username") {
+    const data = await body(
+      c,
+      z.object({
+        username: usernameRule,
+        password: passwordRule,
+        displayName,
+        ageConfirmed: z.literal(true, { error: "You must be 13 or older to create an account." }),
+        turnstileToken: z.string().optional(),
+      }),
+    );
+    await checkTurnstile(c.env, data.turnstileToken, ip);
+    const reg = await registrationOpen(c.env);
+    if (!reg.open) throw new ApiHttpError(403, "registration_closed", reg.reason ?? "Sign-up is closed.");
+    const taken = await c.env.DB.prepare(`SELECT 1 FROM users WHERE username = ? COLLATE NOCASE`).bind(data.username).first();
+    if (taken) throw new ApiHttpError(409, "username_taken", "That username is taken.", { username: "That username is taken. Try another." });
+    const pw = await hashPassword(data.password);
+    const id = newId("usr");
+    await c.env.DB.prepare(
+      `INSERT INTO users (id, email, username, email_verified_at, display_name, password_hash, password_salt, password_iterations, age_attested_13)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+    )
+      .bind(id, `${id}@${PLACEHOLDER_DOMAIN}`, data.username, now(), data.displayName, pw.hash, pw.salt, pw.iterations)
+      .run();
+    const recoveryCode = await rotateRecoveryCode(c.env, id);
+    await createSession(c, id);
+    await audit(c.env.DB, { actorId: id, action: "account.register", entityType: "user", entityId: id });
+    return c.json({ ok: true, recoveryCode }, 201);
+  }
   const data = await body(
     c,
     z.object({
@@ -150,21 +203,33 @@ auth.post("/resend-verification", async (c) => {
 
 auth.post("/login", async (c) => {
   const ip = clientIp(c.req.raw);
-  const data = await body(c, z.object({ email, password: z.string().min(1).max(200), turnstileToken: z.string().optional() }));
+  const data = await body(
+    c,
+    z.object({
+      // "login" is a username or an email address; "email" is kept for older clients.
+      login: z.string().trim().min(1, "Enter your username or email.").max(254).optional(),
+      email: z.string().trim().max(254).optional(),
+      password: z.string().min(1).max(200),
+      turnstileToken: z.string().optional(),
+    }),
+  );
+  const login = (data.login ?? data.email ?? "").toLowerCase();
+  if (!login) throw new ApiHttpError(400, "validation_error", "Enter your username or email.", { login: "Enter your username or email." });
   await rateLimit(c.env.DB, `login:ip:${await sha256Hex(ip)}`, 20, 900);
-  await rateLimit(c.env.DB, `login:email:${await sha256Hex(data.email)}`, 8, 900);
+  await rateLimit(c.env.DB, `login:email:${await sha256Hex(login)}`, 8, 900);
 
   const row = await c.env.DB.prepare(
-    `SELECT id, password_hash, password_salt, password_iterations, status FROM users WHERE email = ?`,
+    `SELECT id, password_hash, password_salt, password_iterations, status FROM users
+     WHERE (username = ?1 COLLATE NOCASE) OR (email = ?1 AND email NOT LIKE '%@${PLACEHOLDER_DOMAIN}')`,
   )
-    .bind(data.email)
+    .bind(login)
     .first<{ id: string; password_hash: string; password_salt: string; password_iterations: number; status: string }>();
 
   // Always run a hash so timing doesn't reveal whether the account exists.
   const ok = row
     ? await verifyPassword(data.password, { hash: row.password_hash, salt: row.password_salt, iterations: row.password_iterations })
     : (await hashPassword(data.password), false);
-  if (!row || !ok) throw new ApiHttpError(401, "invalid_credentials", "That email and password don't match.");
+  if (!row || !ok) throw new ApiHttpError(401, "invalid_credentials", "Those sign-in details don't match.");
   if (row.status !== "active") throw new ApiHttpError(403, "account_suspended", "This account is suspended. Contact support for help.");
 
   if (row.password_iterations < PBKDF2_ITERATIONS) {
@@ -238,4 +303,58 @@ auth.post("/password-assistance", async (c) => {
     c.env.DB.prepare(`INSERT INTO ticket_messages (id, ticket_id, body) VALUES (?, ?, ?)`).bind(newId("msg"), id, data.details),
   ]);
   return c.json({ ok: true }, 201);
+});
+
+/** Username accounts: reset a forgotten password with the recovery code. Issues a new code. */
+auth.post("/recover", async (c) => {
+  const ip = clientIp(c.req.raw);
+  await rateLimit(c.env.DB, `recover:ip:${await sha256Hex(ip)}`, 10, 3600);
+  const data = await body(
+    c,
+    z.object({
+      username: usernameRule,
+      recoveryCode: z.string().trim().min(1, "Enter your recovery code.").max(64),
+      password: passwordRule,
+      turnstileToken: z.string().optional(),
+    }),
+  );
+  await checkTurnstile(c.env, data.turnstileToken, ip);
+  await rateLimit(c.env.DB, `recover:user:${await sha256Hex(data.username.toLowerCase())}`, 5, 3600);
+  const row = await c.env.DB.prepare(
+    `SELECT id, status, recovery_hash, recovery_salt, recovery_iterations FROM users WHERE username = ? COLLATE NOCASE`,
+  )
+    .bind(data.username)
+    .first<{ id: string; status: string; recovery_hash: string | null; recovery_salt: string | null; recovery_iterations: number | null }>();
+  const ok =
+    row && row.recovery_hash && row.recovery_salt && row.recovery_iterations
+      ? await verifyPassword(normalizeCode(data.recoveryCode), { hash: row.recovery_hash, salt: row.recovery_salt, iterations: row.recovery_iterations })
+      : (await hashPassword(data.password), false);
+  if (!row || !ok) throw new ApiHttpError(400, "invalid_recovery", "That username and recovery code don't match.");
+  if (row.status !== "active") throw new ApiHttpError(403, "account_suspended", "This account is suspended. Contact support for help.");
+  const pw = await hashPassword(data.password);
+  await c.env.DB.batch([
+    c.env.DB.prepare(`UPDATE users SET password_hash = ?, password_salt = ?, password_iterations = ?, updated_at = ? WHERE id = ?`)
+      .bind(pw.hash, pw.salt, pw.iterations, now(), row.id),
+    // Resetting a password signs out every existing session.
+    c.env.DB.prepare(`DELETE FROM sessions WHERE user_id = ?`).bind(row.id),
+  ]);
+  const recoveryCode = await rotateRecoveryCode(c.env, row.id);
+  await audit(c.env.DB, { actorId: row.id, action: "account.password_recovered", entityType: "user", entityId: row.id });
+  return c.json({ ok: true, recoveryCode });
+});
+
+/** Signed-in users can replace their recovery code after confirming their password. */
+auth.post("/recovery-code", async (c) => {
+  const user = requireUser(c, { verified: false });
+  await rateLimit(c.env.DB, `recode:user:${user.id}`, 5, 3600);
+  const { password } = await body(c, z.object({ password: z.string().min(1).max(200) }));
+  const row = await c.env.DB.prepare(`SELECT password_hash, password_salt, password_iterations FROM users WHERE id = ?`)
+    .bind(user.id)
+    .first<{ password_hash: string; password_salt: string; password_iterations: number }>();
+  if (!row || !(await verifyPassword(password, { hash: row.password_hash, salt: row.password_salt, iterations: row.password_iterations }))) {
+    throw new ApiHttpError(401, "invalid_credentials", "That password isn't right.", { password: "That password isn't right." });
+  }
+  const recoveryCode = await rotateRecoveryCode(c.env, user.id);
+  await audit(c.env.DB, { actorId: user.id, action: "account.recovery_code_rotated", entityType: "user", entityId: user.id });
+  return c.json({ ok: true, recoveryCode });
 });
