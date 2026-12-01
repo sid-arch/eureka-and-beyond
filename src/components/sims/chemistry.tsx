@@ -1,7 +1,7 @@
 // Chemistry simulations.
 
 import { useMemo, useRef, useState } from "react";
-import { cx } from "../ui";
+import { Button, cx } from "../ui";
 import { fmt, num, scale, Segmented, SimShell, Slider, useAnimation, usePrefersReducedMotion, type SimProps } from "./shell";
 
 // ---------------------------------------------------------------------------
@@ -24,9 +24,12 @@ export function IdealGas({ params }: SimProps) {
   const [hold, setHold] = useState<Held>(init.hold);
   const [Pfixed, setPfixed] = useState((init.n * R_LATM * init.T) / init.V);
   const reduce = usePrefersReducedMotion();
+  const [running, setRunning] = useState(true);
 
-  // With pressure held, volume follows from V = nRT/P; otherwise P = nRT/V.
-  const vol = hold === "P" ? Math.min(60, (n * R_LATM * T) / Pfixed) : V;
+  // With pressure held, volume follows from V = nRT/P (kept within the 5–60 L container); otherwise P = nRT/V.
+  const vFree = (n * R_LATM * T) / Pfixed;
+  const vol = hold === "P" ? Math.min(60, Math.max(5, vFree)) : V;
+  const capped = hold === "P" && (vFree > 60 || vFree < 5);
   const P = (n * R_LATM * T) / vol;
 
   const W = 480;
@@ -41,7 +44,7 @@ export function IdealGas({ params }: SimProps) {
   }
   const [, force] = useState(0);
   const speed = 0.35 * Math.sqrt(T / 300);
-  useAnimation(!reduce, (dt) => {
+  useAnimation(running && !reduce, (dt) => {
     for (const p of particles.current) {
       const norm = Math.hypot(p.vx, p.vy) || 1;
       p.x += (p.vx / norm) * speed * dt * (380 / boxW);
@@ -58,7 +61,7 @@ export function IdealGas({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Ideal gas law"
-      onReset={() => { setN(init.n); setT(init.T); setV(init.V); setHold(init.hold); setPfixed((init.n * R_LATM * init.T) / init.V); }}
+      onReset={() => { setN(init.n); setT(init.T); setV(init.V); setHold(init.hold); setPfixed((init.n * R_LATM * init.T) / init.V); setRunning(true); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Gas at ${fmt(P, 2)} atm, ${fmt(vol, 1)} L, ${fmt(T, 0)} K`} className="block h-auto w-full">
           <rect x={x0} y={y0} width={boxW} height={bh} fill="var(--chem-soft)" stroke="var(--chem)" strokeWidth={3} rx={4} />
@@ -78,7 +81,8 @@ export function IdealGas({ params }: SimProps) {
           <Slider label="Temperature T" value={T} min={50} max={1000} step={1} unit="K" disabled={hold === "T"} onChange={setT} />
           {hold === "T" && <p className="-mt-2 text-xs text-muted">Temperature is held constant.</p>}
           <Slider label="Volume V" value={vol} min={5} max={60} step={0.1} unit="L" disabled={hold !== "T"} onChange={setV} />
-          {hold !== "T" && <p className="-mt-2 text-xs text-muted">{hold === "V" ? "Volume is held constant." : "Volume adjusts to keep pressure constant."}</p>}
+          {hold !== "T" && <p className="-mt-2 text-xs text-muted">{hold === "V" ? "Volume is held constant." : capped ? `The piston has reached the ${vFree > 60 ? "60 L" : "5 L"} stop, so the pressure can no longer stay at ${fmt(Pfixed, 3)} atm.` : "Volume adjusts to keep pressure constant."}</p>}
+          {!reduce && <Button variant="secondary" size="sm" onClick={() => setRunning((r) => !r)}>{running ? "Pause animation" : "Resume animation"}</Button>}
         </>
       }
       readouts={[
@@ -92,7 +96,7 @@ export function IdealGas({ params }: SimProps) {
       assumptions={[
         "Ideal gas: particles have no volume and no attractions; R = 0.082057 L·atm/(mol·K).",
         "Real gases deviate at high pressure and low temperature, which this model does not show.",
-        "The animation is qualitative; the numbers come from PV = nRT. When pressure is held, volume is capped at 60 L.",
+        "The animation is qualitative; the numbers come from PV = nRT. The container runs from 5 L to 60 L, so with pressure held the volume stops at those limits and the pressure then changes.",
       ]}
     />
   );
@@ -209,7 +213,7 @@ export function PeriodicTrends({ params }: SimProps) {
 
 export function limiting(h2: number, o2: number) {
   const ext = Math.min(h2 / 2, o2); // moles of reaction "turns"
-  return { ext, water: 2 * ext, h2Left: h2 - 2 * ext, o2Left: o2 - ext, limiting: h2 / 2 < o2 ? "H₂" : o2 < h2 / 2 ? "O₂" : "Neither (exact ratio)" };
+  return { ext, water: 2 * ext, h2Left: h2 - 2 * ext, o2Left: o2 - ext, limiting: h2 === 0 && o2 === 0 ? "None (no reactants)" : h2 / 2 < o2 ? "H₂" : o2 < h2 / 2 ? "O₂" : "Neither (exact ratio)" };
 }
 
 export function Stoichiometry({ params }: SimProps) {
@@ -219,7 +223,7 @@ export function Stoichiometry({ params }: SimProps) {
   const r = useMemo(() => limiting(h2, o2), [h2, o2]);
   const W = 480;
   const H = 280;
-  const by = scale(0, 10, 220, 30);
+  const by = scale(0, 10, 220, 50);
   const bar = (x: number, v: number, color: string, label: string, sub: string) => (
     <g>
       <rect x={x} y={by(v)} width={70} height={by(0) - by(v)} rx={6} fill={color} />
@@ -253,9 +257,9 @@ export function Stoichiometry({ params }: SimProps) {
         { label: "Limiting reactant", value: r.limiting, emphasis: true },
         { label: "Water formed", value: `${fmt(r.water, 2)} mol`, emphasis: true },
         { label: "Excess left", value: r.h2Left > 1e-9 ? `${fmt(r.h2Left, 2)} mol H₂` : r.o2Left > 1e-9 ? `${fmt(r.o2Left, 2)} mol O₂` : "None" },
-        { label: "Mass check", value: `${fmt(h2 * 2.016 + o2 * 32.0, 1)} g in = ${fmt(r.water * 18.015 + r.h2Left * 2.016 + r.o2Left * 32.0, 1)} g out` },
+        { label: "Mass check", value: `${fmt(h2 * 2.016 + o2 * 31.998, 1)} g in = ${fmt(r.water * 18.015 + r.h2Left * 2.016 + r.o2Left * 31.998, 1)} g out` },
       ]}
-      assumptions={["The reaction goes to completion (100% yield) and no side products form.", "Molar masses: H₂ 2.016, O₂ 32.00, H₂O 18.015 g/mol.", "Amounts are in moles; the bars show what remains after the reaction."]}
+      assumptions={["The reaction goes to completion (100% yield) and no side products form.", "Molar masses: H₂ 2.016, O₂ 31.998, H₂O 18.015 g/mol (so 2 × 2.016 + 31.998 = 2 × 18.015 exactly).", "Amounts are in moles; the bars show what remains after the reaction."]}
     />
   );
 }

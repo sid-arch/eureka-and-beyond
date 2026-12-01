@@ -55,7 +55,7 @@ export function NormalDistribution({ params }: SimProps) {
       title="Normal distribution"
       onReset={() => { setMu(init.mu); setSigma(init.sigma); setZlo((init.lo - init.mu) / init.sigma); setZhi((init.hi - init.mu) / init.sigma); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Normal curve with mean ${mu} and standard deviation ${sigma}; shaded area ${fmt(area, 4)}`} className="block h-auto w-full">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Normal curve with mean ${fmt(mu)} and standard deviation ${fmt(sigma)}; shaded area from ${fmt(Math.min(lo, hi))} to ${fmt(Math.max(lo, hi))} is ${fmt(area, 4)}`} className="block h-auto w-full">
           <path d={shade} fill="var(--math)" fillOpacity={0.22} />
           <path d={curvePath((x) => pdf(x, mu, sigma), x0, x1, sx, sy, [0, peak * 2])} fill="none" stroke="var(--math)" strokeWidth={3} />
           <line x1={10} x2={W - 10} y1={sy(0)} y2={sy(0)} stroke="var(--muted)" />
@@ -73,8 +73,8 @@ export function NormalDistribution({ params }: SimProps) {
         <>
           <Slider label="Mean μ" value={mu} min={init.mu - 50 * Math.max(1, init.sigma / 10)} max={init.mu + 50 * Math.max(1, init.sigma / 10)} step={init.sigma >= 5 ? 1 : 0.1} onChange={setMu} />
           <Slider label="Standard deviation σ" value={sigma} min={Math.max(0.1, init.sigma / 4)} max={init.sigma * 3} step={init.sigma >= 5 ? 0.5 : 0.05} onChange={setSigma} />
-          <Slider label="Lower bound (z)" value={zlo} min={-4} max={4} step={0.05} onChange={setZlo} />
-          <Slider label="Upper bound (z)" value={zhi} min={-4} max={4} step={0.05} onChange={setZhi} />
+          <Slider label="Lower bound (z)" value={zlo} min={-4} max={4} step={0.01} onChange={setZlo} />
+          <Slider label="Upper bound (z)" value={zhi} min={-4} max={4} step={0.01} onChange={setZhi} />
         </>
       }
       readouts={[
@@ -111,9 +111,12 @@ export function DiceSimulation() {
   const W = 480;
   const H = 300;
   const bx = scale(0, 11, 30, W - 10);
-  const by = scale(0, 0.25, 190, 20);
+  // Early on a single bar can be far above 0.25 (one roll gives 100%): grow the
+  // axes so bars and the history line stay inside their panels.
+  const rfMax = total ? Math.max(...counts) / total : 0;
+  const by = scale(0, Math.max(0.25, rfMax * 1.05), 190, 20);
   const hx = scale(0, Math.max(1, history.length - 1), 30, W - 10);
-  const hy = scale(0, 0.4, 290, 210);
+  const hy = scale(0, Math.max(0.4, ...history.map((p) => p.f7)), 290, 230);
   return (
     <SimShell
       subject="mathematics"

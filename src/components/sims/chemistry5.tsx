@@ -31,9 +31,13 @@ export function wavelengthColor(nm: number) {
 }
 
 export function BohrTransitions({ params }: SimProps) {
-  const [hi, setHi] = useState(Math.round(num(params, "upper", 3, 2, 6)));
-  const [lo, setLo] = useState(Math.round(num(params, "lower", 2, 1, 5)));
-  const [mode, setMode] = useState<"emission" | "absorption">(params?.mode === "absorption" ? "absorption" : "emission");
+  const init = {
+    hi: Math.round(num(params, "upper", 3, 2, 6)), lo: Math.round(num(params, "lower", 2, 1, 5)),
+    mode: (params?.mode === "absorption" ? "absorption" : "emission") as "emission" | "absorption",
+  };
+  const [hi, setHi] = useState(init.hi);
+  const [lo, setLo] = useState(init.lo);
+  const [mode, setMode] = useState<"emission" | "absorption">(init.mode);
   const nLow = Math.min(lo, hi - 1);
   const L = hydrogenLine(hi, nLow);
   const color = wavelengthColor(L.lambda);
@@ -44,18 +48,20 @@ export function BohrTransitions({ params }: SimProps) {
   const spec = scale(380, 750, 280, W - 14);
   const balmer = [3, 4, 5, 6].map((n) => hydrogenLine(n, 2).lambda);
   const from = mode === "emission" ? hi : nLow, to = mode === "emission" ? nLow : hi;
+  // Levels n ≥ 4 lie only a few pixels apart: put the upper label above its line and the lower one below.
+  const stagger = nLow >= 4;
   return (
     <SimShell
       subject="chemistry"
       title="Hydrogen energy levels and spectra"
-      onReset={() => { setHi(3); setLo(2); setMode("emission"); }}
+      onReset={() => { setHi(init.hi); setLo(init.lo); setMode(init.mode); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${mode === "emission" ? "Emission" : "Absorption"} between n = ${hi} and n = ${nLow}: ${fmt(L.dE, 3)} eV, ${fmt(L.lambda, 1)} nm, ${L.series}.`} className="block h-auto w-full select-none">
           <defs><marker id="bohr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--chem)" /></marker></defs>
           {levels.map((n) => (
             <g key={n}>
               <line x1={60} x2={220} y1={sy(E(n))} y2={sy(E(n))} stroke={n === hi || n === nLow ? "var(--ink)" : "var(--line)"} strokeWidth={n === hi || n === nLow ? 2.5 : 1.5} />
-              {(n <= 3 || n === hi || n === nLow) && <text x={54} y={sy(E(n)) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">n={n}</text>}
+              {(n <= 3 || n === hi || n === nLow) && <text x={54} y={sy(E(n)) + (stagger ? (n === hi ? -2 : 10) : 4)} textAnchor="end" fontSize="10" fill="var(--muted)">n={n}</text>}
               {n <= 3 && <text x={226} y={sy(E(n)) + 4} fontSize="10" fill="var(--muted)">{fmt(E(n), 2)} eV</text>}
             </g>
           ))}
@@ -123,7 +129,8 @@ export function hund(sub: string, count: number) {
 }
 
 export function OrbitalFiller({ params }: SimProps) {
-  const [Z, setZ] = useState(Math.round(num(params, "Z", 8, 1, 36)));
+  const initZ = Math.round(num(params, "Z", 8, 1, 36));
+  const [Z, setZ] = useState(initZ);
   const fill = configuration(Z);
   const shown = ORDER.filter((s) => fill[s]);
   const config = shown.map((s) => `${s}${sup(fill[s])}`).join(" ");
@@ -140,7 +147,7 @@ export function OrbitalFiller({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Orbital filling diagrams"
-      onReset={() => setZ(8)}
+      onReset={() => setZ(initZ)}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${SYMBOLS[Z - 1]} (Z = ${Z}): ${config}; ${unpaired} unpaired electron${unpaired === 1 ? "" : "s"}.`} className="block h-auto w-full select-none">
           <text x={20} y={34} fontSize="28" fontWeight="700" fill="var(--chem)">{SYMBOLS[Z - 1]}</text>

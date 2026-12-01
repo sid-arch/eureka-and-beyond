@@ -8,6 +8,13 @@ import { fmt, num, scale, Segmented, SimShell, Slider, type SimProps } from "./s
 
 const W = 480, H = 400;
 const signed = (v: number) => (v === 0 ? "" : v > 0 ? ` - ${fmt(v)}` : ` + ${fmt(-v)}`);
+/**
+ * Slider handler for a value that must skip one forbidden value (0 for a stretch factor, 1 for a base).
+ * Landing on it jumps one step further in the direction of travel, so keyboard users can cross it
+ * instead of being bounced back forever.
+ */
+const skipping = (forbidden: number, step: number, prev: number, set: (v: number) => void) => (v: number) =>
+  set(Math.abs(v - forbidden) < 1e-9 ? (v < prev ? forbidden - step : forbidden + step) : v);
 
 // ---------------------------------------------------------------------------
 // Polynomial from zeros and multiplicities
@@ -44,8 +51,8 @@ export function PolynomialZeros({ params }: SimProps) {
       }
       controls={
         <>
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2"><Tex latex={`f(x) = ${fmt(a)}${factor}`} /></div>
-          <Slider label="Leading factor a" value={a} min={-2} max={2} step={0.05} onChange={(v) => setA(v === 0 ? 0.05 : v)} />
+          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2 [contain:inline-size]"><Tex latex={`f(x) = ${fmt(a)}${factor}`} /></div>
+          <Slider label="Leading factor a" value={a} min={-2} max={2} step={0.05} onChange={skipping(0, 0.05, a, setA)} />
           {[0, 1, 2].map((i) => (
             <div key={i} className="grid grid-cols-2 gap-3">
               <Slider label={`Zero ${i + 1}`} value={r[i]} min={-5} max={5} step={0.5} onChange={(v) => setRi(i, v)} />
@@ -99,7 +106,7 @@ export function RationalGraph({ params }: SimProps) {
       controls={
         <>
           <div className="rounded-lg bg-math-soft px-3 py-2"><Tex latex={`f(x) = \\dfrac{${fmt(a)}}{x${signed(h)}}${k === 0 ? "" : k > 0 ? ` + ${fmt(k)}` : ` - ${fmt(-k)}`}`} /></div>
-          <Slider label="Stretch a" value={a} min={-6} max={6} step={0.5} onChange={(v) => setA(v === 0 ? 0.5 : v)} />
+          <Slider label="Stretch a" value={a} min={-6} max={6} step={0.5} onChange={skipping(0, 0.5, a, setA)} />
           <Slider label="Horizontal shift h" value={h} min={-4} max={4} step={0.5} onChange={setH} />
           <Slider label="Vertical shift k" value={k} min={-4} max={4} step={0.5} onChange={setK} />
         </>
@@ -126,14 +133,14 @@ export function RationalGraph({ params }: SimProps) {
 // ---------------------------------------------------------------------------
 
 export function ExpLog({ params }: SimProps) {
-  const init = { b: num(params, "b", 2, 0.2, 5) };
+  const init = { b: Math.abs(num(params, "b", 2, 0.2, 5) - 1) < 0.01 ? 2 : num(params, "b", 2, 0.2, 5) };
   const [b, setB] = useState(init.b);
   const [showLog, setShowLog] = useState(true);
   const [x, setX] = useState(1);
   const [X0, X1, Y0, Y1] = [-6, 6, -5, 5];
   const sx = scale(X0, X1, 0, W), sy = scale(Y0, Y1, H, 0);
-  const lb = (t: number) => Math.log(t) / Math.log(b);
-  const bb = Math.abs(b - 1) < 0.01 ? 1.01 : b;
+  const bb = b; // the slider skips b = 1, so bb is always a valid base
+  const lb = (t: number) => Math.log(t) / Math.log(bb);
   return (
     <SimShell
       subject="mathematics"
@@ -151,7 +158,7 @@ export function ExpLog({ params }: SimProps) {
       controls={
         <>
           <div className="space-y-1 rounded-lg bg-math-soft px-3 py-2"><Tex latex={`y = ${fmt(bb)}^x`} />{showLog && <div><Tex latex={`y = \\log_{${fmt(bb)}} x`} /></div>}</div>
-          <Slider label="Base b" value={b} min={0.2} max={5} step={0.1} onChange={setB} />
+          <Slider label="Base b" value={b} min={0.2} max={5} step={0.1} onChange={skipping(1, 0.1, b, (v) => setB(Number(v.toFixed(2))))} />
           <Slider label="Point at x" value={x} min={-3} max={2} step={0.25} onChange={setX} />
           <Segmented label="Show inverse" value={showLog ? "on" : "off"} onChange={(v) => setShowLog(v === "on")} options={[{ value: "on", label: "On" }, { value: "off", label: "Off" }]} />
         </>
@@ -181,7 +188,8 @@ export function Sinusoid({ params }: SimProps) {
   const [B, setB] = useState(init.B);
   const [C, setC] = useState(init.C);
   const [D, setD] = useState(init.D);
-  const [fn, setFn] = useState<"sin" | "cos">("sin");
+  const initFn: "sin" | "cos" = params?.fn === "cos" ? "cos" : "sin";
+  const [fn, setFn] = useState<"sin" | "cos">(initFn);
   const g = fn === "sin" ? Math.sin : Math.cos;
   const f = (x: number) => A * g(B * (x - C)) + D;
   const [X0, X1, Y0, Y1] = [-2 * Math.PI, 2 * Math.PI, -6, 6];
@@ -191,7 +199,7 @@ export function Sinusoid({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Sine and cosine graphs"
-      onReset={() => { setA(init.A); setB(init.B); setC(init.C); setD(init.D); setFn("sin"); }}
+      onReset={() => { setA(init.A); setB(init.B); setC(init.C); setD(init.D); setFn(initFn); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`y = ${A} ${fn}(${B}(x − ${C})) + ${D}`} className="block h-auto w-full">
           {Array.from({ length: 13 }, (_, i) => -6 + i).map((y) => <line key={y} x1={0} x2={W} y1={sy(y)} y2={sy(y)} stroke="var(--line)" strokeWidth={y === 0 ? 0 : 1} />)}
@@ -216,8 +224,8 @@ export function Sinusoid({ params }: SimProps) {
       }
       readouts={[
         { label: "Amplitude", value: fmt(Math.abs(A)), emphasis: true },
-        { label: "Period", value: `${fmt(2 / B, 3)}π ≈ ${fmt((2 * Math.PI) / B)}`, emphasis: true },
-        { label: "Phase shift", value: `${fmt(C)} (${C >= 0 ? "right" : "left"})` },
+        { label: "Period", value: `${B === 2 ? "" : fmt(2 / B, 3)}π ≈ ${fmt((2 * Math.PI) / B)}`, emphasis: true },
+        { label: "Phase shift", value: C === 0 ? "none" : `${fmt(Math.abs(C))} ≈ ${fmt(Math.abs(C) / Math.PI, 2)}π ${C > 0 ? "right" : "left"}` },
         { label: "Midline", value: `y = ${fmt(D)}` },
         { label: "Max / min", value: `${fmt(D + Math.abs(A))} / ${fmt(D - Math.abs(A))}` },
       ]}

@@ -32,19 +32,29 @@ const STEPS: Record<Kind, string[]> = {
   equilateral: ["Draw segment AB.", "Draw a circle centred at A through B.", "Draw a circle centred at B through A.", "Mark C, where the circles cross.", "Join C to A and B. All three sides equal AB."],
 };
 
+const startPts = (k: Kind): Pt[] => (k === "angle" ? [{ x: -4, y: -3 }, { x: 5, y: -2 }, { x: 1, y: 5 }] : [{ x: -3, y: -1 }, { x: 3, y: 1 }, { x: -3, y: -3 }]);
+
 export function Constructions({ params }: SimProps) {
-  const [kind, setKind] = useState<Kind>((["perpendicular", "angle", "equilateral"] as const).find((k) => k === params?.kind) ?? "perpendicular");
+  const initKind: Kind = (["perpendicular", "angle", "equilateral"] as const).find((k) => k === params?.kind) ?? "perpendicular";
+  const [kind, setKind] = useState<Kind>(initKind);
   const [step, setStep] = useState(5);
-  const [pts, setPts] = useState<Pt[]>([{ x: -3, y: -1 }, { x: 3, y: 1 }, { x: -3, y: -3 }]);
+  const [pts, setPts] = useState<Pt[]>(startPts(initKind));
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<number | null>(null);
-  const sx = scale(-8, 8, 0, 480), sy = scale(-7, 7, 400, 0);
+  // x-range 16.8 : y-range 14 matches the 480 : 400 viewBox, so a drawn circle passes through the points it should.
+  const sx = scale(-8.4, 8.4, 0, 480), sy = scale(-7, 7, 400, 0);
+  // A point may not land on another one (a ray or segment of length 0 has no direction).
+  const movePt = (i: number, x: number, y: number) =>
+    setPts((ps) => {
+      const p = { x: Math.max(-7, Math.min(7, x)), y: Math.max(-6, Math.min(6, y)) };
+      return ps.slice(0, kind === "angle" ? 3 : 2).some((q, j) => j !== i && q.x === p.x && q.y === p.y) ? ps : ps.map((q, j) => (j === i ? p : q));
+    });
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
     if (drag.current === null || !svgRef.current) return;
     const rc = svgRef.current.getBoundingClientRect();
     const x = Math.round(sx.invert(((e.clientX - rc.left) / rc.width) * 480) * 2) / 2;
     const y = Math.round(sy.invert(((e.clientY - rc.top) / rc.height) * 400) * 2) / 2;
-    setPts((ps) => ps.map((p, i) => (i === drag.current ? { x: Math.max(-7, Math.min(7, x)), y: Math.max(-6, Math.min(6, y)) } : p)));
+    movePt(drag.current, x, y);
   };
   const arc = (c: Pt, r: number, key: string, color = "var(--muted)") => <circle key={key} cx={sx(c.x)} cy={sy(c.y)} r={sx(r) - sx(0)} fill="none" stroke={color} strokeWidth={1.5} strokeDasharray="5 4" />;
   const line = (p: Pt, q: Pt, key: string, color = "var(--math)", extend = 0) => {
@@ -98,19 +108,19 @@ export function Constructions({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Compass-and-straightedge constructions"
-      onReset={() => { setPts([{ x: -3, y: -1 }, { x: 3, y: 1 }, { x: -3, y: -3 }]); setStep(5); }}
+      onReset={() => { setKind(initKind); setPts(startPts(initKind)); setStep(5); }}
       visual={
-        <Plane xMin={-8} xMax={8} yMin={-7} yMax={7} label={`${kind} construction, step ${step}: ${STEPS[kind][step - 1]}`} svgRef={svgRef} onPointerMove={onMove} onPointerUp={() => (drag.current = null)}>
+        <Plane xMin={-8.4} xMax={8.4} yMin={-7} yMax={7} label={`${kind} construction, step ${step}: ${STEPS[kind][step - 1]}`} svgRef={svgRef} onPointerMove={onMove} onPointerUp={() => (drag.current = null)}>
           {els}
           {handles.map(({ i, label }) => (
-            <g key={i} tabIndex={0} role="button" aria-label={`Point ${label || i + 1} at ${pts[i].x}, ${pts[i].y}; arrow keys move it`} className="cursor-grab outline-none" onPointerDown={(e) => { drag.current = i; svgRef.current?.setPointerCapture(e.pointerId); }}
+            <g key={i} tabIndex={0} role="button" aria-label={`Point ${label || (i === 1 ? "on the first ray" : "on the second ray")} at ${pts[i].x}, ${pts[i].y}; arrow keys move it`} className="cursor-grab outline-none [&:focus-visible>circle]:stroke-primary" onPointerDown={(e) => { drag.current = i; svgRef.current?.setPointerCapture(e.pointerId); }}
               onKeyDown={(e) => {
                 const d = ({ ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] } as Record<string, number[]>)[e.key];
                 if (!d) return; e.preventDefault();
-                setPts((ps) => ps.map((p, j) => (j === i ? { x: Math.max(-7, Math.min(7, p.x + d[0])), y: Math.max(-6, Math.min(6, p.y + d[1])) } : p)));
+                movePt(i, pts[i].x + d[0], pts[i].y + d[1]);
               }}>
-              <circle cx={sx(pts[i].x)} cy={sy(pts[i].y)} r={15} fill="var(--math)" fillOpacity={0.15} />
-              <circle cx={sx(pts[i].x)} cy={sy(pts[i].y)} r={7} fill="var(--math)" />
+              <circle cx={sx(pts[i].x)} cy={sy(pts[i].y)} r={15} fill="var(--math)" fillOpacity={0.15} stroke="transparent" strokeWidth={3} />
+              <circle cx={sx(pts[i].x)} cy={sy(pts[i].y)} r={7} fill="var(--math)" stroke="transparent" strokeWidth={3} />
               {label && <text x={sx(pts[i].x) - 10} y={sy(pts[i].y) + 22} textAnchor="end" fontSize="14" fontWeight="700" fill="var(--math)">{label}</text>}
             </g>
           ))}
@@ -118,7 +128,7 @@ export function Constructions({ params }: SimProps) {
       }
       controls={
         <>
-          <Segmented label="Construction" value={kind} options={[{ value: "perpendicular", label: "Perpendicular bisector" }, { value: "angle", label: "Angle bisector" }, { value: "equilateral", label: "Equilateral triangle" }]} onChange={(k) => { setKind(k); setStep(1); setPts(k === "angle" ? [{ x: -4, y: -3 }, { x: 5, y: -2 }, { x: 1, y: 5 }] : [{ x: -3, y: -1 }, { x: 3, y: 1 }, { x: -3, y: -3 }]); }} />
+          <Segmented label="Construction" value={kind} options={[{ value: "perpendicular", label: "Perpendicular bisector" }, { value: "angle", label: "Angle bisector" }, { value: "equilateral", label: "Equilateral triangle" }]} onChange={(k) => { setKind(k); setStep(1); setPts(startPts(k)); }} />
           <Slider label="Step" value={step} min={1} max={5} step={1} format={(v) => `${v} of 5`} onChange={setStep} />
           <p className="min-h-[3rem] text-sm">{STEPS[kind][step - 1]}</p>
           <p className="text-xs text-muted">Drag the large points to change the starting figure; the construction still works.</p>

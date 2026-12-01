@@ -7,6 +7,11 @@ import { curvePath, Plane } from "./math-graphs";
 import { fmt, num, scale, Segmented, SimShell, Slider, type Params, type SimProps } from "./shell";
 
 const W = 480, H = 400;
+// x-range 16.8 : y-range 14 matches the 480 : 400 viewBox, so one unit has the same length on both axes:
+// perpendicular vectors look perpendicular and circles look round.
+const XR = 8.4;
+/** "x - h" with a tidy sign: x, x - 2, x + 3. */
+const shifted = (v: string, c: number) => (c === 0 ? v : c > 0 ? `${v} - ${fmt(c)}` : `${v} + ${fmt(-c)}`);
 const str = (p: Params | undefined, key: string, fallback: string, allowed: string[]) => {
   const v = p?.[key];
   return typeof v === "string" && allowed.includes(v) ? v : fallback;
@@ -35,7 +40,7 @@ export function VectorSim({ params }: SimProps) {
   const [u, setU] = useState({ x: init.ux, y: init.uy });
   const [v, setV] = useState({ x: init.vx, y: init.vy });
   const [show, setShow] = useState<"sum" | "difference" | "dot">("sum");
-  const sx = scale(-8, 8, 0, W), sy = scale(-7, 7, H, 0);
+  const sx = scale(-XR, XR, 0, W), sy = scale(-7, 7, H, 0);
   const mag = (w: { x: number; y: number }) => Math.hypot(w.x, w.y);
   const dir = (w: { x: number; y: number }) => ((Math.atan2(w.y, w.x) * 180) / Math.PI + 360) % 360;
   const dot = u.x * v.x + u.y * v.y;
@@ -47,7 +52,7 @@ export function VectorSim({ params }: SimProps) {
       title="Vectors in the plane"
       onReset={() => { setU({ x: init.ux, y: init.uy }); setV({ x: init.vx, y: init.vy }); setShow("sum"); }}
       visual={
-        <Plane xMin={-8} xMax={8} yMin={-7} yMax={7} label={`u = ⟨${u.x}, ${u.y}⟩, v = ⟨${v.x}, ${v.y}⟩`}>
+        <Plane xMin={-XR} xMax={XR} yMin={-7} yMax={7} label={`u = ⟨${u.x}, ${u.y}⟩, v = ⟨${v.x}, ${v.y}⟩`}>
           {show === "sum" && <>
             <Arrow x1={sx(u.x)} y1={sy(u.y)} x2={sx(u.x + v.x)} y2={sy(u.y + v.y)} color="var(--physics)" />
             <Arrow x1={sx(0)} y1={sy(0)} x2={sx(u.x + v.x)} y2={sy(u.y + v.y)} color="var(--chem)" label="u + v" />
@@ -75,7 +80,7 @@ export function VectorSim({ params }: SimProps) {
         { label: "u + v", value: `⟨${u.x + v.x}, ${u.y + v.y}⟩`, emphasis: true },
         { label: "u − v", value: `⟨${u.x - v.x}, ${u.y - v.y}⟩` },
         { label: "|u|, |v|", value: `${fmt(mag(u))}, ${fmt(mag(v))}` },
-        { label: "Direction of u", value: `${fmt(dir(u), 1)}°` },
+        { label: "Direction of u", value: mag(u) ? `${fmt(dir(u), 1)}°` : "None (zero vector)" },
         { label: "u · v", value: dot, emphasis: true },
         { label: "Angle between", value: Number.isFinite(angle) ? `${fmt(angle, 1)}°${dot === 0 ? " (orthogonal)" : ""}` : "—" },
       ]}
@@ -95,11 +100,12 @@ export function VectorSim({ params }: SimProps) {
 export function ConicExplorer({ params }: SimProps) {
   const initKind = str(params, "kind", "ellipse", ["ellipse", "hyperbola", "circle"]) as "ellipse" | "hyperbola" | "circle";
   const [kind, setKind] = useState(initKind);
-  const [a, setA] = useState(num(params, "a", 5, 1, 7));
-  const [b, setB] = useState(num(params, "b", 3, 1, 6));
+  const init = { a: num(params, "a", 5, 1, 7), b: num(params, "b", 3, 1, 6) };
+  const [a, setA] = useState(init.a);
+  const [b, setB] = useState(init.b);
   const [h, setH] = useState(0);
   const [k, setK] = useState(0);
-  const sx = scale(-8, 8, 0, W), sy = scale(-7, 7, H, 0);
+  const sx = scale(-XR, XR, 0, W), sy = scale(-7, 7, H, 0);
   const bb = kind === "circle" ? a : b;
   const c = kind === "hyperbola" ? Math.sqrt(a * a + bb * bb) : Math.sqrt(Math.abs(a * a - bb * bb));
   const fociOnX = kind === "hyperbola" || a >= bb;
@@ -108,20 +114,21 @@ export function ConicExplorer({ params }: SimProps) {
   if (kind !== "hyperbola") {
     for (let i = 0; i <= 200; i++) { const t = (i / 200) * 2 * Math.PI; path += `${i ? "L" : "M"}${sx(h + a * Math.cos(t))},${sy(k + bb * Math.sin(t))}`; }
   }
-  const eq = kind === "hyperbola" ? `\\frac{(x - ${h})^2}{${a * a}} - \\frac{(y - ${k})^2}{${bb * bb}} = 1` : `\\frac{(x - ${h})^2}{${a * a}} + \\frac{(y - ${k})^2}{${bb * bb}} = 1`;
+  const X = h === 0 ? "x^2" : `(${shifted("x", h)})^2`, Y = k === 0 ? "y^2" : `(${shifted("y", k)})^2`;
+  const eq = `\\frac{${X}}{${fmt(a * a)}} ${kind === "hyperbola" ? "-" : "+"} \\frac{${Y}}{${fmt(bb * bb)}} = 1`;
   return (
     <SimShell
       subject="mathematics"
       title="Conic sections"
-      onReset={() => { setKind(initKind); setA(5); setB(3); setH(0); setK(0); }}
+      onReset={() => { setKind(initKind); setA(init.a); setB(init.b); setH(0); setK(0); }}
       visual={
-        <Plane xMin={-8} xMax={8} yMin={-7} yMax={7} label={`${kind} with a = ${a}, b = ${bb}`}>
+        <Plane xMin={-XR} xMax={XR} yMin={-7} yMax={7} label={`${kind} with a = ${a}, b = ${bb}`}>
           {kind === "hyperbola" ? (
             <>
-              <line x1={sx(-8)} y1={sy(k + (bb / a) * (-8 - h))} x2={sx(8)} y2={sy(k + (bb / a) * (8 - h))} stroke="var(--muted)" strokeDasharray="5 5" />
-              <line x1={sx(-8)} y1={sy(k - (bb / a) * (-8 - h))} x2={sx(8)} y2={sy(k - (bb / a) * (8 - h))} stroke="var(--muted)" strokeDasharray="5 5" />
+              <line x1={sx(-XR)} y1={sy(k + (bb / a) * (-XR - h))} x2={sx(XR)} y2={sy(k + (bb / a) * (XR - h))} stroke="var(--muted)" strokeDasharray="5 5" />
+              <line x1={sx(-XR)} y1={sy(k - (bb / a) * (-XR - h))} x2={sx(XR)} y2={sy(k - (bb / a) * (XR - h))} stroke="var(--muted)" strokeDasharray="5 5" />
               {[1, -1].map((s) => [1, -1].map((t) => (
-                <path key={`${s}${t}`} d={curvePath((x) => k + t * bb * Math.sqrt(Math.max(0, ((x - h) / a) ** 2 - 1)), s > 0 ? h + a : -8, s > 0 ? 8 : h - a, sx, sy, [-7, 7], 300)} fill="none" stroke="var(--math)" strokeWidth={3} />
+                <path key={`${s}${t}`} d={curvePath((x) => k + t * bb * Math.sqrt(Math.max(0, ((x - h) / a) ** 2 - 1)), s > 0 ? h + a : -XR, s > 0 ? XR : h - a, sx, sy, [-7, 7], 300)} fill="none" stroke="var(--math)" strokeWidth={3} />
               )))}
             </>
           ) : (
@@ -134,7 +141,7 @@ export function ConicExplorer({ params }: SimProps) {
       controls={
         <>
           <Segmented label="Conic" value={kind} onChange={setKind} options={[{ value: "circle", label: "Circle" }, { value: "ellipse", label: "Ellipse" }, { value: "hyperbola", label: "Hyperbola" }]} />
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2"><Tex latex={kind === "circle" ? `(x - ${h})^2 + (y - ${k})^2 = ${a * a}` : eq} /></div>
+          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2"><Tex latex={kind === "circle" ? `${X} + ${Y} = ${fmt(a * a)}` : eq} /></div>
           <Slider label={kind === "circle" ? "Radius r" : "a (horizontal)"} value={a} min={1} max={7} step={0.5} onChange={setA} />
           {kind !== "circle" && <Slider label="b (vertical)" value={b} min={1} max={6} step={0.5} onChange={setB} />}
           <div className="grid grid-cols-2 gap-3">
@@ -165,9 +172,10 @@ export function ConicExplorer({ params }: SimProps) {
 export function PolarGraph({ params }: SimProps) {
   const initKind = str(params, "kind", "limacon", ["limacon", "rose", "circle", "spiral"]) as "limacon" | "rose" | "circle" | "spiral";
   const [kind, setKind] = useState(initKind);
-  const [a, setA] = useState(num(params, "a", 2, 0, 4));
-  const [b, setB] = useState(num(params, "b", 2, 0, 4));
-  const [n, setN] = useState(num(params, "n", 3, 1, 8));
+  const init = { a: num(params, "a", 2, 0, 4), b: num(params, "b", 2, 0.5, 4), n: Math.round(num(params, "n", 3, 1, 8)) };
+  const [a, setA] = useState(init.a);
+  const [b, setB] = useState(init.b);
+  const [n, setN] = useState(init.n);
   const [theta, setTheta] = useState(60);
   const sx = scale(-6, 6, 0, W), sy = scale(-5, 5, H, 0);
   const rf = (t: number) => (kind === "limacon" ? a + b * Math.cos(t) : kind === "rose" ? b * Math.cos(n * t) : kind === "circle" ? 2 * b * Math.cos(t) : 0.25 * t);
@@ -180,11 +188,13 @@ export function PolarGraph({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Polar graphs"
-      onReset={() => { setKind(initKind); setA(2); setB(2); setN(3); setTheta(60); }}
+      onReset={() => { setKind(initKind); setA(init.a); setB(init.b); setN(init.n); setTheta(60); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Polar graph ${eq.replace(/\\/g, "")}`} className="block h-auto w-full">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Polar graph ${eq.replace(/\\,/g, " ").replace(/\\theta/g, "θ").replace(/\\cos/g, "cos ")}, with the point at θ = ${theta}°`} className="block h-auto w-full">
           {[1, 2, 3, 4, 5].map((rr) => <circle key={rr} cx={sx(0)} cy={sy(0)} r={sx(rr) - sx(0)} fill="none" stroke="var(--line)" />)}
           {Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6).map((t, i) => <line key={i} x1={sx(0)} y1={sy(0)} x2={sx(6 * Math.cos(t))} y2={sy(6 * Math.sin(t))} stroke="var(--line)" />)}
+          {[1, 2, 3, 4, 5].map((rr) => <text key={`r${rr}`} x={sx(rr) + 3} y={sy(0) + 13} fontSize="11" fill="var(--muted)">{rr}</text>)}
+          {[[90, "π/2"], [180, "π"], [270, "3π/2"]].map(([dg, lab]) => { const t = ((dg as number) * Math.PI) / 180; return <text key={lab} x={sx(4.6 * Math.cos(t)) + 4} y={sy(4.6 * Math.sin(t)) + (dg === 270 ? -4 : 12)} fontSize="11" fill="var(--muted)">{lab}</text>; })}
           <path d={d} fill="none" stroke="var(--math)" strokeWidth={3} />
           <line x1={sx(0)} y1={sy(0)} x2={sx(r0 * Math.cos(t0))} y2={sy(r0 * Math.sin(t0))} stroke="var(--chem)" strokeWidth={2.5} />
           <circle cx={sx(r0 * Math.cos(t0))} cy={sy(r0 * Math.sin(t0))} r={6} fill="var(--chem)" />

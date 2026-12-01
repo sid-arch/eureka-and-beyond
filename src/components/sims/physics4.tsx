@@ -12,11 +12,12 @@ const K = 8.99e9;
 // ---------------------------------------------------------------------------
 
 export function ElectricPotential({ params }: SimProps) {
-  const [q1, setQ1] = useState(num(params, "q1", 2, -5, 5));
-  const [q2, setQ2] = useState(num(params, "q2", -2, -5, 5));
-  const [d, setD] = useState(num(params, "separation", 4, 1, 8));
-  const [px, setPx] = useState(num(params, "px", 0, -7, 7));
-  const [py, setPy] = useState(num(params, "py", 2, -5, 5));
+  const init = { q1: num(params, "q1", 2, -5, 5), q2: num(params, "q2", -2, -5, 5), d: num(params, "separation", 4, 1, 8), px: num(params, "px", 0, -7, 7), py: num(params, "py", 2, -5, 5) };
+  const [q1, setQ1] = useState(init.q1);
+  const [q2, setQ2] = useState(init.q2);
+  const [d, setD] = useState(init.d);
+  const [px, setPx] = useState(init.px);
+  const [py, setPy] = useState(init.py);
   const H = 340;
   const sx = scale(-8, 8, 0, W), sy = scale(-5.67, 5.67, H, 0);
   const charges = [{ x: -d / 2, q: q1 * 1e-6 }, { x: d / 2, q: q2 * 1e-6 }];
@@ -31,7 +32,8 @@ export function ElectricPotential({ params }: SimProps) {
       for (let j = 0; j < m; j++) {
         const x = -8 + ((i + 0.5) * 16) / n, y = 5.67 - ((j + 0.5) * 11.34) / m;
         const v = V(x, y) / 1000;
-        const b = Math.sign(v) * Math.floor(Math.abs(v) / 2);
+        // Band k covers [2k, 2k + 2) kV, so band edges fall on every multiple of 2 kV, including V = 0.
+        const b = Math.floor(v / 2);
         band[i].push(b);
         const op = Math.min(0.7, 0.1 + 0.6 * (1 - Math.exp(-Math.abs(v) / 8))) * (Math.abs(b) % 2 === 0 ? 1 : 0.7);
         out.push(<rect key={`${i},${j}`} x={i * cw} y={j * ch} width={cw + 0.5} height={ch + 0.5} fill={v >= 0 ? "var(--chem)" : "var(--math)"} opacity={op} />);
@@ -41,8 +43,10 @@ export function ElectricPotential({ params }: SimProps) {
     const segs: string[] = [];
     for (let i = 0; i < n; i++) {
       for (let j = 0; j < m; j++) {
-        if (i + 1 < n && band[i][j] !== band[i + 1][j] && Math.min(Math.abs(band[i][j]), Math.abs(band[i + 1][j])) < 5) segs.push(`M${((i + 1) * cw).toFixed(1)},${(j * ch).toFixed(1)}v${ch.toFixed(1)}`);
-        if (j + 1 < m && band[i][j] !== band[i][j + 1] && Math.min(Math.abs(band[i][j]), Math.abs(band[i][j + 1])) < 5) segs.push(`M${(i * cw).toFixed(1)},${((j + 1) * ch).toFixed(1)}h${cw.toFixed(1)}`);
+        // Draw an edge where the band changes, for equipotentials from −10 kV to +10 kV.
+        const edge = (b1: number, b2: number) => b1 !== b2 && Math.abs(2 * Math.max(b1, b2)) <= 10;
+        if (i + 1 < n && edge(band[i][j], band[i + 1][j])) segs.push(`M${((i + 1) * cw).toFixed(1)},${(j * ch).toFixed(1)}v${ch.toFixed(1)}`);
+        if (j + 1 < m && edge(band[i][j], band[i][j + 1])) segs.push(`M${(i * cw).toFixed(1)},${((j + 1) * ch).toFixed(1)}h${cw.toFixed(1)}`);
       }
     }
     out.push(<path key="eq" d={segs.join("")} stroke="var(--ink)" strokeOpacity={0.45} strokeWidth={1.1} fill="none" />);
@@ -50,14 +54,16 @@ export function ElectricPotential({ params }: SimProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q1, q2, d]);
   const Vp = V(px, py);
+  // On a (nonzero) point charge V is undefined; the 0.15 m cap is only for the colors.
+  const onCharge = charges.some((c) => c.q !== 0 && Math.hypot(px - c.x, py) < 0.15);
   const U = Vp * 1e-9; // potential energy of a +1 nC test charge
   return (
     <SimShell
       subject="physics"
       title="Electric potential"
-      onReset={() => { setQ1(2); setQ2(-2); setD(4); setPx(0); setPy(2); }}
+      onReset={() => { setQ1(init.q1); setQ2(init.q2); setD(init.d); setPx(init.px); setPy(init.py); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Potential map of a ${fmt(q1)} μC and a ${fmt(q2)} μC charge ${fmt(d)} m apart. At the probe the potential is ${fmt(Vp / 1000, 2)} kV.`} className="block h-auto w-full select-none">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Potential map of a ${fmt(q1)} μC and a ${fmt(q2)} μC charge ${fmt(d)} m apart. ${onCharge ? "The probe sits on a charge, where the potential is undefined." : `At the probe the potential is ${fmt(Vp / 1000, 2)} kV.`}`} className="block h-auto w-full select-none">
           {cells}
           {charges.map((c, i) => (
             <g key={i}>
@@ -79,12 +85,12 @@ export function ElectricPotential({ params }: SimProps) {
             <Slider label="Probe x" value={px} min={-7} max={7} step={0.25} unit="m" onChange={setPx} />
             <Slider label="Probe y" value={py} min={-5} max={5} step={0.25} unit="m" onChange={setPy} />
           </div>
-          <p className="text-xs text-muted">Orange regions have positive potential and blue negative. The dark lines are equipotentials, drawn every 2 kV out to ±10 kV.</p>
+          <p className="text-xs text-muted">Orange regions have positive potential and blue negative. The dark lines are equipotentials, drawn every 2 kV (including 0 V) out to ±10 kV.</p>
         </>
       }
       readouts={[
-        { label: "Potential at probe", value: `${fmt(Vp / 1000, 3)} kV`, emphasis: true },
-        { label: "Energy of a +1 nC charge there", value: `${fmt(U * 1e6, 3)} μJ` },
+        { label: "Potential at probe", value: onCharge ? "undefined (on a charge)" : `${fmt(Vp / 1000, 3)} kV`, emphasis: true },
+        { label: "Energy of a +1 nC charge there", value: onCharge ? "—" : `${fmt(U * 1e6, 3)} μJ` },
       ]}
       assumptions={[
         "Point charges in vacuum: V = Σ kq/r with V = 0 far away; potentials add as scalars.",
@@ -100,11 +106,12 @@ export function ElectricPotential({ params }: SimProps) {
 // ---------------------------------------------------------------------------
 
 export function RCCircuit({ params }: SimProps) {
-  const [mode, setMode] = useState<"charge" | "discharge">(params?.mode === "discharge" ? "discharge" : "charge");
-  const [V0, setV0] = useState(num(params, "voltage", 9, 1, 12));
-  const [R, setR] = useState(num(params, "resistance", 10, 1, 50)); // kΩ
-  const [C, setC] = useState(num(params, "capacitance", 100, 10, 500)); // μF
-  const [t, setT] = useState(num(params, "time", 1, 0, 30));
+  const init = { mode: (params?.mode === "discharge" ? "discharge" : "charge") as "charge" | "discharge", V0: num(params, "voltage", 9, 1, 12), R: num(params, "resistance", 10, 1, 50), C: num(params, "capacitance", 100, 10, 500), t: num(params, "time", 1, 0, 30) };
+  const [mode, setMode] = useState<"charge" | "discharge">(init.mode);
+  const [V0, setV0] = useState(init.V0);
+  const [R, setR] = useState(init.R); // kΩ
+  const [C, setC] = useState(init.C); // μF
+  const [t, setT] = useState(init.t);
   const tau = R * 1e3 * C * 1e-6;
   const tMax = [5, 10, 15, 20, 30].find((v) => v >= 5 * tau) ?? 30;
   const vc = (tt: number) => (mode === "charge" ? V0 * (1 - Math.exp(-tt / tau)) : V0 * Math.exp(-tt / tau));
@@ -117,7 +124,7 @@ export function RCCircuit({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="RC circuit"
-      onReset={() => { setMode("charge"); setV0(9); setR(10); setC(100); setT(1); }}
+      onReset={() => { setMode(init.mode); setV0(init.V0); setR(init.R); setC(init.C); setT(init.t); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${mode === "charge" ? "Charging" : "Discharging"} capacitor: time constant ${fmt(tau, 2)} s; at ${fmt(tShown)} s the capacitor voltage is ${fmt(vc(tShown), 2)} V.`} className="block h-auto w-full select-none">
           <line x1={sx(0)} y1={sy(0)} x2={sx(tMax)} y2={sy(0)} stroke="var(--muted)" />
@@ -175,10 +182,12 @@ const wavelengthColor = (nm: number) => {
 };
 
 export function DoubleSlit({ params }: SimProps) {
-  const [lambda, setLambda] = useState(num(params, "wavelength", 550, 400, 700)); // nm
-  const [dd, setDd] = useState(num(params, "separation", 0.25, 0.05, 1)); // mm
-  const [L, setL] = useState(num(params, "distance", 2, 0.5, 4)); // m
-  const [a, setA] = useState(num(params, "width", 0.04, 0, 0.1)); // mm
+  const init = { lambda: num(params, "wavelength", 550, 400, 700), dd: num(params, "separation", 0.25, 0.05, 1), L: num(params, "distance", 2, 0.5, 4) };
+  const initA = Math.min(num(params, "width", 0.04, 0, 0.1), init.dd); // a slit can't be wider than the slit spacing
+  const [lambda, setLambda] = useState(init.lambda); // nm
+  const [dd, setDd] = useState(init.dd); // mm
+  const [L, setL] = useState(init.L); // m
+  const [a, setA] = useState(initA); // mm
   const lam = lambda * 1e-9, d = dd * 1e-3, w = a * 1e-3;
   const I = (y: number) => {
     const th = Math.atan(y / L);
@@ -193,20 +202,27 @@ export function DoubleSlit({ params }: SimProps) {
   const sx = scale(-yMax, yMax, 10, W - 10), sy = scale(0, 1, 205, 95);
   const n = 400;
   const col = wavelengthColor(lambda);
+  const spacing = (lam * L) / d;
+  // Each strip cell shows the average intensity over its width (8 sub-samples), so very
+  // close fringes blur to grey instead of aliasing into false wide fringes.
+  const cell = (2 * yMax) / n;
   const strip = Array.from({ length: n }, (_, i) => {
-    const y = -yMax + ((i + 0.5) * 2 * yMax) / n;
-    return <rect key={i} x={sx(y)} y={20} width={(W - 20) / n + 0.6} height={56} fill={col} opacity={I(y)} />;
+    const y0 = -yMax + i * cell;
+    let sum = 0;
+    for (let k = 0; k < 8; k++) sum += I(y0 + ((k + 0.5) * cell) / 8);
+    return <rect key={i} x={sx(y0)} y={20} width={(W - 20) / n + 0.6} height={56} fill={col} opacity={sum / 8} />;
   });
-  const curve = Array.from({ length: n + 1 }, (_, i) => {
-    const y = -yMax + (i * 2 * yMax) / n;
+  // Sample the curve at least ~12 points per fringe (up to 3600 points).
+  const nc = Math.min(3600, Math.max(n, Math.ceil(((2 * yMax) / spacing) * 12)));
+  const curve = Array.from({ length: nc + 1 }, (_, i) => {
+    const y = -yMax + (i * 2 * yMax) / nc;
     return `${i ? "L" : "M"}${sx(y).toFixed(1)},${sy(I(y)).toFixed(1)}`;
   }).join("");
-  const spacing = (lam * L) / d;
   return (
     <SimShell
       subject="physics"
       title="Double-slit interference"
-      onReset={() => { setLambda(550); setDd(0.25); setL(2); setA(0.04); }}
+      onReset={() => { setLambda(init.lambda); setDd(init.dd); setL(init.L); setA(initA); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Interference pattern for ${fmt(lambda)} nm light, slits ${fmt(dd)} mm apart, screen ${fmt(L)} m away: bright fringes every ${fmt(spacing * 1000, 2)} mm.`} className="block h-auto w-full select-none">
           <rect x={10} y={20} width={W - 20} height={56} fill="#000" />
@@ -221,9 +237,9 @@ export function DoubleSlit({ params }: SimProps) {
       controls={
         <>
           <Slider label="Wavelength" value={lambda} min={400} max={700} step={5} unit="nm" onChange={setLambda} />
-          <Slider label="Slit separation d" value={dd} min={0.05} max={1} step={0.01} unit="mm" onChange={setDd} />
+          <Slider label="Slit separation d" value={dd} min={0.05} max={1} step={0.01} unit="mm" onChange={(v) => { setDd(v); setA((w0) => Math.min(w0, v)); }} />
           <Slider label="Screen distance L" value={L} min={0.5} max={4} step={0.1} unit="m" onChange={setL} />
-          <Slider label="Slit width a" value={a} min={0} max={0.1} step={0.005} unit="mm" onChange={setA} />
+          <Slider label="Slit width a" value={a} min={0} max={Math.min(0.1, dd)} step={0.005} unit="mm" onChange={setA} />
         </>
       }
       readouts={[
@@ -234,7 +250,8 @@ export function DoubleSlit({ params }: SimProps) {
       assumptions={[
         "Monochromatic light through two identical slits; bright fringes where d sin θ = mλ.",
         "Intensity I = cos²(πd sin θ/λ) × [sin β/β]², β = πa sin θ/λ (the single-slit envelope).",
-        "Intensity is relative to the central maximum; the screen shows ±3 cm around the center.",
+        "Intensity is relative to the central maximum; the screen shows ±3 cm around the center. Fringes closer together than the screen can draw blur to an even glow.",
+        "Each slit is no wider than the spacing between the slits (a ≤ d).",
       ]}
     />
   );

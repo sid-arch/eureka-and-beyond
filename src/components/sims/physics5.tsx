@@ -79,11 +79,11 @@ export function DragFall({ params }: SimProps) {
 // ---------------------------------------------------------------------------
 
 type ForceLaw = "constant" | "spring" | "square" | "decreasing";
-const LAWS: Record<ForceLaw, { label: string; tex: string; F: (x: number, k: number) => number; W: (x1: number, x2: number, k: number) => number }> = {
-  constant: { label: "F = k", tex: "k", F: (_x, k) => k, W: (a, b, k) => k * (b - a) },
-  spring: { label: "F = kx", tex: "kx", F: (x, k) => k * x, W: (a, b, k) => (k / 2) * (b * b - a * a) },
-  square: { label: "F = kx²", tex: "kx²", F: (x, k) => k * x * x, W: (a, b, k) => (k / 3) * (b ** 3 - a ** 3) },
-  decreasing: { label: "F = k(1 − 0.4x)", tex: "k(1 − 0.4x)", F: (x, k) => (k * (5 - 2 * x)) / 5, W: (a, b, k) => (k / 5) * (5 * (b - a) - (b * b - a * a)) },
+const LAWS: Record<ForceLaw, { label: string; tex: string; kUnit: string; F: (x: number, k: number) => number; W: (x1: number, x2: number, k: number) => number }> = {
+  constant: { label: "F = k", tex: "k", kUnit: "N", F: (_x, k) => k, W: (a, b, k) => k * (b - a) },
+  spring: { label: "F = kx", tex: "kx", kUnit: "N/m", F: (x, k) => k * x, W: (a, b, k) => (k / 2) * (b * b - a * a) },
+  square: { label: "F = kx²", tex: "kx²", kUnit: "N/m²", F: (x, k) => k * x * x, W: (a, b, k) => (k / 3) * (b ** 3 - a ** 3) },
+  decreasing: { label: "F = k(1 − 0.4x)", tex: "k(1 − 0.4x)", kUnit: "N", F: (x, k) => (k * (5 - 2 * x)) / 5, W: (a, b, k) => (k / 5) * (5 * (b - a) - (b * b - a * a)) },
 };
 
 export function WorkIntegral({ params }: SimProps) {
@@ -111,7 +111,7 @@ export function WorkIntegral({ params }: SimProps) {
       title="Work as an integral"
       onReset={() => { setLaw("square"); setK(3); setX1(0); setX2(2); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Force ${L.label} with k = ${fmt(k)}; work from x = ${fmt(x1)} m to ${fmt(x2)} m is ${fmt(work, 2)} J, the shaded area.`} className="block h-auto w-full select-none">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Force ${L.label} with k = ${fmt(k)} ${L.kUnit}; work from x = ${fmt(x1)} m to ${fmt(x2)} m is ${fmt(work, 2)} J, the shaded area.`} className="block h-auto w-full select-none">
           <line x1={sx(0)} y1={sy(0)} x2={sx(4)} y2={sy(0)} stroke="var(--muted)" />
           <line x1={sx(0)} y1={sy(fMin)} x2={sx(0)} y2={sy(fMax * 1.1)} stroke="var(--muted)" />
           {[0, 1, 2, 3, 4].map((x) => <text key={x} x={sx(x)} y={sy(fMin) + 16} textAnchor="middle" fontSize="10" fill="var(--muted)">{x} m</text>)}
@@ -125,7 +125,7 @@ export function WorkIntegral({ params }: SimProps) {
       controls={
         <>
           <Segmented label="Force" value={law} options={(Object.keys(LAWS) as ForceLaw[]).map((key) => ({ value: key, label: LAWS[key].label }))} onChange={setLaw} />
-          <Slider label="k" value={k} min={0.5} max={5} step={0.5} onChange={setK} />
+          <Slider label="k" value={k} min={0.5} max={5} step={0.5} unit={L.kUnit} onChange={setK} />
           <div className="grid grid-cols-2 gap-3">
             <Slider label="Start x₁" value={x1} min={0} max={4} step={0.1} unit="m" onChange={setX1} />
             <Slider label="End x₂" value={x2} min={0} max={4} step={0.1} unit="m" onChange={setX2} />

@@ -19,6 +19,13 @@ export function choose(n: number, k: number) {
   return Math.round(c);
 }
 
+/** Scientific notation with a superscript exponent, e.g. 9.31 × 10⁻⁸. */
+function sci(v: number) {
+  const [m, e] = v.toExponential(2).split("e");
+  const sup = (d: string) => d.split("").map((ch) => (ch === "-" ? "⁻" : ch === "+" ? "" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(ch)])).join("");
+  return `${m} × 10${sup(e)}`;
+}
+
 /** Deterministic pseudo-random positions so the picture is stable for a given seed. */
 function rand(seed: number) {
   let s = seed % 2147483647;
@@ -27,8 +34,9 @@ function rand(seed: number) {
 }
 
 export function Microstates({ params }: SimProps) {
-  const [N, setN] = useState(Math.round(num(params, "particles", 10, 2, 30)));
-  const [left, setLeft] = useState(Math.round(num(params, "left", 5, 0, 30)));
+  const init = { N: Math.round(num(params, "particles", 10, 2, 30)), left: Math.round(num(params, "left", 5, 0, 30)) };
+  const [N, setN] = useState(init.N);
+  const [left, setLeft] = useState(init.left);
   const [seed, setSeed] = useState(7);
   const nLeft = Math.min(left, N);
   const total = Math.pow(2, N);
@@ -50,9 +58,9 @@ export function Microstates({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Microstates and entropy"
-      onReset={() => { setN(10); setLeft(5); setSeed(7); }}
+      onReset={() => { setN(init.N); setLeft(init.left); setSeed(7); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${nLeft} of ${N} particles on the left: ${Wn} microstates out of ${total}, probability ${fmt(P * 100, 3)}%.`} className="block h-auto w-full select-none">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${nLeft} of ${N} particles on the left: ${Wn} microstates out of ${total}, probability ${P < 1e-4 ? sci(P * 100) : fmt(P * 100, 3)}%.`} className="block h-auto w-full select-none">
           <rect x={20} y={30} width={220} height={120} fill="none" stroke="var(--muted)" strokeWidth={2} />
           <line x1={130} y1={30} x2={130} y2={150} stroke="var(--muted)" strokeDasharray="4 4" />
           {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={5} fill="var(--chem)" />)}
@@ -81,7 +89,7 @@ export function Microstates({ params }: SimProps) {
       }
       readouts={[
         { label: "Microstates W", value: Wn.toLocaleString(), emphasis: true },
-        { label: "Probability", value: P < 1e-4 ? P.toExponential(2) : `${fmt(P * 100, 2)}%` },
+        { label: "Probability", value: P < 1e-4 ? `${sci(P * 100)}%` : `${fmt(P * 100, 2)}%` },
         { label: "Total arrangements 2ᴺ", value: total.toLocaleString() },
       ]}
       assumptions={[
@@ -105,9 +113,10 @@ export function gibbs(dH: number, dS: number, T: number) {
 }
 
 export function FreeEnergy({ params }: SimProps) {
-  const [dH, setDH] = useState(num(params, "dH", -92.2, -300, 300));
-  const [dS, setDS] = useState(num(params, "dS", -198.7, -400, 400));
-  const [T, setT] = useState(num(params, "T", 298, 100, 1500));
+  const init = { dH: num(params, "dH", -92.2, -300, 300), dS: num(params, "dS", -198.7, -400, 400), T: num(params, "T", 298, 100, 1500) };
+  const [dH, setDH] = useState(init.dH);
+  const [dS, setDS] = useState(init.dS);
+  const [T, setT] = useState(init.T);
   const g = gibbs(dH, dS, T);
   const H = 250;
   const Tmax = 1500;
@@ -116,13 +125,20 @@ export function FreeEnergy({ params }: SimProps) {
   const sx = scale(0, Tmax, 50, W - 14), sy = scale(-lim, lim, H - 30, 18);
   const favorable = g.dG < 0;
   const cx = g.crossover;
-  const showCross = Number.isFinite(cx) && cx > 0 && cx <= Tmax;
-  const verdict = dH < 0 && dS > 0 ? "favorable at every temperature" : dH > 0 && dS < 0 ? "unfavorable at every temperature" : dH < 0 ? "favorable below the crossover" : "favorable above the crossover";
+  const hasCross = Number.isFinite(cx) && cx > 0;
+  const showCross = hasCross && cx <= Tmax;
+  // Signs decide the verdict; a zero ΔH° or ΔS° leaves no crossover.
+  const verdict =
+    dH === 0 && dS === 0 ? "ΔG° = 0 at every temperature (K = 1)"
+    : dH <= 0 && dS >= 0 ? "favorable at every temperature"
+    : dH >= 0 && dS <= 0 ? "unfavorable at every temperature"
+    : dH < 0 ? `favorable below ${fmt(cx, 0)} K`
+    : `favorable above ${fmt(cx, 0)} K`;
   return (
     <SimShell
       subject="chemistry"
       title="Gibbs free energy and temperature"
-      onReset={() => { setDH(-92.2); setDS(-198.7); setT(298); }}
+      onReset={() => { setDH(init.dH); setDS(init.dS); setT(init.T); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`At ${fmt(T, 0)} K, ΔG° = ${fmt(g.dG, 1)} kJ, so the reaction is ${favorable ? "thermodynamically favorable" : "not favorable"}.`} className="block h-auto w-full select-none">
           <rect x={sx(0)} y={sy(0)} width={sx(Tmax) - sx(0)} height={sy(-lim) - sy(0)} fill="var(--chem)" opacity={0.08} />
@@ -155,7 +171,7 @@ export function FreeEnergy({ params }: SimProps) {
       readouts={[
         { label: "ΔG° = ΔH° − TΔS°", value: `${fmt(g.dG, 1)} kJ`, emphasis: true },
         { label: "K = e^(−ΔG°/RT)", value: g.K > 1e4 || g.K < 1e-3 ? g.K.toExponential(2) : fmt(g.K, 3) },
-        { label: "Crossover T = ΔH°/ΔS°", value: showCross ? `${fmt(cx, 0)} K` : "none" },
+        { label: "Crossover T = ΔH°/ΔS°", value: hasCross ? `${fmt(cx, 0)} K${cx > Tmax ? " (off the chart)" : cx < 100 ? " (below 100 K)" : ""}` : "none" },
         { label: "Verdict", value: verdict },
       ]}
       assumptions={[

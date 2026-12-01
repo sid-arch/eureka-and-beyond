@@ -38,7 +38,10 @@ export function Projectile({ params }: SimProps) {
 
   const W = 480;
   const H = 320;
-  const xMax = Math.max(10, Math.ceil((projectile(v0, 45, h0, g).range * 1.1) / 10) * 10);
+  // Size the x-axis to the longest range at this speed, height and g (at any angle),
+  // R_max = (v0/g)·√(v0² + 2g·h0), so the landing point never leaves the view.
+  const rMax = (v0 / g) * Math.sqrt(v0 * v0 + 2 * g * h0);
+  const xMax = Math.max(10, Math.ceil((rMax * 1.1) / 10) * 10);
   const yMax = Math.max(5, Math.ceil((Math.max(p.peak, h0) * 1.25) / 5) * 5, xMax * 0.45);
   const sx = scale(0, xMax, 40, W - 15);
   const sy = scale(0, yMax, H - 30, 15);
@@ -48,6 +51,7 @@ export function Projectile({ params }: SimProps) {
   const now = pos(t);
   const vyNow = p.vy - g * t;
   const xticks = Array.from({ length: 6 }, (_, i) => Math.round((xMax * i) / 5));
+  const yticks = [Math.round(yMax / 2), Math.round(yMax)];
   return (
     <SimShell
       subject="physics"
@@ -57,6 +61,7 @@ export function Projectile({ params }: SimProps) {
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Projectile launched at ${v0} m/s and ${deg} degrees; range ${fmt(p.range, 1)} m`} className="block h-auto w-full">
           <line x1={40} x2={W - 10} y1={sy(0)} y2={sy(0)} stroke="var(--muted)" strokeWidth={2} />
           {xticks.map((x) => <text key={x} x={sx(x)} y={H - 12} fontSize="11" textAnchor="middle" fill="var(--muted)">{x} m</text>)}
+          {yticks.map((y) => <g key={`y${y}`}><line x1={36} x2={42} y1={sy(y)} y2={sy(y)} stroke="var(--muted)" /><text x={2} y={sy(y) - 3} fontSize="10" fill="var(--muted)">{y} m</text></g>)}
           {h0 > 0 && <rect x={sx(0) - 18} y={sy(h0)} width={18} height={sy(0) - sy(h0)} fill="var(--sunken)" stroke="var(--line)" />}
           <path d={path} fill="none" stroke="var(--physics)" strokeWidth={2.5} strokeDasharray="6 5" />
           <circle cx={sx(p.vx * p.tPeak)} cy={sy(p.peak)} r={4} fill="var(--physics)" />
@@ -144,7 +149,7 @@ export function ForcesIncline({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Forces on an incline"
-      onReset={() => { setM(init.mass); setDeg(init.angle); setMus(init.mus); setMuk(init.muk); }}
+      onReset={() => { setM(init.mass); setDeg(init.angle); setMus(init.mus); setMuk(Math.min(init.muk, init.mus)); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Free-body diagram: ${r.slides ? "box slides" : "box at rest"}`} className="block h-auto w-full">
           <path d={`M${base.x},${base.y} L${top.x},${top.y} L${top.x},${base.y} Z`} fill="var(--sunken)" stroke="var(--muted)" strokeWidth={1.5} />
@@ -198,9 +203,10 @@ export function SpringOscillator({ params }: SimProps) {
   const b = damping === "on" ? 0.15 * Math.sqrt(k * m) : 0;
   useAnimation(running && !reduce, (dt) =>
     setState((s) => {
-      // Semi-implicit Euler with substeps: stable for this range of k/m.
+      // Semi-implicit Euler with substeps; keep ω·h ≤ 0.005 so the total energy
+      // stays within about 0.3% of its starting value even for stiff springs.
       let { x, v } = s;
-      const n = 20;
+      const n = Math.max(20, Math.ceil((Math.sqrt(k / m) * dt) / 0.005));
       const h = dt / n;
       for (let i = 0; i < n; i++) {
         v += ((-k * x - b * v) / m) * h;
@@ -265,7 +271,9 @@ export function SpringOscillator({ params }: SimProps) {
         { label: "Period T", value: `${fmt(T, 3)} s`, emphasis: true },
         { label: "Frequency", value: `${fmt(1 / T, 2)} Hz` },
         { label: "Max speed (ideal)", value: `${fmt(A * Math.sqrt(k / m), 2)} m/s` },
-        { label: "Position", value: `${fmt(state.x, 3)} m` },
+        { label: "Position x", value: `${fmt(state.x, 3)} m` },
+        { label: "Velocity v", value: `${fmt(state.v, 3)} m/s` },
+        { label: "Spring force −kx", value: `${fmt(-k * state.x, 2)} N` },
         { label: "Kinetic energy", value: `${fmt(KE, 3)} J` },
         { label: "Elastic energy", value: `${fmt(PE, 3)} J` },
       ]}
@@ -299,7 +307,8 @@ export function CircuitBuilder({ params }: SimProps) {
   const [V, setV] = useState(init.V);
   const [R1, setR1] = useState(init.R1);
   const [R2, setR2] = useState(init.R2);
-  const [mode, setMode] = useState<"series" | "parallel">(params?.mode === "parallel" ? "parallel" : "series");
+  const initMode: "series" | "parallel" = params?.mode === "parallel" ? "parallel" : "series";
+  const [mode, setMode] = useState<"series" | "parallel">(initMode);
   const c = circuit(V, R1, R2, mode);
   const W = 480;
   const H = 300;
@@ -320,12 +329,13 @@ export function CircuitBuilder({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Series and parallel resistors"
-      onReset={() => { setV(init.V); setR1(init.R1); setR2(init.R2); setMode("series"); }}
+      onReset={() => { setV(init.V); setR1(init.R1); setR2(init.R2); setMode(initMode); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${mode} circuit: total current ${fmt(c.I, 2)} amps`} className="block h-auto w-full">
-          <style>{`@keyframes flow{to{stroke-dashoffset:-24}} .wire{animation:flow ${1.6 - flow}s linear infinite}`}</style>
+          {/* Scoped names (the <style> is global) and no motion when reduced motion is requested. */}
+          <style>{`@keyframes eab-circuit-flow{to{stroke-dashoffset:-24}} @media (prefers-reduced-motion: reduce){.eab-circuit-wire{animation:none!important}}`}</style>
           <rect x={60} y={50} width={360} height={200} fill="none" stroke="var(--ink)" strokeWidth={2.5} />
-          <rect x={60} y={50} width={360} height={200} fill="none" stroke="var(--primary)" strokeWidth={2.5} strokeDasharray="4 20" className="wire" />
+          <rect x={60} y={50} width={360} height={200} fill="none" stroke="var(--primary)" strokeWidth={2.5} strokeDasharray="4 20" className="eab-circuit-wire" style={{ animation: `eab-circuit-flow ${1.6 - flow}s linear infinite` }} />
           {/* battery on the left side */}
           <rect x={45} y={128} width={30} height={44} fill="var(--canvas)" />
           <line x1={40} x2={80} y1={135} y2={135} stroke="var(--ink)" strokeWidth={3} />

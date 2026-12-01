@@ -58,7 +58,7 @@ export function GaussField({ params }: SimProps) {
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${DISTS[dist].label}: at r = ${fmt(rg * 100)} cm the field is ${fmt(E(rg), 0)} N/C.`} className="block h-auto w-full select-none">
           <line x1={sx(0)} y1={sy(0)} x2={sx(rMax)} y2={sy(0)} stroke="var(--muted)" />
           <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(eMax * 1.1)} stroke="var(--muted)" />
-          {[0, 0.1, 0.2, 0.3, 0.4, 0.5].map((v) => <text key={v} x={sx(v)} y={sy(0) + 16} textAnchor="middle" fontSize="10" fill="var(--muted)">{fmt(v * 100)} cm</text>)}
+          {[0, 0.1, 0.2, 0.3, 0.4, 0.5].map((v) => <text key={v} x={sx(v)} y={sy(0) + 16} textAnchor={v === rMax ? "end" : "middle"} fontSize="10" fill="var(--muted)">{fmt(v * 100)} cm</text>)}
           <text x={sx(0) - 4} y={sy(eMax) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">{fmt(eMax / 1000, 1)}k</text>
           {dist !== "line" && <rect x={sx(0)} y={sy(eMax * 1.1)} width={sx(R) - sx(0)} height={sy(0) - sy(eMax * 1.1)} fill="var(--chem)" opacity={0.1} />}
           {dist !== "line" && <text x={sx(R) - 4} y={sy(eMax * 1.1) + 14} textAnchor="end" fontSize="10" fill="var(--muted)">inside</text>}
@@ -81,8 +81,8 @@ export function GaussField({ params }: SimProps) {
       }
       readouts={[
         { label: "Field at r", value: `${fmt(E(rg), 0)} N/C`, emphasis: true },
-        { label: spherical ? "Charge enclosed" : "Charge enclosed per meter", value: `${fmt(qEnc * 1e9, 3)} nC` },
-        { label: spherical ? "Flux through sphere" : "Flux per meter of length", value: `${fmt(qEnc / E0, 1)} N·m²/C` },
+        { label: spherical ? "Charge enclosed" : "Charge enclosed per meter", value: `${fmt(qEnc * 1e9, 3)} ${spherical ? "nC" : "nC/m"}` },
+        { label: spherical ? "Flux through sphere" : "Flux per meter of length", value: `${fmt(qEnc / E0, 1)} ${spherical ? "N·m²/C" : "N·m/C"}` },
       ]}
       assumptions={[
         "Gauss's law: ∮E·dA = Q_enc/ε₀, applied to a surface matching the symmetry, so E is constant on it.",
@@ -130,7 +130,7 @@ export function InductorCircuit({ params }: SimProps) {
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${mode === "lc" ? "LC oscillation" : mode === "rise" ? "LR current rising" : "LR current decaying"}: at t = ${fmt(tShown, 3)} s the current is ${fmt(I(tShown), 3)} A.`} className="block h-auto w-full select-none">
           <line x1={sx(0)} y1={sy(0)} x2={sx(tMax)} y2={sy(0)} stroke="var(--muted)" />
           <line x1={sx(0)} y1={sy(mode === "lc" ? -yMax * 1.1 : 0)} x2={sx(0)} y2={sy(yMax * 1.15)} stroke="var(--muted)" />
-          {[0, tMax / 2, tMax].map((v) => <text key={v} x={sx(v)} y={215 + 16} textAnchor="middle" fontSize="10" fill="var(--muted)">{fmt(v * 1000, 0)} ms</text>)}
+          {[0, tMax / 2, tMax].map((v) => <text key={v} x={sx(v)} y={215 + 16} textAnchor={v === tMax ? "end" : "middle"} fontSize="10" fill="var(--muted)">{fmt(v * 1000, 0)} ms</text>)}
           <text x={sx(0) - 4} y={sy(yMax) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">{fmt(yMax, 2)} A</text>
           {mode !== "lc" && <line x1={sx(tau)} y1={sy(0)} x2={sx(tau)} y2={sy(yMax * 1.15)} stroke="var(--line)" strokeDasharray="4 4" />}
           {mode !== "lc" && <text x={sx(tau) + 4} y={sy(yMax * 1.08)} fontSize="11" fill="var(--muted)">t = τ</text>}

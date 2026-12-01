@@ -24,16 +24,21 @@ type WaveMode = "travel" | "superpose" | "standing";
 
 export function WaveSim({ params }: SimProps) {
   const initMode = pick(params, "mode", "travel" as WaveMode, ["travel", "superpose", "standing"] as const);
+  // Amplitude is capped at the slider's 1.2 m so a doubled wave (2A) still fits the ±2.6 m view.
+  const init = { A: num(params, "amplitude", 1, 0.2, 1.2), lambda: num(params, "wavelength", 2, 0.5, 4), f: num(params, "frequency", 1, 0.25, 3), t: num(params, "t", 0, 0, 4), phase: num(params, "phase", 0, 0, 360), n: Math.round(num(params, "harmonic", 2, 1, 6)) };
   const [mode, setMode] = useState<WaveMode>(initMode);
-  const [A, setA] = useState(num(params, "amplitude", 1, 0.2, 2));
-  const [lambda, setLambda] = useState(num(params, "wavelength", 2, 0.5, 4));
-  const [f, setF] = useState(num(params, "frequency", 1, 0.25, 3));
-  const [t, setT] = useState(num(params, "t", 0, 0, 4));
-  const [phase, setPhase] = useState(num(params, "phase", 0, 0, 360));
-  const [n, setN] = useState(num(params, "harmonic", 2, 1, 6));
+  const [A, setA] = useState(init.A);
+  const [lambda, setLambda] = useState(init.lambda);
+  const [f, setF] = useState(init.f);
+  const [t, setT] = useState(init.t);
+  const [phase, setPhase] = useState(init.phase);
+  const [n, setN] = useState(init.n);
   const L = 6; // string length / window width, in meters
+  const V_STRING = 6; // wave speed assumed on the standing-wave string, m/s
   const v = f * lambda;
-  const k = (2 * Math.PI) / lambda, w = 2 * Math.PI * f;
+  // Standing mode oscillates at the harmonic's own frequency fₙ = n·v/(2L), matching the readout.
+  const fN = (V_STRING * n) / (2 * L);
+  const k = (2 * Math.PI) / lambda, w = 2 * Math.PI * (mode === "standing" ? fN : f);
   const H = 260;
   const sx = scale(0, L, 10, W - 10), sy = scale(-2.6, 2.6, H - 10, 10);
   const phi = (phase * Math.PI) / 180;
@@ -48,7 +53,9 @@ export function WaveSim({ params }: SimProps) {
   if (mode === "travel") {
     curves.push(<path key="w" d={path(y1, 0, L, sx, sy)} stroke="var(--physics)" strokeWidth={3.5} fill="none" />);
     // A marked crest to follow: it moves at v.
-    const xc = ((lambda / 4 + v * t) % L + L) % L;
+    // Wrap by a whole number of wavelengths so the dot is always on a crest.
+    const span = lambda * Math.max(1, Math.floor(L / lambda));
+    const xc = ((lambda / 4 + v * t) % span + span) % span;
     curves.push(<circle key="c" cx={sx(xc)} cy={sy(y1(xc))} r={6} fill="var(--chem)" />);
     label = `A travelling wave with amplitude ${fmt(A)} m, wavelength ${fmt(lambda)} m and frequency ${fmt(f)} Hz, moving right at ${fmt(v)} m/s.`;
   } else if (mode === "superpose") {
@@ -69,7 +76,7 @@ export function WaveSim({ params }: SimProps) {
           { label: "Harmonic", value: String(n), emphasis: true },
           { label: "Wavelength λₙ = 2L/n", value: `${fmt(lamN, 3)} m` },
           { label: "Nodes / antinodes", value: `${n + 1} / ${n}` },
-          { label: "Frequency at v = 6 m/s", value: `${fmt((6 * n) / (2 * L), 3)} Hz` },
+          { label: "Frequency fₙ at v = 6 m/s", value: `${fmt(fN, 3)} Hz` },
         ]
       : mode === "superpose"
         ? [
@@ -86,11 +93,12 @@ export function WaveSim({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Waves"
-      onReset={() => { setMode(initMode); setA(1); setLambda(2); setF(1); setT(0); setPhase(0); setN(2); }}
+      onReset={() => { setMode(initMode); setA(init.A); setLambda(init.lambda); setF(init.f); setT(init.t); setPhase(init.phase); setN(init.n); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="block h-auto w-full select-none">
           <line x1={sx(0)} x2={sx(L)} y1={sy(0)} y2={sy(0)} stroke="var(--line)" strokeWidth={1.5} />
           {[1, 2, 3, 4, 5].map((m) => <text key={m} x={sx(m)} y={H - 4} textAnchor="middle" fontSize="11" fill="var(--muted)">{m} m</text>)}
+          {[2, -2].map((yv) => <text key={yv} x={sx(0) + 2} y={sy(yv) + 4} fontSize="10" fill="var(--muted)">{yv > 0 ? `y = +${yv} m` : `y = −${-yv} m`}</text>)}
           {curves}
         </svg>
       }
@@ -100,7 +108,7 @@ export function WaveSim({ params }: SimProps) {
           <Slider label="Time t" value={t} min={0} max={4} step={0.02} unit="s" onChange={setT} />
           <Slider label="Amplitude" value={A} min={0.2} max={1.2} step={0.05} unit="m" onChange={setA} />
           {mode !== "standing" && <Slider label="Wavelength λ" value={lambda} min={0.5} max={4} step={0.1} unit="m" onChange={setLambda} />}
-          <Slider label="Frequency f" value={f} min={0.25} max={3} step={0.05} unit="Hz" onChange={setF} />
+          {mode !== "standing" && <Slider label="Frequency f" value={f} min={0.25} max={3} step={0.05} unit="Hz" onChange={setF} />}
           {mode === "superpose" && <Slider label="Phase difference" value={phase} min={0} max={360} step={5} unit="°" onChange={setPhase} />}
           {mode === "standing" && <Slider label="Harmonic n" value={n} min={1} max={6} step={1} onChange={setN} />}
         </>
@@ -109,7 +117,7 @@ export function WaveSim({ params }: SimProps) {
       assumptions={[
         "Waves are ideal sinusoids with no damping: y = A sin(kx − ωt), with k = 2π/λ and ω = 2πf.",
         "Superposition: the displacement at each point is the sum of the individual waves' displacements.",
-        "Standing waves are on a 6 m string fixed at both ends, so λₙ = 2L/n; frequencies assume a wave speed of 6 m/s.",
+        "Standing waves are on a 6 m string fixed at both ends, so λₙ = 2L/n; the string's wave speed is taken as 6 m/s, so it vibrates at fₙ = nv/(2L).",
       ]}
     />
   );
@@ -124,8 +132,9 @@ type Optic = "converging" | "diverging" | "concave" | "convex";
 export function RayOptics({ params }: SimProps) {
   const initOptic = pick(params, "optic", "converging" as Optic, ["converging", "diverging", "concave", "convex"] as const);
   const [optic, setOptic] = useState<Optic>(initOptic);
-  const [F, setF] = useState(num(params, "focal", 10, 4, 20));
-  const [dO, setDO] = useState(num(params, "object", 25, 3, 45));
+  const init = { F: num(params, "focal", 10, 4, 20), dO: num(params, "object", 25, 3, 45) };
+  const [F, setF] = useState(init.F);
+  const [dO, setDO] = useState(init.dO);
   const ho = 6;
   const f = optic === "converging" || optic === "concave" ? F : -F;
   const atFocus = Math.abs(dO - f) < 1e-6;
@@ -172,12 +181,13 @@ export function RayOptics({ params }: SimProps) {
     </g>
   );
   const showImg = Number.isFinite(xImg) && Math.abs(xImg) < 50 && Math.abs(hi) < 16;
-  const imgDesc = atFocus ? "no image forms (rays leave parallel)" : `${real ? "real" : "virtual"}, ${m < 0 ? "inverted" : "upright"}, ${Math.abs(m) > 1 ? "enlarged" : "reduced"}`;
+  const size = Math.abs(Math.abs(m) - 1) < 1e-6 ? "same size" : Math.abs(m) > 1 ? "enlarged" : "reduced";
+  const imgDesc = atFocus ? "no image forms (rays leave parallel)" : `${real ? "real" : "virtual"}, ${m < 0 ? "inverted" : "upright"}, ${size}`;
   return (
     <SimShell
       subject="physics"
       title="Lenses and mirrors"
-      onReset={() => { setOptic(initOptic); setF(10); setDO(25); }}
+      onReset={() => { setOptic(initOptic); setF(init.F); setDO(init.dO); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${optic} ${mirror ? "mirror" : "lens"} with focal length ${fmt(F)} cm; object at ${fmt(dO)} cm; image: ${imgDesc}${Number.isFinite(dI) ? `, at ${fmt(dI, 1)} cm` : ""}.`} className="block h-auto w-full select-none">
           <line x1={0} x2={W} y1={sy(0)} y2={sy(0)} stroke="var(--line)" strokeWidth={1.5} />
@@ -186,8 +196,12 @@ export function RayOptics({ params }: SimProps) {
           {mirror && <text x={sx(f > 0 ? -F : F)} y={sy(0) + 16} textAnchor="middle" fontSize="11" fill="var(--muted)">F</text>}
           {mirror && <circle cx={sx(f > 0 ? -F : F)} cy={sy(0)} r={4} fill="var(--muted)" />}
           {/* the optic */}
-          {!mirror && <ellipse cx={sx(0)} cy={sy(0)} rx={optic === "converging" ? 10 : 5} ry={sy(-14) - sy(0)} fill="var(--physics)" opacity={0.25} stroke="var(--physics)" strokeWidth={2} />}
-          {mirror && <path d={`M${sx(optic === "concave" ? 2 : -2)},${sy(14)} Q${sx(optic === "concave" ? -2 : 2)},${sy(0)} ${sx(optic === "concave" ? 2 : -2)},${sy(-14)}`} fill="none" stroke="var(--physics)" strokeWidth={4} />}
+          {[-40, -20, 0, 20, 40].map((x) => <text key={`t${x}`} x={sx(x)} y={H - 6} textAnchor="middle" fontSize="10" fill="var(--muted)">{x === 0 ? "0" : `${x < 0 ? "−" : ""}${Math.abs(x)} cm`}</text>)}
+          {optic === "converging" && <ellipse cx={sx(0)} cy={sy(0)} rx={10} ry={sy(-14) - sy(0)} fill="var(--physics)" opacity={0.25} stroke="var(--physics)" strokeWidth={2} />}
+          {/* Diverging lens: thin in the middle, thick at the edges. */}
+          {optic === "diverging" && <path d={`M${sx(0) - 9},${sy(14)} H${sx(0) + 9} Q${sx(0) + 1},${sy(0)} ${sx(0) + 9},${sy(-14)} H${sx(0) - 9} Q${sx(0) - 1},${sy(0)} ${sx(0) - 9},${sy(14)} Z`} fill="var(--physics)" fillOpacity={0.25} stroke="var(--physics)" strokeWidth={2} />}
+          {/* Mirrors face the object on the left: a concave mirror's edges curve toward it, a convex mirror's away. */}
+          {mirror && <path d={`M${sx(optic === "concave" ? -2 : 2)},${sy(14)} Q${sx(optic === "concave" ? 2 : -2)},${sy(0)} ${sx(optic === "concave" ? -2 : 2)},${sy(-14)}`} fill="none" stroke="var(--physics)" strokeWidth={4} />}
           {rays}
           {arrow(xObj, ho, "var(--math)", false, "obj")}
           {showImg && arrow(xImg, hi, real ? "var(--success)" : "var(--muted)", !real, "img")}
@@ -222,11 +236,12 @@ export function RayOptics({ params }: SimProps) {
 const K = 8.99e9;
 
 export function ElectricField({ params }: SimProps) {
-  const [q1, setQ1] = useState(num(params, "q1", 2, -5, 5));
-  const [q2, setQ2] = useState(num(params, "q2", -2, -5, 5));
-  const [d, setD] = useState(num(params, "separation", 4, 1, 8));
-  const [px, setPx] = useState(num(params, "px", 0, -6, 6));
-  const [py, setPy] = useState(num(params, "py", 2, -4, 4));
+  const init = { q1: num(params, "q1", 2, -5, 5), q2: num(params, "q2", -2, -5, 5), d: num(params, "separation", 4, 1, 8), px: num(params, "px", 0, -6, 6), py: num(params, "py", 2, -4, 4) };
+  const [q1, setQ1] = useState(init.q1);
+  const [q2, setQ2] = useState(init.q2);
+  const [d, setD] = useState(init.d);
+  const [px, setPx] = useState(init.px);
+  const [py, setPy] = useState(init.py);
   const H = 340;
   const sx = scale(-8, 8, 0, W), sy = scale(-5.67, 5.67, H, 0);
   const c1 = { x: -d / 2, y: 0, q: q1 * 1e-6 }, c2 = { x: d / 2, y: 0, q: q2 * 1e-6 };
@@ -259,6 +274,8 @@ export function ElectricField({ params }: SimProps) {
     }
   }
   const P = field(px, py);
+  // At a (nonzero) point charge the field is undefined; say so instead of showing only the other charge's field.
+  const onCharge = [c1, c2].some((c) => c.q !== 0 && Math.hypot(px - c.x, py - c.y) < 1e-3);
   const pl = 34;
   const charge = (c: { x: number; q: number }, key: string) => (
     <g key={key}>
@@ -271,14 +288,14 @@ export function ElectricField({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Electric fields"
-      onReset={() => { setQ1(2); setQ2(-2); setD(4); setPx(0); setPy(2); }}
+      onReset={() => { setQ1(init.q1); setQ2(init.q2); setD(init.d); setPx(init.px); setPy(init.py); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Electric field of a ${fmt(q1)} microcoulomb charge and a ${fmt(q2)} microcoulomb charge ${fmt(d)} m apart. At the probe point the field is ${fmt(P.mag / 1000, 2)} kN/C.`} className="block h-auto w-full select-none">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Electric field of a ${fmt(q1)} microcoulomb charge and a ${fmt(q2)} microcoulomb charge ${fmt(d)} m apart. ${onCharge ? "The probe sits on a charge, where the field is undefined." : `At the probe point the field is ${fmt(P.mag / 1000, 2)} kN/C.`}`} className="block h-auto w-full select-none">
           {arrows}
           {charge(c1, "c1")}
           {charge(c2, "c2")}
           <circle cx={sx(px)} cy={sy(py)} r={6} fill="none" stroke="var(--success)" strokeWidth={3} />
-          {P.mag > 0 && <line x1={sx(px)} y1={sy(py)} x2={sx(px) + (P.ex / P.mag) * pl} y2={sy(py) - (P.ey / P.mag) * pl} stroke="var(--success)" strokeWidth={3.5} />}
+          {P.mag > 0 && !onCharge && <line x1={sx(px)} y1={sy(py)} x2={sx(px) + (P.ex / P.mag) * pl} y2={sy(py) - (P.ey / P.mag) * pl} stroke="var(--success)" strokeWidth={3.5} />}
         </svg>
       }
       controls={
@@ -296,7 +313,7 @@ export function ElectricField({ params }: SimProps) {
         </>
       }
       readouts={[
-        { label: "Field at probe", value: `${fmt(P.mag / 1000, 3)} kN/C`, emphasis: true },
+        { label: "Field at probe", value: onCharge ? "undefined (on a charge)" : `${fmt(P.mag / 1000, 3)} kN/C`, emphasis: true },
         { label: "Force between charges", value: `${fmt(F12 * 1000, 3)} mN` },
         { label: "Force type", value: q1 * q2 > 0 ? "repulsive" : q1 * q2 < 0 ? "attractive" : "none" },
       ]}

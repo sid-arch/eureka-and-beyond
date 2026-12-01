@@ -38,7 +38,9 @@ export function SystemsGraph({ params }: SimProps) {
   const [b2, setB2] = useState(init.b2);
   const [s1, setS1] = useState<Shade>(init.s1);
   const [s2, setS2] = useState<Shade>(init.s2);
-  const [X0, X1, Y0, Y1] = [-8, 8, -7, 7];
+  // x-range 16.8 : y-range 14 matches the 480 : 400 viewBox, so one unit is the same length on both
+  // axes and perpendicular lines look perpendicular.
+  const [X0, X1, Y0, Y1] = [-8.4, 8.4, -7, 7];
   const sx = scale(X0, X1, 0, 480);
   const sy = scale(Y0, Y1, 400, 0);
   const parallel = m1 === m2;
@@ -46,6 +48,8 @@ export function SystemsGraph({ params }: SimProps) {
   const x = parallel ? NaN : (b2 - b1) / (m1 - m2);
   const y = m1 * x + b1;
   const kind = same ? "Infinitely many (same line)" : parallel ? "No solution (parallel)" : "Exactly one";
+  const perpendicular = Math.abs(m1 * m2 + 1) < 1e-9;
+  const relation = same ? "Same line" : parallel ? "Parallel (equal slopes)" : perpendicular ? "Perpendicular (m₁·m₂ = −1)" : `Intersecting (m₁·m₂ = ${fmt(m1 * m2)})`;
   const region = (m: number, b: number, s: Shade) => {
     if (s === "none") return "";
     const edge = s === "above" ? Y1 + 1 : Y0 - 1;
@@ -72,7 +76,7 @@ export function SystemsGraph({ params }: SimProps) {
           {!parallel && x >= X0 && x <= X1 && y >= Y0 && y <= Y1 && (
             <>
               <circle cx={sx(x)} cy={sy(y)} r={7} fill="var(--ink)" />
-              <text x={sx(x) + 10} y={sy(y) - 10} fontSize="13" fontWeight="700" fill="var(--ink)">({fmt(x)}, {fmt(y)})</text>
+              <text x={sx(x) > 380 ? sx(x) - 10 : sx(x) + 10} y={sy(y) < 24 ? sy(y) + 22 : sy(y) - 10} textAnchor={sx(x) > 380 ? "end" : "start"} fontSize="13" fontWeight="700" fill="var(--ink)">({fmt(x)}, {fmt(y)})</text>
             </>
           )}
         </Plane>
@@ -94,9 +98,11 @@ export function SystemsGraph({ params }: SimProps) {
         </>
       }
       readouts={[
-        { label: "Solutions", value: kind, emphasis: true },
-        { label: "Intersection", value: parallel ? "—" : `(${fmt(x)}, ${fmt(y)})` },
-        ...(shading ? [{ label: "Overlap", value: "Shaded twice = satisfies both" }] : []),
+        shading
+          ? { label: "Solutions", value: s1 !== "none" && s2 !== "none" ? "Region shaded by both (overlap)" : "Points of the unshaded line inside the shaded half-plane", emphasis: true }
+          : { label: "Solutions", value: kind, emphasis: true },
+        { label: shading ? "Boundary lines meet at" : "Intersection", value: parallel ? "—" : `(${fmt(x)}, ${fmt(y)})` },
+        { label: "Slopes", value: relation },
       ]}
       assumptions={[
         "Each line is written in slope-intercept form, y = mx + b.",
@@ -128,7 +134,7 @@ export function GrowthModels({ params }: SimProps) {
   const sx = scale(0, X1, 40, W - 16);
   const sy = scale(yMin, yMax * 1.05, H - 30, 14);
   let cross: number | null = null;
-  for (let t = 0.01; t <= X1 && compare; t += 0.01) if (exp(t) > lin(t) && exp(t - 0.01) <= lin(t - 0.01)) { cross = t; break; }
+  for (let t = 0.02; t <= X1 && compare; t += 0.01) if (exp(t) > lin(t) && exp(t - 0.01) <= lin(t - 0.01)) { cross = t; break; }
   // "Nice" tick spacing: 1, 2 or 5 times a power of ten, about 5 ticks.
   const span = yMax * 1.05 - yMin;
   const raw = span / 5;
@@ -205,21 +211,24 @@ export function polyTex(c2: number, c1: number, c0: number) {
   return parts.join("") || "0";
 }
 
+/** Coefficient written in front of x: 1 → "", −1 → "−". */
+const coefX = (n: number) => (n === 1 ? "" : n === -1 ? "-" : String(n));
+
 export function AreaModel({ params }: SimProps) {
   const init = { a: num(params, "a", 1, 1, 3), b: num(params, "b", 3, -6, 6), c: num(params, "c", 1, 1, 3), d: num(params, "d", 2, -6, 6) };
   const [a, setA] = useState(init.a);
   const [b, setB] = useState(init.b);
   const [c, setC] = useState(init.c);
   const [d, setD] = useState(init.d);
-  const W = 480, H = 330;
+  const W = 480, H = 344;
   const X = 70, Y = 50, big = 150, unit = 22;
   const cw = [big, Math.abs(b) * unit || 4];
   const rh = [big, Math.abs(d) * unit || 4];
   // Row factor: (cx + d) runs down the side; column factor: (ax + b) runs across the top.
   const cells = [
     { r: 0, k: 0, tex: `${a * c === 1 ? "" : a * c}x^2`, v: a * c },
-    { r: 0, k: 1, tex: `${b * c}x`, v: b * c },
-    { r: 1, k: 0, tex: `${a * d}x`, v: a * d },
+    { r: 0, k: 1, tex: `${coefX(b * c)}x`, v: b * c },
+    { r: 1, k: 0, tex: `${coefX(a * d)}x`, v: a * d },
     { r: 1, k: 1, tex: `${b * d}`, v: b * d },
   ];
   const left = (k: number) => X + (k ? cw[0] : 0);

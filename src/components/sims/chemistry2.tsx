@@ -41,11 +41,15 @@ const SHAPES: Record<string, { electron: string; molecular: string; angle: strin
   "6,2": { electron: "Octahedral", molecular: "Square planar", angle: "90°", example: "XeF₄" },
 };
 const MAX_LONE: Record<number, number> = { 2: 0, 3: 1, 4: 2, 5: 3, 6: 2 };
+const HYBRID: Record<number, string> = { 2: "sp", 3: "sp²", 4: "sp³", 5: "sp³d", 6: "sp³d²" };
+// Shapes whose bond dipoles cancel when every bonded atom is the same.
+const SYMMETRIC = new Set(["2,0", "3,0", "4,0", "5,0", "5,3", "6,0", "6,2"]);
 
 export function Vsepr({ params }: SimProps) {
-  const [n, setN] = useState(num(params, "domains", 4, 2, 6));
-  const [lp, setLp] = useState(num(params, "lonePairs", 0, 0, 3));
-  const [rot, setRot] = useState(num(params, "rotation", 30, 0, 360));
+  const init = { n: Math.round(num(params, "domains", 4, 2, 6)), lp: Math.round(num(params, "lonePairs", 0, 0, 3)), rot: num(params, "rotation", 30, 0, 360) };
+  const [n, setN] = useState(init.n);
+  const [lp, setLp] = useState(init.lp);
+  const [rot, setRot] = useState(init.rot);
   const lone = Math.min(lp, MAX_LONE[n]);
   const key = `${n},${lone}`;
   const shape = SHAPES[key];
@@ -81,7 +85,7 @@ export function Vsepr({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Molecular geometry (VSEPR)"
-      onReset={() => { setN(4); setLp(0); setRot(30); }}
+      onReset={() => { setN(init.n); setLp(init.lp); setRot(init.rot); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${n} electron domains with ${lone} lone pair${lone === 1 ? "" : "s"}: ${shape.molecular} molecule, bond angle ${shape.angle}, for example ${shape.example}.`} className="block h-auto w-full select-none">
           {nodes}
@@ -100,11 +104,14 @@ export function Vsepr({ params }: SimProps) {
         { label: "Electron geometry", value: shape.electron },
         { label: "Bond angle", value: shape.angle },
         { label: "Examples", value: shape.example },
+        { label: "Hybridization of the central atom", value: HYBRID[n] },
+        { label: "Bond dipoles (identical bonded atoms)", value: SYMMETRIC.has(key) ? "Cancel: nonpolar" : "Don't cancel: polar" },
       ]}
       assumptions={[
         "Electron domains (bonds, counting a double or triple bond once, and lone pairs) spread as far apart as possible.",
         "Lone pairs repel more strongly than bonding pairs, squeezing bond angles; in five-domain shapes they sit in equatorial positions.",
         "The drawing is a rotating 3D projection; nearer atoms are drawn larger.",
+        "Hybridization follows from the domain count (2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d²). The polarity line assumes all bonded atoms are the same element; different outer atoms can make even a symmetric shape polar.",
       ]}
     />
   );
@@ -135,10 +142,11 @@ export function phAfter(acid: Acid, Ca: number, Va: number, Cb: number, Vb: numb
 }
 
 export function Titration({ params }: SimProps) {
-  const [acid, setAcid] = useState<Acid>(params?.acid === "weak" ? "weak" : "strong");
-  const [Ca, setCa] = useState(num(params, "acidConc", 0.1, 0.01, 0.5));
-  const [Cb, setCb] = useState(num(params, "baseConc", 0.1, 0.01, 0.5));
-  const [Vb, setVb] = useState(num(params, "baseVolume", 12.5, 0, 60));
+  const init = { acid: (params?.acid === "weak" ? "weak" : "strong") as Acid, Ca: num(params, "acidConc", 0.1, 0.01, 0.5), Cb: num(params, "baseConc", 0.1, 0.01, 0.5), Vb: num(params, "baseVolume", 12.5, 0, 60) };
+  const [acid, setAcid] = useState<Acid>(init.acid);
+  const [Ca, setCa] = useState(init.Ca);
+  const [Cb, setCb] = useState(init.Cb);
+  const [Vb, setVb] = useState(init.Vb);
   const Va = 25;
   const Veq = (Ca * Va) / Cb;
   const vMax = Math.min(60, Math.max(10, Math.ceil((Veq * 2) / 5) * 5));
@@ -153,7 +161,7 @@ export function Titration({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Titration curve"
-      onReset={() => { setAcid("strong"); setCa(0.1); setCb(0.1); setVb(12.5); }}
+      onReset={() => { setAcid(init.acid); setCa(init.Ca); setCb(init.Cb); setVb(init.Vb); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Titrating 25 mL of ${fmt(Ca, 3)} M ${acid === "strong" ? "HCl" : "acetic acid"} with ${fmt(Cb, 3)} M NaOH: equivalence at ${fmt(Veq, 1)} mL (pH ${fmt(phEq, 2)}); after ${fmt(vb, 1)} mL the pH is ${fmt(ph, 2)}.`} className="block h-auto w-full select-none">
           <line x1={sx(0)} y1={sy(0)} x2={sx(vMax)} y2={sy(0)} stroke="var(--muted)" />
@@ -182,7 +190,7 @@ export function Titration({ params }: SimProps) {
         { label: "pH now", value: fmt(ph, 2), emphasis: true },
         { label: "Equivalence volume", value: `${fmt(Veq, 2)} mL` },
         { label: "pH at equivalence", value: fmt(phEq, 2) },
-        ...(acid === "weak" ? [{ label: "pH at half-equivalence (= pKa)", value: fmt(phAfter(acid, Ca, Va, Cb, Veq / 2), 2) }] : []),
+        ...(acid === "weak" ? [{ label: "pH at half-equivalence (≈ pKa 4.74)", value: fmt(phAfter(acid, Ca, Va, Cb, Veq / 2), 2) }] : []),
       ]}
       assumptions={[
         "25.0 mL of acid titrated with NaOH at 25 °C; Kw = 1.0 × 10⁻¹⁴; acetic acid Ka = 1.8 × 10⁻⁵ (pKa 4.74).",
@@ -209,11 +217,12 @@ export function solveEq(K: number, A: number, B: number, C: number) {
 type Stress = "addA" | "removeC" | "addC";
 
 export function Equilibrium({ params }: SimProps) {
-  const [K, setK] = useState(num(params, "K", 4, 0.1, 50));
-  const [A0, setA0] = useState(num(params, "A0", 1, 0.1, 2));
-  const [B0, setB0] = useState(num(params, "B0", 1, 0.1, 2));
+  const init = { K: num(params, "K", 4, 0.1, 50), A0: num(params, "A0", 1, 0.1, 2), B0: num(params, "B0", 1, 0.1, 2), amount: num(params, "amount", 0.5, 0.1, 1) };
+  const [K, setK] = useState(init.K);
+  const [A0, setA0] = useState(init.A0);
+  const [B0, setB0] = useState(init.B0);
   const [stress, setStress] = useState<Stress>("addA");
-  const [amount, setAmount] = useState(num(params, "amount", 0.5, 0.1, 1));
+  const [amount, setAmount] = useState(init.amount);
   const eq1 = solveEq(K, A0, B0, 0);
   const after = stress === "addA" ? { ...eq1, A: eq1.A + amount } : stress === "addC" ? { ...eq1, C: eq1.C + amount } : { ...eq1, C: eq1.C / 2 };
   const Q = after.C / (after.A * after.B);
@@ -228,7 +237,7 @@ export function Equilibrium({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Equilibrium and Le Châtelier's principle"
-      onReset={() => { setK(4); setA0(1); setB0(1); setStress("addA"); setAmount(0.5); }}
+      onReset={() => { setK(init.K); setA0(init.A0); setB0(init.B0); setStress("addA"); setAmount(init.amount); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`A + B ⇌ C with K = ${fmt(K)}: after the stress Q = ${fmt(Q, 3)}, so the reaction ${dir}.`} className="block h-auto w-full select-none">
           <line x1={20} y1={sy(0)} x2={W - 10} y2={sy(0)} stroke="var(--muted)" />
@@ -279,17 +288,26 @@ export function Equilibrium({ params }: SimProps) {
 // ---------------------------------------------------------------------------
 
 type Order = "0" | "1" | "2";
+// Time-axis spans in a 1–2–5 sequence, so very fast and very slow reactions both fit the plot.
+const T_SPANS = [-3, -2, -1, 0, 1, 2, 3, 4, 5].flatMap((e) => [1, 2, 5].map((m) => Number((m * 10 ** e).toPrecision(1))));
+/** Three significant figures, so tiny and huge values never round to 0. */
+const sig = (v: number, d = 3) => (Number.isFinite(v) ? Number(v.toPrecision(d)).toLocaleString(undefined, { maximumSignificantDigits: d }) : "—");
 
 export function Kinetics({ params }: SimProps) {
-  const [order, setOrder] = useState<Order>(params?.order === "0" || params?.order === "2" ? (params.order as Order) : "1");
-  const [k298, setK298] = useState(num(params, "k", 0.1, 0.01, 0.5));
-  const [A0, setA0] = useState(num(params, "A0", 1, 0.2, 2));
-  const [T, setT] = useState(num(params, "temperature", 298, 273, 373));
-  const [Ea, setEa] = useState(num(params, "Ea", 50, 10, 100)); // kJ/mol
+  const init = {
+    order: (params?.order === "0" || params?.order === "2" ? params.order : "1") as Order,
+    k: num(params, "k", 0.1, 0.01, 0.5), A0: num(params, "A0", 1, 0.2, 2), T: num(params, "temperature", 298, 273, 373), Ea: num(params, "Ea", 50, 10, 100),
+  };
+  const [order, setOrder] = useState<Order>(init.order);
+  const [k298, setK298] = useState(init.k);
+  const [A0, setA0] = useState(init.A0);
+  const [T, setT] = useState(init.T);
+  const [Ea, setEa] = useState(init.Ea); // kJ/mol
   const k = k298 * Math.exp(((-Ea * 1000) / 8.314) * (1 / T - 1 / 298));
   const conc = (t: number) => order === "0" ? Math.max(0, A0 - k * t) : order === "1" ? A0 * Math.exp(-k * t) : 1 / (1 / A0 + k * t);
   const half = order === "0" ? A0 / (2 * k) : order === "1" ? Math.LN2 / k : 1 / (k * A0);
-  const tMax = [10, 20, 50, 100, 200, 500].find((x) => x >= 3 * half) ?? 500;
+  const tMax = T_SPANS.find((x) => x >= 3 * half) ?? T_SPANS[T_SPANS.length - 1];
+  const kUnit = order === "0" ? "M/s" : order === "1" ? "s⁻¹" : "M⁻¹ s⁻¹";
   const H = 240;
   const sx = scale(0, tMax, 46, W - 12), sy = scale(0, Math.max(A0, 0.1) * 1.1, 205, 15);
   const curve = Array.from({ length: 301 }, (_, i) => `${i ? "L" : "M"}${sx((i * tMax) / 300).toFixed(1)},${sy(conc((i * tMax) / 300)).toFixed(1)}`).join("");
@@ -298,12 +316,12 @@ export function Kinetics({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Reaction rates"
-      onReset={() => { setOrder("1"); setK298(0.1); setA0(1); setT(298); setEa(50); }}
+      onReset={() => { setOrder(init.order); setK298(init.k); setA0(init.A0); setT(init.T); setEa(init.Ea); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Order ${order} reaction at ${fmt(T)} K: k = ${fmt(k, 4)}, half-life ${fmt(half, 2)} s.`} className="block h-auto w-full select-none">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Order ${order} reaction at ${fmt(T)} K: k = ${sig(k)} ${kUnit}, half-life ${sig(half)} s.`} className="block h-auto w-full select-none">
           <line x1={sx(0)} y1={sy(0)} x2={sx(tMax)} y2={sy(0)} stroke="var(--muted)" />
           <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(A0 * 1.1)} stroke="var(--muted)" />
-          {[0, tMax / 2, tMax].map((v) => <text key={v} x={sx(v)} y={sy(0) + 16} textAnchor="middle" fontSize="10" fill="var(--muted)">{fmt(v)} s</text>)}
+          {[0, tMax / 2, tMax].map((v) => <text key={v} x={sx(v)} y={sy(0) + 16} textAnchor="middle" fontSize="10" fill="var(--muted)">{sig(v)} s</text>)}
           <text x={sx(0) - 6} y={sy(A0) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">{fmt(A0, 1)} M</text>
           {half <= tMax && <line x1={sx(half)} y1={sy(0)} x2={sx(half)} y2={sy(A0 / 2)} stroke="var(--line)" strokeDasharray="4 4" />}
           {half <= tMax && <line x1={sx(0)} y1={sy(A0 / 2)} x2={sx(half)} y2={sy(A0 / 2)} stroke="var(--line)" strokeDasharray="4 4" />}
@@ -316,19 +334,19 @@ export function Kinetics({ params }: SimProps) {
         <>
           <Segmented label="Order in A" value={order} options={[{ value: "0", label: "Zero" }, { value: "1", label: "First" }, { value: "2", label: "Second" }]} onChange={setOrder} />
           <div className="grid grid-cols-2 gap-3">
-            <Slider label="k at 298 K" value={k298} min={0.01} max={0.5} step={0.01} onChange={setK298} />
+            <Slider label="k at 298 K" value={k298} min={0.01} max={0.5} step={0.01} unit={kUnit} onChange={setK298} />
             <Slider label="Starting [A]" value={A0} min={0.2} max={2} step={0.1} unit="M" onChange={setA0} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <Slider label="Temperature" value={T} min={273} max={373} step={1} unit="K" onChange={setT} />
-            <Slider label="Activation energy" value={Ea} min={10} max={100} step={5} unit="kJ/mol" onChange={setEa} />
+            <Slider label="Activation energy" value={Ea} min={10} max={100} step={1} unit="kJ/mol" onChange={setEa} />
           </div>
         </>
       }
       readouts={[
-        { label: "Rate constant k at T", value: fmt(k, 4), emphasis: true },
-        { label: "First half-life", value: `${fmt(half, 3)} s` },
-        { label: "Initial rate", value: `${fmt(rate0, 4)} M/s` },
+        { label: "Rate constant k at T", value: `${sig(k)} ${kUnit}`, emphasis: true },
+        { label: "First half-life", value: `${sig(half)} s` },
+        { label: "Initial rate", value: `${sig(rate0)} M/s` },
       ]}
       assumptions={[
         "A → products with rate = k[A]ⁿ. Integrated laws: [A] = [A]₀ − kt (n = 0), [A]₀e^(−kt) (n = 1), 1/[A] = 1/[A]₀ + kt (n = 2).",

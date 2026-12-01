@@ -1,7 +1,7 @@
 // Mathematics simulations built on a shared coordinate grid.
 
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { clamp, evaluate, snap, standardLatex, vertexLatex, zeros, type VertexForm } from "../../lib/quadratic";
+import { clamp, evaluate, snap, standardLatex, vertexLatex, vertexSpeech, zeros, type VertexForm } from "../../lib/quadratic";
 import { Math as Tex } from "../ui/Math";
 import { Button } from "../ui";
 import { fmt, num, scale, Segmented, SimShell, Slider, type SimProps } from "./shell";
@@ -21,7 +21,8 @@ export function Plane({ xMin, xMax, yMin, yMax, children, label, svgRef, onPoint
   const ys: number[] = [];
   for (let y = Math.ceil(yMin / step) * step; y <= yMax; y += step) ys.push(Number(y.toFixed(6)));
   return (
-    <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="block h-auto w-full touch-none select-none" onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+    <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role={onPointerMove ? "group" : "img"} aria-label={label} className="block h-auto w-full touch-none select-none" onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+      <g aria-hidden="true">
       {xs.map((x) => <line key={`gx${x}`} x1={sx(x)} x2={sx(x)} y1={0} y2={H} stroke="var(--line)" strokeWidth={x === 0 ? 0 : 1} />)}
       {ys.map((y) => <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={0} x2={W} stroke="var(--line)" strokeWidth={y === 0 ? 0 : 1} />)}
       {yMin <= 0 && yMax >= 0 && <line x1={0} x2={W} y1={sy(0)} y2={sy(0)} stroke="var(--muted)" strokeWidth={1.5} />}
@@ -32,6 +33,7 @@ export function Plane({ xMin, xMax, yMin, yMax, children, label, svgRef, onPoint
       {ys.filter((y) => y !== 0 && Math.abs(y) % (step * 2) === 0).map((y) => (
         <text key={`ly${y}`} x={Math.max(14, Math.min(W - 14, sx(0) - 8))} y={sy(y) + 4} textAnchor="end" fontSize="11" fill="var(--muted)">{y}</text>
       ))}
+      </g>
       {children}
     </svg>
   );
@@ -91,12 +93,12 @@ export function VertexExplorer({ params }: SimProps) {
       title="Parabola explorer"
       onReset={() => setV(init)}
       visual={
-        <Plane xMin={X0} xMax={X1} yMin={Y0} yMax={Y1} label={`Graph of ${vertexLatex(v)}`} svgRef={svgRef} onPointerMove={onMove} onPointerUp={() => (drag.current = null)}>
+        <Plane xMin={X0} xMax={X1} yMin={Y0} yMax={Y1} label={`Graph of ${vertexSpeech(v)}`} svgRef={svgRef} onPointerMove={onMove} onPointerUp={() => (drag.current = null)}>
           <line x1={sx(v.h)} x2={sx(v.h)} y1={0} y2={H} stroke="var(--math)" strokeOpacity={0.45} strokeDasharray="5 5" />
           <path d={curvePath((x) => evaluate(v, x), X0, X1, sx, sy, [Y0, Y1])} fill="none" stroke="var(--math)" strokeWidth={3.5} strokeLinecap="round" />
           {roots.map((r) => <circle key={r} cx={sx(r)} cy={sy(0)} r={5} fill="var(--surface)" stroke="var(--math)" strokeWidth={2.5} />)}
           {shapeY >= Y0 && shapeY <= Y1 && (
-            <g tabIndex={0} role="slider" aria-label="Shape point; sets a" aria-valuenow={v.a} aria-valuemin={-4} aria-valuemax={4} className="cursor-grab outline-none [&:focus-visible>circle]:stroke-primary"
+            <g tabIndex={0} role="slider" aria-label="Shape point; sets a" aria-valuenow={v.a} aria-valuetext={`a = ${fmt(v.a)}`} aria-valuemin={-4} aria-valuemax={4} className="cursor-grab outline-none [&:focus-visible>circle]:stroke-primary"
               onPointerDown={(e) => { drag.current = "shape"; svgRef.current?.setPointerCapture(e.pointerId); }} onKeyDown={key("shape")}>
               <circle cx={sx(v.h + 1)} cy={sy(shapeY)} r={14} fill="transparent" stroke="transparent" strokeWidth={3} />
               <circle cx={sx(v.h + 1)} cy={sy(shapeY)} r={7} fill="var(--surface)" stroke="var(--math)" strokeWidth={3} />
@@ -112,6 +114,7 @@ export function VertexExplorer({ params }: SimProps) {
       controls={
         <>
           <div className="rounded-lg bg-math-soft px-3 py-2 text-lg"><Tex latex={vertexLatex(v)} /></div>
+          <Slider label={<>Stretch <Tex latex="a" /></>} value={v.a} min={-4} max={4} step={0.5} onChange={(x) => setV((p) => ({ ...p, a: nz(x, p.a) }))} />
           <p className="text-sm text-muted">Drag the filled vertex or the hollow point, or focus one and use the arrow keys (Shift for bigger steps).</p>
         </>
       }
@@ -138,11 +141,11 @@ export function LinearGraph({ params }: SimProps) {
   const init = { m: num(params, "m", 1, -5, 5), b: num(params, "b", 0, -5, 5) };
   const [m, setM] = useState(init.m);
   const [b, setB] = useState(init.b);
-  const [X0, X1, Y0, Y1] = [-6, 6, -6, 6];
+  const [X0, X1, Y0, Y1] = [-10, 10, -10, 10];
   const sx = scale(X0, X1, 0, W);
   const sy = scale(Y0, Y1, H, 0);
   const f = (x: number) => m * x + b;
-  const runX = Math.abs(b + m) <= 6 ? 0 : -1;
+  const runX = Math.abs(b + m) <= Y1 ? 0 : -1;
   const xInt = m !== 0 ? -b / m : null;
   const eq = `y = ${m === 0 ? "" : m === 1 ? "x" : m === -1 ? "-x" : `${fmt(m)}x`}${b === 0 ? (m === 0 ? "0" : "") : `${m === 0 ? "" : b > 0 ? " + " : " - "}${fmt(m === 0 ? b : Math.abs(b))}`}`;
   return (
@@ -173,7 +176,7 @@ export function LinearGraph({ params }: SimProps) {
         { label: "x-intercept", value: xInt === null ? (b === 0 ? "Every x" : "None") : `(${fmt(xInt)}, 0)` },
         { label: "Direction", value: m > 0 ? "Rising" : m < 0 ? "Falling" : "Horizontal" },
       ]}
-      assumptions={["Exact: every point satisfies y = mx + b.", "The dashed triangle shows the change in y for a run of 1, which equals the slope.", "Vertical lines (undefined slope) can't be written as y = mx + b."]}
+      assumptions={["Exact: every point satisfies y = mx + b. The window shows −10 ≤ x ≤ 10 and −10 ≤ y ≤ 10.", "The dashed triangle shows the change in y for a run of 1, which equals the slope.", "Vertical lines (undefined slope) can't be written as y = mx + b."]}
     />
   );
 }
@@ -185,8 +188,10 @@ export function LinearGraph({ params }: SimProps) {
 type Eq = { a: number; b: number; c: number };
 export function BalanceEquation({ params }: SimProps) {
   const init: Eq = { a: num(params, "a", 3, -9, 9) || 1, b: num(params, "b", 5, -40, 40), c: num(params, "c", 20, -60, 60) };
+  const [start, setStart] = useState<Eq>(init);
   const [eq, setEq] = useState<Eq>(init);
   const [history, setHistory] = useState<string[]>([]);
+  const setUp = (next: Eq) => { setStart(next); setEq(next); setHistory([]); };
   const term = (a: number, b: number) => {
     const ax = a === 1 ? "x" : a === -1 ? "-x" : `${fmt(a, 3)}x`;
     if (a === 0) return fmt(b, 3);
@@ -194,7 +199,7 @@ export function BalanceEquation({ params }: SimProps) {
   };
   const latex = `${term(eq.a, eq.b)} = ${fmt(eq.c, 3)}`;
   const solved = eq.a === 1 && eq.b === 0;
-  const solution = (init.c - init.b) / init.a;
+  const solution = (start.c - start.b) / start.a;
   const apply = (label: string, next: Eq) => {
     setHistory((h) => [...h, `${label}: ${latex} → ${term(next.a, next.b)} = ${fmt(next.c, 3)}`]);
     setEq(next);
@@ -204,7 +209,7 @@ export function BalanceEquation({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Equation balance"
-      onReset={() => { setEq(init); setHistory([]); }}
+      onReset={() => setUp(init)}
       visual={
         <svg viewBox="0 0 480 300" role="img" aria-label={`Balance showing ${latex}`} className="block h-auto w-full">
           <g transform={`rotate(${tilt} 240 150)`}>
@@ -220,9 +225,18 @@ export function BalanceEquation({ params }: SimProps) {
       }
       controls={
         <>
+          <details className="rounded-lg bg-sunken px-3 py-2 text-sm">
+            <summary className="cursor-pointer font-semibold">Set up an equation <Tex latex="ax + b = c" /></summary>
+            <div className="mt-3 space-y-3">
+              <Slider label={<Tex latex="a" />} value={start.a} min={-9} max={9} step={1} onChange={(v) => setUp({ ...start, a: v === 0 ? (start.a > 0 ? -1 : 1) : v })} />
+              <Slider label={<Tex latex="b" />} value={start.b} min={-40} max={40} step={1} onChange={(v) => setUp({ ...start, b: v })} />
+              <Slider label={<Tex latex="c" />} value={start.c} min={-60} max={60} step={1} onChange={(v) => setUp({ ...start, c: v })} />
+              <p className="text-xs text-muted">Changing a, b or c starts a new equation and clears the steps.</p>
+            </div>
+          </details>
           <div className="rounded-lg bg-math-soft px-3 py-2 text-lg"><Tex latex={latex} /></div>
           <div className="grid gap-2">
-            <Button variant="secondary" disabled={eq.b === 0} onClick={() => apply(`Subtract ${fmt(eq.b, 3)}`, { ...eq, b: 0, c: eq.c - eq.b })}>
+            <Button variant="secondary" disabled={eq.b === 0} onClick={() => apply(`${eq.b >= 0 ? "Subtract" : "Add"} ${fmt(Math.abs(eq.b), 3)}`, { ...eq, b: 0, c: eq.c - eq.b })}>
               {eq.b >= 0 ? "Subtract" : "Add"} {fmt(Math.abs(eq.b), 3)} on both sides
             </Button>
             <Button variant="secondary" disabled={eq.b !== 0 || eq.a === 1} onClick={() => apply(`Divide by ${fmt(eq.a, 3)}`, { a: 1, b: 0, c: eq.c / eq.a })}>
@@ -232,14 +246,14 @@ export function BalanceEquation({ params }: SimProps) {
               Divide first (try it)
             </Button>
           </div>
-          {solved && <p className="rounded-lg bg-success-soft p-3 text-sm font-semibold">Solved: x = {fmt(eq.c, 3)}. Check: {fmt(init.a)}({fmt(eq.c, 3)}) + {fmt(init.b)} = {fmt(init.a * eq.c + init.b, 3)} ✓</p>}
+          {solved && <p className="rounded-lg bg-success-soft p-3 text-sm font-semibold">Solved: x = {fmt(eq.c, 3)}. Check: {fmt(start.a)}({fmt(eq.c, 3)}) {start.b < 0 ? "−" : "+"} {fmt(Math.abs(start.b))} = {fmt(start.a * eq.c + start.b, 3)} ✓</p>}
           {history.length > 0 && (
             <ol className="list-decimal space-y-1 pl-5 text-xs text-muted">{history.map((h, i) => <li key={i}>{h}</li>)}</ol>
           )}
         </>
       }
       readouts={[{ label: "Steps taken", value: history.length }, { label: "Solution", value: solved ? `x = ${fmt(eq.c, 3)}` : "Not yet", emphasis: solved }]}
-      assumptions={["Only operations that keep both sides equal are offered: adding/subtracting the same number, or dividing both sides by the same nonzero number.", "Dividing first is legal but divides every term, which can create fractions.", "The tilt of the beam is decorative; it levels out when both sides are written equivalently."]}
+      assumptions={["Only operations that keep both sides equal are offered: adding/subtracting the same number, or dividing both sides by the same nonzero number.", "Dividing first is legal but divides every term, which can create fractions.", "The tilt of the beam is decorative; it levels out when both sides are written equivalently.", "Set-up values are whole numbers: a from −9 to 9 (not 0), b from −40 to 40, c from −60 to 60."]}
     />
   );
 }
@@ -294,7 +308,8 @@ export function UnitCircle({ params }: SimProps) {
       title="Unit circle"
       onReset={() => setDeg(init)}
       visual={
-        <svg ref={svgRef} viewBox="0 0 480 320" role="img" aria-label={`Unit circle at ${deg} degrees`} className="block h-auto w-full touch-none select-none" onPointerMove={onMove} onPointerUp={() => (dragging.current = false)}>
+        <svg ref={svgRef} viewBox="0 0 480 320" role="group" aria-label={`Unit circle at ${deg} degrees: cos θ = ${fmt(c, 3)}, sin θ = ${fmt(s, 3)}`} className="block h-auto w-full touch-none select-none" onPointerMove={onMove} onPointerUp={() => (dragging.current = false)} onPointerCancel={() => (dragging.current = false)}>
+          <g aria-hidden="true">
           <line x1={20} x2={280} y1={cy0} y2={cy0} stroke="var(--muted)" />
           <line x1={cx0} x2={cx0} y1={25} y2={295} stroke="var(--muted)" />
           <circle cx={cx0} cy={cy0} r={R} fill="none" stroke="var(--line)" strokeWidth={2} />
@@ -303,6 +318,7 @@ export function UnitCircle({ params }: SimProps) {
           <line x1={cx0} y1={cy0} x2={px} y2={cy0} stroke="var(--physics)" strokeWidth={5} strokeLinecap="round" />
           <line x1={px} y1={cy0} x2={px} y2={py} stroke="var(--chem)" strokeWidth={5} strokeLinecap="round" />
           {!tanUndefined && Math.abs(s / c) < 2.2 && <line x1={cx0 + R} y1={cy0} x2={cx0 + R} y2={cy0 - R * (s / c)} stroke="var(--math)" strokeWidth={3} strokeDasharray="5 4" />}
+          </g>
           <g tabIndex={0} role="slider" aria-label="Angle" aria-valuenow={deg} aria-valuemin={0} aria-valuemax={360} aria-valuetext={`${deg} degrees`}
             onKeyDown={(e) => { const d = e.key === "ArrowUp" || e.key === "ArrowRight" ? 5 : e.key === "ArrowDown" || e.key === "ArrowLeft" ? -5 : 0; if (d) { e.preventDefault(); setDeg((x) => (x + d + 360) % 360); } }}
             onPointerDown={(e) => { dragging.current = true; svgRef.current?.setPointerCapture(e.pointerId); }} className="cursor-grab outline-none [&:focus-visible>circle]:stroke-primary">
@@ -310,16 +326,23 @@ export function UnitCircle({ params }: SimProps) {
             <circle cx={px} cy={py} r={7} fill="var(--math)" />
           </g>
           {/* sine and cosine graphs */}
+          <g aria-hidden="true">
           <line x1={300} x2={470} y1={gy(0)} y2={gy(0)} stroke="var(--muted)" />
           <path d={curvePath((x) => Math.sin((x * Math.PI) / 180), 0, 360, gx, gy, [-2, 2], 90)} fill="none" stroke="var(--chem)" strokeWidth={2.5} />
           <path d={curvePath((x) => Math.cos((x * Math.PI) / 180), 0, 360, gx, gy, [-2, 2], 90)} fill="none" stroke="var(--physics)" strokeWidth={2.5} />
           <line x1={gx(deg)} x2={gx(deg)} y1={60} y2={260} stroke="var(--math)" strokeDasharray="4 4" />
           <circle cx={gx(deg)} cy={gy(s)} r={4.5} fill="var(--chem)" />
           <circle cx={gx(deg)} cy={gy(c)} r={4.5} fill="var(--physics)" />
-          <text x={300} y={290} fontSize="12" fill="var(--muted)">0°</text>
-          <text x={470} y={290} fontSize="12" fill="var(--muted)" textAnchor="end">360°</text>
+          <text x={300} y={290} fontSize="12" fill="var(--muted)">0</text>
+          <text x={gx(180)} y={290} fontSize="12" fill="var(--muted)" textAnchor="middle">180° (π)</text>
+          <text x={470} y={290} fontSize="12" fill="var(--muted)" textAnchor="end">360° (2π)</text>
+          <text x={296} y={gy(1) + 4} fontSize="11" fill="var(--muted)" textAnchor="end">1</text>
+          <text x={296} y={gy(-1) + 4} fontSize="11" fill="var(--muted)" textAnchor="end">−1</text>
+          <line x1={300} x2={470} y1={gy(1)} y2={gy(1)} stroke="var(--line)" strokeDasharray="2 4" />
+          <line x1={300} x2={470} y1={gy(-1)} y2={gy(-1)} stroke="var(--line)" strokeDasharray="2 4" />
           <text x={305} y={52} fontSize="12" fontWeight="600" fill="var(--chem)">sin θ</text>
           <text x={355} y={52} fontSize="12" fontWeight="600" fill="var(--physics)">cos θ</text>
+          </g>
         </svg>
       }
       controls={
@@ -333,6 +356,7 @@ export function UnitCircle({ params }: SimProps) {
         { label: <span className="text-chem">sin θ (y)</span>, value: exact ? <Tex latex={exact[1]} /> : fmt(s, 3), emphasis: true },
         { label: "tan θ", value: tanUndefined ? "Undefined" : fmt(s / c, 3) },
         { label: "Quadrant", value: deg % 90 === 0 ? "On an axis" : ["I", "II", "III", "IV"][Math.floor(deg / 90)] },
+        { label: "cos²θ + sin²θ", value: fmt(c * c + s * s, 3) },
       ]}
       assumptions={["The circle has radius 1, so the point's coordinates are exactly (cos θ, sin θ).", "Exact values are shown for multiples of 30° and 45°; other angles show decimals to 3 places.", "The angle moves in 5° steps; tangent is drawn as the segment on the line x = 1 when it fits the view."]}
     />
@@ -347,14 +371,18 @@ const FUNCS: Record<string, { f: (x: number) => number; d: (x: number) => number
   "x^2": { f: (x) => x * x, d: (x) => 2 * x, tex: "x^2", dtex: "2x", y: [-2, 9] },
   "x^3": { f: (x) => x ** 3, d: (x) => 3 * x * x, tex: "x^3", dtex: "3x^2", y: [-8, 8] },
   "sin x": { f: Math.sin, d: Math.cos, tex: "\\sin x", dtex: "\\cos x", y: [-2, 2] },
-  "e^x": { f: Math.exp, d: Math.exp, tex: "e^x", dtex: "e^x", y: [-1, 9] },
+  "e^x": { f: Math.exp, d: Math.exp, tex: "e^x", dtex: "e^{x}", y: [-1, 9] },
 };
+
+const FN_LABEL: Record<string, string> = { "x^2": "x²", "x^3": "x³", "sin x": "sin x", "e^x": "eˣ", "1/x": "1/x" };
 
 export function TangentLine({ params }: SimProps) {
   const initFn = typeof params?.fn === "string" && FUNCS[params.fn] ? params.fn : "x^2";
   const [fn, setFn] = useState(initFn);
-  const [a, setA] = useState(num(params, "a", 1, -2.5, 2.5));
-  const [h, setH] = useState(num(params, "h", 1, -2, 2) || 1);
+  const initA = num(params, "a", 1, -2.5, 2.5);
+  const initH = num(params, "h", 1, -2, 2) || 1;
+  const [a, setA] = useState(initA);
+  const [h, setH] = useState(initH);
   const F = FUNCS[fn];
   const [X0, X1] = [-3, 3];
   const sx = scale(X0, X1, 0, W);
@@ -366,9 +394,9 @@ export function TangentLine({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Secant to tangent"
-      onReset={() => { setFn(initFn); setA(1); setH(1); }}
+      onReset={() => { setFn(initFn); setA(initA); setH(initH); }}
       visual={
-        <Plane xMin={X0} xMax={X1} yMin={F.y[0]} yMax={F.y[1]} label={`f(x) = ${fn}, secant slope ${fmt(sec, 4)}`}>
+        <Plane xMin={X0} xMax={X1} yMin={F.y[0]} yMax={F.y[1]} label={`f(x) = ${FN_LABEL[fn]}, secant slope ${fmt(sec, 4)}, tangent slope ${fmt(der, 4)}`}>
           <path d={curvePath(line(der), X0, X1, sx, sy, F.y, 2)} stroke="var(--success)" strokeWidth={2} strokeDasharray="6 5" fill="none" />
           <path d={curvePath(line(sec), X0, X1, sx, sy, F.y, 2)} stroke="var(--chem)" strokeWidth={2.5} fill="none" />
           <path d={curvePath(F.f, X0, X1, sx, sy, F.y)} stroke="var(--math)" strokeWidth={3.5} fill="none" />
@@ -378,7 +406,7 @@ export function TangentLine({ params }: SimProps) {
       }
       controls={
         <>
-          <Segmented label="Function f(x)" value={fn} options={Object.keys(FUNCS).map((k) => ({ value: k, label: k }))} onChange={setFn} />
+          <Segmented label="Function f(x)" value={fn} options={Object.keys(FUNCS).map((k) => ({ value: k, label: FN_LABEL[k] ?? k }))} onChange={setFn} />
           <Slider label={<>Point <Tex latex="a" /></>} value={a} min={-2.5} max={2.5} step={0.1} onChange={setA} />
           <Slider label={<>Gap <Tex latex="h" /></>} value={h} min={-2} max={2} step={0.01} onChange={(v) => setH(v === 0 ? 0.01 : v)} />
           <p className="text-xs text-muted"><span className="font-semibold text-chem">Orange</span>: secant through a and a + h. <span className="font-semibold text-success">Green dashed</span>: tangent at a.</p>
@@ -422,7 +450,8 @@ export function riemann(f: (x: number) => number, a: number, b: number, n: numbe
 export function RiemannSum({ params }: SimProps) {
   const initFn = typeof params?.fn === "string" && RFUNCS[params.fn] ? params.fn : "x^2";
   const [fn, setFn] = useState(initFn);
-  const [n, setN] = useState(num(params, "n", 4, 1, 100));
+  const initN = Math.round(num(params, "n", 4, 1, 500));
+  const [n, setN] = useState(initN);
   const [m, setM] = useState<Method>("left");
   const R = RFUNCS[fn];
   const pad = (R.b - R.a) * 0.15;
@@ -433,14 +462,15 @@ export function RiemannSum({ params }: SimProps) {
   const dx = (R.b - R.a) / n;
   const shapes = useMemo(() => {
     const out: ReactNode[] = [];
+    const sw = n > 60 ? 0.4 : 1.2;
     for (let i = 0; i < n; i++) {
       const x0 = R.a + i * dx;
       const x1 = x0 + dx;
       if (m === "trap") {
-        out.push(<path key={i} d={`M${sx(x0)},${sy(0)} L${sx(x0)},${sy(R.f(x0))} L${sx(x1)},${sy(R.f(x1))} L${sx(x1)},${sy(0)} Z`} fill="var(--math)" fillOpacity={0.18} stroke="var(--math)" strokeWidth={1.2} />);
+        out.push(<path key={i} d={`M${sx(x0)},${sy(0)} L${sx(x0)},${sy(R.f(x0))} L${sx(x1)},${sy(R.f(x1))} L${sx(x1)},${sy(0)} Z`} fill="var(--math)" fillOpacity={0.18} stroke="var(--math)" strokeWidth={sw} />);
       } else {
         const hgt = R.f(m === "left" ? x0 : m === "right" ? x1 : x0 + dx / 2);
-        out.push(<rect key={i} x={sx(x0)} width={sx(x1) - sx(x0)} y={Math.min(sy(hgt), sy(0))} height={Math.abs(sy(hgt) - sy(0))} fill="var(--math)" fillOpacity={0.18} stroke="var(--math)" strokeWidth={1.2} />);
+        out.push(<rect key={i} x={sx(x0)} width={sx(x1) - sx(x0)} y={Math.min(sy(hgt), sy(0))} height={Math.abs(sy(hgt) - sy(0))} fill="var(--math)" fillOpacity={0.18} stroke="var(--math)" strokeWidth={sw} />);
       }
     }
     return out;
@@ -449,9 +479,9 @@ export function RiemannSum({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Riemann sums"
-      onReset={() => { setFn(initFn); setN(4); setM("left"); }}
+      onReset={() => { setFn(initFn); setN(initN); setM("left"); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${m} Riemann sum with ${n} subintervals`} className="block h-auto w-full">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${m === "trap" ? "Trapezoid" : m === "mid" ? "Midpoint" : m === "left" ? "Left" : "Right"} Riemann sum of ${FN_LABEL[fn]} with ${n} subintervals: ${fmt(approx, 5)}; exact ${fmt(exact, 5)}`} className="block h-auto w-full">
           <line x1={0} x2={W} y1={sy(0)} y2={sy(0)} stroke="var(--muted)" strokeWidth={1.5} />
           {shapes}
           <path d={curvePath(R.f, R.a - pad, R.b + pad, sx, sy, R.y)} stroke="var(--math)" strokeWidth={3} fill="none" />
@@ -461,18 +491,18 @@ export function RiemannSum({ params }: SimProps) {
       }
       controls={
         <>
-          <Segmented label="Function" value={fn} options={Object.keys(RFUNCS).map((k) => ({ value: k, label: k }))} onChange={setFn} />
+          <Segmented label="Function" value={fn} options={Object.keys(RFUNCS).map((k) => ({ value: k, label: FN_LABEL[k] ?? k }))} onChange={setFn} />
           <Segmented<Method> label="Method" value={m} options={[{ value: "left", label: "Left" }, { value: "right", label: "Right" }, { value: "mid", label: "Mid" }, { value: "trap", label: "Trap" }]} onChange={setM} />
-          <Slider label="Subintervals n" value={n} min={1} max={100} step={1} onChange={setN} />
+          <Slider label="Subintervals n" value={n} min={1} max={500} step={1} onChange={setN} />
         </>
       }
       readouts={[
         { label: "Approximation", value: fmt(approx, 5), emphasis: true },
-        { label: <>Exact <Tex latex={`\\int ${R.tex}\\,dx`} /></>, value: fmt(exact, 5) },
+        { label: <>Exact <Tex latex={`\\int_{${fmt(R.a)}}^{${fn === "sin x" ? "\\pi" : fmt(R.b)}} ${R.tex}\\,dx`} /></>, value: fmt(exact, 5) },
         { label: "Error", value: fmt(approx - exact, 5) },
         { label: "Δx", value: fmt(dx, 4) },
       ]}
-      assumptions={["Sums are computed exactly from the formula for each method.", "The exact value comes from an antiderivative (Fundamental Theorem of Calculus).", "Intervals: x² on [0, 2], sin x on [0, π], 1/x on [1, 3]."]}
+      assumptions={["Sums are computed exactly from the formula for each method.", "The exact value comes from an antiderivative (Fundamental Theorem of Calculus).", "Intervals: x² on [0, 2], sin x on [0, π], 1/x on [1, 3].", "n goes up to 500 so you can see how many subintervals each method needs for a given accuracy."]}
     />
   );
 }

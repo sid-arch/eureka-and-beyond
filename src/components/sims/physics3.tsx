@@ -13,10 +13,11 @@ const G = 9.8;
 // ---------------------------------------------------------------------------
 
 export function TorqueBalance({ params }: SimProps) {
-  const [m1, setM1] = useState(num(params, "m1", 4, 0, 10));
-  const [d1, setD1] = useState(num(params, "d1", 1.5, 0, 2));
-  const [m2, setM2] = useState(num(params, "m2", 6, 0, 10));
-  const [d2, setD2] = useState(num(params, "d2", 1, 0, 2));
+  const init = { m1: num(params, "m1", 4, 0, 10), d1: num(params, "d1", 1.5, 0, 2), m2: num(params, "m2", 6, 0, 10), d2: num(params, "d2", 1, 0, 2) };
+  const [m1, setM1] = useState(init.m1);
+  const [d1, setD1] = useState(init.d1);
+  const [m2, setM2] = useState(init.m2);
+  const [d2, setD2] = useState(init.d2);
   const tL = m1 * G * d1, tR = m2 * G * d2;
   const net = tR - tL; // positive: clockwise (right side goes down)
   const balanced = Math.abs(net) < 1e-9;
@@ -36,7 +37,7 @@ export function TorqueBalance({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Torque and balance"
-      onReset={() => { setM1(4); setD1(1.5); setM2(6); setD2(1); }}
+      onReset={() => { setM1(init.m1); setD1(init.d1); setM2(init.m2); setD2(init.d2); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Seesaw: ${fmt(m1)} kg at ${fmt(d1)} m left of the pivot, ${fmt(m2)} kg at ${fmt(d2)} m right. Net torque ${fmt(Math.abs(net), 1)} N·m; ${balanced ? "balanced" : net > 0 ? "the right side goes down" : "the left side goes down"}.`} className="block h-auto w-full select-none">
           <g transform={`rotate(${tilt} ${cx} ${cy})`}>
@@ -85,18 +86,21 @@ const FLUIDS = { water: 1000, seawater: 1025, oil: 920, glycerin: 1260 } as cons
 type Fluid = keyof typeof FLUIDS;
 
 export function Buoyancy({ params }: SimProps) {
-  const [rho, setRho] = useState(num(params, "density", 600, 100, 3000));
-  const [vol, setVol] = useState(num(params, "volume", 2, 0.5, 5));
+  const init = { rho: num(params, "density", 600, 100, 3000), vol: num(params, "volume", 2, 0.5, 5) };
+  const [rho, setRho] = useState(init.rho);
+  const [vol, setVol] = useState(init.vol);
   const initFluid = (typeof params?.fluid === "string" && params.fluid in FLUIDS ? params.fluid : "water") as Fluid;
   const [fluid, setFluid] = useState<Fluid>(initFluid);
   const rf = FLUIDS[fluid];
   const V = vol / 1000; // liters to m³
   const weight = rho * V * G;
   const floats = rho < rf;
+  const neutral = rho === rf; // same density as the fluid: F_b equals the weight at any depth
   const frac = floats ? rho / rf : 1;
   const Fb = rf * V * G * frac;
   const apparent = weight - Fb;
-  const H = 280, surface = 90, bottom = 260;
+  // H leaves room below the tank for the weight arrow of a heavy block resting on the bottom.
+  const H = 320, surface = 90, bottom = 260;
   const side = 50 + 16 * Math.cbrt(vol);
   const bx = W / 2 - side / 2;
   const by = floats ? surface - side * (1 - frac) : bottom - side;
@@ -104,9 +108,9 @@ export function Buoyancy({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Buoyancy"
-      onReset={() => { setRho(600); setVol(2); setFluid("water"); }}
+      onReset={() => { setRho(init.rho); setVol(init.vol); setFluid(initFluid); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`A ${fmt(vol)} liter block of density ${fmt(rho)} kg/m³ in ${fluid} (${rf} kg/m³). It ${floats ? `floats with ${fmt(frac * 100, 0)}% submerged` : "sinks"}.`} className="block h-auto w-full select-none">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`A ${fmt(vol)} liter block of density ${fmt(rho)} kg/m³ in ${fluid} (${rf} kg/m³). It ${floats ? `floats with ${fmt(frac * 100, 0)}% submerged` : neutral ? "is neutrally buoyant: the buoyant force equals its weight" : "sinks"}.`} className="block h-auto w-full select-none">
           <rect x={60} y={surface} width={W - 120} height={bottom - surface} fill="var(--physics)" opacity={0.18} />
           <line x1={60} y1={surface} x2={W - 60} y2={surface} stroke="var(--physics)" strokeWidth={2} />
           <path d={`M60,40 V${bottom} H${W - 60} V40`} fill="none" stroke="var(--muted)" strokeWidth={3} />
@@ -122,7 +126,7 @@ export function Buoyancy({ params }: SimProps) {
                 <text x={xr + 8} y={cyb + lw} fontSize="13" fill="var(--danger)">W</text>
                 {Fb > 0 && <line x1={xl} y1={cyb} x2={xl} y2={cyb - lb} stroke="var(--success)" strokeWidth={3} />}
                 {Fb > 0 && <path d={`M${xl - 6},${cyb - lb + 8} L${xl},${cyb - lb} L${xl + 6},${cyb - lb + 8}`} fill="none" stroke="var(--success)" strokeWidth={3} />}
-                <text x={xl - 8} y={cyb - lb + 10} textAnchor="end" fontSize="13" fill="var(--success)">F_b</text>
+                <text x={xl - 8} y={cyb - lb + 10} textAnchor="end" fontSize="13" fill="var(--success)">F<tspan fontSize="10" dy="3">b</tspan></text>
               </>
             );
           })()}
@@ -139,11 +143,12 @@ export function Buoyancy({ params }: SimProps) {
         { label: "Weight", value: `${fmt(weight, 2)} N` },
         { label: "Buoyant force", value: `${fmt(Fb, 2)} N`, emphasis: true },
         { label: floats ? "Fraction submerged" : "Apparent weight", value: floats ? `${fmt(frac * 100, 1)}%` : `${fmt(apparent, 2)} N` },
+        { label: "Result", value: floats ? "floats" : neutral ? "neutrally buoyant" : "sinks" },
       ]}
       assumptions={[
         "Archimedes' principle: F_b = ρ_fluid V_submerged g, with g = 9.8 m/s².",
         "A floating block sinks until F_b equals its weight, so the fraction submerged is ρ_block/ρ_fluid.",
-        "A block denser than the fluid rests on the bottom; its apparent weight is weight − F_b.",
+        "A block denser than the fluid rests on the bottom; its apparent weight is weight − F_b. A block exactly as dense as the fluid is neutrally buoyant (drawn on the bottom).",
         "Arrows: W is the weight, F_b the buoyant force; their lengths grow with force but are capped to fit.",
       ]}
     />
@@ -162,8 +167,9 @@ function lifetimes(seed: number, halfLife: number) {
 }
 
 export function HalfLife({ params }: SimProps) {
-  const [T, setT] = useState(num(params, "halfLife", 5, 1, 20));
-  const [t, setTime] = useState(num(params, "time", 0, 0, 60));
+  const init = { T: num(params, "halfLife", 5, 1, 20), t: num(params, "time", 0, 0, 60) };
+  const [T, setT] = useState(init.T);
+  const [t, setTime] = useState(init.t);
   const [seed, setSeed] = useState(7);
   const life = useMemo(() => lifetimes(seed, T), [seed, T]);
   const left = life.filter((L) => L > t).length;
@@ -175,7 +181,7 @@ export function HalfLife({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Radioactive decay and half-life"
-      onReset={() => { setT(5); setTime(0); setSeed(7); }}
+      onReset={() => { setT(init.T); setTime(init.t); setSeed(7); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Half-life ${fmt(T)} years, time ${fmt(t)} years: ${left} of ${N0} nuclei remain; the exponential model predicts ${fmt(expected, 0)}.`} className="block h-auto w-full select-none">
           {life.map((L, i) => (
@@ -185,6 +191,9 @@ export function HalfLife({ params }: SimProps) {
           <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(N0)} stroke="var(--muted)" />
           {[0, 20, 40, 60].map((v) => <text key={v} x={sx(v)} y={sy(0) + 16} textAnchor="middle" fontSize="10" fill="var(--muted)">{v}</text>)}
           <text x={sx(0) - 4} y={sy(N0) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">400</text>
+          <text x={sx(0) - 4} y={sy(N0 / 2) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">200</text>
+          <text x={sx(0) - 4} y={sy(0) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">0</text>
+          <text x={sx(0) + 6} y={sy(N0) - 6} fontSize="11" fill="var(--muted)">nuclei left N</text>
           <text x={sx(30)} y={sy(0) + 32} textAnchor="middle" fontSize="11" fill="var(--muted)">time (years)</text>
           <path d={curve} fill="none" stroke="var(--physics)" strokeWidth={2} />
           <circle cx={sx(t)} cy={sy(left)} r={5} fill="var(--chem)" />
@@ -219,9 +228,10 @@ const GRAVITY = { earth: 9.8, moon: 1.62, mars: 3.71 } as const;
 type Planet = keyof typeof GRAVITY;
 
 export function Pendulum({ params }: SimProps) {
-  const [L, setL] = useState(num(params, "length", 1, 0.25, 2));
-  const [amp, setAmp] = useState(num(params, "amplitude", 10, 5, 60));
-  const [t, setTime] = useState(num(params, "time", 0, 0, 10));
+  const init = { L: num(params, "length", 1, 0.25, 2), amp: num(params, "amplitude", 10, 5, 60), t: num(params, "time", 0, 0, 10) };
+  const [L, setL] = useState(init.L);
+  const [amp, setAmp] = useState(init.amp);
+  const [t, setTime] = useState(init.t);
   const initPlanet = (typeof params?.planet === "string" && params.planet in GRAVITY ? params.planet : "earth") as Planet;
   const [planet, setPlanet] = useState<Planet>(initPlanet);
   const g = GRAVITY[planet];
@@ -230,7 +240,12 @@ export function Pendulum({ params }: SimProps) {
   const T = T0 * (1 + th0 ** 2 / 16 + (11 * th0 ** 4) / 3072);
   const theta = (tt: number) => amp * Math.cos((2 * Math.PI * tt) / T);
   const vmax = Math.sqrt(2 * g * L * (1 - Math.cos(th0)));
-  const H = 260, px = 110, py = 24, len = 100 * L;
+  // Drawing scale: 100 px per meter, reduced at large amplitudes so the longest (2 m)
+  // pendulum's swing stays left of the graph. The scale depends only on amplitude,
+  // so lengths compared at one amplitude stay in proportion.
+  const H = 260, px = 110, py = 24;
+  const pxPerM = Math.min(100, 100 / (2 * Math.sin(th0)));
+  const len = pxPerM * L;
   const a = (theta(t) * Math.PI) / 180;
   const bx = px + len * Math.sin(a), by = py + len * Math.cos(a);
   const sx = scale(0, 10, 240, W - 12), sy = scale(-60, 60, 230, 30);
@@ -239,7 +254,7 @@ export function Pendulum({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Simple pendulum"
-      onReset={() => { setL(1); setAmp(10); setTime(0); setPlanet("earth"); }}
+      onReset={() => { setL(init.L); setAmp(init.amp); setTime(init.t); setPlanet(initPlanet); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`A ${fmt(L)} m pendulum on ${planet} with a ${fmt(amp)}° amplitude; period ${fmt(T, 3)} s. At t = ${fmt(t)} s the angle is ${fmt(theta(t), 1)}°.`} className="block h-auto w-full select-none">
           <line x1={px - 50} y1={py} x2={px + 50} y2={py} stroke="var(--muted)" strokeWidth={3} />
@@ -251,6 +266,7 @@ export function Pendulum({ params }: SimProps) {
           {[0, 5, 10].map((v) => <text key={v} x={sx(v)} y={sy(-60) + 16} textAnchor="middle" fontSize="10" fill="var(--muted)">{v} s</text>)}
           <text x={sx(0) - 4} y={sy(60) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">60°</text>
           <text x={sx(0) - 4} y={sy(-60) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">−60°</text>
+          <text x={sx(0) + 6} y={sy(60) - 6} fontSize="11" fill="var(--muted)">angle θ</text>
           <path d={curve} fill="none" stroke="var(--physics)" strokeWidth={2} />
           <circle cx={sx(t)} cy={sy(theta(t))} r={5} fill="var(--chem)" />
         </svg>
@@ -290,8 +306,9 @@ const RACERS = [
 ];
 
 export function RollingRace({ params }: SimProps) {
-  const [h, setH] = useState(num(params, "height", 1, 0.25, 5));
-  const [ang, setAng] = useState(num(params, "angle", 20, 5, 45));
+  const init = { h: num(params, "height", 1, 0.25, 5), ang: num(params, "angle", 20, 5, 45) };
+  const [h, setH] = useState(init.h);
+  const [ang, setAng] = useState(init.ang);
   const [t, setTime] = useState(0);
   const s = Math.sin((ang * Math.PI) / 180);
   const d = h / s;
@@ -307,7 +324,7 @@ export function RollingRace({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Rolling race down a ramp"
-      onReset={() => { setH(1); setAng(20); setTime(0); }}
+      onReset={() => { setH(init.h); setAng(init.ang); setTime(0); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Ramp ${fmt(h)} m high at ${fmt(ang)}°. Finish times: ${racers.map((r) => `${r.name} ${fmt(r.tb, 2)} s`).join(", ")}.`} className="block h-auto w-full select-none">
           {racers.map((r, i) => {

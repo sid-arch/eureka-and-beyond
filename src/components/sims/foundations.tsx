@@ -78,7 +78,7 @@ export function NumberLine({ params }: SimProps) {
           <circle cx={sx(a)} cy={y} r={7} fill="var(--surface)" stroke="var(--ink)" strokeWidth={2.5} />
           <circle cx={sx(result)} cy={y} r={7} fill="var(--math)" />
           <text x={sx(a)} y={y + 44} textAnchor="middle" fontSize="12" fill="var(--ink)">start</text>
-          {result !== a && <text x={sx(result)} y={y + 44} textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--math)">end</text>}
+          {result !== a && <text x={sx(result)} y={y + (Math.abs(result - a) < 3 ? 60 : 44)} textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--math)">end</text>}
         </svg>
       }
       controls={
@@ -278,6 +278,8 @@ export function DataExplorer({ params }: SimProps) {
   const counts = new Map<number, number>();
   for (const v of data) counts.set(v, (counts.get(v) ?? 0) + 1);
   const top = Math.max(...counts.values());
+  // Tall stacks are squeezed so even 20 equal values stay inside the plot.
+  const stackStep = Math.min(16, (axisY - 26) / Math.max(1, top - 1));
   const modes = top > 1 ? [...counts].filter(([, c]) => c === top).map(([v]) => v).sort((p, q) => p - q) : [];
   const sd = Math.sqrt(data.reduce((s, v) => s + (v - mean) ** 2, 0) / n);
   const iqr = q3 - q1;
@@ -307,15 +309,18 @@ export function DataExplorer({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Data explorer"
-      onReset={() => { setData(DATASETS[initSet]); setView(initView); }}
+      onReset={() => { setData(DATASETS[initSet]); setView(initView); setBin(2); setSel(null); }}
       visual={
-        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Dot plot of ${n} values. Mean ${fmt(mean)}, median ${fmt(median)}.`} className="block h-auto w-full touch-none select-none" onPointerMove={onMove} onPointerUp={() => setSel(null)}>
-          <NumberAxis x0={X0} x1={X1} y={axisY} sx={sx} labelEvery={2} />
+        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Dot plot of ${n} values: ${sorted.join(", ")}. Mean ${fmt(mean)}, median ${fmt(median)}.`} className="block h-auto w-full touch-none select-none" onPointerMove={onMove} onPointerUp={() => setSel(null)} onPointerCancel={() => setSel(null)}>
+          <g aria-hidden="true"><NumberAxis x0={X0} x1={X1} y={axisY} sx={sx} labelEvery={2} /></g>
           {dots.map(({ v, i, s }) => (
-            <circle key={i} tabIndex={0} role="slider" aria-label={`Value ${i + 1}`} aria-valuenow={v} aria-valuemin={X0} aria-valuemax={X1}
-              cx={sx(v)} cy={axisY - 16 - s * 16} r={7} fill={outliers.includes(v) && view === "box" ? "var(--danger)" : "var(--math)"} stroke={sel === i ? "var(--ink)" : "none"} strokeWidth={2}
-              className="cursor-grab outline-none focus-visible:stroke-[var(--ink)]" onPointerDown={(e) => { setSel(i); svgRef.current?.setPointerCapture(e.pointerId); }} onKeyDown={onKey(i)} />
+            <g key={i} tabIndex={0} role="slider" aria-label={`Value ${i + 1}`} aria-valuenow={v} aria-valuemin={X0} aria-valuemax={X1}
+              className="cursor-grab outline-none [&:focus-visible>circle:last-child]:stroke-[var(--ink)]" onPointerDown={(e) => { setSel(i); svgRef.current?.setPointerCapture(e.pointerId); }} onKeyDown={onKey(i)}>
+              <circle cx={sx(v)} cy={axisY - 16 - s * stackStep} r={12} fill="transparent" />
+              <circle cx={sx(v)} cy={axisY - 16 - s * stackStep} r={7} fill={outliers.includes(v) && view === "box" ? "var(--danger)" : "var(--math)"} stroke={sel === i ? "var(--ink)" : "none"} strokeWidth={2} />
+            </g>
           ))}
+          <g aria-hidden="true">
           <polygon points={`${sx(mean)},${axisY + 4} ${sx(mean) - 7},${axisY + 16} ${sx(mean) + 7},${axisY + 16}`} fill="var(--chem)" />
           <text x={sx(mean)} y={axisY + 40} textAnchor="middle" fontSize="11" fill="var(--chem)" fontWeight="700">mean</text>
           {view === "box" && (
@@ -339,6 +344,7 @@ export function DataExplorer({ params }: SimProps) {
               <line x1={sx(X0)} x2={sx(X1)} y1={histH} y2={histH} stroke="var(--muted)" />
             </g>
           )}
+          </g>
         </svg>
       }
       controls={
@@ -427,6 +433,7 @@ export function AreaVolume({ params }: SimProps) {
       fig = <><circle cx={240} cy={150} r={r * u} {...fill} /><circle cx={240} cy={150} r={3} fill="var(--ink)" />{dim(240, 150, 240 + r * u, 150, `r = ${r}`, 0, -8)}</>;
       break;
     case "prism": {
+      const u = Math.min(26, (oy - 12) / (h + d * 0.5)); // keep the back edge inside the view
       const k = 0.5, dx = d * u * k, dy = d * u * k;
       area = b * h * d; extraLabel = "Surface area"; extra = 2 * (b * h + b * d + h * d); latex = `V = Bh = (\\ell w) h = ${b} \\cdot ${d} \\cdot ${h} = ${fmt(area)}`;
       fig = (
@@ -543,7 +550,20 @@ export function InequalityLine({ params }: SimProps) {
         ? lower.v === upper.v ? `\\{${lower.v}\\}` : `${lower.r === "≥" ? "[" : "("}${lower.v}, ${upper.v}${upper.r === "≤" ? "]" : ")"}`
         : "\\varnothing";
       else interval = iv((lower ?? upper)!.r, (lower ?? upper)!.v);
-    } else interval = `${iv(rel, c)} \\cup ${iv(rel2, c2)}`;
+    } else {
+      const isUp = (r: Rel) => r === "<" || r === "≤";
+      const a1 = { r: rel, v: c }, a2 = { r: rel2, v: c2 };
+      if (isUp(a1.r) === isUp(a2.r)) {
+        // Same direction: the union is the wider ray.
+        const wider = isUp(a1.r)
+          ? (a1.v > a2.v || (a1.v === a2.v && a1.r === "≤") ? a1 : a2)
+          : (a1.v < a2.v || (a1.v === a2.v && a1.r === "≥") ? a1 : a2);
+        interval = iv(wider.r, wider.v);
+      } else {
+        const up = isUp(a1.r) ? a1 : a2, dn = isUp(a1.r) ? a2 : a1;
+        interval = dn.v < up.v || (dn.v === up.v && (dn.r === "≥" || up.r === "≤")) ? "(-\\infty, \\infty)" : `${iv(up.r, up.v)} \\cup ${iv(dn.r, dn.v)}`;
+      }
+    }
   }
   const relOpts = (["<", "≤", ">", "≥"] as Rel[]).map((r) => ({ value: r, label: r }));
   return (
@@ -552,9 +572,12 @@ export function InequalityLine({ params }: SimProps) {
       title="Inequalities on a number line"
       onReset={() => { setRel(init.rel); setC(init.c); setMode(init.mode); setRel2(init.rel2); setC2(init.c2); setT(0); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Solution set ${interval.replace(/\\/g, "")}`} className="block h-auto w-full">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Solution set ${interval.replace(/\\infty/g, "infinity").replace(/\\cup/g, "union").replace(/\\varnothing/g, "empty set").replace(/\\[{}]/g, "").replace(/\\/g, "")}`} className="block h-auto w-full">
           <NumberAxis x0={-10} x1={10} y={y} sx={sx} labelEvery={2} />
           {segs.map(([a, b2], i) => <line key={i} x1={sx(a)} x2={sx(b2)} y1={y} y2={y} stroke="var(--math)" strokeWidth={7} strokeLinecap="butt" />)}
+          {/* Arrowheads: the shading continues past the ends of the drawn line. */}
+          {segs.some(([a]) => a <= -10 + 1e-9) && <polygon points={`${sx(-10) - 16},${y} ${sx(-10) - 2},${y - 9} ${sx(-10) - 2},${y + 9}`} fill="var(--math)" />}
+          {segs.some(([, b2]) => b2 >= 10 - 1e-9) && <polygon points={`${sx(10) + 16},${y} ${sx(10) + 2},${y - 9} ${sx(10) + 2},${y + 9}`} fill="var(--math)" />}
           {ends.map((e, i) => {
             const inSet = test(e.c);
             return <circle key={i} cx={sx(e.c)} cy={y} r={8} fill={inSet ? "var(--math)" : "var(--surface)"} stroke="var(--math)" strokeWidth={3} />;
@@ -589,7 +612,7 @@ export function InequalityLine({ params }: SimProps) {
       assumptions={[
         "A closed (filled) circle means the boundary is included (≤ or ≥); an open circle means it is not (< or >).",
         "“And” keeps only values that satisfy both statements (the overlap); “or” keeps values that satisfy at least one.",
-        "The line shows −10 to 10, but the shaded rays continue forever in the direction shown.",
+        "The line shows −10 to 10, but shading that reaches an arrowhead continues forever in that direction.",
       ]}
     />
   );
@@ -637,7 +660,7 @@ export function CoordinatePlotter({ params }: SimProps) {
             <>
               <line x1={sx(p.x)} y1={sy(p.y)} x2={sx(img.x)} y2={sy(img.y)} stroke="var(--chem)" strokeDasharray="3 4" />
               <circle cx={sx(img.x)} cy={sy(img.y)} r={7} fill="var(--chem)" />
-              <text x={sx(img.x) + 10} y={sy(img.y) - 10} fontSize="13" fontWeight="700" fill="var(--chem)">P′({img.x}, {img.y})</text>
+              <text x={sx(img.x) + (img.x > 4 ? -12 : 10)} y={sy(img.y) + (img.y > 5 ? 22 : -10)} textAnchor={img.x > 4 ? "end" : "start"} fontSize="13" fontWeight="700" fill="var(--chem)">P′({img.x}, {img.y})</text>
             </>
           )}
           <g tabIndex={0} role="button" aria-label={`Point P at ${p.x}, ${p.y}. Use arrow keys to move.`} className="cursor-grab outline-none [&:focus-visible>circle]:stroke-[var(--ink)]"
@@ -645,7 +668,7 @@ export function CoordinatePlotter({ params }: SimProps) {
             <circle cx={sx(p.x)} cy={sy(p.y)} r={16} fill="var(--math)" fillOpacity={0.15} stroke="transparent" strokeWidth={3} />
             <circle cx={sx(p.x)} cy={sy(p.y)} r={8} fill="var(--math)" />
           </g>
-          <text x={sx(p.x) + 12} y={sy(p.y) - 12} fontSize="13" fontWeight="700" fill="var(--math)">P({p.x}, {p.y})</text>
+          <text x={sx(p.x) + (p.x > 4 ? -12 : 12)} y={sy(p.y) + (p.y > 5 ? 24 : -12)} textAnchor={p.x > 4 ? "end" : "start"} fontSize="13" fontWeight="700" fill="var(--math)">P({p.x}, {p.y})</text>
         </Plane>
       }
       controls={

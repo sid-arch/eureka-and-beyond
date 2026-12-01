@@ -57,8 +57,8 @@ export const MOLECULES: Record<string, Molecule> = {
   o3: {
     name: "Ozone", formula: "O₃", charge: 0, note: "The two structures are equivalent resonance forms; the real molecule is an average, with two identical O–O bonds of order 1.5.",
     structures: [
-      { label: "O=O–O", atoms: [L("O", 120, 160, 2, [150, 240]), L("O", 240, 80, 1, [90]), L("O", 360, 160, 3, [300, 30, 330])], bonds: [[0, 1, 2], [1, 2, 1]] },
-      { label: "O–O=O", atoms: [L("O", 120, 160, 3, [210, 150, 240]), L("O", 240, 80, 1, [90]), L("O", 360, 160, 2, [300, 30])], bonds: [[0, 1, 1], [1, 2, 2]] },
+      { label: "O=O–O", atoms: [L("O", 120, 160, 2, [150, 240]), L("O", 240, 80, 1, [90]), L("O", 360, 160, 3, [0, 285, 215])], bonds: [[0, 1, 2], [1, 2, 1]] },
+      { label: "O–O=O", atoms: [L("O", 120, 160, 3, [180, 255, 325]), L("O", 240, 80, 1, [90]), L("O", 360, 160, 2, [300, 30])], bonds: [[0, 1, 1], [1, 2, 2]] },
     ],
   },
   no3: {
@@ -76,11 +76,25 @@ export const MOLECULES: Record<string, Molecule> = {
   },
 };
 
+/** Where to draw an atom's formal-charge bubble: the first diagonal that is clear of its bonds and lone pairs. */
+function bubbleAt(s: Structure, i: number): [number, number] {
+  const at = s.atoms[i];
+  const used = [
+    ...at.lpAngles.slice(0, at.lp),
+    ...s.bonds.filter((b) => b[0] === i || b[1] === i).map((b) => { const o = s.atoms[b[0] === i ? b[1] : b[0]]; return (Math.atan2(at.y - o.y, o.x - at.x) * 180) / Math.PI; }),
+  ];
+  const gap = (p: number, q: number) => { const d = Math.abs(((p - q) % 360 + 360) % 360); return Math.min(d, 360 - d); };
+  const ang = [48, 132, 312, 228].find((c) => used.every((u) => gap(c, u) >= 35)) ?? 48;
+  const r = (ang * Math.PI) / 180;
+  return [at.x + Math.cos(r) * 30, at.y - Math.sin(r) * 30];
+}
+
 const fcText = (f: number) => (f === 0 ? "0" : f > 0 ? `+${f}` : `−${-f}`);
 
 export function LewisStructures({ params }: SimProps) {
   const keys = Object.keys(MOLECULES);
-  const [mk, setMk] = useState(keys.includes(String(params?.molecule)) ? String(params?.molecule) : "scn");
+  const initMk = keys.includes(String(params?.molecule)) ? String(params?.molecule) : "scn";
+  const [mk, setMk] = useState(initMk);
   const [si, setSi] = useState(0);
   const m = MOLECULES[mk];
   const s = m.structures[Math.min(si, m.structures.length - 1)];
@@ -99,9 +113,9 @@ export function LewisStructures({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Lewis structures and formal charge"
-      onReset={() => { setMk("scn"); setSi(0); }}
+      onReset={() => { setMk(initMk); setSi(0); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${m.formula}, structure ${s.label}: formal charges ${s.atoms.map((at, i) => `${at.el} ${fcText(a.fc[i])}`).join(", ")}.`} className="block h-auto w-full select-none">
+        <svg viewBox={`0 -14 ${W} ${H + 14}`} role="img" aria-label={`${m.formula}, structure ${s.label}: formal charges ${s.atoms.map((at, i) => `${at.el} ${fcText(a.fc[i])}`).join(", ")}.`} className="block h-auto w-full select-none">
           {s.bonds.map(([i, j, n], k) => {
             const A = s.atoms[i], B = s.atoms[j];
             const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy);
@@ -117,7 +131,7 @@ export function LewisStructures({ params }: SimProps) {
                 return <g key={q}><circle cx={cx + tx} cy={cy + ty} r={2.6} fill="var(--ink)" /><circle cx={cx - tx} cy={cy - ty} r={2.6} fill="var(--ink)" /></g>;
               })}
               <text x={at.x} y={at.y + 8} textAnchor="middle" fontSize="24" fontWeight="700" fill="var(--chem)">{at.el}</text>
-              {a.fc[i] !== 0 && <g><circle cx={at.x + 20} cy={at.y - 22} r={11} fill={a.fc[i] < 0 ? "var(--math)" : "var(--physics)"} /><text x={at.x + 20} y={at.y - 18} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">{fcText(a.fc[i])}</text></g>}
+              {a.fc[i] !== 0 && (() => { const [bx, by] = bubbleAt(s, i); return <g><circle cx={bx} cy={by} r={11} fill={a.fc[i] < 0 ? "var(--math)" : "var(--physics)"} /><text x={bx} y={by + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">{fcText(a.fc[i])}</text></g>; })()}
             </g>
           ))}
           {m.charge !== 0 && <text x={W - 16} y={26} textAnchor="end" fontSize="13" fill="var(--muted)">overall charge {fcText(m.charge)}</text>}

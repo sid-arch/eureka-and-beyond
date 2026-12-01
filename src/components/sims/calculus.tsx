@@ -28,7 +28,7 @@ function Panel({ xMin, xMax, yMin, yMax, h, label, title, children }: {
   return (
     <div className="relative">
       <div className="pointer-events-none absolute left-2 top-1.5 rounded bg-surface/85 px-1.5 py-0.5 text-sm">{title}</div>
-      <svg viewBox={`0 0 ${W} ${h}`} role="img" aria-label={label} className="block h-auto w-full touch-none select-none">
+      <svg viewBox={`0 0 ${W} ${h}`} role="img" aria-label={label} className="block h-auto w-full select-none">
         {xs.map((x) => <line key={`gx${x}`} x1={sx(x)} x2={sx(x)} y1={0} y2={h} stroke="var(--line)" strokeWidth={x === 0 ? 0 : 1} />)}
         {ys.map((y) => <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={0} x2={W} stroke="var(--line)" strokeWidth={y === 0 ? 0 : 1} />)}
         {yMin <= 0 && yMax >= 0 && <line x1={0} x2={W} y1={sy(0)} y2={sy(0)} stroke="var(--muted)" strokeWidth={1.5} />}
@@ -71,7 +71,8 @@ export function DerivativeGraph({ params }: SimProps) {
   const [fn, setFn] = useState(initFn);
   const F = DFUNCS[fn];
   const lo = F.x[0] + (fn === "ln" ? 0.15 : 0);
-  const [a0, setA] = useState(num(params, "a", 1.5, -6, 6));
+  const initA = num(params, "a", 1.5, -6, 6);
+  const [a0, setA] = useState(initA);
   const a = Math.min(F.x[1], Math.max(lo, a0));
   const [showTangent, setShowTangent] = useState(true);
   const sx = scale(F.x[0], F.x[1], 0, W);
@@ -88,7 +89,7 @@ export function DerivativeGraph({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="A function and its derivative"
-      onReset={() => { setFn(initFn); setA(1.5); setShowTangent(true); }}
+      onReset={() => { setFn(initFn); setA(initA); setShowTangent(true); }}
       visual={
         <div className="divide-y divide-line">
           <Panel xMin={F.x[0]} xMax={F.x[1]} yMin={F.y[0]} yMax={F.y[1]} h={H1} title={<Tex latex={`f(x) = ${F.tex}`} />}
@@ -145,7 +146,8 @@ export function AccumulationSim({ params }: SimProps) {
   const initFn = str(params, "fn", "linear", Object.keys(AFUNCS));
   const [fn, setFn] = useState(initFn);
   const A = AFUNCS[fn];
-  const [x0, setX] = useState(num(params, "x", 3, 0, 7));
+  const initX = num(params, "x", 3, 0, 7);
+  const [x0, setX] = useState(initX);
   const x = Math.min(A.x[1], Math.max(A.x[0], x0));
   const H1 = 240, H2 = 200;
   const sx = scale(A.x[0], A.x[1], 0, W);
@@ -164,7 +166,7 @@ export function AccumulationSim({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="The accumulation function"
-      onReset={() => { setFn(initFn); setX(3); }}
+      onReset={() => { setFn(initFn); setX(initX); }}
       visual={
         <div className="divide-y divide-line">
           <Panel xMin={A.x[0]} xMax={A.x[1]} yMin={A.y[0]} yMax={A.y[1]} h={H1} title={<Tex latex={`f(t) = ${A.tex}`} />}
@@ -233,8 +235,10 @@ function rk4Path(f: DE["f"], x0: number, y0: number, dir: 1 | -1, xLim: number, 
 export function SlopeField({ params }: SimProps) {
   const initEq = str(params, "eq", "x-y", Object.keys(DES));
   const [eq, setEq] = useState(initEq);
-  const [x0, setX0] = useState(num(params, "x0", 0, -5, 5));
-  const [y0, setY0] = useState(num(params, "y0", 1, -5, 5));
+  const initX0 = num(params, "x0", 0, -4.5, 4.5);
+  const initY0 = num(params, "y0", 1, -4, 4);
+  const [x0, setX0] = useState(initX0);
+  const [y0, setY0] = useState(initY0);
   const D = DES[eq];
   const L = 5, Hh = 400;
   const sx = scale(-L, L, 0, W), sy = scale(-L * (Hh / W) * 1.2, L * (Hh / W) * 1.2, Hh, 0);
@@ -243,9 +247,12 @@ export function SlopeField({ params }: SimProps) {
   for (let gx = -L + 0.5; gx < L; gx += 0.5) {
     for (let gy = -Math.floor(yMax * 2) / 2; gy <= yMax; gy += 0.5) {
       const m = D.f(gx, gy);
-      if (!Number.isFinite(m)) continue;
-      // Draw a short segment of fixed screen length with slope m.
-      const dxs = 1, dys = m * (sx(1) - sx(0)) / (sy(0) - sy(1));
+      if (Number.isNaN(m)) continue;
+      // Draw a short segment of fixed screen length with slope m. The axes have
+      // different pixels per unit, so convert the slope to screen units
+      // (rise in y-pixels per run in x-pixels). An infinite slope is vertical.
+      const vertical = !Number.isFinite(m);
+      const dxs = vertical ? 0 : 1, dys = vertical ? 1 : (m * (sy(0) - sy(1))) / (sx(1) - sx(0));
       const len = Math.hypot(dxs, dys);
       const ux = (9 * dxs) / len, uy = (9 * dys) / len;
       segs.push(<line key={`${gx},${gy}`} x1={sx(gx) - ux} y1={sy(gy) + uy} x2={sx(gx) + ux} y2={sy(gy) - uy} stroke="var(--muted)" strokeWidth={1.4} strokeLinecap="round" />);
@@ -259,7 +266,7 @@ export function SlopeField({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Slope fields"
-      onReset={() => { setEq(initEq); setX0(0); setY0(1); }}
+      onReset={() => { setEq(initEq); setX0(initX0); setY0(initY0); }}
       visual={
         <div className="relative">
           <div className="pointer-events-none absolute left-2 top-1.5 rounded bg-surface/85 px-1.5 py-0.5 text-sm"><Tex latex={D.tex} /></div>
@@ -287,7 +294,7 @@ export function SlopeField({ params }: SimProps) {
       assumptions={[
         "Segments are drawn every 0.5 units, each with slope dy/dx evaluated at its center.",
         "The solution curve is computed numerically (fourth-order Runge–Kutta, step 0.02) forward and backward from the start point.",
-        "For dy/dx = −x/y, solutions are circles; the slope is undefined on the x-axis, where the curve stops.",
+        "For dy/dx = −x/y, solutions are circles; the slope is undefined on the x-axis (drawn as vertical segments), where the curve stops.",
       ]}
     />
   );
@@ -324,8 +331,10 @@ const polyTex = (T: TFn, n: number) => {
 export function TaylorSim({ params }: SimProps) {
   const initFn = str(params, "fn", "sin", Object.keys(TFUNCS));
   const [fn, setFn] = useState(initFn);
-  const [n, setN] = useState(num(params, "n", 3, 0, 15));
-  const [xe, setXe] = useState(num(params, "x", 1, -6, 6));
+  const initN = Math.round(num(params, "n", 3, 0, 15));
+  const initXe = num(params, "x", 1, -8, 8);
+  const [n, setN] = useState(initN);
+  const [xe, setXe] = useState(initXe);
   const T = TFUNCS[fn];
   const P = (x: number) => { let s = 0; for (let k = 0; k <= n; k++) s += T.coef(k) * x ** k; return s; };
   const xEval = Math.min(T.x[1], Math.max(T.x[0], xe));
@@ -333,13 +342,17 @@ export function TaylorSim({ params }: SimProps) {
   const Hh = 380;
   const sy = scale(T.y[0], T.y[1], Hh, 0);
   const fv = T.f(xEval), pv = P(xEval);
+  // Lagrange error bound M|x|^(n+1)/(n+1)!, with M the largest |f^(n+1)| between 0 and x
+  // (1 for sin and cos, e^max(0, x) for e^x). Not shown for ln(1 + x) and 1/(1 − x).
+  const M = fn === "sin" || fn === "cos" ? 1 : fn === "exp" ? Math.exp(Math.max(0, xEval)) : NaN;
+  const lagrange = (M * Math.abs(xEval) ** (n + 1)) / fact(n + 1);
   const domainLo = fn === "ln" ? -0.999 : T.x[0];
   const fEnd = fn === "geo" ? 0.995 : T.x[1];
   return (
     <SimShell
       subject="mathematics"
       title="Taylor polynomials"
-      onReset={() => { setFn(initFn); setN(3); setXe(1); }}
+      onReset={() => { setFn(initFn); setN(initN); setXe(initXe); }}
       visual={
         <Panel xMin={T.x[0]} xMax={T.x[1]} yMin={T.y[0]} yMax={T.y[1]} h={Hh} title={<Tex latex={`f(x) = ${T.tex}`} />}
           label={`Graph of f(x) = ${T.label} and its degree-${n} Taylor polynomial about 0. At x = ${fmt(xEval)}, f = ${fmt(fv)} and P = ${fmt(pv)}.`}>
@@ -365,11 +378,13 @@ export function TaylorSim({ params }: SimProps) {
         { label: "f(x)", value: Number.isFinite(fv) ? fmt(fv, 5) : "undefined" },
         { label: `P${n}(x)`, value: fmt(pv, 5), emphasis: true },
         { label: "Error |f − P|", value: Number.isFinite(fv) ? fmt(Math.abs(fv - pv), 5) : "—" },
+        { label: "Lagrange bound", value: Number.isFinite(lagrange) ? (lagrange !== 0 && lagrange < 1e-5 ? lagrange.toExponential(2) : fmt(lagrange, 5)) : "—" },
       ]}
       assumptions={[
         "All polynomials are centered at x = 0 (Maclaurin polynomials), with exact coefficients f⁽ᵏ⁾(0)/k!.",
         "sin x, cos x and eˣ have series that converge for every x; ln(1 + x) and 1/(1 − x) converge only for |x| < 1 (and ln(1 + x) also at x = 1).",
         "Near the center, a higher degree means a better approximation; far from it, many terms may be needed.",
+        "Lagrange bound: M|x|ⁿ⁺¹/(n + 1)!, with M = 1 for sin x and cos x and M = e^max(0, x) for eˣ (the largest value of the next derivative between 0 and x); it is not shown for the other two functions.",
       ]}
     />
   );
@@ -380,9 +395,10 @@ export function TaylorSim({ params }: SimProps) {
 // ---------------------------------------------------------------------------
 
 export function OptimizationBox({ params }: SimProps) {
-  const [L, setL] = useState(num(params, "length", 12, 6, 20));
-  const [Wd, setWd] = useState(num(params, "width", 12, 6, 20));
-  const [x0, setX] = useState(num(params, "x", 1, 0, 10));
+  const init = { L: num(params, "length", 12, 6, 20), W: num(params, "width", 12, 6, 20), x: num(params, "x", 1, 0, 10) };
+  const [L, setL] = useState(init.L);
+  const [Wd, setWd] = useState(init.W);
+  const [x0, setX] = useState(init.x);
   const xMax = Math.min(L, Wd) / 2;
   const x = Math.min(xMax, Math.max(0, x0));
   const V = (t: number) => t * (L - 2 * t) * (Wd - 2 * t);
@@ -400,7 +416,7 @@ export function OptimizationBox({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Optimizing an open box"
-      onReset={() => { setL(12); setWd(12); setX(1); }}
+      onReset={() => { setL(init.L); setWd(init.W); setX(init.x); }}
       visual={
         <div className="divide-y divide-line">
           <svg viewBox={`0 0 ${W} ${SH}`} role="img" aria-label={`A ${L} by ${Wd} sheet with ${fmt(x)}-unit squares cut from each corner; the sides fold up to make an open box.`} className="block h-auto w-full">
@@ -461,8 +477,10 @@ const VMODES: Record<VMode, { label: string; tex: string; area: (x: number) => n
 export function VolumeSim({ params }: SimProps) {
   const initMode = str(params, "mode", "disc", Object.keys(VMODES)) as VMode;
   const [mode, setMode] = useState<VMode>(initMode);
-  const [n, setN] = useState(num(params, "n", 8, 2, 40));
-  const [xs, setXs] = useState(num(params, "x", 2, 0, 4));
+  const initN = Math.round(num(params, "n", 8, 2, 40));
+  const initXs = num(params, "x", 2, 0, 4);
+  const [n, setN] = useState(initN);
+  const [xs, setXs] = useState(initXs);
   const M = VMODES[mode];
   const H = 330, MAIN = 330;
   const sx = scale(-0.3, 4.4, 10, MAIN - 6);
@@ -497,7 +515,7 @@ export function VolumeSim({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Volumes by slicing"
-      onReset={() => { setMode(initMode); setN(8); setXs(2); }}
+      onReset={() => { setMode(initMode); setN(initN); setXs(initXs); }}
       visual={
         <div className="relative">
           <div className="pointer-events-none absolute left-2 top-1.5 rounded bg-surface/85 px-1.5 py-0.5 text-sm"><Tex latex={M.tex} /></div>
@@ -555,7 +573,8 @@ const SERIES: Record<string, SFn> = {
 export function SeriesSim({ params }: SimProps) {
   const initS = str(params, "series", "geometric", Object.keys(SERIES));
   const [key, setKey] = useState(initS);
-  const [N, setN] = useState(num(params, "n", 10, 1, 60));
+  const initN = Math.round(num(params, "n", 10, 1, 60));
+  const [N, setN] = useState(initN);
   const S = SERIES[key];
   const terms = Array.from({ length: N }, (_, i) => S.term(i + 1));
   const sums: number[] = [];
@@ -574,7 +593,7 @@ export function SeriesSim({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Infinite series"
-      onReset={() => { setKey(initS); setN(10); }}
+      onReset={() => { setKey(initS); setN(initN); }}
       visual={
         <div className="divide-y divide-line">
           <Panel xMin={0} xMax={N + 1} yMin={tLo} yMax={tMax * 1.15} h={H1} title={<span className="text-xs">Terms <Tex latex="a_n" /></span>}
@@ -601,6 +620,7 @@ export function SeriesSim({ params }: SimProps) {
         { label: "Limit", value: S.limit === null ? "diverges" : fmt(S.limit, 5) },
         { label: "Error |limit − Sₙ|", value: S.limit === null ? "—" : fmt(Math.abs(S.limit - sN), 5) },
         { label: "Last term aₙ", value: fmt(terms[N - 1], 5) },
+        ...(key === "alternating" ? [{ label: "Error bound |aₙ₊₁|", value: fmt(Math.abs(S.term(N + 1)), 5) }] : []),
       ]}
       assumptions={[
         S.note,
@@ -616,10 +636,11 @@ export function SeriesSim({ params }: SimProps) {
 // ---------------------------------------------------------------------------
 
 export function MotionGraphs({ params }: SimProps) {
-  const [x0, setX0] = useState(num(params, "x0", 0, -20, 20));
-  const [v0, setV0] = useState(num(params, "v0", 8, -15, 15));
-  const [a, setA] = useState(num(params, "a", -2, -5, 5));
-  const [t, setT] = useState(num(params, "t", 2, 0, 10));
+  const init = { x0: num(params, "x0", 0, -20, 20), v0: num(params, "v0", 8, -15, 15), a: num(params, "a", -2, -5, 5), t: num(params, "t", 2, 0, 10) };
+  const [x0, setX0] = useState(init.x0);
+  const [v0, setV0] = useState(init.v0);
+  const [a, setA] = useState(init.a);
+  const [t, setT] = useState(init.t);
   const T = 10;
   const x = (s: number) => x0 + v0 * s + 0.5 * a * s * s;
   const v = (s: number) => v0 + a * s;
@@ -637,7 +658,7 @@ export function MotionGraphs({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Motion graphs"
-      onReset={() => { setX0(0); setV0(8); setA(-2); setT(2); }}
+      onReset={() => { setX0(init.x0); setV0(init.v0); setA(init.a); setT(init.t); }}
       visual={
         <div className="divide-y divide-line">
           <svg viewBox={`0 0 ${W} ${TRACK}`} role="img" aria-label={`A cart on a track at position ${fmt(x(t))} m, moving with velocity ${fmt(v(t))} m/s.`} className="block h-auto w-full">

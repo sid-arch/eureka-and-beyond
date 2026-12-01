@@ -38,7 +38,8 @@ export function Transformations({ params }: SimProps) {
     }
   };
   const img = pre.map(map);
-  const sx = scale(-8, 8, 0, 480);
+  // x-range 16.8 : y-range 14 matches the 480 : 400 viewBox, so rotations and reflections keep their true shape.
+  const sx = scale(-8.4, 8.4, 0, 480);
   const sy = scale(-7, 7, 400, 0);
   const poly = (ps: Pt[]) => ps.map((p) => `${sx(p.x)},${sy(p.y)}`).join(" ");
   const names = ["A", "B", "C"];
@@ -47,6 +48,12 @@ export function Transformations({ params }: SimProps) {
     : kind === "reflect" ? { "x-axis": "(x, y) \\to (x, -y)", "y-axis": "(x, y) \\to (-x, y)", "y=x": "(x, y) \\to (y, x)", "y=-x": "(x, y) \\to (-y, -x)" }[line]
     : kind === "rotate" ? ({ 90: "(x, y) \\to (-y, x)", 180: "(x, y) \\to (-x, -y)", 270: "(x, y) \\to (y, -x)" } as Record<number, string>)[angle] ?? `\\text{rotate } ${angle}^\\circ \\text{ about } O`
     : `(x, y) \\to (${k}x,\\ ${k}y)`;
+  const mat = (m: number[]) => `\\begin{pmatrix} ${fmt(m[0])} & ${fmt(m[1])} \\\\ ${fmt(m[2])} & ${fmt(m[3])} \\end{pmatrix}`;
+  const matrix =
+    kind === "translate" ? null
+    : kind === "reflect" ? mat({ "x-axis": [1, 0, 0, -1], "y-axis": [-1, 0, 0, 1], "y=x": [0, 1, 1, 0], "y=-x": [0, -1, -1, 0] }[line])
+    : kind === "rotate" ? mat([r2(Math.cos(angle * DEG)), r2(-Math.sin(angle * DEG)), r2(Math.sin(angle * DEG)), r2(Math.cos(angle * DEG))])
+    : mat([k, 0, 0, k]);
   const side = (p: Pt, q: Pt) => Math.hypot(p.x - q.x, p.y - q.y);
   return (
     <SimShell
@@ -54,7 +61,7 @@ export function Transformations({ params }: SimProps) {
       title="Transformations"
       onReset={() => { setKind(initKind); setA(3); setB(-2); setLine("y-axis"); setAngle(90); setK(2); }}
       visual={
-        <Plane xMin={-8} xMax={8} yMin={-7} yMax={7} label={`Triangle ABC and its image under a ${kind}`}>
+        <Plane xMin={-8.4} xMax={8.4} yMin={-7} yMax={7} label={`Triangle ABC and its image under a ${kind}`}>
           {kind === "reflect" && line.startsWith("y=") && <line x1={sx(-7)} y1={sy(line === "y=x" ? -7 : 7)} x2={sx(7)} y2={sy(line === "y=x" ? 7 : -7)} stroke="var(--chem)" strokeWidth={2} strokeDasharray="6 5" />}
           {kind === "reflect" && line === "x-axis" && <line x1={0} x2={480} y1={sy(0)} y2={sy(0)} stroke="var(--chem)" strokeWidth={3} strokeDasharray="6 5" />}
           {kind === "reflect" && line === "y-axis" && <line y1={0} y2={400} x1={sx(0)} x2={sx(0)} stroke="var(--chem)" strokeWidth={3} strokeDasharray="6 5" />}
@@ -74,6 +81,9 @@ export function Transformations({ params }: SimProps) {
           {kind === "rotate" && <Slider label="Counterclockwise angle about O" value={angle} min={0} max={360} step={15} unit="°" onChange={setAngle} />}
           {kind === "dilate" && <Slider label="Scale factor k (center O)" value={k} min={0.5} max={2} step={0.25} onChange={setK} />}
           <div className="rounded-lg bg-math-soft px-3 py-2"><Tex latex={rule} /></div>
+          <div className="text-sm">
+            {matrix ? <>As a matrix: <Tex latex={`${matrix}\\begin{pmatrix} x \\\\ y \\end{pmatrix}`} /></> : <span className="text-muted">A translation adds the vector ⟨a, b⟩; it is not a 2 × 2 matrix product.</span>}
+          </div>
         </>
       }
       readouts={[
@@ -109,7 +119,8 @@ export function TriangleExplorer({ params }: SimProps) {
   const [show, setShow] = useState(initShow);
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<number | null>(null);
-  const sx = scale(-8, 8, 0, 480);
+  // Same length per unit on both axes, so drawn angles and circles match the computed ones.
+  const sx = scale(-8.4, 8.4, 0, 480);
   const sy = scale(-7, 7, 400, 0);
   const [A, B, C] = P;
   const angA = angleAt(A, B, C), angB = angleAt(B, A, C), angC = 180 - angA - angB;
@@ -152,22 +163,22 @@ export function TriangleExplorer({ params }: SimProps) {
       title="Triangle explorer"
       onReset={() => { setP(init); setShow(initShow); }}
       visual={
-        <Plane xMin={-8} xMax={8} yMin={-7} yMax={7} label={`Triangle with angles ${fmt(angA, 1)}, ${fmt(angB, 1)}, ${fmt(angC, 1)} degrees`} svgRef={svgRef} onPointerMove={onMove} onPointerUp={() => (drag.current = null)}>
+        <Plane xMin={-8.4} xMax={8.4} yMin={-7} yMax={7} label={`Triangle with angles ${fmt(angA, 1)}, ${fmt(angB, 1)}, ${fmt(angC, 1)} degrees`} svgRef={svgRef} onPointerMove={onMove} onPointerUp={() => (drag.current = null)}>
           {show === "perpendicular" && <circle cx={sx(circum.x)} cy={sy(circum.y)} r={sx(dist(circum, A)) - sx(0)} fill="none" stroke="var(--physics)" strokeDasharray="4 4" />}
           {show === "bisectors" && (() => { const rr = (2 * area) / (a + b + c); return <circle cx={sx(incenter.x)} cy={sy(incenter.y)} r={sx(rr) - sx(0)} fill="none" stroke="var(--physics)" strokeDasharray="4 4" />; })()}
           <polygon points={P.map((p) => `${sx(p.x)},${sy(p.y)}`).join(" ")} fill="var(--math)" fillOpacity={0.15} stroke="var(--math)" strokeWidth={3} />
           {segs}
           {center && <><circle cx={sx(center.p.x)} cy={sy(center.p.y)} r={5} fill="var(--ink)" /><text x={sx(center.p.x) + 8} y={sy(center.p.y) + 16} fontSize="12" fontWeight="700" fill="var(--ink)">{center.name}</text></>}
           {P.map((p, i) => (
-            <g key={i} tabIndex={0} role="button" aria-label={`Vertex ${labels[i]} at ${p.x}, ${p.y}`} className="cursor-grab outline-none"
+            <g key={i} tabIndex={0} role="button" aria-label={`Vertex ${labels[i]} at ${p.x}, ${p.y}. Use arrow keys to move.`} className="cursor-grab outline-none [&:focus-visible>circle]:stroke-primary"
               onPointerDown={(e) => { drag.current = i; svgRef.current?.setPointerCapture(e.pointerId); }}
               onKeyDown={(e) => {
                 const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
                 if (!d) return; e.preventDefault();
                 setP((ps) => { const next = ps.map((q, j) => (j === i ? { x: Math.max(-7, Math.min(7, q.x + d[0])), y: Math.max(-6, Math.min(6, q.y + d[1])) } : q)); const ar = Math.abs((next[1].x - next[0].x) * (next[2].y - next[0].y) - (next[2].x - next[0].x) * (next[1].y - next[0].y)); return ar === 0 ? ps : next; });
               }}>
-              <circle cx={sx(p.x)} cy={sy(p.y)} r={14} fill="var(--math)" fillOpacity={0.15} />
-              <circle cx={sx(p.x)} cy={sy(p.y)} r={7} fill="var(--math)" />
+              <circle cx={sx(p.x)} cy={sy(p.y)} r={14} fill="var(--math)" fillOpacity={0.15} stroke="transparent" strokeWidth={3} />
+              <circle cx={sx(p.x)} cy={sy(p.y)} r={7} fill="var(--math)" stroke="transparent" strokeWidth={3} />
               <text x={sx(p.x) + 10} y={sy(p.y) - 10} fontSize="14" fontWeight="700" fill="var(--math)">{labels[i]}</text>
             </g>
           ))}
@@ -176,7 +187,7 @@ export function TriangleExplorer({ params }: SimProps) {
       controls={
         <>
           <p className="text-sm text-muted">Drag a vertex, or focus it and use the arrow keys. Vertices snap to grid points.</p>
-          <label className="block text-sm font-semibold">
+          <label className="block text-sm font-semibold [contain:inline-size]">
             Show
             <select className="mt-1 h-10 w-full rounded-lg border border-line bg-surface px-3" value={show} onChange={(e) => setShow(e.target.value as typeof show)}>
               <option value="angles">Angles and sides only</option>
@@ -186,7 +197,7 @@ export function TriangleExplorer({ params }: SimProps) {
               <option value="perpendicular">Perpendicular bisectors (circumcenter)</option>
             </select>
           </label>
-          <div className="rounded-lg bg-math-soft px-3 py-2"><Tex latex={`${fmt(angA, 1)}^\\circ + ${fmt(angB, 1)}^\\circ + ${fmt(angC, 1)}^\\circ = 180^\\circ`} /></div>
+          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2 [contain:inline-size]"><Tex latex={`${fmt(angA, 1)}^\\circ + ${fmt(angB, 1)}^\\circ + ${fmt(angC, 1)}^\\circ = 180^\\circ`} /></div>
         </>
       }
       readouts={[
@@ -217,8 +228,11 @@ export function RightTriangleTrig({ params }: SimProps) {
   const [h, setH] = useState(init.hyp);
   const opp = h * Math.sin(t * DEG), adj = h * Math.cos(t * DEG);
   const W = 480, H = 320;
-  const s = 360 / Math.max(adj, opp * 1.6, 1);
-  const ox = 50, oy = 280;
+  // Fit the triangle so its side labels stay inside the viewBox: the "opposite" label needs ~120 px to the
+  // right of the triangle and the "hypotenuse" label ~120 px to the left of the hypotenuse's midpoint.
+  const s = Math.min(300 / adj, 240 / opp);
+  const oy = 280;
+  const ox = Math.max(30, 140 - (adj * s) / 2);
   const Bx = ox + adj * s, Cy = oy - opp * s;
   return (
     <SimShell
@@ -277,14 +291,15 @@ export function CircleAngles({ params }: SimProps) {
   const B = { x: cx + R * Math.cos(arc * DEG), y: cy - R * Math.sin(arc * DEG) };
   const onMajor = pAng > arc && pAng < 360; // P must be on the other arc for the inscribed-angle theorem in this form
   const P = { x: cx + R * Math.cos(pAng * DEG), y: cy - R * Math.sin(pAng * DEG) };
-  const inscribed = onMajor ? arc / 2 : (360 - arc) / 2;
+  const onEndpoint = pAng === 0 || pAng === arc; // P on top of A or B: no angle APB
+  const inscribed = onEndpoint ? NaN : onMajor ? arc / 2 : (360 - arc) / 2;
   return (
     <SimShell
       subject="mathematics"
       title="Central and inscribed angles"
       onReset={() => { setArc(init.arc); setPAng(init.p); setR(init.r); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Arc of ${arc} degrees with inscribed angle ${fmt(inscribed, 1)} degrees`} className="block h-auto w-full">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Arc of ${arc} degrees with ${onEndpoint ? "P on an endpoint of the arc" : `inscribed angle ${fmt(inscribed, 1)} degrees`}`} className="block h-auto w-full">
           <circle cx={cx} cy={cy} r={R} fill="none" stroke="var(--muted)" strokeWidth={2} />
           <path d={`M${cx},${cy} L${A.x},${A.y} A${R},${R} 0 ${arc > 180 ? 1 : 0} 0 ${B.x},${B.y} Z`} fill="var(--math)" fillOpacity={0.15} />
           <path d={`M${A.x},${A.y} A${R},${R} 0 ${arc > 180 ? 1 : 0} 0 ${B.x},${B.y}`} fill="none" stroke="var(--math)" strokeWidth={5} />
@@ -301,15 +316,15 @@ export function CircleAngles({ params }: SimProps) {
         <>
           <Slider label="Arc AB (central angle)" value={arc} min={10} max={340} step={5} unit="°" onChange={setArc} />
           <Slider label="Position of P on the circle" value={pAng} min={0} max={359} step={1} unit="°" onChange={setPAng} />
-          <Slider label="Radius r" value={r} min={1} max={10} step={0.5} onChange={setR} />
+          <Slider label="Radius r" value={r} min={1} max={10} step={0.5} unit="units" onChange={setR} />
           <div className="rounded-lg bg-math-soft px-3 py-2"><Tex latex={`\\angle APB = \\tfrac{1}{2}\\,m\\overset{\\frown}{AB}${onMajor ? "" : "\\text{ (other arc)}"}`} /></div>
         </>
       }
       readouts={[
         { label: "Central ∠AOB", value: `${arc}°`, emphasis: true },
-        { label: "Inscribed ∠APB", value: `${fmt(inscribed, 1)}°`, emphasis: true },
-        { label: "Arc length", value: `${fmt((arc / 360) * 2 * Math.PI * r)}` },
-        { label: "Sector area", value: `${fmt((arc / 360) * Math.PI * r * r)}` },
+        { label: "Inscribed ∠APB", value: onEndpoint ? "Undefined (P is on A or B)" : `${fmt(inscribed, 1)}°`, emphasis: true },
+        { label: "Arc length", value: `${fmt((arc / 360) * 2 * Math.PI * r)} units` },
+        { label: "Sector area", value: `${fmt((arc / 360) * Math.PI * r * r)} units²` },
         { label: "Arc in radians", value: fmt(arc * DEG, 4) },
       ]}
       assumptions={[

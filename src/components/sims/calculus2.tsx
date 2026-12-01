@@ -19,7 +19,8 @@ const show = (y: number) => (!Number.isFinite(y) ? "undefined" : Math.abs(y) >= 
 const limText = (v: number | null) => (v === null ? "does not exist" : v === Infinity ? "+∞" : fmt(v, 4));
 
 export function LimitsExplorer({ params }: SimProps) {
-  const [k, setK] = useState<Case>((Object.keys(LIMIT_CASES) as Case[]).find((c) => c === params?.case) ?? "hole");
+  const initK: Case = (Object.keys(LIMIT_CASES) as Case[]).find((c) => c === params?.case) ?? "hole";
+  const [k, setK] = useState<Case>(initK);
   const [p, setP] = useState(1); // h = 10^(-p)
   const c = LIMIT_CASES[k];
   const h = Math.pow(10, -p) * (c.xr[1] - c.xr[0]) / 4;
@@ -45,7 +46,7 @@ export function LimitsExplorer({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="Limits"
-      onReset={() => { setK("hole"); setP(1); }}
+      onReset={() => { setK(initK); setP(1); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${c.formula}. As x approaches ${c.a}: from the left ${limText(c.left)}, from the right ${limText(c.right)}.`} className="block h-auto w-full select-none">
           {c.yr[0] < 0 && c.yr[1] > 0 && <line x1={40} x2={W - 10} y1={sy(0)} y2={sy(0)} stroke="var(--line)" />}
@@ -64,7 +65,7 @@ export function LimitsExplorer({ params }: SimProps) {
           <Segmented label="Function" value={k} options={(Object.keys(LIMIT_CASES) as Case[]).map((v) => ({ value: v, label: LIMIT_CASES[v].label }))} onChange={(v) => { setK(v); setP(1); }} />
           <Slider label="How close: distance from a" value={p} min={0} max={4} step={0.1} format={() => `h = ${h < 0.001 ? h.toExponential(1) : fmt(h, 4)}`} onChange={setP} />
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[18rem] text-sm tabular-nums">
+            <table className="w-full text-sm tabular-nums">
               <thead><tr className="text-left text-muted"><th className="py-1 font-semibold">h</th><th className="font-semibold">f(a − h)</th><th className="font-semibold">f(a + h)</th></tr></thead>
               <tbody>{rows.map((r) => <tr key={r.hh} className="border-t border-line"><td className="py-1">{r.hh.toPrecision(2)}</td><td>{show(r.l)}</td><td>{show(r.r)}</td></tr>)}</tbody>
             </table>
@@ -107,7 +108,8 @@ export const SUB_CASES: Record<SubCase, { label: string; integrand: string; uSub
 };
 
 export function USubstitution({ params }: SimProps) {
-  const [k, setK] = useState<SubCase>((Object.keys(SUB_CASES) as SubCase[]).find((c) => c === params?.case) ?? "cos");
+  const initK: SubCase = (Object.keys(SUB_CASES) as SubCase[]).find((c) => c === params?.case) ?? "cos";
+  const [k, setK] = useState<SubCase>(initK);
   const c = SUB_CASES[k];
   const [b, setB] = useState(c.bDefault);
   const bb = Math.min(b, c.bMax);
@@ -120,7 +122,8 @@ export function USubstitution({ params }: SimProps) {
     const yMin = Math.min(0, ...ys), yMax = Math.max(0.5, ...ys);
     const sx = scale(x0, x1, ox + 10, ox + pw - 6), sy = scale(yMin, yMax * 1.08, H - 30, 30);
     const curve = xs.map((x, i) => `${i ? "L" : "M"}${sx(x)},${sy(ys[i])}`).join("");
-    const sh = xs.filter((x) => x >= lo - 1e-9 && x <= hi + 1e-9);
+    // Shade exactly from lo to hi (the sample grid alone would miss the ends by up to one step).
+    const sh = hi > lo ? [lo, ...xs.filter((x) => x > lo && x < hi), hi] : [];
     const shade = sh.length ? `M${sx(sh[0])},${sy(0)} ` + sh.map((x) => `L${sx(x)},${sy(f(x))}`).join(" ") + ` L${sx(sh[sh.length - 1])},${sy(0)} Z` : "";
     return (
       <g>
@@ -140,7 +143,7 @@ export function USubstitution({ params }: SimProps) {
     <SimShell
       subject="mathematics"
       title="u-substitution"
-      onReset={() => { setK("cos"); setB(SUB_CASES.cos.bDefault); }}
+      onReset={() => { setK(initK); setB(SUB_CASES[initK].bDefault); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Area under ${c.integrand} from ${c.a} to ${fmt(bb, 2)} is ${fmt(areaX, 4)}; area under ${c.fu} from ${fmt(ua, 2)} to ${fmt(ub, 2)} is ${fmt(areaU, 4)}.`} className="block h-auto w-full select-none">
           {panel(c.f, c.a, c.bMax, c.a, bb, 0, `y = ${c.integrand}`, "x")}

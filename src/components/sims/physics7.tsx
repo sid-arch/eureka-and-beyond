@@ -51,7 +51,7 @@ export function Collisions({ params }: SimProps) {
     return tt < 0 ? { x1: v1 * tt, x2: v2 * tt } : { x1: c.u1 * tt, x2: c.u2 * tt };
   };
   const p = pos(t);
-  const sx = scale(-10, 10, 20, W - 20);
+  const sx = scale(-12, 12, 20, W - 20);
   const H = 190;
   const after = hits && t >= 0;
   const cart = (x: number, w: number, m: number, side: -1 | 1, color: string, v: number) => {
@@ -116,31 +116,36 @@ export function Collisions({ params }: SimProps) {
 const TRACK_L = 5;
 const trackY = (x: number, h: number) => h * (x / TRACK_L) ** 2;
 const trackSlope = (x: number, h: number) => (2 * h * x) / (TRACK_L * TRACK_L);
+const TRACK_START = { x: -TRACK_L, v: 0, t: 0, heat: 0 };
 
 export function EnergyTrack({ params }: SimProps) {
   const [h, setH] = useState(num(params, "height", 4, 1, 6));
   const [mass, setMass] = useState(num(params, "mass", 2, 0.5, 5));
   const [mu, setMu] = useState(num(params, "friction", 0, 0, 0.2));
-  const [state, setState] = useState({ x: -TRACK_L, v: 0, t: 0 });
+  const [state, setState] = useState(TRACK_START);
   const [running, setRunning] = useState(false);
-  const reduce = usePrefersReducedMotion();
   const E0 = mass * G * h;
-  // Integrate the motion along the track in small steps (speed along the track, v; position x).
-  const step = (s: { x: number; v: number; t: number }, dt: number) => {
-    let { x, v } = s;
+  // Integrate the motion along the track in small steps (speed along the track, v; position x),
+  // adding up the work done against friction as heat.
+  const step = (s: typeof TRACK_START, dt: number) => {
+    let { x, v, heat } = s;
     const n = 20;
     const d = dt / n;
     for (let k = 0; k < n; k++) {
       const th = Math.atan(trackSlope(x, h));
       let a = -G * Math.sin(th);
-      if (Math.abs(v) > 1e-3) a -= Math.sign(v) * mu * G * Math.cos(th);
+      if (Math.abs(v) > 1e-3) { a -= Math.sign(v) * mu * G * Math.cos(th); heat += mass * mu * G * Math.cos(th) * Math.abs(v) * d; }
       else if (Math.abs(Math.tan(th)) <= mu) { a = 0; v = 0; } // static: stays put
       v += a * d;
       x += v * Math.cos(th) * d;
       if (x < -TRACK_L) { x = -TRACK_L; v = 0; }
       if (x > TRACK_L) { x = TRACK_L; v = 0; }
     }
-    return { x, v, t: s.t + dt };
+    // Keep the energy books exact: set the speed from E₀ − heat − mgy, so step-size error
+    // cannot make the total drift (the integrator only decides where the ball is).
+    const k = E0 - heat - mass * G * trackY(x, h);
+    if (Math.abs(v) > 1e-6) v = k > 0 ? Math.sign(v) * Math.sqrt((2 * k) / mass) : 0;
+    return { x, v, t: s.t + dt, heat };
   };
   useAnimation(running, (dt) => setState((s) => {
     const n = step(s, Math.min(dt, 0.05));
@@ -149,9 +154,10 @@ export function EnergyTrack({ params }: SimProps) {
   }));
   const ke = 0.5 * mass * state.v * state.v;
   const pe = mass * G * trackY(state.x, h);
-  const thermal = Math.max(0, E0 - ke - pe);
-  const restart = () => { setState({ x: -TRACK_L, v: 0, t: 0 }); setRunning(!reduce); };
-  const change = (fn: (v: number) => void) => (v: number) => { fn(v); setRunning(false); setState({ x: -TRACK_L, v: 0, t: 0 }); };
+  const thermal = state.heat;
+  // Release is a deliberate action, so it animates even with reduced motion (the ball never moves on its own).
+  const restart = () => { setState(TRACK_START); setRunning(true); };
+  const change = (fn: (v: number) => void) => (v: number) => { fn(v); setRunning(false); setState(TRACK_START); };
   const H = 250;
   const sx = scale(-TRACK_L, TRACK_L, 20, 300), sy = scale(0, 6, 220, 30);
   let path = "";
@@ -162,7 +168,7 @@ export function EnergyTrack({ params }: SimProps) {
     <SimShell
       subject="physics"
       title="Energy on a track"
-      onReset={() => { setH(4); setMass(2); setMu(0); setState({ x: -TRACK_L, v: 0, t: 0 }); setRunning(false); }}
+      onReset={() => { setH(4); setMass(2); setMu(0); setState(TRACK_START); setRunning(false); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Kinetic ${fmt(ke, 0)} J, potential ${fmt(pe, 0)} J, thermal ${fmt(thermal, 0)} J; total ${fmt(E0, 0)} J.`} className="block h-auto w-full select-none">
           <path d={path} fill="none" stroke="var(--muted)" strokeWidth={4} strokeLinecap="round" />
@@ -187,7 +193,7 @@ export function EnergyTrack({ params }: SimProps) {
           <Slider label="Friction coefficient μ" value={mu} min={0} max={0.2} step={0.01} onChange={change(setMu)} />
           <div className="flex flex-wrap gap-2">
             {state.t === 0 && !running ? <Button onClick={restart}><Play aria-hidden className="size-4" /> Release</Button> : <Button variant="secondary" onClick={() => setRunning((r) => !r)}>{running ? <><Pause aria-hidden className="size-4" /> Pause</> : <><Play aria-hidden className="size-4" /> Resume</>}</Button>}
-            <Button variant="secondary" onClick={() => { setRunning(false); setState({ x: -TRACK_L, v: 0, t: 0 }); }}><RotateCcw aria-hidden className="size-4" /> Reset ball</Button>
+            <Button variant="secondary" onClick={() => { setRunning(false); setState(TRACK_START); }}><RotateCcw aria-hidden className="size-4" /> Reset ball</Button>
           </div>
         </>
       }
@@ -200,7 +206,7 @@ export function EnergyTrack({ params }: SimProps) {
       assumptions={[
         "The track is y = h(x/5)²; the ball slides without rolling, with kinetic friction μmg cos θ along the track.",
         "The normal force from the track's curvature is ignored in the friction term, so friction losses are slightly underestimated near the bottom.",
-        "Thermal energy is whatever the total has lost; with μ = 0 the ball returns to its starting height.",
+        "Thermal energy is the work done against friction; with μ = 0 the ball returns to its starting height.",
       ]}
     />
   );
@@ -228,11 +234,18 @@ export function pvProcess(kind: Process, P1: number, V1: number, target: number)
 export function PVDiagram({ params }: SimProps) {
   const [kind, setKind] = useState<Process>((["isothermal", "isobaric", "isochoric", "adiabatic"] as const).find((k) => k === params?.process) ?? "isothermal");
   const P1 = 200, V1 = 10;
-  const [target, setTarget] = useState(num(params, "target", 20, 4, 30));
-  const tgt = kind === "isochoric" ? Math.min(Math.max(target * 10, 40), 300) : Math.min(Math.max(target, 4), 30);
+  const [target, setTarget] = useState(num(params, "target", 20, 4, 30)); // final volume, L
+  // Isochoric final pressure (kPa) is kept separately so that switching processes never lands on P₂ = P₁.
+  // A lesson that opens on the isochoric process can still set it through target (×10 kPa), as before.
+  const [pEnd, setPEnd] = useState(params?.process === "isochoric" ? Math.min(Math.max(num(params, "target", 10, 4, 30) * 10, 40), 300) : 100);
+  const tgt = kind === "isochoric" ? pEnd : target;
   const r = pvProcess(kind, P1, V1, tgt);
   const H = 260;
-  const sx = scale(0, 32, 50, W - 15), sy = scale(0, 320, H - 30, 15);
+  // Pressure axis grows when a compression goes above 300 kPa, so state 2 stays on the plot.
+  const pTop = Math.max(320, Math.ceil((r.P2 * 1.1) / 100) * 100);
+  const pStep = pTop > 600 ? 200 : 100;
+  const pTicks = Array.from({ length: Math.floor((pTop - 20) / pStep) }, (_, i) => (i + 1) * pStep);
+  const sx = scale(0, 32, 50, W - 15), sy = scale(0, pTop, H - 30, 15);
   const pts: [number, number][] = [];
   for (let i = 0; i <= 60; i++) {
     const f = i / 60;
@@ -245,24 +258,24 @@ export function PVDiagram({ params }: SimProps) {
   }
   const path = pts.map(([V, P], i) => `${i ? "L" : "M"}${sx(V)},${sy(P)}`).join("");
   const area = kind === "isochoric" ? "" : `${path} L${sx(r.V2)},${sy(0)} L${sx(V1)},${sy(0)} Z`;
-  const iso = (T: number) => { let d = ""; for (let i = 0; i <= 40; i++) { const V = 2 + (30 * i) / 40; const P = (8.314 * T) / V; d += `${i ? "L" : "M"}${sx(V)},${sy(Math.min(P, 330))}`; } return d; };
+  const iso = (T: number) => { let d = ""; for (let i = 0; i <= 40; i++) { const V = 2 + (30 * i) / 40; const P = (8.314 * T) / V; d += `${i ? "L" : "M"}${sx(V)},${sy(Math.min(P, pTop + 10))}`; } return d; };
   const sign = (x: number) => (Math.abs(x) < 0.5 ? "0" : x > 0 ? "+" : "−");
   return (
     <SimShell
       subject="physics"
       title="PV diagrams"
-      onReset={() => { setKind("isothermal"); setTarget(20); }}
+      onReset={() => { setKind("isothermal"); setTarget(20); setPEnd(100); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${kind} process from ${P1} kPa, ${V1} L to ${fmt(r.P2, 0)} kPa, ${fmt(r.V2, 1)} L. Work by gas ${fmt(r.W, 0)} J, heat ${fmt(r.Q, 0)} J, ΔU ${fmt(r.dU, 0)} J.`} className="block h-auto w-full select-none">
           <path d={iso(r.T1)} fill="none" stroke="var(--line)" strokeDasharray="3 4" />
           {Math.abs(r.T2 - r.T1) > 1 && <path d={iso(r.T2)} fill="none" stroke="var(--line)" strokeDasharray="3 4" />}
           {area && <path d={area} fill={r.W >= 0 ? "var(--physics)" : "var(--math)"} opacity={0.18} />}
           <line x1={sx(0)} y1={sy(0)} x2={sx(32)} y2={sy(0)} stroke="var(--muted)" />
-          <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(320)} stroke="var(--muted)" />
+          <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(pTop)} stroke="var(--muted)" />
           {[0, 10, 20, 30].map((v) => <text key={v} x={sx(v)} y={H - 14} textAnchor="middle" fontSize="10" fill="var(--muted)">{v}</text>)}
-          {[100, 200, 300].map((p) => <text key={p} x={sx(0) - 5} y={sy(p) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">{p}</text>)}
-          <text x={sx(16)} y={H - 1} textAnchor="middle" fontSize="11" fill="var(--muted)">volume (L)</text>
-          <text x={14} y={sy(160)} fontSize="11" fill="var(--muted)" transform={`rotate(-90 14 ${sy(160)})`} textAnchor="middle">pressure (kPa)</text>
+          {pTicks.map((p) => <text key={p} x={sx(0) - 5} y={sy(p) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">{p}</text>)}
+          <text x={sx(16)} y={H - 3} textAnchor="middle" fontSize="11" fill="var(--muted)">volume (L)</text>
+          <text x={14} y={sy(pTop / 2)} fontSize="11" fill="var(--muted)" transform={`rotate(-90 14 ${sy(pTop / 2)})`} textAnchor="middle">pressure (kPa)</text>
           <path d={path} fill="none" stroke="var(--physics)" strokeWidth={3} markerEnd="url(#pv-arrow)" />
           <defs><marker id="pv-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--physics)" /></marker></defs>
           <circle cx={sx(V1)} cy={sy(P1)} r={5} fill="var(--ink)" />
@@ -276,7 +289,7 @@ export function PVDiagram({ params }: SimProps) {
         <>
           <Segmented label="Process" value={kind} options={[{ value: "isothermal", label: "Isothermal" }, { value: "isobaric", label: "Isobaric" }, { value: "isochoric", label: "Isochoric" }, { value: "adiabatic", label: "Adiabatic" }]} onChange={setKind} />
           {kind === "isochoric"
-            ? <Slider label="Final pressure" value={tgt} min={40} max={300} step={10} unit="kPa" onChange={(v) => setTarget(v / 10)} />
+            ? <Slider label="Final pressure" value={pEnd} min={40} max={300} step={10} unit="kPa" onChange={setPEnd} />
             : <Slider label="Final volume" value={tgt} min={4} max={30} step={0.5} unit="L" onChange={setTarget} />}
         </>
       }
@@ -353,7 +366,7 @@ export function MagneticOrbit({ params }: SimProps) {
           <text x={270} y={96} fontSize="12" fill="var(--chem)">— force qv × B</text>
           <line x1={270} y1={130} x2={270 + (0.1 / (2 * view)) * 230} y2={130} stroke="var(--ink)" strokeWidth={2} />
           <text x={270} y={148} fontSize="11" fill="var(--muted)">10 cm</text>
-          {r > 0.5 && <text x={270} y={180} fontSize="11" fill="var(--muted)">radius larger than the view</text>}
+          {cy + r > view && <text x={270} y={180} fontSize="11" fill="var(--muted)">orbit extends past the view</text>}
         </svg>
       }
       controls={
@@ -406,7 +419,7 @@ export function LoopInduction({ params }: SimProps) {
   const I = emf / R;
   const series = useMemo(() => Array.from({ length: 161 }, (_, k) => { const tt = (tEnd * k) / 160; const xx = xStart + v * tt; const d = (flux(xx + 1e-6) - flux(xx - 1e-6)) / 2e-6; return { tt, phi: flux(xx), emf: -d * v }; }), [B, v, tEnd]); // eslint-disable-line react-hooks/exhaustive-deps
   const H = 290;
-  const sx = scale(-0.35, 0.55, 20, W - 20);
+  const sx = scale(-0.35, xEnd + LOOP + 0.05, 20, W - 20);
   const gx = scale(0, tEnd, 60, W - 20);
   const phiMax = B * LOOP * LOOP;
   const emfMax = B * LOOP * v;
@@ -436,7 +449,7 @@ export function LoopInduction({ params }: SimProps) {
       }
       controls={
         <>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <Slider label="Field B" value={B} min={0.1} max={1} step={0.05} unit="T" onChange={setB} />
             <Slider label="Speed" value={v} min={0.5} max={4} step={0.5} unit="m/s" onChange={(n) => { setV(n); setT(0); setRunning(false); }} />
             <Slider label="Resistance" value={R} min={0.5} max={10} step={0.5} unit="Ω" onChange={setR} />

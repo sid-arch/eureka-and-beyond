@@ -38,10 +38,15 @@ export function cellPotential(left: string, right: string, cLeft: number, cRight
 }
 
 export function GalvanicCell({ params }: SimProps) {
-  const [left, setLeft] = useState(typeof params?.left === "string" && params.left in HALF ? params.left : "Zn");
-  const [right, setRight] = useState(typeof params?.right === "string" && params.right in HALF ? params.right : "Cu");
-  const [cL, setCL] = useState(num(params, "leftConc", 1, 0.001, 2));
-  const [cR, setCR] = useState(num(params, "rightConc", 1, 0.001, 2));
+  const init = {
+    left: typeof params?.left === "string" && params.left in HALF ? params.left : "Zn",
+    right: typeof params?.right === "string" && params.right in HALF ? params.right : "Cu",
+    cL: num(params, "leftConc", 1, 0.001, 2), cR: num(params, "rightConc", 1, 0.001, 2),
+  };
+  const [left, setLeft] = useState(init.left);
+  const [right, setRight] = useState(init.right);
+  const [cL, setCL] = useState(init.cL);
+  const [cR, setCR] = useState(init.cR);
   const same = left === right;
   const c = cellPotential(left, right, cL, cR);
   const H = 250;
@@ -60,19 +65,19 @@ export function GalvanicCell({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Galvanic cell"
-      onReset={() => { setLeft("Zn"); setRight("Cu"); setCL(1); setCR(1); }}
+      onReset={() => { setLeft(init.left); setRight(init.right); setCL(init.cL); setCR(init.cR); }}
       visual={
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={same ? "Both electrodes are the same metal, so there is no standard cell potential." : `${c.an} anode and ${c.cat} cathode: E° = ${fmt(c.E0, 2)} V, E = ${fmt(c.E, 3)} V.`} className="block h-auto w-full select-none">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={same ? "Both electrodes are the same metal, so there is no standard cell potential." : `${c.an} anode and ${c.cat} cathode: E° = ${c.E0.toFixed(2)} V, E = ${c.E.toFixed(3)} V; electrons flow through the wire from ${c.an} to ${c.cat}.`} className="block h-auto w-full select-none">
           {beaker(40, left, leftRole)}
           {beaker(W - 180, right, leftRole === "anode" ? "cathode" : "anode")}
           <path d={`M180,130 V105 H${W - 180} V130`} fill="none" stroke="var(--line)" strokeWidth={14} strokeLinejoin="round" />
           <text x={W / 2} y={100} textAnchor="middle" fontSize="10" fill="var(--muted)">salt bridge</text>
           <path d={`M110,60 V22 H${W - 110} V60`} fill="none" stroke="var(--ink)" strokeWidth={2} />
           <circle cx={W / 2} cy={22} r={16} fill="var(--surface, #fff)" stroke="var(--ink)" strokeWidth={2} />
-          <text x={W / 2} y={26} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--ink)">{same ? "0" : fmt(c.E, 2)}V</text>
+          <text x={W / 2} y={26} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--ink)">{same ? "0.00" : c.E.toFixed(2)} V</text>
           {!same && (leftRole === "anode"
-            ? <path d={`M${W / 2 - 60},14 l14,-6 v12 z`} transform={`translate(30,8)`} fill="var(--chem)" />
-            : <path d={`M${W / 2 + 60},14 l-14,-6 v12 z`} transform={`translate(-30,8)`} fill="var(--chem)" />)}
+            ? <path d={`M${W / 2 + 34},22 l-14,-6 v12 z`} fill="var(--chem)" />
+            : <path d={`M${W / 2 - 34},22 l14,-6 v12 z`} fill="var(--chem)" />)}
           {!same && <text x={W / 2} y={52} textAnchor="middle" fontSize="10" fill="var(--muted)">electrons flow {leftRole === "anode" ? "left → right" : "right → left"}</text>}
         </svg>
       }
@@ -93,8 +98,8 @@ export function GalvanicCell({ params }: SimProps) {
         </>
       }
       readouts={same ? [{ label: "Cell", value: "choose two different metals", emphasis: true }] : [
-        { label: "Standard potential E°", value: `${fmt(c.E0, 2)} V` },
-        { label: "Cell potential E (Nernst)", value: `${fmt(c.E, 3)} V`, emphasis: true },
+        { label: "Standard potential E°", value: `${c.E0.toFixed(2)} V` },
+        { label: "Cell potential E (Nernst)", value: `${c.E.toFixed(3)} V`, emphasis: true },
         { label: "Electrons transferred n", value: String(c.n) },
         { label: "ΔG", value: `${fmt(c.dG, 1)} kJ/mol` },
       ]}
@@ -128,9 +133,10 @@ export function waterPH(added: number) {
 }
 
 export function Buffer({ params }: SimProps) {
-  const [ha, setHa] = useState(num(params, "acid", 0.1, 0.01, 0.5));
-  const [a, setA] = useState(num(params, "base", 0.1, 0.01, 0.5));
-  const [added, setAdded] = useState(num(params, "added", 0.02, -0.2, 0.2));
+  const init = { ha: num(params, "acid", 0.1, 0.01, 0.5), a: num(params, "base", 0.1, 0.01, 0.5), added: num(params, "added", 0.02, -0.2, 0.2) };
+  const [ha, setHa] = useState(init.ha);
+  const [a, setA] = useState(init.a);
+  const [added, setAdded] = useState(init.added);
   const H = 250;
   const sx = scale(-0.2, 0.2, 46, W - 12), sy = scale(0, 14, 215, 12);
   const pts = useMemo(() => Array.from({ length: 201 }, (_, i) => -0.2 + (0.4 * i) / 200), []);
@@ -142,7 +148,7 @@ export function Buffer({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Buffers"
-      onReset={() => { setHa(0.1); setA(0.1); setAdded(0.02); }}
+      onReset={() => { setHa(init.ha); setA(init.a); setAdded(init.added); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Acetate buffer: pH ${fmt(pH0, 2)} before and ${fmt(pH1, 2)} after adding ${fmt(Math.abs(added), 3)} mol of ${added >= 0 ? "NaOH" : "HCl"}; pure water would reach pH ${fmt(waterPH(added), 2)}.`} className="block h-auto w-full select-none">
           <line x1={sx(-0.2)} y1={sy(0)} x2={sx(0.2)} y2={sy(0)} stroke="var(--muted)" />
@@ -203,7 +209,8 @@ const PES: Record<string, [string, number, number][]> = {
 const PES_ELEMENTS = Object.keys(PES);
 
 export function PhotoelectronSpectrum({ params }: SimProps) {
-  const [el, setEl] = useState(typeof params?.element === "string" && params.element in PES ? params.element : "O");
+  const initEl = typeof params?.element === "string" && params.element in PES ? params.element : "O";
+  const [el, setEl] = useState(initEl);
   const peaks = PES[el];
   const H = 240;
   // log scale, high energy on the left (AP convention)
@@ -215,7 +222,7 @@ export function PhotoelectronSpectrum({ params }: SimProps) {
     <SimShell
       subject="chemistry"
       title="Photoelectron spectroscopy"
-      onReset={() => setEl("O")}
+      onReset={() => setEl(initEl)}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`PES of ${el}: ${peaks.map(([l, e, n]) => `${l} peak at ${e} MJ/mol with ${n} electron${n > 1 ? "s" : ""}`).join("; ")}.`} className="block h-auto w-full select-none">
           <line x1={30} y1={sy(0)} x2={W - 20} y2={sy(0)} stroke="var(--muted)" />
@@ -257,19 +264,22 @@ export function PhotoelectronSpectrum({ params }: SimProps) {
 // ---------------------------------------------------------------------------
 
 export function BeerLambert({ params }: SimProps) {
-  const [eps, setEps] = useState(num(params, "absorptivity", 5000, 500, 20000)); // M⁻¹cm⁻¹
-  const [b, setB] = useState(num(params, "path", 1, 0.5, 2)); // cm
-  const [c, setC] = useState(num(params, "concentration", 0.0001, 0, 0.0004)); // M
+  const init = { eps: num(params, "absorptivity", 5000, 500, 20000), b: num(params, "path", 1, 0.5, 2), c: num(params, "concentration", 0.0001, 0, 0.0004) };
+  const [eps, setEps] = useState(init.eps); // M⁻¹cm⁻¹
+  const [b, setB] = useState(init.b); // cm
+  const [c, setC] = useState(init.c); // M
   const A = eps * b * c;
   const T = Math.pow(10, -A);
   const H = 240;
   const sx = scale(0, 0.0004, 210, W - 14), sy = scale(0, 4, 205, 20);
-  const line = `M${sx(0)},${sy(0)} L${sx(0.0004)},${sy(eps * b * 0.0004)}`;
+  // Draw A = εbc only up to the top of the axis (A = 4), so the point always sits on the line.
+  const cTop = Math.min(0.0004, 4 / (eps * b));
+  const line = `M${sx(0)},${sy(0)} L${sx(cTop)},${sy(eps * b * cTop)}`;
   return (
     <SimShell
       subject="chemistry"
       title="Beer–Lambert law"
-      onReset={() => { setEps(5000); setB(1); setC(0.0001); }}
+      onReset={() => { setEps(init.eps); setB(init.b); setC(init.c); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Absorbance ${fmt(A, 3)}, transmittance ${fmt(T * 100, 1)}% for ${fmt(c * 1e6, 0)} μM in a ${fmt(b)} cm cell.`} className="block h-auto w-full select-none">
           <rect x={20} y={60} width={20} height={100} fill="#f5d76e" opacity={0.9} />
@@ -284,7 +294,7 @@ export function BeerLambert({ params }: SimProps) {
           <text x={sx(0) - 4} y={sy(4) + 4} textAnchor="end" fontSize="10" fill="var(--muted)">A 4</text>
           <text x={sx(0.0004)} y={sy(0) + 16} textAnchor="end" fontSize="10" fill="var(--muted)">400 μM</text>
           <path d={line} stroke="var(--chem)" strokeWidth={2.5} />
-          <circle cx={sx(c)} cy={sy(Math.min(A, 4))} r={5} fill="var(--physics)" />
+          {A <= 4 ? <circle cx={sx(c)} cy={sy(A)} r={5} fill="var(--physics)" /> : <text x={W - 14} y={sy(4) - 6} textAnchor="end" fontSize="10" fill="var(--ink)">A = {fmt(A, 1)} is above this scale</text>}
           <text x={(sx(0) + sx(0.0004)) / 2} y={sy(0) + 30} textAnchor="middle" fontSize="11" fill="var(--muted)">absorbance against concentration</text>
         </svg>
       }
