@@ -181,7 +181,7 @@ export function LessonView({ lesson, preview = false }: { lesson: LessonDetail; 
                 {lesson.formulas.map((f) => (
                   <li key={f.slug}>
                     <Link to={`/formulas#${f.slug}`} className="text-xs font-semibold text-primary-ink hover:underline">{f.name}</Link>
-                    <div className="mt-1 overflow-x-auto text-sm"><Tex latex={f.latex} /></div>
+                    <div className="mt-1 text-sm"><Tex fit latex={f.latex} /></div>
                   </li>
                 ))}
               </ul>

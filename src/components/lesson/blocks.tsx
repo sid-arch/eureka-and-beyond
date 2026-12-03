@@ -65,7 +65,7 @@ const renderers: Renderers = {
             <div className="min-w-0">
               <div className="scroll-x-hint text-[1.1rem]">
                 {splitStep(s.latex).map((seg, k) =>
-                  seg.kind === "math" ? <Tex key={k} latex={`\\displaystyle ${seg.value}`} /> : <span key={k}>{seg.value}</span>,
+                  seg.kind === "math" ? <Tex key={k} fit latex={`\\displaystyle ${seg.value}`} /> : <span key={k}>{seg.value}</span>,
                 )}
               </div>
               {s.explanation && <p className="mt-1 text-sm text-muted"><RichText text={s.explanation} /></p>}

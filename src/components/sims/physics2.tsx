@@ -198,7 +198,7 @@ export function RayOptics({ params }: SimProps) {
           <Segmented label="Optic" value={optic} options={[{ value: "converging", label: "Converging lens" }, { value: "diverging", label: "Diverging lens" }, { value: "concave", label: "Concave mirror" }, { value: "convex", label: "Convex mirror" }]} onChange={setOptic} />
           <Slider label="Object distance dₒ" value={dO} min={3} max={45} step={0.5} unit="cm" onChange={setDO} />
           <Slider label="Focal length |f|" value={F} min={4} max={20} step={0.5} unit="cm" onChange={setF} />
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2 text-sm"><Tex latex={`\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i},\\quad m = -\\frac{d_i}{d_o}`} /></div>
+          <div className="rounded-lg bg-math-soft px-3 py-2 text-sm"><Tex fit latex={`\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i},\\quad m = -\\frac{d_i}{d_o}`} /></div>
         </>
       }
       readouts={[

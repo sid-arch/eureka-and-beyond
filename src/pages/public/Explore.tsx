@@ -96,7 +96,7 @@ const FormulaCard = memo(function FormulaCard({ f, highlighted, saved, onToggle 
           </button>
         )}
       </div>
-      <div className="my-4 overflow-x-auto rounded-lg bg-sunken px-3 py-4 text-center text-lg"><Tex display latex={f.latex} /></div>
+      <div className="my-4 rounded-lg bg-sunken px-3 py-4 text-center text-lg"><Tex display latex={f.latex} /></div>
       <p className="text-sm text-muted">{f.description}</p>
       {f.variables.length > 0 && (
         <table className="mt-3 w-full text-sm">

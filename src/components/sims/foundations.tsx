@@ -480,7 +480,7 @@ export function AreaVolume({ params }: SimProps) {
           {usesR && <Slider label="Radius r" value={r} min={1} max={4} step={0.5} onChange={setR} />}
           {shape !== "circle" && <Slider label="Height h" value={h} min={1} max={shape === "cylinder" ? 9 : 7} step={1} onChange={setH} />}
           {shape === "prism" && <Slider label="Width w" value={d} min={1} max={6} step={1} onChange={setD} />}
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2"><Tex latex={latex} /></div>
+          <div className="rounded-lg bg-math-soft px-3 py-2"><Tex fit latex={latex} /></div>
         </>
       }
       readouts={[

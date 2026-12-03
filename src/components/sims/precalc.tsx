@@ -134,7 +134,7 @@ export function ConicExplorer({ params }: SimProps) {
       controls={
         <>
           <Segmented label="Conic" value={kind} onChange={setKind} options={[{ value: "circle", label: "Circle" }, { value: "ellipse", label: "Ellipse" }, { value: "hyperbola", label: "Hyperbola" }]} />
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2"><Tex latex={kind === "circle" ? `(x - ${h})^2 + (y - ${k})^2 = ${a * a}` : eq} /></div>
+          <div className="rounded-lg bg-math-soft px-3 py-2"><Tex fit latex={kind === "circle" ? `(x - ${h})^2 + (y - ${k})^2 = ${a * a}` : eq} /></div>
           <Slider label={kind === "circle" ? "Radius r" : "a (horizontal)"} value={a} min={1} max={7} step={0.5} onChange={setA} />
           {kind !== "circle" && <Slider label="b (vertical)" value={b} min={1} max={6} step={0.5} onChange={setB} />}
           <div className="grid grid-cols-2 gap-3">

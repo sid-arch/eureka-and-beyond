@@ -44,7 +44,7 @@ export function PolynomialZeros({ params }: SimProps) {
       }
       controls={
         <>
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2"><Tex latex={`f(x) = ${fmt(a)}${factor}`} /></div>
+          <div className="rounded-lg bg-math-soft px-3 py-2"><Tex fit latex={`f(x) = ${fmt(a)}${factor}`} /></div>
           <Slider label="Leading factor a" value={a} min={-2} max={2} step={0.05} onChange={(v) => setA(v === 0 ? 0.05 : v)} />
           {[0, 1, 2].map((i) => (
             <div key={i} className="grid grid-cols-2 gap-3">
@@ -207,7 +207,7 @@ export function Sinusoid({ params }: SimProps) {
       controls={
         <>
           <Segmented label="Function" value={fn} onChange={setFn} options={[{ value: "sin", label: "sin" }, { value: "cos", label: "cos" }]} />
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2"><Tex latex={`y = ${fmt(A)}\\${fn}\\left(${fmt(B)}(x ${C < 0 ? "+" : "-"} ${fmt(Math.abs(C))})\\right) ${D < 0 ? "-" : "+"} ${fmt(Math.abs(D))}`} /></div>
+          <div className="rounded-lg bg-math-soft px-3 py-2"><Tex fit latex={`y = ${fmt(A)}\\${fn}\\left(${fmt(B)}(x ${C < 0 ? "+" : "-"} ${fmt(Math.abs(C))})\\right) ${D < 0 ? "-" : "+"} ${fmt(Math.abs(D))}`} /></div>
           <Slider label="Amplitude factor A" value={A} min={-4} max={4} step={0.5} onChange={setA} />
           <Slider label="Frequency B" value={B} min={0.25} max={4} step={0.25} onChange={setB} />
           <Slider label="Phase shift C" value={C} min={-3.2} max={3.2} step={0.1} onChange={setC} format={(v) => `${fmt(v / Math.PI, 2)}π`} />

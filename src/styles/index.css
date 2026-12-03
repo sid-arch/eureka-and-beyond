@@ -193,6 +193,11 @@
   .katex { font-size: 1.06em; }
   :not(.katex-display) > .katex { white-space: nowrap; }
   .katex-display { margin: 0; overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
+  /* Fitted math (components/ui/Math.tsx): the inner box sizes to the equation so it can be measured and scaled. */
+  .math-fit { overflow-y: hidden; }
+  .math-fit-inner { width: max-content; max-width: none; margin-inline: auto; }
+  .math-fit-inner > .katex-display { overflow: visible; }
+  .math-left .math-fit-inner { margin-inline: 0; }
   .math-left .katex-display, .math-left .katex-display > .katex { text-align: left; }
 
   input[type="range"].range {

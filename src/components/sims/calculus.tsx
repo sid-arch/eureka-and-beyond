@@ -357,7 +357,7 @@ export function TaylorSim({ params }: SimProps) {
           <Segmented label="Function" value={fn} options={Object.keys(TFUNCS).map((k) => ({ value: k, label: TFUNCS[k].label }))} onChange={setFn} />
           <Slider label="Degree n" value={n} min={0} max={15} step={1} onChange={setN} />
           <Slider label={<>Evaluate at <Tex latex="x" /></>} value={xEval} min={T.x[0]} max={T.x[1]} step={0.05} onChange={setXe} />
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2 text-sm"><Tex latex={`P_{${n}}(x) = ${polyTex(T, n)}`} /></div>
+          <div className="rounded-lg bg-math-soft px-3 py-2 text-sm"><Tex fit latex={`P_{${n}}(x) = ${polyTex(T, n)}`} /></div>
           {Number.isFinite(T.radius) && <p className="text-xs text-muted">The green band is the interval of convergence, |x| &lt; {T.radius}. Outside it, adding terms makes the polynomial worse.</p>}
         </>
       }
@@ -522,7 +522,7 @@ export function VolumeSim({ params }: SimProps) {
           <Segmented label="Method" value={mode} options={(Object.keys(VMODES) as VMode[]).map((k) => ({ value: k, label: VMODES[k].label }))} onChange={setMode} />
           <Slider label="Number of slices" value={n} min={2} max={40} step={1} onChange={setN} />
           <Slider label={<>Highlighted slice at <Tex latex="x" /></>} value={xs} min={0} max={4} step={0.05} onChange={setXs} />
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2 text-sm"><Tex latex={`V = ${M.exactTex}`} /></div>
+          <div className="rounded-lg bg-math-soft px-3 py-2 text-sm"><Tex fit latex={`V = ${M.exactTex}`} /></div>
         </>
       }
       readouts={[
@@ -593,7 +593,7 @@ export function SeriesSim({ params }: SimProps) {
         <>
           <Segmented label="Series" value={key} options={Object.keys(SERIES).map((k) => ({ value: k, label: SERIES[k].label }))} onChange={setKey} />
           <Slider label="Number of terms n" value={N} min={1} max={60} step={1} onChange={setN} />
-          <div className="overflow-x-auto rounded-lg bg-math-soft px-3 py-2 text-sm"><Tex latex={`${S.tex} = ${S.limitTex}`} /></div>
+          <div className="rounded-lg bg-math-soft px-3 py-2 text-sm"><Tex fit latex={`${S.tex} = ${S.limitTex}`} /></div>
         </>
       }
       readouts={[
