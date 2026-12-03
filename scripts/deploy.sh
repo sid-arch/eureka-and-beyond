@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
-# Deploys to Cloudflare Pages.
-#   bash scripts/deploy.sh staging      → https://staging.eurekastem.pages.dev (separate database)
-#   bash scripts/deploy.sh production   → https://eurekastem.pages.dev
+# Deploys to Cloudflare Workers (static assets + API).
+#   bash scripts/deploy.sh staging      → https://eurekastem-staging.siddharthsureshh.workers.dev (separate database)
+#   bash scripts/deploy.sh production   → https://eurekastem.siddharthsureshh.workers.dev
 # Safe to re-run: databases and the project are created only if missing, remote
 # databases are backed up before migrating, and only pending migrations run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 TARGET="${1:-}"
-PROJECT=eurekastem
 case "$TARGET" in
-  staging)    DB=eureka-db-staging; ENV_ARGS=(--env preview); BRANCH=staging ;;
-  production) DB=eureka-db;         ENV_ARGS=();              BRANCH=main ;;
+  staging)    DB=eureka-db-staging; ENV_ARGS=(--env preview) ;;
+  production) DB=eureka-db;         ENV_ARGS=() ;;
   *) echo "Usage: bash scripts/deploy.sh staging|production"; exit 1 ;;
 esac
 
@@ -42,13 +41,12 @@ fs.writeFileSync("wrangler.jsonc",s);' "$DB" "$DB_ID"
 echo "› Applying pending migrations to $DB"
 npx wrangler d1 migrations apply "$DB" --remote "${ENV_ARGS[@]}"
 
-echo "› Ensuring Pages project '$PROJECT' exists"
-if ! npx wrangler pages project list --json 2>/dev/null | grep -q "\"$PROJECT\""; then
-  npx wrangler pages project create "$PROJECT" --production-branch main
-fi
-
-echo "› Building and deploying ($BRANCH)"
+echo "› Building"
 npm run build
-npx wrangler pages deploy --project-name "$PROJECT" --branch "$BRANCH" --commit-dirty=true
+# Keep staging out of search engines.
+if [ "$TARGET" = staging ]; then printf '\n/*\n  X-Robots-Tag: noindex\n' >> dist/_headers; fi
 
-if [ "$TARGET" = staging ]; then echo "✓ Staging: https://staging.$PROJECT.pages.dev"; else echo "✓ Production: https://$PROJECT.pages.dev"; fi
+echo "› Deploying ($TARGET)"
+npx wrangler deploy "${ENV_ARGS[@]}"
+
+if [ "$TARGET" = staging ]; then echo "✓ Staging: https://eurekastem-staging.siddharthsureshh.workers.dev"; else echo "✓ Production: https://eurekastem.siddharthsureshh.workers.dev"; fi

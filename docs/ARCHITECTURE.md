@@ -43,7 +43,7 @@ Browser ──► Cloudflare edge
                               └─ bindings: D1 (DB), R2 (uploads, D4+), Turnstile, email API
 ```
 
-- **Hosting: Cloudflare Pages** (`eurekastem.pages.dev`), chosen over `*.workers.dev` so the account name never appears in the URL and existing workers.dev sites are untouched. Static files serve the SPA; `functions/api/[[path]].ts` runs the Hono API. The same `worker/index.ts` can still be deployed as a standalone Worker later if needed.
+- **Hosting: Cloudflare Workers with static assets** (`eurekastem.siddharthsureshh.workers.dev`; staging `eurekastem-staging.siddharthsureshh.workers.dev`). Moved from Cloudflare Pages on 2026-12-02 because school networks (Cisco Umbrella domain lists) block `*.pages.dev`; `*.workers.dev` was tested on a school laptop and loads. The account's workers.dev name (`siddharthsureshh`) is shared with the owner's other Workers, so it was not renamed. Static files in `dist/` serve the SPA (unknown paths fall back to index.html); only `/api/*` runs `worker/index.ts`. The old `*.pages.dev` addresses 301-redirect to the matching path.
 - **One origin** for the SPA and the API. No CORS surface, cookies can be `SameSite=Strict`, one deploy.
 - **Hono** for routing: small, typed, Workers-native.
 - **D1** is the source of truth; **raw SQL migrations** are authoritative. Queries are hand-written and parameterized. No ORM yet; if the admin CRUD grows large, Drizzle can be layered over the existing schema without changing it.
@@ -55,7 +55,6 @@ Browser ──► Cloudflare edge
 ```
 content/            curriculum sources: outlines/*.txt, lessons/*.ts, formulas.ts, lib.ts
 docs/               ARCHITECTURE, REPORT (implementation + curriculum status), AUTHORING
-functions/api/      Pages Function that mounts the API at /api/*
 migrations/         numbered D1 migrations (0005/0006 generated from content/)
 public/             _headers (CSP etc.), favicon, theme bootstrap
 scripts/            build-content.ts, bootstrap-owner.mjs, deploy.sh

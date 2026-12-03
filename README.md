@@ -6,7 +6,7 @@
 - Architecture and decisions: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Writing lessons and simulations: [`docs/AUTHORING.md`](docs/AUTHORING.md)
 
-Stack: React 19 + TypeScript + Tailwind v4 + React Router 7 on Cloudflare Pages; API in Hono (Pages Functions); Cloudflare D1; KaTeX; Motion.
+Stack: React 19 + TypeScript + Tailwind v4 + React Router 7 on Cloudflare Workers (static assets); API in Hono; Cloudflare D1; KaTeX; Motion.
 
 ## Run locally
 
@@ -29,7 +29,7 @@ To see verification and reset links locally: `npx wrangler d1 execute eureka-db 
 | `npm run typecheck` / `npm run build` | Type-check; production build |
 | `npm run content:check` / `content:build` | Validate content sources; regenerate content migrations |
 | `npm run bootstrap:owner -- --email … [--local \| --remote] [--env preview]` | Create the single Owner account (refuses if one exists) |
-| `npm run deploy:staging` | Deploy to https://staging.eurekastem.pages.dev with its own database |
+| `npm run deploy:staging` | Deploy to https://eurekastem-staging.siddharthsureshh.workers.dev with its own database |
 | `npm run deploy:prod` | Back up, migrate and deploy production |
 
 ## Deploying

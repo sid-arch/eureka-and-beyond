@@ -1,12 +1,23 @@
 {
-  // Eureka and Beyond on Cloudflare Pages.
-  //   Production: https://eurekastem.pages.dev  (branch "main", top-level config)
-  //   Staging:    https://staging.eurekastem.pages.dev  (branch "staging", env.preview)
+  // Eureka and Beyond on Cloudflare Workers (static assets + the Hono API).
+  //   Production: https://eurekastem.siddharthsureshh.workers.dev          (top-level config)
+  //   Staging:    https://eurekastem-staging.siddharthsureshh.workers.dev  (env.preview)
   // Staging has its own database, so testing never touches production data.
+  // (Moved from Cloudflare Pages on 2026-12-02: school networks block *.pages.dev.)
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "eurekastem",
-  "pages_build_output_dir": "./dist",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The React app handles its own routes; unknown paths get index.html.
+    "not_found_handling": "single-page-application",
+    // Only API requests run the Worker; everything else is a static file.
+    "run_worker_first": ["/api/*"]
+  },
   "d1_databases": [
     {
       "binding": "DB",
@@ -17,11 +28,14 @@
   ],
   "vars": {
     "APP_ENV": "production",
-    "PUBLIC_SITE_URL": "https://eurekastem.pages.dev"
-    // Email: set RESEND_API_KEY and EMAIL_FROM as secrets to enable sign-up and resets.
+    "PUBLIC_SITE_URL": "https://eurekastem.siddharthsureshh.workers.dev"
+    // Email: set RESEND_API_KEY and EMAIL_FROM as secrets to enable email accounts and resets.
   },
   "env": {
     "preview": {
+      "name": "eurekastem-staging",
+      "workers_dev": true,
+      "preview_urls": false,
       "d1_databases": [
         {
           "binding": "DB",
@@ -32,7 +46,7 @@
       ],
       "vars": {
         "APP_ENV": "staging",
-        "PUBLIC_SITE_URL": "https://staging.eurekastem.pages.dev",
+        "PUBLIC_SITE_URL": "https://eurekastem-staging.siddharthsureshh.workers.dev",
         // Staging stores emails in the email_outbox table instead of sending them.
         "MAIL_DRIVER": "log"
       }
