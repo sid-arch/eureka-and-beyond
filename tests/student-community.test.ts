@@ -58,6 +58,31 @@ describe("progress, enrollment and bookmarks", () => {
     expect((await s.put(`/api/me/progress/${lessonId}`, { course: "ap-chemistry", status: "started" })).status).toBe(404);
   });
 
+  it("reports honest dashboard numbers: solved and first-try counts, total completions, and what's next", async () => {
+    const s = await t.userWithRole("student");
+    const numeric = questions.find((q) => q.kind === "numeric");
+    const mcq = questions.find((q) => q.kind === "multiple_choice");
+    // One question wrong then right, another right the first time.
+    await s.post(`/api/practice/${numeric.id}/check`, { answer: "-11.49" });
+    await s.post(`/api/practice/${numeric.id}/check`, { answer: "11.49" });
+    await s.post(`/api/practice/${mcq.id}/check`, { answer: "1" });
+    let dash = (await s.get("/api/me/dashboard")).body;
+    expect(dash.practice).toMatchObject({ attempts: 3, questions: 2, solved: 2, firstTry: 1 });
+    expect(dash.next).toBeNull(); // no lesson started yet
+    expect(dash.completedLessons).toBe(0);
+
+    // A started lesson is resumed; once it's completed, "next" moves on to a later, unfinished lesson.
+    await s.put(`/api/me/progress/${lessonId}`, { course: "physics", status: "started" });
+    dash = (await s.get("/api/me/dashboard")).body;
+    expect(dash.next).toMatchObject({ kind: "resume", href: "/courses/physics/units/kinematics/lessons/projectile-motion" });
+    await s.put(`/api/me/progress/${lessonId}`, { course: "physics", status: "completed" });
+    dash = (await s.get("/api/me/dashboard")).body;
+    expect(dash.completedLessons).toBe(1);
+    expect(dash.next.kind).toBe("next");
+    expect(dash.next.href).toMatch(/^\/courses\/physics\/units\/[a-z0-9-]+\/lessons\/[a-z0-9-]+$/);
+    expect(dash.next.href).not.toContain("projectile-motion");
+  });
+
   it("adds and removes bookmarks", async () => {
     const s = await t.userWithRole("student");
     expect((await s.put("/api/me/bookmarks", { kind: "lesson", targetId: lessonId })).status).toBe(200);

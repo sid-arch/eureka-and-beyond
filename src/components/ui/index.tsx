@@ -403,8 +403,8 @@ export function Dialog({ open, onClose, title, description, children, size = "md
 export function Stat({ label, value, hint, icon, tone = "primary" }: { label: string; value: ReactNode; hint?: ReactNode; icon?: ReactNode; tone?: "primary" | "success" | "math" | "physics" | "chemistry" | "warning" | "danger" }) {
   const t = { primary: "bg-primary-soft text-primary", success: "bg-success-soft text-success", math: "bg-math-soft text-math", physics: "bg-physics-soft text-physics", chemistry: "bg-chem-soft text-chem", warning: "bg-warning-soft text-warning", danger: "bg-danger-soft text-danger" }[tone];
   return (
-    <div className="card flex items-start gap-4 p-5">
-      {icon && <div className={cx("flex size-10 shrink-0 items-center justify-center rounded-lg [&>svg]:size-5", t)}>{icon}</div>}
+    <div className="card flex flex-col items-start gap-3 p-4 sm:flex-row sm:gap-4 sm:p-5">
+      {icon && <div className={cx("flex size-9 shrink-0 items-center justify-center rounded-lg sm:size-10 [&>svg]:size-5", t)}>{icon}</div>}
       <div className="min-w-0">
         <p className="text-sm text-muted">{label}</p>
         <p className="mt-0.5 font-display text-2xl font-semibold">{value}</p>

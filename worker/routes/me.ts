@@ -113,7 +113,7 @@ me.get("/me/export", async (c) => {
   const u = requireUser(c, { verified: false });
   const q = (sql: string) => c.env.DB.prepare(sql).bind(u.id);
   const [profile, enrollments, progress, bookmarks, attempts, posts, tickets] = await c.env.DB.batch([
-    q(`SELECT email, display_name, role, email_verified_at, created_at, last_login_at FROM users WHERE id = ?`),
+    q(`SELECT username, CASE WHEN email LIKE '%@accounts.invalid' THEN NULL ELSE email END AS email, display_name, role, email_verified_at, created_at, last_login_at FROM users WHERE id = ?`),
     q(`SELECT c.title, e.created_at FROM enrollments e JOIN courses c ON c.id = e.course_id WHERE e.user_id = ?`),
     q(`SELECT l.title, p.status, p.started_at, p.completed_at FROM lesson_progress p JOIN lessons l ON l.id = p.lesson_id WHERE p.user_id = ?`),
     q(`SELECT kind, target_id, created_at FROM bookmarks WHERE user_id = ?`),
@@ -143,14 +143,15 @@ me.get("/me/dashboard", async (c) => {
       .prepare(
         `SELECT c.id, c.slug, c.title, c.level, s.slug AS subject_slug, s.name AS subject_name,
                 (SELECT COUNT(DISTINCT l.id) ${PLACEMENT_JOINS} WHERE u.course_id = e.course_id AND ${VISIBLE_PLACEMENT}) AS total,
-                (SELECT COUNT(*) FROM lesson_progress p WHERE p.user_id = e.user_id AND p.course_id = e.course_id AND p.status = 'completed') AS completed
+                (SELECT COUNT(DISTINCT p.lesson_id) FROM lesson_progress p WHERE p.user_id = e.user_id AND p.course_id = e.course_id AND p.status = 'completed'
+                   AND p.lesson_id IN (SELECT l.id ${PLACEMENT_JOINS} WHERE u.course_id = e.course_id AND ${VISIBLE_PLACEMENT})) AS completed
          FROM enrollments e JOIN courses c ON c.id = e.course_id JOIN subjects s ON s.id = c.subject_id
          WHERE e.user_id = ? ORDER BY e.created_at DESC`,
       )
       .bind(u.id),
     db
       .prepare(
-        `SELECT p.status, p.updated_at, l.slug, l.title, c.slug AS course_slug, c.title AS course_title,
+        `SELECT p.status, p.updated_at, l.id AS lesson_id, l.slug, l.title, c.id AS course_id, c.slug AS course_slug, c.title AS course_title,
                 (SELECT un.slug FROM chapter_lessons cl JOIN chapters ch ON ch.id = cl.chapter_id JOIN units un ON un.id = ch.unit_id
                  WHERE cl.lesson_id = l.id AND un.course_id = c.id LIMIT 1) AS unit_slug
          FROM lesson_progress p JOIN lessons l ON l.id = p.lesson_id JOIN courses c ON c.id = p.course_id
@@ -160,7 +161,14 @@ me.get("/me/dashboard", async (c) => {
     db
       .prepare(
         `SELECT COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct,
-                COUNT(DISTINCT question_id) AS questions FROM practice_attempts WHERE user_id = ?`,
+                COUNT(DISTINCT question_id) AS questions,
+                COUNT(DISTINCT CASE WHEN correct = 1 THEN question_id END) AS solved,
+                (SELECT COUNT(*) FROM practice_attempts f
+                  WHERE f.user_id = ?1 AND f.correct = 1
+                    AND f.rowid = (SELECT MIN(rowid) FROM practice_attempts g WHERE g.user_id = f.user_id AND g.question_id = f.question_id)) AS first_try,
+                (SELECT COUNT(DISTINCT p.lesson_id) FROM lesson_progress p JOIN lessons l ON l.id = p.lesson_id
+                  WHERE p.user_id = ?1 AND p.status = 'completed' AND l.status = 'published') AS completed_lessons
+         FROM practice_attempts WHERE user_id = ?1`,
       )
       .bind(u.id),
     db.prepare(`SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND read_at IS NULL`).bind(u.id),
@@ -178,7 +186,32 @@ me.get("/me/dashboard", async (c) => {
       )
       .bind(u.id, u.id),
   ]);
-  const p = practice.results[0] as { attempts: number; correct: number; questions: number };
+  const p = practice.results[0] as { attempts: number; correct: number; questions: number; solved: number; first_try: number; completed_lessons: number };
+  // "Continue": the most recent lesson if it's unfinished, otherwise the next unfinished lesson in that course.
+  const recentRows = recent.results as Record<string, string>[];
+  const last = recentRows[0];
+  let next: { title: string; courseTitle: string; href: string; kind: "resume" | "next" } | null = null;
+  const hrefOf = (r: Record<string, string>) => (r.unit_slug ? `/courses/${r.course_slug}/units/${r.unit_slug}/lessons/${r.slug}` : `/courses/${r.course_slug}`);
+  if (last && last.status !== "completed") {
+    next = { title: last.title, courseTitle: last.course_title, href: hrefOf(last), kind: "resume" };
+  } else if (last) {
+    const [order, done] = await db.batch([
+      db
+        .prepare(
+          `SELECT l.id, l.slug, l.title, u.slug AS unit_slug ${PLACEMENT_JOINS}
+           WHERE c.id = ? AND ${VISIBLE_PLACEMENT} ORDER BY u.position, ch.position, cl.position`,
+        )
+        .bind(last.course_id),
+      db.prepare(`SELECT lesson_id FROM lesson_progress WHERE user_id = ? AND course_id = ? AND status = 'completed'`).bind(u.id, last.course_id),
+    ]);
+    const lessons = order.results as { id: string; slug: string; title: string; unit_slug: string }[];
+    const finished = new Set((done.results as { lesson_id: string }[]).map((r) => r.lesson_id));
+    const at = lessons.findIndex((l) => l.id === last.lesson_id);
+    const upcoming = [...lessons.slice(at + 1), ...lessons.slice(0, Math.max(at, 0))].find((l) => !finished.has(l.id));
+    if (upcoming) {
+      next = { title: upcoming.title, courseTitle: last.course_title, href: `/courses/${last.course_slug}/units/${upcoming.unit_slug}/lessons/${upcoming.slug}`, kind: "next" };
+    }
+  }
   return c.json({
     user: u,
     enrollments: (enrolled.results as Record<string, string | number>[]).map((r) => ({
@@ -186,11 +219,10 @@ me.get("/me/dashboard", async (c) => {
       subject: { slug: r.subject_slug, name: r.subject_name },
       totalLessons: r.total, completedLessons: r.completed,
     })),
-    recent: (recent.results as Record<string, string>[]).map((r) => ({
-      status: r.status, updatedAt: r.updated_at, title: r.title, courseTitle: r.course_title,
-      href: r.unit_slug ? `/courses/${r.course_slug}/units/${r.unit_slug}/lessons/${r.slug}` : `/courses/${r.course_slug}`,
-    })),
-    practice: { attempts: p.attempts, correct: p.correct, questions: p.questions },
+    recent: recentRows.map((r) => ({ status: r.status, updatedAt: r.updated_at, title: r.title, courseTitle: r.course_title, href: hrefOf(r) })),
+    next,
+    completedLessons: p.completed_lessons,
+    practice: { attempts: p.attempts, correct: p.correct, questions: p.questions, solved: p.solved, firstTry: p.first_try },
     masteredLessons: (mastery.results[0] as { mastered: number }).mastered,
     unreadNotifications: (unread.results[0] as { n: number }).n,
     bookmarkCount: (bookmarks.results[0] as { n: number }).n,

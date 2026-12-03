@@ -13,7 +13,9 @@ import type { CourseLevel } from "../../../shared/types";
 interface Dashboard {
   enrollments: { id: string; slug: string; title: string; level: CourseLevel; subject: { slug: string; name: string }; totalLessons: number; completedLessons: number }[];
   recent: { status: string; updatedAt: string; title: string; courseTitle: string; href: string }[];
-  practice: { attempts: number; correct: number; questions: number };
+  next: { title: string; courseTitle: string; href: string; kind: "resume" | "next" } | null;
+  completedLessons: number;
+  practice: { attempts: number; correct: number; questions: number; solved: number; firstTry: number };
   masteredLessons: number;
   unreadNotifications: number;
   bookmarkCount: number;
@@ -27,24 +29,24 @@ export function DashboardPage() {
   if (d.status === "loading") return <Loading rows={4} />;
   if (d.status === "error") return <ErrorState error={d.error} onRetry={d.retry} />;
   const x = d.data;
-  const cont = x.recent.find((r) => r.status !== "completed") ?? x.recent[0];
+  const cont = x.next;
   return (
     <div className="space-y-6">
-      <PageHeader className="!pt-0" title={`Hi, ${user?.displayName}`} lead={params.get("welcome") ? "Your account is ready. Confirm your email, then pick a course to start." : "Here's where you left off."} />
+      <PageHeader className="!pt-0" title={`Hi, ${user?.displayName}`} lead={params.get("welcome") ? (user?.emailVerified ? "Your account is ready. Pick a course to start." : "Your account is ready. Confirm your email, then pick a course to start.") : x.recent.length ? "Here's where you left off." : "Pick a course to start."} />
       {cont && (
         <Link to={cont.href} className="card flex items-center gap-4 border-primary/40 bg-primary-soft p-5 hover:shadow-[var(--shadow-lift)]">
           <PlayCircle aria-hidden className="size-10 shrink-0 text-primary" />
           <div className="min-w-0">
-            <p className="text-sm text-muted">Continue learning · {cont.courseTitle}</p>
+            <p className="text-sm text-muted">{cont.kind === "next" ? "Up next" : "Continue learning"} · {cont.courseTitle}</p>
             <p className="truncate font-display text-xl font-semibold">{cont.title}</p>
           </div>
         </Link>
       )}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Stat icon={<BookOpen />} label="Courses" value={x.enrollments.length} />
-        <Stat icon={<CheckCircle2 />} tone="success" label="Lessons completed" value={x.enrollments.reduce((a, e) => a + e.completedLessons, 0)} />
-        <Stat icon={<Target />} tone="chemistry" label="Practice accuracy" value={x.practice.attempts ? `${Math.round((x.practice.correct / x.practice.attempts) * 100)}%` : "–"} hint={`${x.practice.attempts} attempts on ${x.practice.questions} questions`} />
-        <Stat icon={<Flame />} tone="math" label="Lessons mastered" value={x.masteredLessons} hint="Every practice question answered correctly" />
+        <Stat icon={<CheckCircle2 />} tone="success" label="Lessons completed" value={x.completedLessons} />
+        <Stat icon={<Target />} tone="chemistry" label="Questions solved" value={x.practice.solved} hint={x.practice.questions ? `${x.practice.firstTry} right on the first try · ${x.practice.questions} tried` : "None tried yet"} />
+        <Stat icon={<Flame />} tone="math" label="Lessons mastered" value={x.masteredLessons} hint="Every question in the lesson solved" />
       </div>
       <Section title="My courses" actions={<ButtonLink to="/courses" variant="secondary" size="sm">Find a course</ButtonLink>}>
         {x.enrollments.length === 0 ? (
