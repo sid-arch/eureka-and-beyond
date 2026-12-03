@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Deploys to Cloudflare Pages.
-#   bash scripts/deploy.sh staging      → https://staging.eureka-and-beyond.pages.dev (separate database)
-#   bash scripts/deploy.sh production   → https://eureka-and-beyond.pages.dev
+#   bash scripts/deploy.sh staging      → https://staging.eurekastem.pages.dev (separate database)
+#   bash scripts/deploy.sh production   → https://eurekastem.pages.dev
 # Safe to re-run: databases and the project are created only if missing, remote
 # databases are backed up before migrating, and only pending migrations run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 TARGET="${1:-}"
-PROJECT=eureka-and-beyond
+PROJECT=eurekastem
 case "$TARGET" in
   staging)    DB=eureka-db-staging; ENV_ARGS=(--env preview); BRANCH=staging ;;
   production) DB=eureka-db;         ENV_ARGS=();              BRANCH=main ;;

@@ -29,7 +29,7 @@ To see verification and reset links locally: `npx wrangler d1 execute eureka-db 
 | `npm run typecheck` / `npm run build` | Type-check; production build |
 | `npm run content:check` / `content:build` | Validate content sources; regenerate content migrations |
 | `npm run bootstrap:owner -- --email … [--local \| --remote] [--env preview]` | Create the single Owner account (refuses if one exists) |
-| `npm run deploy:staging` | Deploy to https://staging.eureka-and-beyond.pages.dev with its own database |
+| `npm run deploy:staging` | Deploy to https://staging.eurekastem.pages.dev with its own database |
 | `npm run deploy:prod` | Back up, migrate and deploy production |
 
 ## Deploying

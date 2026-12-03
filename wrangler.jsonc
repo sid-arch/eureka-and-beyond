@@ -1,10 +1,10 @@
 {
   // Eureka and Beyond on Cloudflare Pages.
-  //   Production: https://eureka-and-beyond.pages.dev  (branch "main", top-level config)
-  //   Staging:    https://staging.eureka-and-beyond.pages.dev  (branch "staging", env.preview)
+  //   Production: https://eurekastem.pages.dev  (branch "main", top-level config)
+  //   Staging:    https://staging.eurekastem.pages.dev  (branch "staging", env.preview)
   // Staging has its own database, so testing never touches production data.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "eureka-and-beyond",
+  "name": "eurekastem",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-11-01",
   "d1_databases": [
@@ -17,7 +17,7 @@
   ],
   "vars": {
     "APP_ENV": "production",
-    "PUBLIC_SITE_URL": "https://eureka-and-beyond.pages.dev"
+    "PUBLIC_SITE_URL": "https://eurekastem.pages.dev"
     // Email: set RESEND_API_KEY and EMAIL_FROM as secrets to enable sign-up and resets.
   },
   "env": {
@@ -32,7 +32,7 @@
       ],
       "vars": {
         "APP_ENV": "staging",
-        "PUBLIC_SITE_URL": "https://staging.eureka-and-beyond.pages.dev",
+        "PUBLIC_SITE_URL": "https://staging.eurekastem.pages.dev",
         // Staging stores emails in the email_outbox table instead of sending them.
         "MAIL_DRIVER": "log"
       }

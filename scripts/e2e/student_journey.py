@@ -13,7 +13,7 @@ BASE = sys.argv[1].rstrip("/")
 WIDTH = int(sys.argv[sys.argv.index("--width") + 1]) if "--width" in sys.argv else 375
 SHOTS = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else None
 LESSON = "/courses/geometry/units/transformations/lessons/translations"
-if "eureka-and-beyond.pages.dev" in BASE and "staging" not in BASE:
+if any(h in BASE for h in ("eurekastem.pages.dev", "eureka-and-beyond.pages.dev")) and "staging" not in BASE:
     sys.exit("Refusing to create test accounts on production.")
 
 USER = "e2e_" + secrets.token_hex(4)

@@ -43,7 +43,7 @@ Browser ──► Cloudflare edge
                               └─ bindings: D1 (DB), R2 (uploads, D4+), Turnstile, email API
 ```
 
-- **Hosting: Cloudflare Pages** (`eureka-and-beyond.pages.dev`), chosen over `*.workers.dev` so the account name never appears in the URL and existing workers.dev sites are untouched. Static files serve the SPA; `functions/api/[[path]].ts` runs the Hono API. The same `worker/index.ts` can still be deployed as a standalone Worker later if needed.
+- **Hosting: Cloudflare Pages** (`eurekastem.pages.dev`), chosen over `*.workers.dev` so the account name never appears in the URL and existing workers.dev sites are untouched. Static files serve the SPA; `functions/api/[[path]].ts` runs the Hono API. The same `worker/index.ts` can still be deployed as a standalone Worker later if needed.
 - **One origin** for the SPA and the API. No CORS surface, cookies can be `SameSite=Strict`, one deploy.
 - **Hono** for routing: small, typed, Workers-native.
 - **D1** is the source of truth; **raw SQL migrations** are authoritative. Queries are hand-written and parameterized. No ORM yet; if the admin CRUD grows large, Drizzle can be layered over the existing schema without changing it.
