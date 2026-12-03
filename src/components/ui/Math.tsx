@@ -4,33 +4,38 @@ import { Fragment, useLayoutEffect, useMemo, useRef, useState } from "react";
 const MIN_SCALE = 0.5;
 const STACK_BELOW = 0.75;
 
-/** Splits LaTeX at top-level \quad/\qquad separators (outside braces), dropping a trailing comma before them. */
+/**
+ * Splits LaTeX into separate formulas at top-level separators: \quad, \qquad, or a comma
+ * followed by a spacing command (", \;", ", \ ", ", \,"). Never splits inside braces or
+ * inside \begin...\end environments (those already lay out their own lines).
+ */
 export function splitAtQuads(latex: string): string[] {
+  if (latex.includes("\\begin")) return [latex];
   const parts: string[] = [];
   let depth = 0, start = 0;
   for (let i = 0; i < latex.length; i++) {
     const c = latex[i];
     if (c === "{") depth++;
     else if (c === "}") depth--;
-    else if (depth === 0 && latex.startsWith("\\quad", i) && !/[a-zA-Z]/.test(latex[i + 5] ?? "")) {
-      parts.push(latex.slice(start, i)); start = i + 5;
-    } else if (depth === 0 && latex.startsWith("\\qquad", i)) {
-      parts.push(latex.slice(start, i)); start = i + 6;
-    }
+    if (depth !== 0) continue;
+    const quad = /^\\q?quad(?![a-zA-Z])/.exec(latex.slice(i));
+    const comma = c === "," ? /^,\s*\\[;, ](?![a-zA-Z])/.exec(latex.slice(i)) : null;
+    const sep = quad ?? comma;
+    if (sep) { parts.push(latex.slice(start, i)); start = i + sep[0].length; i = start - 1; }
   }
   parts.push(latex.slice(start));
-  return parts.map((p) => p.trim().replace(/^,|,\s*$|\\[,;:!]\s*$/g, "").trim()).filter(Boolean);
+  return parts.map((p) => p.trim().replace(/^,\s*/, "").replace(/,\s*$/, "").replace(/\\[,;:! ]\s*$/, "").trim()).filter(Boolean);
 }
 
-/**
- * Renders LaTeX with KaTeX, including MathML so screen readers can read it.
- * With `fit` (the default for display math), an equation wider than its box is
- * scaled down to fit instead of scrolling sideways. It never goes below half
- * size; only an equation that still doesn't fit at that size may scroll.
- */
 export function Math({ latex, display = false, fit = display, className }: { latex: string; display?: boolean; fit?: boolean; className?: string }) {
   const parts = useMemo(() => (display && fit ? splitAtQuads(latex) : [latex]), [latex, display, fit]);
   const [stacked, setStacked] = useState(false);
+  // Last resort for one long formula: let KaTeX break the line at relations and operators.
+  const [wrapped, setWrapped] = useState(false);
+  const wrappedHtml = useMemo(
+    () => (wrapped ? katex.renderToString(`\\displaystyle ${latex}`, { displayMode: false, throwOnError: false, output: "htmlAndMathml", strict: "ignore", trust: false }) : ""),
+    [wrapped, latex],
+  );
   const html = useMemo(
     () => katex.renderToString(latex, { displayMode: display, throwOnError: false, output: "htmlAndMathml", strict: "ignore", trust: false }),
     [latex, display],
@@ -43,14 +48,16 @@ export function Math({ latex, display = false, fit = display, className }: { lat
     if (!o || !i) return;
     const apply = () => {
       i.style.fontSize = "";
-      const avail = o.clientWidth;
+      // Inline math sizes to its own content, so compare against the space its line has.
+      const avail = display ? o.clientWidth : (o.parentElement?.clientWidth ?? o.clientWidth);
       const natural = i.scrollWidth;
-      if (avail > 0 && natural > avail) {
+      if (avail > 0 && natural > avail + 2) {
         // Several formulas on one line: stack them instead of shrinking a lot.
         if (parts.length > 1 && avail / natural < STACK_BELOW) { setStacked(true); return; }
+        if (display && parts.length === 1 && (avail / natural) * 0.98 < MIN_SCALE && !latex.includes("\\begin")) { setWrapped(true); return; }
         const k = Math_.max(MIN_SCALE, (avail / natural) * 0.98);
         i.style.fontSize = `${k}em`;
-        o.style.overflowX = natural * k > avail + 1 ? "auto" : "hidden";
+        o.style.overflowX = natural * k > avail + 2 ? "auto" : "hidden";
       } else {
         o.style.overflowX = "hidden";
       }
@@ -61,6 +68,9 @@ export function Math({ latex, display = false, fit = display, className }: { lat
     void document.fonts?.ready.then(apply);
     return () => ro.disconnect();
   }, [fit, html, parts.length]);
+  if (wrapped) {
+    return <div className={cx("math-wrap text-center", className)} dangerouslySetInnerHTML={{ __html: wrappedHtml }} />;
+  }
   if (stacked) {
     return <div className={cx("space-y-1", className)}>{parts.map((p, i) => <Math key={i} display fit latex={p} />)}</div>;
   }

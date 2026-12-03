@@ -198,6 +198,7 @@
   .math-fit-inner { width: max-content; max-width: none; margin-inline: auto; }
   .math-fit-inner > .katex-display { overflow: visible; }
   .math-left .math-fit-inner { margin-inline: 0; }
+  .math-wrap .katex { white-space: normal; }
   .math-left .katex-display, .math-left .katex-display > .katex { text-align: left; }
 
   input[type="range"].range {
