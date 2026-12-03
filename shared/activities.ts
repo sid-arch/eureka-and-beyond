@@ -3,6 +3,18 @@
 // lives in src/components/sims. Parameters listed here are what the content
 // editor offers; each component validates and clamps its own inputs.
 
+import { DEFS_P1 } from "./activity-groups/p1.ts";
+import { DEFS_P2 } from "./activity-groups/p2.ts";
+import { DEFS_P3 } from "./activity-groups/p3.ts";
+import { DEFS_P4 } from "./activity-groups/p4.ts";
+import { DEFS_C1 } from "./activity-groups/c1.ts";
+import { DEFS_C2 } from "./activity-groups/c2.ts";
+import { DEFS_C3 } from "./activity-groups/c3.ts";
+import { DEFS_M1 } from "./activity-groups/m1.ts";
+import { DEFS_M2 } from "./activity-groups/m2.ts";
+import { DEFS_M3 } from "./activity-groups/m3.ts";
+import { DEFS_M4 } from "./activity-groups/m4.ts";
+
 export interface ActivityParam {
   key: string;
   label: string;
@@ -22,7 +34,7 @@ export interface ActivityDef {
   params: ActivityParam[];
 }
 
-export const ACTIVITY_DEFS: ActivityDef[] = [
+const BASE_DEFS: ActivityDef[] = [
   {
     id: "vertex-explorer",
     title: "Parabola explorer",
@@ -857,6 +869,21 @@ export const ACTIVITY_DEFS: ActivityDef[] = [
       { key: "case", label: "Integrand", type: "select", default: "cos", options: ["cos", "exp", "power"] },
     ],
   },
+];
+
+export const ACTIVITY_DEFS: ActivityDef[] = [
+  ...BASE_DEFS,
+  ...DEFS_P1,
+  ...DEFS_P2,
+  ...DEFS_P3,
+  ...DEFS_P4,
+  ...DEFS_C1,
+  ...DEFS_C2,
+  ...DEFS_C3,
+  ...DEFS_M1,
+  ...DEFS_M2,
+  ...DEFS_M3,
+  ...DEFS_M4,
 ];
 
 export const ACTIVITY_IDS = ACTIVITY_DEFS.map((a) => a.id);

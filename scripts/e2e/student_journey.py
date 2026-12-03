@@ -63,11 +63,10 @@ async def main():
         assert "Confirm your email" not in await pg.locator("main").inner_text()
         ok(f"signed up as {USER}; recovery code shown, downloadable, required before continuing; no email prompt")
 
-        # 2. Enroll in a course.
+        # 2. No enrol step: opening a lesson adds its course to "My courses".
         await pg.goto(BASE + "/courses/geometry")
-        await pg.get_by_role("button", name=re.compile("Enroll|Start|Add to my courses", re.I)).first.click()
-        await pg.wait_for_timeout(800)
-        ok("enrolled in Geometry")
+        assert await pg.get_by_role("button", name=re.compile("^Enroll", re.I)).count() == 0
+        ok("course page has no Enroll button")
 
         # 3. Practice: a wrong answer, then the right one.
         await pg.goto(BASE + LESSON)

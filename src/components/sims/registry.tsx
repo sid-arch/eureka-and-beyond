@@ -3,6 +3,18 @@ import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "re
 import { ACTIVITY_DEFS } from "../../../shared/activities";
 import { Skeleton } from "../ui";
 import type { Params, SimProps } from "./shell";
+import { SIMS_P1 } from "./groups/reg-p1";
+import { SIMS_P2 } from "./groups/reg-p2";
+import { SIMS_P3 } from "./groups/reg-p3";
+import { SIMS_P4 } from "./groups/reg-p4";
+import { SIMS_C1 } from "./groups/reg-c1";
+import { SIMS_C2 } from "./groups/reg-c2";
+import { SIMS_C3 } from "./groups/reg-c3";
+import { SIMS_M1 } from "./groups/reg-m1";
+import { SIMS_M2 } from "./groups/reg-m2";
+import { SIMS_M3 } from "./groups/reg-m3";
+import { SIMS_M4 } from "./groups/reg-m4";
+
 
 const mathSims = () => import("./math-graphs");
 const statSims = () => import("./stats");
@@ -113,6 +125,17 @@ export const SIMS: Record<string, LazyExoticComponent<ComponentType<SimProps>>> 
   "rlc-circuit": pick(physics8Sims, "RLCCircuit"),
   constructions: pick(geometry2Sims, "Constructions"),
   "u-substitution": pick(calculus2Sims, "USubstitution"),
+  ...SIMS_P1,
+  ...SIMS_P2,
+  ...SIMS_P3,
+  ...SIMS_P4,
+  ...SIMS_C1,
+  ...SIMS_C2,
+  ...SIMS_C3,
+  ...SIMS_M1,
+  ...SIMS_M2,
+  ...SIMS_M3,
+  ...SIMS_M4,
 };
 
 export function Sim({ id, params }: { id: string; params?: Params }) {

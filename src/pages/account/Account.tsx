@@ -104,7 +104,7 @@ export function MyCoursesPage() {
       {d.status === "loading" && <Loading />}
       {d.status === "error" && <ErrorState error={d.error} onRetry={d.retry} />}
       {d.data && (d.data.enrollments.length === 0 ? (
-        <EmptyState icon={<BookOpen />} title="No courses yet" action={<ButtonLink to="/courses">Browse courses</ButtonLink>} />
+        <EmptyState icon={<BookOpen />} title="No courses yet" action={<ButtonLink to="/courses">Browse courses</ButtonLink>}>A course appears here as soon as you open one of its lessons.</EmptyState>
       ) : (
         <ul className="space-y-3">
           {d.data.enrollments.map((e) => (
@@ -115,7 +115,7 @@ export function MyCoursesPage() {
                 <ProgressBar className="mt-2 max-w-sm" value={e.completedLessons} max={e.totalLessons || 1} tone="success" label="Progress" />
                 <p className="mt-1 text-xs text-muted">{e.completedLessons} of {e.totalLessons} lessons completed</p>
               </div>
-              <Button variant="ghost" size="sm" onClick={async () => { await api.del(`/me/enrollments/${e.slug}`); d.reload(); }}>Leave course</Button>
+              <Button variant="ghost" size="sm" onClick={async () => { await api.del(`/me/enrollments/${e.slug}`); d.reload(); }}>Remove from my courses</Button>
             </li>
           ))}
         </ul>

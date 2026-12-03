@@ -1,10 +1,10 @@
-import { ArrowLeft, ArrowRight, BookmarkCheck, BookmarkPlus, CheckCircle2, ChevronDown, Circle, CircleDashed, Clock, ExternalLink, MessageSquareWarning, PlayCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, Circle, CircleDashed, Clock, ExternalLink, MessageSquareWarning, PlayCircle } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import type { CourseDetail, UnitDetail } from "../../../shared/types";
 import { FeedbackDialog } from "../../components/lesson/Community";
-import { Alert, Badge, Button, ButtonLink, Container, ErrorState, LevelBadge, Loading, PageHeader, ProgressBar, SubjectMark, cx } from "../../components/ui";
-import { api, useApi } from "../../lib/api";
+import { Alert, Badge, ButtonLink, Container, ErrorState, LevelBadge, Loading, PageHeader, ProgressBar, SubjectMark, cx } from "../../components/ui";
+import { useApi } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { subjectStyle } from "../../lib/subjects";
 import { NotFoundPage } from "./NotFound";
@@ -29,21 +29,13 @@ export function CoursePage() {
 
 function CourseBody({ c }: { c: CourseDetail }) {
   const { user } = useAuth();
-  const navigate = useNavigate();
   const st = subjectStyle(c.subject.slug);
-  const { progress, enrolled, reloadEnroll } = useCourseProgress(c.slug);
+  const { progress } = useCourseProgress(c.slug);
   const [openUnits, setOpenUnits] = useState<Record<string, boolean>>(() => Object.fromEntries(c.units.map((u) => [u.slug, u.lessonCount > 0])));
   const [feedback, setFeedback] = useState(false);
   const completed = Object.values(progress).filter((s) => s === "completed").length;
   const firstReady = c.units.flatMap((u) => u.chapters.flatMap((ch) => ch.lessons.filter((l) => l.slug).map((l) => ({ unit: u.slug, slug: l.slug! }))));
   const next = firstReady.find((l) => progress[l.slug] !== "completed") ?? firstReady[0];
-
-  const toggleEnroll = async () => {
-    if (!user) return navigate(`/login?next=/courses/${c.slug}`);
-    if (enrolled) await api.del(`/me/enrollments/${c.slug}`);
-    else await api.put(`/me/enrollments/${c.slug}`);
-    reloadEnroll();
-  };
 
   return (
     <>
@@ -56,10 +48,6 @@ function CourseBody({ c }: { c: CourseDetail }) {
             actions={
               <>
                 {next && <ButtonLink to={`/courses/${c.slug}/units/${next.unit}/lessons/${next.slug}`} size="lg"><PlayCircle aria-hidden className="size-5" /> {completed ? "Continue" : "Start learning"}</ButtonLink>}
-                <Button variant="secondary" size="lg" onClick={toggleEnroll} disabled={!!user && !user.emailVerified} title={user && !user.emailVerified ? "Verify your email to enroll" : undefined}>
-                  {enrolled ? <BookmarkCheck aria-hidden className="size-5" /> : <BookmarkPlus aria-hidden className="size-5" />}
-                  {enrolled ? "Enrolled" : "Enroll"}
-                </Button>
               </>
             }
           >
@@ -69,8 +57,8 @@ function CourseBody({ c }: { c: CourseDetail }) {
             </div>
             {user && firstReady.length > 0 && (
               <div className="mt-5 max-w-xl">
-                <div className="mb-1.5 text-xs text-muted">You've completed {completed} of {c.plannedLessonCount} lessons</div>
-                <ProgressBar value={completed} max={c.plannedLessonCount || 1} tone={c.subject.slug === "physics" ? "physics" : c.subject.slug === "chemistry" ? "chemistry" : "math"} label="Your progress" />
+                <div className="mb-1.5 text-xs text-muted">You've completed {completed} of {firstReady.length} available lessons</div>
+                <ProgressBar value={completed} max={firstReady.length || 1} tone={c.subject.slug === "physics" ? "physics" : c.subject.slug === "chemistry" ? "chemistry" : "math"} label="Your progress" />
               </div>
             )}
           </PageHeader>
