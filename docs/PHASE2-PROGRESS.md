@@ -106,3 +106,17 @@ The public site (`eureka-and-beyond.pages.dev`) is still the original version: 1
 - 2026-12-02 20:45 CT: **Moved to Cloudflare Workers: https://eurekastem.siddharthsureshh.workers.dev** (staging: https://eurekastem-staging.siddharthsureshh.workers.dev, noindex). Reason: the school's Cisco Umbrella domain list blocks `*.pages.dev` (owner's screenshot); a test page on `*.workers.dev` loaded on the school laptop. Same code and databases (production backed up first); `functions/` removed, `wrangler.jsonc` is now a Worker config with static assets (`run_worker_first: /api/*`, SPA fallback); `_headers` (CSP etc.) still applies; staging adds `X-Robots-Tag: noindex` at deploy. Checks: local `wrangler dev` + the 11-step student journey; 90/90 tests; production pages, API and 1,149 formulas respond. All four old `pages.dev` addresses (eurekastem and eureka-and-beyond, production and staging) and the test Worker `eureka-and-beyond` 301-redirect to the matching path. The Cloudflare token was replaced by the owner (now includes Workers Scripts: Edit); never stored in files.
 - 2026-12-02 21:00 CT: Enroll button removed (courses join "My courses" when a lesson is opened; "Remove from my courses" on that page); course progress counts available lessons, not planned ones. Equations now scale to fit their box (min 50%) and stack \quad-separated formulas on narrow screens; at 375 px, 13 formula cards and a few worked-example lines still scroll (to finish). Not yet deployed: the Experiments build is in progress.
 - **In progress: an Experiment for every lesson.** 357 of 634 lessons had none (138 physics/chemistry, 219 math). Eleven helpers (groups p1–p4, c1–c3, m1–m4; brief in /home/claude/newsims/PROMPT.md, lesson lists in /home/claude/newsims/*.txt) build new sims in src/components/sims/groups/, register them in reg-<group>.tsx and shared/activity-groups/<group>.ts, and append activity blocks to their lessons. Each writes /home/claude/newsims/<group>-report.md. If stopped by a usage limit, resume each helper; then typecheck, content:check, tests, visual check, deploy staging → production.
+
+## Planned for next week (owner decision, 2026-12-03): a separate lesson for every course slot
+
+**Why:** lessons are shared between courses, which confuses students. Example: in AP Precalculus, "Semi-log plots" opens the shared lesson titled "Logarithmic scales and modeling data", right after a similar-looking lesson, so it feels like being sent back.
+
+**Measured 2026-12-03 on the live site:** 1,156 lesson listings across 24 courses, all with real content, but only 634 distinct lessons; 352 of them appear in 2+ courses (for example algebra-readiness, algebra-1 and algebra-1-honors share "Variables and expressions"). In the outlines, 97 slots show a different title from the lesson they open (for example precalculus "Radian and degree measure" opens "Arc length and radian measure"). No lesson appears twice in the same course.
+
+**The job:** every slot gets its own lesson, written for that course and level (honors and AP versions go deeper, not copies), titled exactly as the slot. That's about 522 new lessons (1,156 − 634) with the same standards as the existing ones:
+- explanation and worked examples
+- 4 or more practice questions with progressive hints
+- an Experiment
+- independent answer checking, the KaTeX check and the giveaway scan
+
+Database ids depend on positions, so this needs new lesson slugs and outline changes, not edits to the shared lessons; existing student progress stays attached to the lessons it was recorded on.
