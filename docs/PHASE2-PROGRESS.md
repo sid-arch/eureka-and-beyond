@@ -120,3 +120,7 @@ The public site (`eureka-and-beyond.pages.dev`) is still the original version: 1
 - independent answer checking, the KaTeX check and the giveaway scan
 
 Database ids depend on positions, so this needs new lesson slugs and outline changes, not edits to the shared lessons; existing student progress stays attached to the lessons it was recorded on.
+
+**Also next week (owner, 2026-12-03):**
+- **Experiments for every lesson.** Paused, not finished: 357 lessons had none when this started (138 physics/chemistry, 219 math). Eleven helpers got partway before usage limits; their unfinished work is in the working copy only (not committed, not deployed): src/components/sims/groups/, shared/activity-groups/, tests/sims-*.test.ts, and activity blocks appended to some lessons. Brief: /home/claude/newsims/PROMPT.md; lists: /home/claude/newsims/<group>.txt. Resume each helper, then review everything before deploying. The new separate lessons need Experiments too, so plan the two together.
+- **More in-depth explanations.** Lessons should explain more: deeper reasoning (why, not just how), more worked examples (including harder ones), common mistakes, and connections to the next topics. Apply to existing lessons and to the new ones; honors and AP go deeper still.
