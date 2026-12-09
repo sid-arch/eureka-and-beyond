@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,19 @@ export default lesson({
     def("Angular impulse", r`$\int_{t_1}^{t_2}\tau\,dt = \Delta L$: the area under a torque–time graph.`),
     callout("note", "Straight-line motion", r`A particle moving in a straight line at constant velocity has constant angular momentum about any point, because no torque acts on it.`),
     callout("application", "Where this shows up", r`Reaction wheels in satellites trade angular momentum with the craft to point telescopes precisely.`),
+    activity("cross-product-3d", {
+      title: "L = r × p for a moving particle",
+      params: { mode: "momentum", rx: 3, ry: 0, Fx: 0, Fy: 4, mass: 2, az: 30, el: 25 },
+      steps: [
+        { title: "The lesson's example", body: "m = 2 kg at r = (3, 0) m with v = (0, 4) m/s: Lz = m(xvy − yvx) = 2(3 × 4) = 24 kg·m²/s, pointing along +z.", params: { mode: "momentum", rx: 3, ry: 0, Fx: 0, Fy: 4, mass: 2, az: 30, el: 25 } },
+        { title: "Let it move", body: "Press Move the particle. r grows and the angle between r and p shrinks, but r⊥ stays 3 m, so L stays 24 kg·m²/s: no force means no torque and no change in L.", params: { mode: "momentum", rx: 3, ry: 0, Fx: 0, Fy: 4, mass: 2, az: 0, el: 90 } },
+        { title: "Aimed at the pivot", body: "If the velocity points straight toward the origin, r and p are parallel and L = 0.", params: { mode: "momentum", rx: 3, ry: 0, Fx: -3, Fy: 0, mass: 2, az: 30, el: 25 } },
+      ],
+    }),
+    activity("angular-impulse", {
+      title: "Angular impulse: ∫τ dt = ΔL",
+      params: { shape: "triangle", tau: 6, dur: 2, I: 1, w0: 0 },
+    }),
   ],
   questions: [
     num(2, r`A torque τ(t) = 3t² N·m acts on a wheel from rest (I = 0.5 kg·m²) for 2 s. Find ω afterward.`, 16, { unit: "rad/s" }, ["ΔL = ∫τ dt, then ω = L/I.", "∫3t² dt from 0 to 2 = t³ = 8 kg·m²/s.", "ω = L/I with I = 0.5 kg·m²."], r`$\Delta L = t^3 = 8$, so $\omega = \frac{8}{0.5}$.`),

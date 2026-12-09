@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,18 @@ export default lesson({
       [r`a_c = \tfrac{0.8^2}{0.05} = 12.8\ \text{m/s}^2`, "For a point on the rim. The string itself has only $a_t$."],
     ]),
     callout("application", "Where this shows up", r`Film reels and tape drives must adjust ω as the radius of wound material changes to keep v steady.`),
+    activity("wheel-kinematics", {
+      title: "A string unwinding from a spool: v = rω, aₜ = rα, a꜀ = rω²",
+      params: { profile: "constant", w0: 0, alpha: 8, r: 0.05 },
+      steps: [
+        { title: "θ = 4t² on a 0.05 m spool", body: "Differentiating, ω = 8t and α = 8 rad/s². At t = 1 s the string moves at v = Rω = 0.4 m/s with aₜ = Rα = 0.4 m/s², while the rim also has a꜀ = Rω² = 3.2 m/s².", params: { profile: "constant", w0: 0, alpha: 8, r: 0.05 } },
+        { title: "Later", body: "At t = 2 s, ω = 16 rad/s: v = 0.8 m/s, aₜ is still 0.4 m/s², but a꜀ = 12.8 m/s² now dominates the total acceleration.", params: { profile: "constant", w0: 0, alpha: 8, r: 0.05 } },
+      ],
+    }),
+    activity("belt-drive", {
+      title: "No-slip connections: r₁ω₁ = r₂ω₂",
+      params: { r1: 0.1, r2: 0.04, w1: 6, wheel: true, wheelR: 0.35 },
+    }),
   ],
   questions: [
     num(2, r`A wheel of radius 0.3 m has ω(t) = 2t rad/s. Find the tangential acceleration of its rim.`, 0.6, { unit: "m/s²" }, ["$a_t$ = rα, with α = dω/dt.", "α = d(2t)/dt = 2 rad/s². Multiply by r = 0.3 m."], r`$r\alpha = 0.3(2)$.`),

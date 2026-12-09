@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,16 @@ export default lesson({
       [r`\tau_z = (1)(1) - (2)(3) = -5\ \text{N·m}`, "−k̂: clockwise."],
     ]),
     callout("application", "Where this shows up", r`Gyroscopes, bicycle wheels and spinning tops respond to torque vectors in surprising directions; robotics software computes joint torques with cross products.`),
+    activity("cross-product-3d", {
+      title: "τ = r × F in 3D: components, lever arm and the right-hand rule",
+      params: { mode: "torque", rx: 2, ry: 0, Fx: 0, Fy: 3, az: 30, el: 25 },
+      steps: [
+        { title: "r = 2î, F = 3ĵ", body: "τ = r × F = 6 k̂ N·m: the torque points up the z axis, and seen from above the turning is counterclockwise. Turn the view to see τ stand perpendicular to both r and F.", params: { mode: "torque", rx: 2, ry: 0, Fx: 0, Fy: 3, az: 30, el: 25 } },
+        { title: "r = (1, 2), F = (3, 1)", body: "τz = xFy − yFx = 1(1) − 2(3) = −5 N·m. The vector points down: clockwise seen from above. The lever arm is 5/√10 ≈ 1.58 m.", params: { mode: "torque", rx: 1, ry: 2, Fx: 3, Fy: 1, az: 30, el: 25 } },
+        { title: "Force along r", body: "F = (2, 4) is parallel to r = (1, 2): θ = 0, the parallelogram collapses, the line of action passes through the pivot and τ = 0.", params: { mode: "torque", rx: 1, ry: 2, Fx: 2, Fy: 4, az: 30, el: 25 } },
+        { title: "Top view", body: "Tilt to 90° to look straight down the z axis. The lever arm r⊥ is the perpendicular from the pivot to the dashed line of action, and |τ| = r⊥F.", params: { mode: "torque", rx: 1, ry: 2, Fx: 3, Fy: 1, az: 0, el: 90 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`r = (3, 0) m, F = (4, 5) N. Find $\tau_z$.`, 15, { unit: "N·m" }, ["$\\tau_z = xF_y - yF_x$.", "Here x = 3, y = 0, $F_x = 4$, $F_y = 5$. Substitute into $xF_y - yF_x$."], r`$3(5) - 0(4)$.`),

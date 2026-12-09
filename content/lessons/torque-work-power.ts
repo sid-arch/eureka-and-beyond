@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,15 @@ export default lesson({
       [r`\tfrac{25}{2\pi} \approx 4.0\ \text{revolutions}`, ""],
     ]),
     callout("application", "Where this shows up", r`Engine and motor ratings give torque and rpm, and power is their product: a drill delivering 0.5 N·m at 300 rad/s supplies 150 W.`),
+    activity("flywheel-work", {
+      title: "Area under the τ–θ graph, power and friction",
+      params: { profile: "rising", tau: 4, drive: 2, I: 2, friction: 0, w0: 0 },
+      steps: [
+        { title: "A torque that rises", body: "τ climbs from 0 to 4 N·m over 2 rad. The work is the triangle under the graph: ½ × 2 × 4 = 4 J, the first part of the lesson's example.", params: { profile: "rising", tau: 4, drive: 2, I: 2, friction: 0, w0: 0 } },
+        { title: "A steady torque", body: "4 N·m through 3 rad is a rectangle: 12 J. Watch the power readout τω climb as the wheel speeds up even though τ is constant.", params: { profile: "constant", tau: 4, drive: 3, I: 2, friction: 0, w0: 0 } },
+        { title: "Friction stops a spinning wheel", body: "No applied torque; the wheel starts with 50 J (I = 4 kg·m² at 5 rad/s). A 2 N·m friction torque removes 2 J per radian, so it stops after 25 rad.", params: { profile: "constant", tau: 0, drive: 1, I: 4, friction: 2, w0: 5 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`A motor exerts 0.5 N·m at 300 rad/s. Find its power.`, 150, { unit: "W" }, ["Rotational power is P = τω.", "Multiply 0.5 N·m by 300 rad/s."], r`$P = \tau\omega$.`),

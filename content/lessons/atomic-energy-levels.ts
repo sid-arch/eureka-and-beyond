@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,15 @@ export default lesson({
       [r`\lambda = \tfrac{1240}{10.2} \approx 122\ \text{nm}`, "Ultraviolet."],
     ]),
     callout("application", "Where this shows up", r`Neon signs, fireworks colors, sodium streetlights and lasers all come from specific transitions; astronomers read stars' compositions from their absorption lines.`),
+    activity("hydrogen-spectrum", { title: "Jump between hydrogen's energy levels and see the photon", params: { upper: 3, lower: 2, mode: "emission" } }),
+    activity("hydrogen-spectrum", {
+      title: "Walkthrough: one gap, one colour",
+      steps: [
+        { title: "H-alpha: 3 → 2", body: "The electron drops 1.89 eV and emits a 656 nm red photon, the colour of glowing nebulae.", params: { upper: 3, lower: 2, mode: "emission" } },
+        { title: "Lyman-alpha: 2 → 1", body: "A 10.2 eV drop gives a 122 nm ultraviolet photon, invisible to us.", params: { upper: 2, lower: 1, mode: "emission" } },
+        { title: "Absorption", body: "Going up from 2 to 3 needs exactly a 1.89 eV photon. Hydrogen gas absorbs that one wavelength and lets others through: a dark line.", params: { upper: 3, lower: 2, mode: "absorption" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`How much energy ionizes hydrogen from the n = 2 level?`, 3.4, { unit: "eV" }, ["Hydrogen's levels are $E_n = -\\frac{13.6\\text{ eV}}{n^2}$. Ionizing means raising the electron to E = 0.", "Find $E_2 = -\\frac{13.6}{2^2}$ eV. The energy needed is the gap from there up to 0."], r`$\frac{13.6}{4}$.`),

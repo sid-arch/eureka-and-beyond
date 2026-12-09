@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,16 @@ export default lesson({
       [r`v_a \approx 4960\ \text{m/s}`, ""],
     ]),
     callout("application", "Where this shows up", r`Transfer orbits to geostationary altitude and to Mars are ellipses planned with exactly these two conservation laws.`),
+    activity("orbit-launcher", {
+      title: "Perigee, apogee and escape: energy and angular momentum together",
+      params: { r0: 7, v: 8.5, areas: false },
+      steps: [
+        { title: "The lesson's satellite", body: "Launched sideways at perigee, r_p = 7 × 10⁶ m, at 8.5 km/s. With both E = ½v² − GM/r and rv conserved, the model puts apogee at about 1.215 × 10⁷ m, where the speed is about 4.9 km/s. (The lesson rounds apogee to 1.2 × 10⁷ m.)", params: { r0: 7, v: 8.5, areas: false } },
+        { title: "Equal areas", body: "The shaded wedges each take T/12. Near perigee the satellite moves fast along a short radius; near apogee it moves slowly along a long one, sweeping the same area.", params: { r0: 7, v: 8.5, areas: true } },
+        { title: "Just escaping", body: "√(2GM/r) at 7 × 10⁶ m is about 10.67 km/s. At 10.7 km/s the E bar is above zero and the path opens into a hyperbola.", params: { r0: 7, v: 10.7, areas: false } },
+        { title: "Circular orbit energy", body: "At the circular speed, about 7.55 km/s, K = GMm/(2r) and E = −GMm/(2r): the E bar is exactly half as deep as U.", params: { r0: 7, v: 7.55, areas: false } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`Find the escape speed from the Moon (M = 7.35 × 10²² kg, R = 1.74 × 10⁶ m), in km/s, to two decimal places.`, 2.37, { tolerance: 0.01, unit: "km/s" }, ["Escape speed: $v_{esc}$ = √(2GM/R), then convert m/s to km/s.", "2GM/R = 2(6.674 × 10⁻¹¹)(7.35 × 10²²)/(1.74 × 10⁶) ≈ 5.64 × 10⁶ m²/s².", "Take the square root and divide by 1000."], r`$\sqrt{\frac{2(6.674\times10^{-11})(7.35\times10^{22})}{1.74\times10^6}}$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,16 @@ export default lesson({
       [r`\text{receding: } 700\cdot\tfrac{343}{343 + 30} \approx 644\ \text{Hz}`, "The familiar drop in pitch as it passes."],
     ]),
     callout("application", "Where this shows up", r`Police radar, weather radar and Doppler ultrasound of blood flow all measure speed from frequency shifts; astronomers use the same idea with light (redshift).`),
+    activity("doppler-wavefronts", { title: "Drive a siren: see the wavefronts bunch up, then break the sound barrier", params: { mach: 0.5, frequency: 700 } }),
+    activity("doppler-wavefronts", {
+      title: "Walkthrough: from a parked siren to a sonic boom",
+      steps: [
+        { title: "Source at rest", body: "A 700 Hz siren standing still sends out evenly spaced circles. Listeners on both sides hear 700 Hz.", params: { mach: 0, frequency: 700 } },
+        { title: "The ambulance from the example", body: "At 30 m/s (Mach 0.09) the circles crowd together ahead and spread out behind: about 767 Hz approaching and 644 Hz receding.", params: { mach: 0.09, frequency: 700 } },
+        { title: "Faster source, bigger shift", body: "At Mach 0.5 the wavelength ahead is halved, so the pitch ahead doubles to 1400 Hz; behind it drops to about 467 Hz.", params: { mach: 0.5, frequency: 700 } },
+        { title: "Supersonic: the Mach cone", body: "Above Mach 1 the source outruns its own sound. The wavefronts overlap along a cone, and the pressure jump along it is the sonic boom. At Mach 2 the cone's half-angle is 30°.", params: { mach: 2, frequency: 700 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`A 500 Hz source approaches a still listener at 20 m/s (v = 343 m/s). What frequency is heard, to the nearest Hz?`, 531, { tolerance: 1, unit: "Hz" }, ["For a source moving toward a still listener, $f' = f\\frac{v}{v - v_s}$.", "Substitute: $500 \\times \\frac{343}{343 - 20}$, then round to the nearest Hz."], r`$500 \cdot \frac{343}{323} \approx 531$.`),

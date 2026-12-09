@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,15 @@ export default lesson({
       [r`v = r\omega = 0.3(10) = 3\ \text{m/s at}\ r = 0.3\ \text{m}`, ""],
     ]),
     callout("application", "Where this shows up", r`A car's speedometer counts wheel rotations and multiplies by the wheel radius; oversized tires make it read too low.`),
+    activity("wheel-kinematics", {
+      title: "Spin up a wheel: watch θ, ω and a point's speed grow",
+      params: { profile: "constant", w0: 0, alpha: 2, r: 0.3 },
+      steps: [
+        { title: "Start from rest", body: "α = 2 rad/s² from rest. Play to t = 5 s: ω reaches 10 rad/s, and the shaded area under the ω–t graph (the angle turned) is 25 rad, as in the lesson's example.", params: { profile: "constant", w0: 0, alpha: 2, r: 0.3 } },
+        { title: "Move the point inward", body: "Same wheel, point at r = 0.1 m. θ and ω are unchanged because every point on a rigid wheel shares them, but v = rω, aₜ = rα and a꜀ = rω² are all three times smaller.", params: { profile: "constant", w0: 0, alpha: 2, r: 0.1 } },
+        { title: "Slowing down", body: "Start at 10 rad/s with α = −2 rad/s². The tangential arrow points against the motion; the wheel stops at t = 5 s after 25 rad, then turns the other way.", params: { profile: "constant", w0: 10, alpha: -2, r: 0.3 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Convert 33.3 rpm (a vinyl record) to rad/s.`, 3.49, { tolerance: 0.01, unit: "rad/s" }, ["One revolution is $2\\pi$ radians, and one minute is 60 seconds.", "Compute $33.3 \\times \\frac{2\\pi}{60}$."], r`$33.3 \cdot \frac{2\pi}{60}$.`),

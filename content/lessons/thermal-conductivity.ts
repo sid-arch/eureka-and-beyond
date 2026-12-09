@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,16 @@ export default lesson({
     ]),
     callout("note", "Feeling temperature", r`Metal feels colder than wood at the same temperature because its high $k$ draws heat from your skin faster.`),
     callout("application", "Where this shows up", r`Double-pane windows trap a gas layer, cooking pans pair a copper base with a wooden handle, and insulation is sold by R-value, which is proportional to $\frac{L}{k}$.`),
+    activity("heat-conduction", { title: "Conduct heat through a wall: material, area, thickness and ΔT", params: { material: "glass", area: 1, thickness: 4, inside: 20, outside: 0 } }),
+    activity("heat-conduction", {
+      title: "Walkthrough: why insulation works",
+      steps: [
+        { title: "A single-pane window", body: "1 m² of 4 mm glass with a 20 °C difference: P = (0.8)(1)(20)/0.004 = 4000 W.", params: { material: "glass", area: 1, thickness: 4, inside: 20, outside: 0 } },
+        { title: "Fiberglass insulation", body: "10 m² of 10 cm fiberglass with the same difference loses only 80 W: low k and a thick layer.", params: { material: "fiberglass", area: 10, thickness: 100, inside: 20, outside: 0 } },
+        { title: "Copper conducts", body: "The same 4 mm slab in copper would carry about 2 MW: 500 times more than glass. That's why metal feels cold.", params: { material: "copper", area: 1, thickness: 4, inside: 20, outside: 0 } },
+      ],
+    }, "watch"),
+    activity("heating-curve", { title: "Same heat, different materials: compare specific heats", params: { mode: "mix", material: "copper", objMass: 1, objTemp: 100, waterMass: 1, waterTemp: 20 } }),
   ],
   questions: [
     num(2, r`A copper rod (k = 400) of cross-section 1 cm² and length 0.5 m has ends 100 °C apart. Find the heat flow.`, 8, { unit: "W" }, ["Use the conduction rate $P = \\frac{kA\\Delta T}{L}$.", "Convert the area: 1 cm² = $10^{-4}$ m². Then substitute k = 400, ΔT = 100 °C and L = 0.5 m."], r`$\frac{400(10^{-4})(100)}{0.5}$.`),

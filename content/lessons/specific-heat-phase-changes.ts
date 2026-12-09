@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,16 @@ export default lesson({
       [r`16 - 0.2T = 0.3T - 6 \Rightarrow T = 44\ °\text{C}`, ""],
     ]),
     callout("application", "Where this shows up", r`Water's high specific heat keeps coastal climates mild and makes it a good coolant; steam burns are worse than boiling-water burns because condensing steam releases its latent heat.`),
+    activity("heating-curve", { title: "Heat ice into steam: watch the slopes and the plateaus", params: { mode: "heat", mass: 1, power: 1000 } }),
+    activity("heating-curve", {
+      title: "Walkthrough: where the heat goes",
+      steps: [
+        { title: "Warming the ice", body: "Ice has a low specific heat (2090 J/(kg·°C)), so its temperature climbs quickly from −30 °C to 0 °C.", params: { mode: "heat", mass: 1, power: 1000, heat: 0.015 } },
+        { title: "Melting plateau", body: "Halfway through melting the temperature is stuck at 0 °C: the heat is breaking bonds, not speeding molecules up. Melting 1 kg takes 334 kJ.", params: { mode: "heat", mass: 1, power: 1000, heat: 0.073 } },
+        { title: "Boiling plateau", body: "Boiling 1 kg takes 2260 kJ, nearly seven times as much as melting. This is by far the longest part of the curve.", params: { mode: "heat", mass: 1, power: 1000, heat: 0.6 } },
+        { title: "Mixing: heat lost = heat gained", body: "The example: 0.2 kg of water at 80 °C mixed with 0.3 kg at 20 °C ends at 44 °C.", params: { mode: "mix", material: "water", objMass: 0.2, objTemp: 80, waterMass: 0.3, waterTemp: 20 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`How much heat warms 0.5 kg of aluminum (c = 900) by 30 °C?`, 13500, { unit: "J" }, ["Heat for a temperature change is $Q = mc\\Delta T$.", "Substitute: $0.5 \\times 900 \\times 30$."], r`$0.5(900)(30)$.`),

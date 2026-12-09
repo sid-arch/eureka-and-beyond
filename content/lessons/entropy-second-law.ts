@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,16 @@ export default lesson({
     ]),
     def("Refrigerators", r`A refrigerator uses work $W$ to move heat $Q_c$ out of a cold space. Its coefficient of performance is $COP = \frac{Q_c}{W}$, at most $\frac{T_c}{T_h - T_c}$.`),
     callout("application", "Where this shows up", r`Every real process, from friction to mixing cream into coffee, increases total entropy. It's why perpetual-motion machines are impossible and why heat pumps need an energy input, such as electricity, to move heat from cold to hot.`),
+    activity("entropy-spread", { title: "Remove the partition and watch entropy grow", params: { mode: "gas", particles: 60 } }),
+    activity("entropy-spread", {
+      title: "Walkthrough: spreading out and heat flow",
+      steps: [
+        { title: "Gas spreading out", body: "All particles start on the left (W = 1, S = 0). Remove the partition: the count drifts to about half on each side, where ln W is largest, and never comes back.", params: { mode: "gas", particles: 60 } },
+        { title: "Heat from hot to cold", body: "1000 J leaving 400 K lowers its entropy by 2.5 J/K; arriving at 300 K raises it by 3.33 J/K. Total +0.83 J/K: allowed.", params: { mode: "heat", hot: 400, cold: 300, heat: 1000, reverse: false } },
+        { title: "The reverse is forbidden", body: "The same 1000 J flowing by itself from cold to hot would lower total entropy by 0.83 J/K. The second law says it never happens without work.", params: { mode: "heat", hot: 400, cold: 300, heat: 1000, reverse: true } },
+      ],
+    }, "watch"),
+    activity("microstates", { title: "Count the microstates behind each split", params: { particles: 10, left: 5 } }),
   ],
   questions: [
     num(2, r`Find the maximum COP of a freezer at 268 K in a 298 K kitchen, to two decimal places.`, 8.93, { tolerance: 0.02 }, ["The best possible refrigerator is a Carnot refrigerator: $COP_{max} = \\frac{T_C}{T_H - T_C}$, using kelvin temperatures.", "Here $T_C$ = 268 K and $T_H$ = 298 K, so the denominator is 30 K. Evaluate $\\frac{268}{30}$."], r`$\frac{268}{30}$.`),

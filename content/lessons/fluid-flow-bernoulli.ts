@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,16 @@ export default lesson({
     ]),
     callout("note", "Lift", r`Bernoulli's principle explains part of airplane lift (faster air over the wing, lower pressure), along with the wing deflecting air downward (Newton's third law).`),
     callout("application", "Where this shows up", r`Putting your thumb over a hose, perfume atomizers, carburetors and a shower curtain drawn inward by the moving spray.`),
+    activity("bernoulli-pipe", { title: "Squeeze the pipe: faster flow, lower pressure", params: { mode: "pipe", a1: 8, a2: 2, v1: 1.5 } }),
+    activity("bernoulli-pipe", {
+      title: "Walkthrough: continuity, Bernoulli and Torricelli",
+      steps: [
+        { title: "The hose nozzle", body: "From 2 cm² to 0.5 cm² at 1.5 m/s: the area drops by 4, so the speed rises 4 times, to 6 m/s.", params: { mode: "pipe", a1: 2, a2: 1, v1: 1.5, rise: 0 } },
+        { title: "2 m/s to 6 m/s", body: "Speeding up from 2 to 6 m/s in a level pipe lowers the pressure by ½(1000)(36 − 4) = 16 kPa.", params: { mode: "pipe", a1: 6, a2: 2, v1: 2, p1: 150, rise: 0 } },
+        { title: "Going uphill", body: "Raise the narrow section by 2 m and the pressure there drops by another ρgh ≈ 19.6 kPa.", params: { mode: "pipe", a1: 6, a2: 2, v1: 2, p1: 150, rise: 2 } },
+        { title: "Draining a tank", body: "Water 5 m above a hole leaves at √(2 × 9.8 × 5) ≈ 9.9 m/s, the same speed as something dropped 5 m.", params: { mode: "tank", depth: 5, hole: 3 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`A pipe's radius halves. By what factor does the water speed change?`, 4, {}, ["Continuity: $A_1v_1 = A_2v_2$, and a pipe's area is $\\pi r^2$.", "Halving $r$ multiplies the area by $\\left(\\frac{1}{2}\\right)^2$. The speed changes by the reciprocal of that factor."], r`Area scales as $r^2$, so the area is ¼ and the speed ×4.`),
