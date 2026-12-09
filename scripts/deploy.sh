@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deploys to Cloudflare Workers (static assets + API).
-#   bash scripts/deploy.sh staging      → https://eurekastem-staging.siddharthsureshh.workers.dev (separate database)
-#   bash scripts/deploy.sh production   → https://eurekastem.siddharthsureshh.workers.dev
+#   bash scripts/deploy.sh staging      → https://staging.eureka-and-beyond.workers.dev (separate database)
+#   bash scripts/deploy.sh production   → https://www.eureka-and-beyond.workers.dev
 # Safe to re-run: databases and the project are created only if missing, remote
 # databases are backed up before migrating, and only pending migrations run.
 set -euo pipefail
@@ -49,4 +49,4 @@ if [ "$TARGET" = staging ]; then printf '\n/*\n  X-Robots-Tag: noindex\n' >> dis
 echo "› Deploying ($TARGET)"
 npx wrangler deploy "${ENV_ARGS[@]}"
 
-if [ "$TARGET" = staging ]; then echo "✓ Staging: https://eurekastem-staging.siddharthsureshh.workers.dev"; else echo "✓ Production: https://eurekastem.siddharthsureshh.workers.dev"; fi
+if [ "$TARGET" = staging ]; then echo "✓ Staging: https://staging.eureka-and-beyond.workers.dev"; else echo "✓ Production: https://www.eureka-and-beyond.workers.dev"; fi

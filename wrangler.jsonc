@@ -1,11 +1,11 @@
 {
   // Eureka and Beyond on Cloudflare Workers (static assets + the Hono API).
-  //   Production: https://eurekastem.siddharthsureshh.workers.dev          (top-level config)
-  //   Staging:    https://eurekastem-staging.siddharthsureshh.workers.dev  (env.preview)
+  //   Production: https://www.eureka-and-beyond.workers.dev      (top-level config)
+  //   Staging:    https://staging.eureka-and-beyond.workers.dev  (env.preview)
   // Staging has its own database, so testing never touches production data.
   // (Moved from Cloudflare Pages on 2026-12-02: school networks block *.pages.dev.)
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "eurekastem",
+  "name": "www",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
@@ -22,31 +22,31 @@
     {
       "binding": "DB",
       "database_name": "eureka-db",
-      "database_id": "7f18d25b-e002-4ca1-b9b6-727e3c63ecae",
+      "database_id": "92c47dc8-fae0-4ff7-a836-7fab7c60cfb5",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
     "APP_ENV": "production",
-    "PUBLIC_SITE_URL": "https://eurekastem.siddharthsureshh.workers.dev"
+    "PUBLIC_SITE_URL": "https://www.eureka-and-beyond.workers.dev"
     // Email: set RESEND_API_KEY and EMAIL_FROM as secrets to enable email accounts and resets.
   },
   "env": {
     "preview": {
-      "name": "eurekastem-staging",
+      "name": "staging",
       "workers_dev": true,
       "preview_urls": false,
       "d1_databases": [
         {
           "binding": "DB",
           "database_name": "eureka-db-staging",
-          "database_id": "5417f79b-aa8a-4a69-a7fe-197e827c6d10",
+          "database_id": "16404320-a05e-4162-aad2-362b03eef05c",
           "migrations_dir": "migrations"
         }
       ],
       "vars": {
         "APP_ENV": "staging",
-        "PUBLIC_SITE_URL": "https://eurekastem-staging.siddharthsureshh.workers.dev",
+        "PUBLIC_SITE_URL": "https://staging.eureka-and-beyond.workers.dev",
         // Staging stores emails in the email_outbox table instead of sending them.
         "MAIL_DRIVER": "log"
       }
