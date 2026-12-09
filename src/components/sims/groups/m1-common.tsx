@@ -1,8 +1,8 @@
 // Shared helpers for group m1 simulations (algebra readiness through Algebra 2).
 
-import { useId, type ReactNode } from "react";
+import { useId, type PointerEvent, type ReactNode, type Ref } from "react";
 import { Select } from "../../ui";
-import { fmt, type Params } from "../shell";
+import { fmt, scale, type Params } from "../shell";
 
 export const str = <T extends string>(p: Params | undefined, key: string, fallback: T, allowed: readonly T[]): T => {
   const v = p?.[key];
@@ -101,3 +101,56 @@ export function arrowDelta(e: { key: string; shiftKey: boolean }, small: number,
 }
 
 export const clampN = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+/** Coordinate frame with independent "nice" ticks on each axis. Children get the scales via render prop. */
+export function GraphFrame({ xMin, xMax, yMin, yMax, W = 480, H = 360, label, children, svgRef, onPointerMove, onPointerUp, xLabel, yLabel, pad = 0 }: {
+  xMin: number; xMax: number; yMin: number; yMax: number; W?: number; H?: number; label: string; pad?: number;
+  children: (sx: (v: number) => number, sy: (v: number) => number) => ReactNode;
+  svgRef?: Ref<SVGSVGElement>; onPointerMove?: (e: PointerEvent<SVGSVGElement>) => void; onPointerUp?: () => void; xLabel?: string; yLabel?: string;
+}) {
+  const sx = scale(xMin, xMax, pad, W - pad);
+  const sy = scale(yMin, yMax, H - pad, pad);
+  const xt = niceTicks(xMin, xMax, 8).ticks;
+  const yt = niceTicks(yMin, yMax, 7).ticks;
+  const ax = yMin <= 0 && yMax >= 0 ? sy(0) : H - pad;
+  const ay = xMin <= 0 && xMax >= 0 ? sx(0) : pad;
+  const clip = useId().replace(/:/g, "");
+  return (
+    <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="block h-auto w-full touch-none select-none" onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+      <defs><clipPath id={`c${clip}`}><rect x={pad} y={pad} width={W - 2 * pad} height={H - 2 * pad} /></clipPath></defs>
+      {xt.map((x) => <line key={`gx${x}`} x1={sx(x)} x2={sx(x)} y1={pad} y2={H - pad} stroke="var(--line)" />)}
+      {yt.map((y) => <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={pad} x2={W - pad} stroke="var(--line)" />)}
+      <line x1={pad} x2={W - pad} y1={ax} y2={ax} stroke="var(--muted)" strokeWidth={1.5} />
+      <line y1={pad} y2={H - pad} x1={ay} x2={ay} stroke="var(--muted)" strokeWidth={1.5} />
+      {xt.filter((x) => x !== 0).map((x) => <text key={`lx${x}`} x={sx(x)} y={Math.min(H - 4, ax + 15)} textAnchor="middle" fontSize="12" fill="var(--muted)">{fmt(x, 2)}</text>)}
+      {yt.filter((y) => y !== 0).map((y) => <text key={`ly${y}`} x={Math.max(ay - 5, 30)} y={sy(y) + 4} textAnchor="end" fontSize="12" fill="var(--muted)">{fmt(y, 2)}</text>)}
+      {xLabel && <text x={W - pad - 4} y={ax - 6} textAnchor="end" fontSize="12" fontWeight="700" fill="var(--muted)">{xLabel}</text>}
+      {yLabel && <text x={ay + 6} y={pad + 14} fontSize="12" fontWeight="700" fill="var(--muted)">{yLabel}</text>}
+      <g clipPath={`url(#c${clip})`}>{children(sx, sy)}</g>
+    </svg>
+  );
+}
+
+/** SVG path for y = f(x), broken at gaps, discontinuities and far-off values. */
+export function fnPath(f: (x: number) => number, x0: number, x1: number, sx: (v: number) => number, sy: (v: number) => number, yMin: number, yMax: number, n = 400) {
+  let d = "";
+  let pen = false;
+  let prev = NaN;
+  const span = yMax - yMin;
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + ((x1 - x0) * i) / n;
+    const y = f(x);
+    if (!Number.isFinite(y) || y < yMin - span * 3 || y > yMax + span * 3 || (pen && Math.abs(y - prev) > span * 2)) { pen = false; prev = y; continue; }
+    d += `${pen ? "L" : "M"}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`;
+    pen = true;
+    prev = y;
+  }
+  return d;
+}
+
+/** Endpoints of the line ax + by = c inside a window, or null. */
+export function lineSegment(a: number, b: number, c: number, xMin: number, xMax: number) {
+  if (Math.abs(b) > 1e-12) return [[xMin, (c - a * xMin) / b], [xMax, (c - a * xMax) / b]] as const;
+  if (Math.abs(a) > 1e-12) return [[c / a, -1e4], [c / a, 1e4]] as const;
+  return null;
+}

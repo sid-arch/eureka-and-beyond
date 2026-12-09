@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,14 @@ export default lesson({
     ]),
     callout("warning", "A common mistake", r`Two objects with equal and opposite momenta have zero total momentum, even though each is moving and the system has plenty of kinetic energy.`),
     callout("application", "Where this shows up", r`Air-traffic and ship-collision models track momenta as vectors, and accident reconstruction adds the momenta of cars that skid off at angles.`),
+    activity("momentum-vectors", {
+      title: "Add momenta as vectors",
+      steps: [
+        { title: "East plus north", body: "2 kg east at 3 m/s and 1 kg north at 4 m/s: the momenta (6, 0) and (0, 4) add tip to tail to (6, 4), magnitude 7.21 kg·m/s.", params: { m1: 2, m2: 1, v1x: 3, v1y: 0, v2x: 0, v2y: 4, stick: "stick" } },
+        { title: "One dimension", body: "3 kg at +2 m/s and 1 kg at −4 m/s: p_total = 2 kg·m/s, so v_cm = 0.5 m/s, before and after they stick.", params: { m1: 3, m2: 1, v1x: 2, v1y: 0, v2x: -4, v2y: 0, stick: "stick" } },
+        { title: "Zero total momentum", body: "Equal and opposite momenta add to zero. Both pucks move and have kinetic energy, yet the center of mass stays still, and stuck together they stop.", params: { m1: 2, m2: 2, v1x: 3, v1y: 0, v2x: -3, v2y: 0, stick: "stick" } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find the momentum of a 0.15 kg ball moving at 40 m/s.`, 6, { unit: "kg·m/s" }, ["Momentum is p = mv.", "Multiply 0.15 kg by 40 m/s."], r`$0.15 \times 40$.`),

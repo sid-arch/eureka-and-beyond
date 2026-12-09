@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,50 @@ export default lesson({
     ]),
     callout("note", "A log scale", r`Each pH unit is a factor of 10 in [H⁺]: pH 3 is 100 times more acidic than pH 5.`),
     callout("application", "Where this shows up", r`Blood is held near pH 7.4; swimming pools are kept at 7.2–7.8; acid rain is below 5.6.`),
+    activity("ph-scale", {
+      "title": "Slide along the pH scale",
+      "params": {
+            "mode": "ph",
+            "pH": 7
+      }
+    }),
+    activity("ph-scale", {
+      "title": "Walkthrough: a logarithmic scale",
+      "steps": [
+            {
+                  "title": "Neutral water",
+                  "body": "At pH 7, [H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ M and pH + pOH = 14.",
+                  "params": {
+                        "mode": "ph",
+                        "pH": 7
+                  }
+            },
+            {
+                  "title": "pH 4.50",
+                  "body": "[H₃O⁺] = 10⁻⁴·⁵ ≈ 3.2 × 10⁻⁵ M, and pOH = 9.50. Methyl orange is yellow, litmus red.",
+                  "params": {
+                        "mode": "ph",
+                        "pH": 4.5
+                  }
+            },
+            {
+                  "title": "Two units lower",
+                  "body": "pH 3 has 100 times more H₃O⁺ than pH 5: watch the [H₃O⁺] bar jump two steps.",
+                  "params": {
+                        "mode": "ph",
+                        "pH": 3
+                  }
+            },
+            {
+                  "title": "Basic",
+                  "body": "pH 10.40 means pOH 3.60 and [OH⁻] ≈ 2.5 × 10⁻⁴ M. Phenolphthalein turns pink.",
+                  "params": {
+                        "mode": "ph",
+                        "pH": 10.4
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(1, r`Find the pH of 0.001 M HCl.`, 3, {}, ["HCl is a strong acid, so [H⁺] equals the acid concentration.", "pH = −log[H⁺]. Write 0.001 as a power of 10 and take the negative log."], r`$[\text{H}^+] = 10^{-3}$.`),

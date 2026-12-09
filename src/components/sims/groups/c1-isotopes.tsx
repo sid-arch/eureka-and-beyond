@@ -214,7 +214,7 @@ export function MassSpectrometer({ params }: SimProps) {
           {data.iso.map((x, k) => onPlate[k] && (
             <g key={x.A}>
               <rect x={xE + 2 * radii[k] * pxCm - 4} y={yB - 2 - 50 * bars[k]} width={8} height={50 * bars[k]} fill="var(--chem)" />
-              <text x={xE + 2 * radii[k] * pxCm} y={yB - 8 - 50 * bars[k] - (k % 2) * 12} textAnchor="middle" fontSize="10" fontWeight={600} fill="var(--ink)">{x.A}</text>
+              <text x={xE + 2 * radii[k] * pxCm} y={yB - 8 - 50 * bars[k] - k * 13} textAnchor="middle" fontSize="10" fontWeight={600} fill="var(--ink)">{x.A}</text>
             </g>
           ))}
           <rect x={xE - 18} y={262} width={36} height={30} rx={4} fill="var(--sunken)" stroke="var(--muted)" />

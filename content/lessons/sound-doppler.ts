@@ -28,7 +28,7 @@ export default lesson({
       title: "Walkthrough: from a parked siren to a sonic boom",
       steps: [
         { title: "Source at rest", body: "A 700 Hz siren standing still sends out evenly spaced circles. Listeners on both sides hear 700 Hz.", params: { mach: 0, frequency: 700 } },
-        { title: "The ambulance from the example", body: "At 30 m/s (Mach 0.09) the circles crowd together ahead and spread out behind: about 767 Hz approaching and 644 Hz receding.", params: { mach: 0.09, frequency: 700 } },
+        { title: "The ambulance from the example", body: "At Mach 0.09 (about 31 m/s, close to the example's 30 m/s) the circles crowd together ahead and spread out behind: about 769 Hz approaching and 642 Hz receding.", params: { mach: 0.09, frequency: 700 } },
         { title: "Faster source, bigger shift", body: "At Mach 0.5 the wavelength ahead is halved, so the pitch ahead doubles to 1400 Hz; behind it drops to about 467 Hz.", params: { mach: 0.5, frequency: 700 } },
         { title: "Supersonic: the Mach cone", body: "Above Mach 1 the source outruns its own sound. The wavefronts overlap along a cone, and the pressure jump along it is the sonic boom. At Mach 2 the cone's half-angle is 30°.", params: { mach: 2, frequency: 700 } },
       ],

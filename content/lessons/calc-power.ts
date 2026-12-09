@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,14 @@ export default lesson({
       [r`W = \int_0^3 6t\,dt = 27\ \text{J}`, ""],
     ]),
     callout("application", "Where this shows up", r`Cyclists' power meters measure force times pedal speed, and electric-vehicle range depends on drag power, which scales as $v^3$ for quadratic drag.`),
+    activity("crane-power", {
+      title: "Instantaneous power and the area under P(t)",
+      steps: [
+        { title: "Power grows with speed", body: "Speeding up from rest, the cable force is constant but v = at grows, so P = Fv rises in a straight line.", params: { mode: "accelerate", mass: 100, speed: 1.5, accel: 1, height: 10 } },
+        { title: "Work is ∫P dt", body: "The shaded area under the power–time graph is the work done so far, which equals F × height at the top.", params: { mode: "accelerate", mass: 200, speed: 1.5, accel: 2, height: 16 } },
+        { title: "Constant speed", body: "At constant speed F = mg and the power is flat: P = mgv.", params: { mode: "steady", mass: 200, speed: 2, accel: 1, height: 16 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`A 50 N force at 30° to the velocity acts on an object moving at 4 m/s. Find the power, to one decimal place.`, 173.2, { tolerance: 0.1, unit: "W" }, ["P = F·v = Fv cos θ.", "P = (50)(4) cos 30°, with cos 30° ≈ 0.866."], r`$50 \cdot 4\cos 30°$.`),

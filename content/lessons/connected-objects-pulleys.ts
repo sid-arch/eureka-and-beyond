@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     ]),
     callout("warning", "A common mistake", r`The tension in the table example is not 29.4 N (the hanging weight). If it were, the hanging mass wouldn't accelerate.`),
     callout("application", "Where this shows up", r`Elevators use a counterweight like an Atwood machine, so the motor only supplies the difference in weights.`),
+    activity("pulley-system", {
+      title: "Release connected masses and read the tension",
+      steps: [
+        { title: "Cart and hanging mass", body: "A 2 kg cart on a frictionless table and a 3 kg hanging mass: a = 3(9.8)/5 = 5.88 m/s² and T = 11.8 N, much less than the 29.4 N hanging weight.", params: { mode: "table", m1: 2, m2: 3, mu: 0 } },
+        { title: "Add friction", body: "With μ = 0.3 the friction on the cart (5.9 N) fights the hanging weight, and the acceleration drops.", params: { mode: "table", m1: 2, m2: 3, mu: 0.3 } },
+        { title: "Atwood machine", body: "5 kg and 3 kg hang over a pulley: a = 2(9.8)/8 = 2.45 m/s² and T = 36.75 N, between the two weights.", params: { mode: "atwood", m1: 3, m2: 5, mu: 0 } },
+        { title: "Equal masses", body: "Make the masses equal: the net force on the system is zero, so nothing accelerates.", params: { mode: "atwood", m1: 4, m2: 4, mu: 0 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`A 10 N push acts on a 2 kg block that pushes a 3 kg block across a frictionless floor. Find the acceleration.`, 2, { unit: "m/s²" }, ["Both blocks move together, so treat them as one 5 kg system pushed by 10 N.", "Use $a = \\frac{F}{m_{total}} = \\frac{10}{2 + 3}$."], r`$\frac{10}{5}$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,41 @@ export default lesson({
     ]),
     callout("note", "Why only estimates", r`Table values are averages over many molecules; a C–H bond's strength depends on its neighbors. Formation enthalpies give more accurate results.`),
     callout("application", "Where this shows up", r`Quick estimates of fuel energies, and checking whether proposed reactions are energetically reasonable.`),
+    activity("bond-enthalpy", {
+      "title": "Break the bonds, then form new ones",
+      "params": {
+            "reaction": "ch4"
+      }
+    }),
+    activity("bond-enthalpy", {
+      "title": "Walkthrough: an estimate from averages",
+      "steps": [
+            {
+                  "title": "Break everything",
+                  "body": "Breaking 4 C–H and 2 O=O bonds costs 2648 kJ: the staircase climbs to separated atoms.",
+                  "params": {
+                        "reaction": "ch4",
+                        "step": 6
+                  }
+            },
+            {
+                  "title": "Form the products",
+                  "body": "Forming 2 C=O and 4 O–H releases 3450 kJ, so ΔH ≈ 2648 − 3450 = −802 kJ.",
+                  "params": {
+                        "reaction": "ch4",
+                        "step": 12
+                  }
+            },
+            {
+                  "title": "A rough estimate",
+                  "body": "For C₂H₄ + H₂ the estimate is −124 kJ but the measured value is −137 kJ: average bond enthalpies ignore each bond's surroundings.",
+                  "params": {
+                        "reaction": "c2h4",
+                        "step": 13
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(2, r`Estimate ΔH for H₂ + Cl₂ → 2HCl.`, -183, { unit: "kJ" }, ["ΔH ≈ bonds broken − bonds formed. Break H–H and Cl–Cl; form two H–Cl.", "Bond enthalpies: H–H 436, Cl–Cl 243, H–Cl 431 kJ/mol."], r`$436 + 243 - 2(431)$.`),

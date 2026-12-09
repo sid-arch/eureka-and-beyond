@@ -47,15 +47,13 @@ export function IonicFormula({ params }: SimProps) {
   const ratio = ionRatio(cat, an);
   const formula = ionicFormula(cat, an);
   const yours = ionPart(cat, nc) + ionPart(an, na);
-  const unit = 24; // px per unit of charge
   const total = Math.max(plus, minus);
-  const sc = Math.min(1, (W - 60) / (total * unit));
-  const u = unit * sc;
+  const u = Math.min(64, (W - 60) / total); // px per unit of charge
   const x0 = 30, H = 250;
   const tile = (n: number, q: number, y: number, fill: string, label: string, sign: string) => Array.from({ length: n }, (_, i) => (
     <g key={`${y}-${i}`}>
       <rect x={x0 + i * q * u + 1} y={y} width={q * u - 2} height={44} rx={8} fill={fill} />
-      <text x={x0 + i * q * u + (q * u) / 2} y={y + 20} textAnchor="middle" fontSize={q * u > 40 ? 14 : 11} fontWeight={700} fill="#fff">{label}</text>
+      <text x={x0 + i * q * u + (q * u) / 2} y={y + 20} textAnchor="middle" fontSize={q * u > 40 ? 16 : 12} fontWeight={700} fill="#fff">{label}</text>
       <text x={x0 + i * q * u + (q * u) / 2} y={y + 36} textAnchor="middle" fontSize="11" fill="#fff">{sign.repeat(q)}</text>
     </g>
   ));
@@ -66,9 +64,9 @@ export function IonicFormula({ params }: SimProps) {
       onReset={() => { setCat(c0); setAn(a0); setNc(nc0); setNa(na0); }}
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${nc} ${ionLabel(cat)} ion${nc > 1 ? "s" : ""} give +${plus}; ${na} ${ionLabel(an)} ion${na > 1 ? "s" : ""} give −${minus}. ${balanced ? `Balanced: ${yours}${lowest ? "" : `, which reduces to ${formula}`}.` : `Net charge ${net > 0 ? "+" : ""}${net}: not balanced.`}`} className="block h-auto w-full select-none">
-          <text x={x0} y={26} fontSize="12" fill="var(--muted)">positive charge: +{plus}</text>
+          <text x={x0} y={26} fontSize="14" fill="var(--muted)">positive charge: +{plus}</text>
           {tile(nc, cat.charge, 34, "var(--primary)", ionLabel(cat), "+")}
-          <text x={x0} y={106} fontSize="12" fill="var(--muted)">negative charge: −{minus}</text>
+          <text x={x0} y={106} fontSize="14" fill="var(--muted)">negative charge: −{minus}</text>
           {tile(na, -an.charge, 114, "var(--danger)", ionLabel(an), "−")}
           {net !== 0 && <rect x={x0 + Math.min(plus, minus) * u} y={net > 0 ? 34 : 114} width={Math.abs(net) * u} height={44} rx={8} fill="none" stroke="var(--warning)" strokeWidth={3} strokeDasharray="6 4" />}
           <line x1={x0 + total * u} y1={28} x2={x0 + total * u} y2={166} stroke={balanced ? "var(--success)" : "var(--warning)"} strokeWidth={2} strokeDasharray={balanced ? undefined : "4 3"} />

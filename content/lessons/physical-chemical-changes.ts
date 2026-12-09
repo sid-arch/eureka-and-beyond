@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,49 @@ export default lesson({
       [r`m_{CO_2} = 10.0 - 5.6 = 4.4\ \text{g}`, "Mass is conserved."],
     ]),
     callout("application", "Where this shows up", r`Cooking (chemical), ice melting (physical), and Lavoisier's careful weighings that founded modern chemistry by showing mass is conserved.`),
+    activity("physical-chemical-change", {
+      "title": "Run a change and count the particles before and after",
+      "params": {
+        "process": "melt"
+      }
+    }),
+    activity("physical-chemical-change", {
+      "title": "Walkthrough: same particles or new ones?",
+      "steps": [
+        {
+          "title": "Melting",
+          "body": "Ice to liquid: the H₂O molecules only loosen their arrangement. No new substance: a physical change.",
+          "params": {
+            "process": "melt",
+            "progress": 1
+          }
+        },
+        {
+          "title": "Dissolving",
+          "body": "Salt breaks up into Na⁺ and Cl⁻ ions among water molecules, but evaporating the water gives the salt back: a physical change.",
+          "params": {
+            "process": "dissolve",
+            "progress": 1
+          }
+        },
+        {
+          "title": "Burning",
+          "body": "CH₄ and O₂ become CO₂ and H₂O: bonds break and new molecules form, a chemical change. The atom counts and total mass stay the same.",
+          "params": {
+            "process": "burn",
+            "progress": 1
+          }
+        },
+        {
+          "title": "Splitting water",
+          "body": "Electrolysis turns water into hydrogen and oxygen gases: new substances, so a chemical change, and mass is still conserved.",
+          "params": {
+            "process": "electrolysis",
+            "progress": 1
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     mc(1, r`Which is a chemical change?`, ["ice melting", "sugar dissolving", "wood burning", "glass breaking"], 2, ["A chemical change makes a new substance; a physical change only alters form or state.", "For each option, ask whether you could get the original substance back, or whether new substances such as gases or ash appear."], r`New substances (CO₂, water, ash) form.`),

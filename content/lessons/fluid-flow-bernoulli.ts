@@ -34,7 +34,7 @@ export default lesson({
     activity("bernoulli-pipe", {
       title: "Walkthrough: continuity, Bernoulli and Torricelli",
       steps: [
-        { title: "The hose nozzle", body: "From 2 cm² to 0.5 cm² at 1.5 m/s: the area drops by 4, so the speed rises 4 times, to 6 m/s.", params: { mode: "pipe", a1: 2, a2: 1, v1: 1.5, rise: 0 } },
+        { title: "The hose nozzle", body: "Like the example's 2 cm² hose and 0.5 cm² nozzle, going from 4 cm² to 1 cm² cuts the area by 4, so 1.5 m/s becomes 6 m/s.", params: { mode: "pipe", a1: 4, a2: 1, v1: 1.5, rise: 0 } },
         { title: "2 m/s to 6 m/s", body: "Speeding up from 2 to 6 m/s in a level pipe lowers the pressure by ½(1000)(36 − 4) = 16 kPa.", params: { mode: "pipe", a1: 6, a2: 2, v1: 2, p1: 150, rise: 0 } },
         { title: "Going uphill", body: "Raise the narrow section by 2 m and the pressure there drops by another ρgh ≈ 19.6 kPa.", params: { mode: "pipe", a1: 6, a2: 2, v1: 2, p1: 150, rise: 2 } },
         { title: "Draining a tank", body: "Water 5 m above a hole leaves at √(2 × 9.8 × 5) ≈ 9.9 m/s, the same speed as something dropped 5 m.", params: { mode: "tank", depth: 5, hole: 3 } },

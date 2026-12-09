@@ -252,13 +252,13 @@ function Digits({ value, label }: { value: string; label: string }) {
       <div className="flex flex-wrap items-end gap-1">
         {p.neg && <span className="font-display text-2xl">−</span>}
         {d.map((x, i) => (
-          <span key={i} title={x.why} className={cx("grid min-w-8 place-items-center rounded-md border-2 px-1 py-1 font-display text-2xl font-bold tabular-nums", x.sig === null ? "border-transparent" : x.sig ? "border-chem bg-chem-soft text-ink" : "border-dashed border-line text-muted")}>
+          <span key={i} title={x.why} className={cx("grid min-w-7 place-items-center rounded-md border-2 px-1 font-display text-xl font-bold tabular-nums sm:min-w-8 sm:py-1 sm:text-2xl", x.sig === null ? "border-transparent" : x.sig ? "border-chem bg-chem-soft text-ink" : "border-dashed border-line text-muted")}>
             {x.ch}
           </span>
         ))}
         {p.exp !== 0 && <span className="font-display text-xl"> × 10<sup>{p.exp}</sup></span>}
       </div>
-      <ul className="mt-1 space-y-0.5 text-xs text-muted">
+      <ul className="mt-1 hidden space-y-0.5 text-xs text-muted sm:block">
         {[...new Set(d.filter((x) => x.sig !== null && x.ch === "0").map((x) => `${x.sig ? "Counts" : "Doesn't count"}: ${x.why}`))].map((t) => <li key={t}>{t}</li>)}
       </ul>
     </div>
@@ -283,18 +283,22 @@ export function SigFigCalculator({ params }: SimProps) {
       title="Significant figures in calculations"
       onReset={() => { setA(a0); setB(b0); setOp(op0); }}
       visual={
-        <div className="space-y-4 p-4 sm:p-6" aria-live="polite">
-          <Digits value={a} label="First measurement" />
-          <p className="font-display text-2xl font-bold" aria-label={op}>{sym}</p>
-          <Digits value={b} label="Second measurement" />
-          <div className="border-t border-line pt-3">
-            <p className="text-xs font-semibold text-muted">Calculator shows</p>
-            <p className="break-all font-display text-xl tabular-nums text-muted line-through decoration-1">{res && !bad ? String(Number(res.raw.toPrecision(12))) : "—"}</p>
-            <p className="mt-1 text-xs font-semibold text-muted">Report</p>
-            <p className="font-display text-3xl font-bold tabular-nums">{res && !bad ? res.rounded : "—"}</p>
-            {res && !bad && <p className="mt-1 text-sm">{res.rule}</p>}
-            {bad && <p className="text-sm text-danger">Can't divide by zero.</p>}
+        <div className="space-y-2 p-3 sm:space-y-4 sm:p-6" aria-live="polite">
+          <Digits value={a} label="First" />
+          <p className="font-display text-xl font-bold leading-none" aria-label={op}>{sym}</p>
+          <Digits value={b} label="Second" />
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-1 border-t border-line pt-2">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-muted">Calculator shows</p>
+              <p className="break-all font-display text-lg tabular-nums text-muted line-through decoration-1">{res && !bad ? String(Number(res.raw.toPrecision(12))) : "—"}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-muted">Report</p>
+              <p className="font-display text-2xl font-bold tabular-nums sm:text-3xl">{res && !bad ? res.rounded : "—"}</p>
+            </div>
           </div>
+          {res && !bad && <p className="text-sm">{res.rule}</p>}
+          {bad && <p className="text-sm text-danger">Can't divide by zero.</p>}
           <p className="flex flex-wrap gap-3 text-xs text-muted"><span><span className="mr-1 inline-block size-3 rounded-sm border-2 border-chem bg-chem-soft align-middle" />significant</span><span><span className="mr-1 inline-block size-3 rounded-sm border-2 border-dashed border-line align-middle" />not significant</span></p>
         </div>
       }

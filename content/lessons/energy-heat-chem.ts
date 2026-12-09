@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,56 @@ export default lesson({
       [r`q = 10{,}460\ \text{J} \approx 10.5\ \text{kJ}`, ""],
     ]),
     callout("application", "Where this shows up", r`Instant cold packs (dissolving NH₄NO₃ is endothermic), hand warmers (iron oxidizing is exothermic) and nutrition labels.`),
+    activity("coffee-cup-calorimeter", {
+      "title": "Exothermic or endothermic? Read the thermometer",
+      "params": {
+            "process": "NH4NO3",
+            "mass": 8,
+            "water": 100
+      }
+    }),
+    activity("coffee-cup-calorimeter", {
+      "title": "Walkthrough: system and surroundings",
+      "steps": [
+            {
+                  "title": "A cold pack",
+                  "body": "Dissolving NH₄NO₃ absorbs heat from the water (the surroundings), so the water cools: endothermic, ΔH > 0.",
+                  "params": {
+                        "process": "NH4NO3",
+                        "mass": 8,
+                        "water": 100
+                  }
+            },
+            {
+                  "title": "A hot pack",
+                  "body": "Dissolving CaCl₂ releases heat into the water, which warms up: exothermic, ΔH < 0.",
+                  "params": {
+                        "process": "CaCl2",
+                        "mass": 8,
+                        "water": 100
+                  }
+            },
+            {
+                  "title": "q = mcΔT",
+                  "body": "Double the water with the same solid: the same heat is shared by twice the mass, so ΔT is about half as large.",
+                  "params": {
+                        "process": "CaCl2",
+                        "mass": 8,
+                        "water": 200
+                  }
+            }
+      ]
+    }, "watch"),
+    activity("metal-calorimeter", {
+      "title": "Heat flows from hot to cold",
+      "params": {
+            "metal": "Cu",
+            "metalMass": 100,
+            "metalTemp": 100,
+            "waterMass": 100,
+            "waterTemp": 20
+      }
+    }),
   ],
   questions: [
     num(2, r`How much heat warms 200. g of water by 15.0 °C, in kJ? Two decimal places.`, 12.55, { tolerance: 0.01, unit: "kJ" }, ["Use $q = mc\\Delta T$ with c = 4.184 J/(g·°C) for water.", "Compute $q = 200.(4.184)(15.0)$ in joules, then divide by 1000 to get kJ."], r`$200(4.184)(15.0) = 12{,}552$ J.`),

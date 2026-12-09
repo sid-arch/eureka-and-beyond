@@ -91,7 +91,7 @@ export function QuadrilateralLab({ params }: SimProps) {
           <polygon points={poly(S)} fill="var(--math)" fillOpacity={0.12} stroke="var(--ink)" strokeWidth={3} strokeLinejoin="round" />
           <line x1={S[0].x} y1={S[0].y} x2={S[2].x} y2={S[2].y} stroke="var(--physics)" strokeWidth={2} strokeDasharray="6 4" />
           <line x1={S[1].x} y1={S[1].y} x2={S[3].x} y2={S[3].y} stroke="var(--chem)" strokeWidth={2} strokeDasharray="6 4" />
-          {trap && (() => { const legs = pr.s.length && quadPropsLegs(V); const a = P(mid(V[legs[0]], V[(legs[0] + 1) % 4])), b = P(mid(V[legs[1]], V[(legs[1] + 1) % 4])); return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--success)" strokeWidth={3} />; })()}
+          {trap && (() => { const legs = quadPropsLegs(V); const a = P(mid(V[legs[0]], V[(legs[0] + 1) % 4])), b = P(mid(V[legs[1]], V[(legs[1] + 1) % 4])); return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--success)" strokeWidth={3} />; })()}
           {groupCount < 4 && S.map((q, i) => <Ticks key={i} p={q} q={S[(i + 1) % 4]} n={tickGroups[i]} />)}
           {pr.bisect && <circle cx={P(pr.m1).x} cy={P(pr.m1).y} r={5} fill="var(--ink)" />}
           {S.map((q, i) => {

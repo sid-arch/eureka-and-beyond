@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -33,6 +33,61 @@ export default lesson({
     ]),
     callout("note", "Which product forms?", r`In molten salts the metal cation is reduced and the anion oxidized. In water, H₂O can be reduced to H₂ or oxidized to O₂ instead; compare reduction potentials. Electrolyzing aqueous NaCl gives H₂ at the cathode, not sodium.`),
     callout("application", "Where this shows up", r`Aluminum production (Hall–Héroult process), chlorine and NaOH from brine, electroplating chrome and gold, and charging every rechargeable battery.`),
+    activity("electrolysis", {
+      "title": "Plate copper: current × time → mass",
+      "params": {
+            "metal": "Cu",
+            "current": 2
+      }
+    }),
+    activity("electrolysis", {
+      "title": "Walkthrough: Faraday's law step by step",
+      "steps": [
+            {
+                  "title": "Copper at 2.00 A for 30 min",
+                  "body": "q = 2.00 × 1800 = 3600 C → 0.0373 mol e⁻ → 0.0187 mol Cu → 1.19 g.",
+                  "params": {
+                        "metal": "Cu",
+                        "current": 2,
+                        "minutes": 30
+                  }
+            },
+            {
+                  "title": "Double the current",
+                  "body": "4.00 A for the same 30 min moves twice the charge and deposits twice the copper.",
+                  "params": {
+                        "metal": "Cu",
+                        "current": 4,
+                        "minutes": 30
+                  }
+            },
+            {
+                  "title": "Silver needs one electron",
+                  "body": "Ag⁺ + e⁻ → Ag: the same charge gives twice as many moles as Cu²⁺, and silver is heavier, so far more mass.",
+                  "params": {
+                        "metal": "Ag",
+                        "current": 2,
+                        "minutes": 30
+                  }
+            },
+            {
+                  "title": "Aluminum needs three",
+                  "body": "Al³⁺ + 3e⁻ → Al from molten Al₂O₃: three electrons per atom and a small molar mass mean little mass per coulomb.",
+                  "params": {
+                        "metal": "Al",
+                        "current": 2,
+                        "minutes": 30
+                  }
+            }
+      ]
+    }, "watch"),
+    activity("galvanic-cell", {
+      "title": "Compare: a galvanic cell runs by itself",
+      "params": {
+            "left": "Zn",
+            "right": "Cu"
+      }
+    }),
   ],
   questions: [
     num(2, r`What mass of silver (107.87 g/mol) plates out at 0.500 A in 1.00 h? Two decimal places.`, 2.01, { tolerance: 0.01, unit: "g" }, ["q = It with t in seconds.", "Ag⁺ + e⁻ → Ag."], r`$1800/96{,}485 = 0.01866$ mol; × 107.87 = 2.01 g.`),

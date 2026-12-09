@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,60 @@ export default lesson({
     ]),
     def("Properties", r`Ionic solids are hard, brittle and have high melting points (NaCl melts at 801 °C). They conduct electricity when melted or dissolved, when ions are free to move, but not as solids.`),
     callout("application", "Where this shows up", r`Table salt, the calcium phosphate in bones, and electrolytes in sports drinks and batteries.`),
+    activity("ionic-formula-builder", {
+      "title": "Add ions until the charges cancel",
+      "params": {
+        "cation": "Al",
+        "anion": "O",
+        "nCation": 1,
+        "nAnion": 1
+      }
+    }),
+    activity("ionic-formula-builder", {
+      "title": "Walkthrough: balancing charge",
+      "steps": [
+        {
+          "title": "Sodium chloride",
+          "body": "Na (group 1) gives +1 and Cl (group 17) −1: one of each cancels, NaCl.",
+          "params": {
+            "cation": "Na",
+            "anion": "Cl",
+            "nCation": 1,
+            "nAnion": 1
+          }
+        },
+        {
+          "title": "Aluminum oxide",
+          "body": "Al³⁺ and O²⁻: 2 × (+3) = +6 matches 3 × (−2) = −6, so Al₂O₃.",
+          "params": {
+            "cation": "Al",
+            "anion": "O",
+            "nCation": 2,
+            "nAnion": 3
+          }
+        },
+        {
+          "title": "Calcium nitride",
+          "body": "Ca²⁺ and N³⁻: 3 × (+2) = 2 × (−3), so Ca₃N₂.",
+          "params": {
+            "cation": "Ca",
+            "anion": "N",
+            "nCation": 3,
+            "nAnion": 2
+          }
+        },
+        {
+          "title": "Lowest ratio",
+          "body": "Two Mg²⁺ and two O²⁻ also cancel, but the formula uses the lowest ratio: MgO.",
+          "params": {
+            "cation": "Mg",
+            "anion": "O",
+            "nCation": 2,
+            "nAnion": 2
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     mc(2, r`What is the formula of magnesium chloride?`, ["MgCl", "MgCl₂", "Mg₂Cl", "Mg₂Cl₃"], 1, ["Magnesium forms Mg²⁺ and chlorine forms Cl⁻. The total charge must be zero.", "How many Cl⁻ ions, each −1, balance one +2 ion?"], r`Mg²⁺ needs two Cl⁻.`),

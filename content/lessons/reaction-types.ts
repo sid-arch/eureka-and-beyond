@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,62 @@ export default lesson({
       [r`\text{AgCl}(s) + \text{NaNO}_3(aq)`, "AgCl precipitates as a white solid."],
     ]),
     callout("application", "Where this shows up", r`Water softening (precipitating calcium), galvanizing steel with zinc (the more active metal corrodes first), and every flame from gas stoves to rockets.`),
+    activity("reaction-types-particles", {
+      "title": "Watch atoms rearrange in the five reaction types",
+      "params": {
+        "type": "synthesis"
+      }
+    }),
+    activity("reaction-types-particles", {
+      "title": "Walkthrough: patterns and predictions",
+      "steps": [
+        {
+          "title": "Synthesis",
+          "body": "Hydrogen and oxygen combine into water: A + B → AB.",
+          "params": {
+            "type": "synthesis",
+            "progress": 1
+          }
+        },
+        {
+          "title": "Combustion",
+          "body": "Methane burns in oxygen to make carbon dioxide and water.",
+          "params": {
+            "type": "combustion",
+            "progress": 1
+          }
+        },
+        {
+          "title": "Single replacement",
+          "body": "Zinc is above copper in the activity series, so it replaces Cu²⁺ ions and copper metal forms.",
+          "params": {
+            "type": "single",
+            "metal": "Zn",
+            "solution": "CuSO4",
+            "progress": 1
+          }
+        },
+        {
+          "title": "No reaction",
+          "body": "Copper is below zinc, so copper in zinc sulfate does nothing.",
+          "params": {
+            "type": "single",
+            "metal": "Cu",
+            "solution": "ZnSO4"
+          }
+        },
+        {
+          "title": "Double replacement",
+          "body": "Ag⁺ and Cl⁻ meet and AgCl precipitates; Na⁺ and NO₃⁻ stay dissolved.",
+          "params": {
+            "type": "double",
+            "solA": "AgNO3",
+            "solB": "NaCl",
+            "progress": 1
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     mc(1, r`2H₂O → 2H₂ + O₂ is…`, ["synthesis", "decomposition", "combustion", "single replacement"], 1, ["Look at how many reactants and products there are.", "Here a single compound turns into two simpler substances. Which reaction type is that?"], r`One reactant breaks apart.`),

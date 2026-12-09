@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,20 @@ export default lesson({
     ]),
     callout("note", "Explosions", r`If a firework shell bursts in midair, the internal forces can't change the center of mass's motion: it keeps following the original parabola until fragments hit the ground.`),
     callout("application", "Where this shows up", r`High jumpers arch over the bar so their center of mass can pass below it; trucks tip when their center of mass moves outside the base of support formed by their wheels.`),
+    activity("center-of-mass", {
+      title: "Find the balance point",
+      steps: [
+        { title: "Two masses on a rod", body: "2 kg at x = 0 and 3 kg at x = 5 m: x_cm = 15/5 = 3 m, closer to the heavier mass. Drag the masses to see it move.", params: { mode: "rod", mA: 2, xA: 0, mB: 3, xB: 5, mC: 0, xC: 8, yA: 0, yB: 0, yC: 0 } },
+        { title: "Three masses in a plane", body: "2 kg at (0, 0), 2 kg at (4, 0) and 4 kg at (2, 3): y_cm = 12/8 = 1.5 m.", params: { mode: "plane", mA: 2, xA: 0, yA: 0, mB: 2, xB: 4, yB: 0, mC: 4, xC: 2, yC: 3 } },
+      ],
+    }),
+    activity("exploding-shell", {
+      title: "Burst a shell in midair: the center of mass doesn't notice",
+      steps: [
+        { title: "Burst at the top", body: "The shell splits at the peak. The fragments fly apart, but their center of mass keeps following the dashed parabola.", params: { speed: 20, angle: 60, when: 0.5, split: 0.5, blast: 8, direction: 0 } },
+        { title: "Unequal pieces", body: "A small fragment (25%) is blasted up and back. The big piece barely changes course, and the center of mass still rides the parabola until a piece lands.", params: { speed: 22, angle: 55, when: 0.4, split: 0.25, blast: 14, direction: 135 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`1 kg sits at x = 0 and 4 kg at x = 10 m. Find the center of mass.`, 8, { unit: "m" }, ["$x_{cm} = \\frac{m_1x_1 + m_2x_2}{m_1 + m_2}$.", "Substitute: $x_{cm} = \\frac{1(0) + 4(10)}{1 + 4}$ m."], r`$\frac{4(10)}{5}$.`),

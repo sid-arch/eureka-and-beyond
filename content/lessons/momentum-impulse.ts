@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,14 @@ export default lesson({
       [r`\Delta p = 0.15(-40) - 0.15(40) = -12\ \text{kg·m/s}`, "Bouncing doubles the impulse."],
     ]),
     callout("application", "Where this shows up", r`Airbags, crumple zones, helmets and gym mats all extend the stopping time, so the same change in momentum happens with a smaller force.`),
+    activity("impulse-graph", {
+      title: "Wall or airbag: same impulse, different force",
+      steps: [
+        { title: "Hard wall", body: "A 0.5 kg ball at 10 m/s stops in 10 ms. The impulse is 5 N·s, so the average force is 500 N.", params: { mass: 0.5, speed: 10, time: 0.01, bounce: 0, shape: "smooth" } },
+        { title: "Soft cushion", body: "Same ball and speed, but the cushion stretches the stop to 100 ms. Click Keep as comparison first to see both: the area is the same, but the force is ten times smaller.", params: { mass: 0.5, speed: 10, time: 0.1, bounce: 0, shape: "smooth" } },
+        { title: "Bouncing doubles the impulse", body: "Set the bounce to 1: the ball leaves at 10 m/s the other way. The change in momentum, and the area, are twice as big.", params: { mass: 0.5, speed: 10, time: 0.01, bounce: 1, shape: "smooth" } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find the momentum of a 1200 kg car at 15 m/s, in kg·m/s.`, 18000, { unit: "kg·m/s" }, ["Momentum is mass times velocity: $p = mv$.", "Multiply 1200 kg by 15 m/s."], r`$1200 \times 15$.`),

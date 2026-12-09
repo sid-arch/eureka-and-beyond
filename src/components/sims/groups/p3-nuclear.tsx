@@ -224,7 +224,7 @@ export function BindingEnergy({ params }: SimProps) {
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={mode === "nucleus" ? `${n.id}: separate nucleons ${fmt(info.parts, 6)} u, nucleus ${fmt(info.mass, 6)} u, mass defect ${fmt(info.defect, 6)} u, binding energy ${fmt(n.BE, 1)} MeV, ${fmt(info.perNucleon, 3)} MeV per nucleon.` : `${rx.label}: binding energy goes from ${fmt(re.before, 1)} to ${fmt(re.after, 1)} MeV, releasing ${fmt(re.Q, 2)} MeV.`} className="block h-auto w-full select-none">
           <defs><ArrowDef id="be-arrow" color="var(--chem)" /></defs>
           <rect x={gx(50)} y={gy(9.2)} width={gx(70) - gx(50)} height={gy(0) - gy(9.2)} fill="var(--success)" opacity={0.08} />
-          <text x={gx(60)} y={gy(1)} textAnchor="middle" fontSize="10" fill="var(--success)">peak (Fe, Ni)</text>
+          <text x={gx(60)} y={gy(4.5)} textAnchor="middle" fontSize="10" fill="var(--success)">peak (Fe, Ni)</text>
           <text x={gx(14)} y={gy(1)} fontSize="10" fill="var(--muted)">← fusion releases energy</text>
           <text x={gx(240)} y={gy(1)} textAnchor="end" fontSize="10" fill="var(--muted)">fission releases energy →</text>
           <line x1={gx(0)} y1={gy(0)} x2={gx(245)} y2={gy(0)} stroke="var(--muted)" />

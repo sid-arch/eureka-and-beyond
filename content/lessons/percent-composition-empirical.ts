@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,54 @@ export default lesson({
       [r`\tfrac{180}{30.03} \approx 6 \Rightarrow \text{C}_6\text{H}_{12}\text{O}_6`, "Glucose."],
     ]),
     callout("application", "Where this shows up", r`Combustion analysis identifies new compounds in pharmaceutical labs, and fertilizer bags list percent N, P and K.`),
+    activity("empirical-formula", {
+      "title": "From lab percentages to empirical and molecular formulas",
+      "params": {
+        "mode": "data",
+        "preset": "glucose",
+        "molarMass": 180.2
+      }
+    }),
+    activity("empirical-formula", {
+      "title": "Walkthrough: grams → moles → ratio",
+      "steps": [
+        {
+          "title": "Percent composition",
+          "body": "Water is 2(1.008) ÷ 18.02 = 11.19% hydrogen by mass.",
+          "params": {
+            "mode": "percent",
+            "formula": "H2O"
+          }
+        },
+        {
+          "title": "The sugar",
+          "body": "40.0% C, 6.7% H, 53.3% O: moles 3.33 : 6.65 : 3.33 → 1 : 2 : 1, CH₂O. 180 ÷ 30.03 ≈ 6, so C₆H₁₂O₆.",
+          "params": {
+            "mode": "data",
+            "preset": "glucose",
+            "molarMass": 180.2
+          }
+        },
+        {
+          "title": "Clearing a .5",
+          "body": "Rust data give Fe : O = 1 : 1.5. Multiply by 2: Fe₂O₃.",
+          "params": {
+            "mode": "data",
+            "preset": "rust",
+            "molarMass": 159.7
+          }
+        },
+        {
+          "title": "Molecular formula",
+          "body": "P : O = 1 : 2.5 → P₂O₅ (141.9 g/mol). A molar mass of 283.9 g/mol doubles it: P₄O₁₀.",
+          "params": {
+            "mode": "data",
+            "preset": "p4o10",
+            "molarMass": 283.9
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(2, r`Find the percent oxygen in CO₂, to one decimal place.`, 72.7, { tolerance: 0.1, unit: "%" }, ["Percent of an element = (mass of that element in one mole ÷ molar mass) × 100.", "Oxygen contributes 2(16.00) = 32.00 g out of 44.01 g. Compute $\\frac{32.00}{44.01}\\times100$."], r`$\frac{32.00}{44.01}$.`),

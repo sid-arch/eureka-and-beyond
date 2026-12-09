@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,54 @@ export default lesson({
       [r`T = \tfrac{4485 + 8368}{44.85 + 418.4} \approx 27.7\ °\text{C}`, "Water's large heat capacity keeps T low."],
     ]),
     callout("application", "Where this shows up", r`Coffee-cup calorimetry, engine cooling systems, and why coastal cities have mild climates.`),
+    activity("metal-calorimeter", {
+      "title": "Drop hot aluminum into water",
+      "params": {
+            "metal": "Al",
+            "metalMass": 50,
+            "metalTemp": 100,
+            "waterMass": 100,
+            "waterTemp": 20
+      }
+    }),
+    activity("metal-calorimeter", {
+      "title": "Walkthrough: heat lost = heat gained",
+      "steps": [
+            {
+                  "title": "The lesson's example",
+                  "body": "50.0 g of Al at 100 °C into 100.0 g of water at 20 °C ends at about 27.7 °C: water's large heat capacity keeps the final temperature low.",
+                  "params": {
+                        "metal": "Al",
+                        "metalMass": 50,
+                        "metalTemp": 100,
+                        "waterMass": 100,
+                        "waterTemp": 20
+                  }
+            },
+            {
+                  "title": "Same mass of lead",
+                  "body": "Lead's specific heat is 7 times smaller, so the same 50 g carries far less heat and the water barely warms.",
+                  "params": {
+                        "metal": "Pb",
+                        "metalMass": 50,
+                        "metalTemp": 100,
+                        "waterMass": 100,
+                        "waterTemp": 20
+                  }
+            },
+            {
+                  "title": "Find an unknown c",
+                  "body": "Run the unknown metal to equilibrium; the sim computes c = −q_water ÷ (m ΔT_metal). Check it against the table.",
+                  "params": {
+                        "metal": "X",
+                        "metalMass": 100,
+                        "metalTemp": 100,
+                        "waterMass": 100,
+                        "waterTemp": 20
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(3, r`A 30.0 g metal at 95.0 °C is put in 50.0 g of water at 22.0 °C; the final temperature is 25.0 °C. Find the metal's specific heat, to three decimal places.`, 0.299, { tolerance: 0.002, unit: "J/(g·°C)" }, ["Heat lost by the metal = heat gained by the water: m c ΔT for each.", "The metal cools by 70.0 °C; the water warms by 3.0 °C."], r`$c = \frac{50.0(4.184)(3.0)}{30.0(70.0)} \approx 0.299$.`),

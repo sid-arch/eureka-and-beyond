@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,48 @@ export default lesson({
     ]),
     def("Diatomic elements", r`Bromine is about 50% Br-79 and 50% Br-81, so Br₂ shows three molecular peaks at 158, 160 and 162 in a 1 : 2 : 1 ratio (79+79, 79+81 or 81+79, 81+81).`),
     callout("application", "Where this shows up", r`Mass spectrometry identifies drugs in blood, detects explosives at airports and measures isotope ratios for dating rocks.`),
+    activity("mass-spectrometer", {
+      "title": "Bend ions in a magnetic field and watch the spectrum build",
+      "params": {
+        "element": "Mg",
+        "voltage": 2000,
+        "field": 0.3
+      }
+    }),
+    activity("isotope-spectrum", {
+      "title": "Read a spectrum: peak heights to average atomic mass",
+      "params": {
+        "element": "Mg"
+      }
+    }),
+    activity("isotope-spectrum", {
+      "title": "Walkthrough: atoms and diatomic molecules",
+      "steps": [
+        {
+          "title": "Magnesium",
+          "body": "Three peaks at 24, 25 and 26 with heights 78.99%, 10.00% and 11.01% give an average of 24.31 u.",
+          "params": {
+            "element": "Mg"
+          }
+        },
+        {
+          "title": "Bromine atoms",
+          "body": "Two nearly equal peaks at 79 and 81: the average is about 79.90 u.",
+          "params": {
+            "element": "Br",
+            "view": "atom"
+          }
+        },
+        {
+          "title": "Br₂ molecules",
+          "body": "Molecules pair the isotopes: 79+79, 79+81 (two ways) and 81+81 give peaks at 158, 160 and 162 in about a 1 : 2 : 1 ratio.",
+          "params": {
+            "element": "Br",
+            "view": "molecule"
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(2, r`An element has isotopes at 10.013 u (19.9%) and 11.009 u (80.1%). Find its average atomic mass, to two decimal places.`, 10.81, { tolerance: 0.01, unit: "u" }, ["Average atomic mass is a weighted average: each isotope's mass times its fractional abundance (19.9% = 0.199), then add.", "Compute $10.013(0.199) + 11.009(0.801)$ and round to two decimal places."], r`Boron.`),

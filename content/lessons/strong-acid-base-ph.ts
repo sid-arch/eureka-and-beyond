@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -35,6 +35,55 @@ export default lesson({
     ]),
     callout("note", "Neutral isn't always 7", r`$K_w$ grows with temperature because water's ionization is endothermic. At 50 °C, $K_w \approx 5.5\times10^{-14}$, so neutral water has $[\text{H}_3\text{O}^+] = \sqrt{K_w}$ and pH 6.63. It is still neutral: [H₃O⁺] = [OH⁻].`),
     callout("application", "Where this shows up", r`Lab stock solutions, pool chemistry and industrial cleaning all rely on quick strong-acid and strong-base pH estimates; a 10-fold dilution of a strong acid raises its pH by 1, until it is so dilute that water's own ions matter.`),
+    activity("ph-scale", {
+      "title": "Dissolve a strong acid or base",
+      "params": {
+            "mode": "strong",
+            "solute": "HNO3",
+            "logC": -1.69897
+      }
+    }),
+    activity("ph-scale", {
+      "title": "Walkthrough: complete ionization, and when water matters",
+      "steps": [
+            {
+                  "title": "0.020 M HNO₃",
+                  "body": "Fully ionized, so [H₃O⁺] = 0.020 M and pH = 1.70.",
+                  "params": {
+                        "mode": "strong",
+                        "solute": "HNO3",
+                        "logC": -1.69897
+                  }
+            },
+            {
+                  "title": "0.0050 M Ba(OH)₂",
+                  "body": "Each formula unit gives 2 OH⁻: [OH⁻] = 0.010 M, pOH 2.00, pH 12.00.",
+                  "params": {
+                        "mode": "strong",
+                        "solute": "BaOH2",
+                        "logC": -2.30103
+                  }
+            },
+            {
+                  "title": "Very dilute HCl",
+                  "body": "At 1.0 × 10⁻⁸ M the shortcut says pH 8, but an acid can't make water basic. Including water's own ions gives pH 6.98.",
+                  "params": {
+                        "mode": "strong",
+                        "solute": "HCl",
+                        "logC": -8
+                  }
+            },
+            {
+                  "title": "Warm water",
+                  "body": "At 50 °C, Kw = 5.5 × 10⁻¹⁴: set pH 6.63 and see it is still neutral because [H₃O⁺] = [OH⁻].",
+                  "params": {
+                        "mode": "ph",
+                        "pH": 6.63,
+                        "temperature": "50"
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(1, r`Find the pH of 0.0035 M HCl, to two decimal places.`, 2.46, { tolerance: 0.01 }, ["HCl is strong: [H₃O⁺] = 0.0035 M.", "Compute $-\\log(0.0035)$."], r`$-\log 0.0035 = 2.46$.`),

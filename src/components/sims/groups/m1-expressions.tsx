@@ -423,7 +423,7 @@ export function AlgebraTiles({ params }: SimProps) {
         { label: "Result", value: <Tex latex={resTex} />, emphasis: true },
         { label: "Type", value: cls.name },
         { label: "Degree", value: cls.terms ? cls.deg : "—" },
-        { label: "Zero pairs removed", value: kinds.reduce((s, _, i) => { const a = P[i], b = Qs[i]; return s + Math.min(Math.max(0, a) + Math.max(0, b), -(Math.min(0, a) + Math.min(0, b))); }, 0) },
+        { label: "Zero pairs removed", value: kinds.reduce<number>((s, _, i) => { const a = P[i], b = Qs[i]; return s + Math.min(Math.max(0, a) + Math.max(0, b), -(Math.min(0, a) + Math.min(0, b))); }, 0) },
       ]}
       assumptions={[
         "Big squares are x², long bars are x, small squares are 1. Red tiles are negative.",

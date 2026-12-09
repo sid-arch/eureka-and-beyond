@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,52 @@ export default lesson({
       [r`\approx 29\ \text{m/s}`, "65 has two significant figures."],
     ]),
     callout("application", "Where this shows up", r`Medication dosing in mg/kg, and the 1999 Mars Climate Orbiter, lost because one team used pound-seconds and another newton-seconds.`),
+    activity("scale-reading", {
+      "title": "Read a ruler and a cylinder to the right number of digits",
+      "params": {
+        "tool": "ruler",
+        "marks": "coarse",
+        "value": 4.37
+      }
+    }),
+    activity("sig-fig-calculator", {
+      "title": "Count significant figures and round a calculated answer",
+      "params": {
+        "op": "divide"
+      }
+    }),
+    activity("scale-reading", {
+      "title": "Walkthrough: the marks decide the significant figures",
+      "steps": [
+        {
+          "title": "Coarse marks",
+          "body": "With marks every 1 cm you are sure of the 4 and estimate one more digit: 4.4 cm, two significant figures.",
+          "params": {
+            "tool": "ruler",
+            "marks": "coarse",
+            "value": 4.372
+          }
+        },
+        {
+          "title": "Fine marks",
+          "body": "With marks every 0.1 cm you are sure of 4.3 and estimate the next digit: 4.37 cm, three significant figures.",
+          "params": {
+            "tool": "ruler",
+            "marks": "fine",
+            "value": 4.372
+          }
+        },
+        {
+          "title": "Read the meniscus",
+          "body": "In a 10 mL cylinder marked every 0.1 mL, read the bottom of the curved surface and estimate to 0.01 mL.",
+          "params": {
+            "tool": "cylinder",
+            "marks": "fine",
+            "value": 6.42
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(1, r`How many significant figures are in 0.004050?`, 4, {}, ["Leading zeros are never significant; zeros between nonzero digits and trailing zeros after a decimal point are.", "In 0.004050, skip the zeros before the 4, then count the 4, the 0, the 5 and the final 0."], r`4, 0, 5 and the trailing 0.`),

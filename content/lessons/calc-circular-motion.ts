@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,21 @@ export default lesson({
     ]),
     def("Vertical loops", r`At the top of a loop, gravity and the normal force both point toward the center: $N + mg = \frac{mv^2}{r}$. The track just stops pushing ($N = 0$) at $v = \sqrt{gr}$; any slower and the cart leaves the track.`),
     callout("application", "Where this shows up", r`Highway ramps are banked, and roller-coaster loops are teardrop-shaped (clothoids) so riders don't feel huge forces at the bottom.`),
+    activity("circular-motion", {
+      title: "Speed up around the circle: tangential plus centripetal",
+      steps: [
+        { title: "Speeding up", body: "With a tangential acceleration, the total acceleration tilts forward of the center. Its size is √(aₜ² + a꜀²).", params: { radius: 2, speed: 2, mass: 0.5, at: 2 } },
+        { title: "Slowing down", body: "A negative tangential acceleration tilts the total acceleration backward, behind the radius.", params: { radius: 2, speed: 6, mass: 0.5, at: -2 } },
+      ],
+    }),
+    activity("banked-curve", {
+      title: "Bank a curve for its design speed",
+      steps: [
+        { title: "Design speed", body: "A 100 m curve banked at 22° needs no friction at 20 m/s: tan θ = v²/(rg).", params: { angle: 22, radius: 100, speed: 20, mus: 0.5, mass: 1000 } },
+        { title: "Too fast", body: "At 30 m/s the normal force alone isn't enough: friction must point down the slope, toward the center.", params: { angle: 22, radius: 100, speed: 30, mus: 0.5, mass: 1000 } },
+        { title: "Too slow", body: "Nearly stopped, the car would slide down the bank; friction must point up the slope.", params: { angle: 22, radius: 100, speed: 5, mus: 0.5, mass: 1000 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`Find the minimum speed at the top of a 5 m radius loop.`, 7, { unit: "m/s" }, ["At the minimum speed, gravity alone provides the centripetal force: mg = mv²/r.", "Cancel m: v = √(gr) = √(9.8 × 5)."], r`$\sqrt{9.8 \times 5}$.`),

@@ -420,7 +420,7 @@ export function RationalSplit({ params }: SimProps) {
           </div>
           <p className="text-sm font-semibold">{C.method}</p>
           <Note><Tex latex={`\\int ${C.tex}\\,dx = ${C.anti}`} /></Note>
-          {C.pieces.length > 1 && <Note tone="muted">Dashed curves are the pieces ({C.pieces.map((p, i) => <span key={i} className="font-semibold" style={{ color: PIECE_COLORS[i] }}>{i ? " and " : ""}piece {i + 1}</span>)}). At every x their heights add up to the purple curve, so their integrals add up too.</Note>}
+          {C.pieces.length > 1 && <Note tone="muted">Dashed curves are the pieces ({C.pieces.map((_p, i) => <span key={i} className="font-semibold" style={{ color: PIECE_COLORS[i] }}>{i ? " and " : ""}piece {i + 1}</span>)}). At every x their heights add up to the purple curve, so their integrals add up too.</Note>}
         </>
       }
       readouts={[

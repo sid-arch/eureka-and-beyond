@@ -257,7 +257,7 @@ export function Photoelectric({ params }: SimProps) {
   const pe = photoelectric(lnm, phi);
   const fraction = pe.ejects ? Math.max(0, 1 - V / pe.Kmax) : 0;
   const current = (inten / 100) * fraction;
-  const H = 340;
+  const H = 360;
   const lamp = { x: 40, y: 30 }, cathX = 150, anodeX = 360, tubeY0 = 56, tubeY1 = 146;
   const S = 115, D = anodeX - cathX;
   useAnimation(running, (dt) => {
@@ -291,7 +291,7 @@ export function Photoelectric({ params }: SimProps) {
   const color = wavelengthColor(lnm);
   const beam = color ?? (lnm < 380 ? "var(--math)" : "var(--danger)");
   // Kmax vs frequency graph, frequency in 10¹⁴ Hz
-  const gx = scale(0, 32, 46, W - 14), gy = scale(-5, 10, 322, 186);
+  const gx = scale(0, 32, 46, W - 14), gy = scale(-5, 10, 344, 226);
   const fLine = (phiV: number) => { const f0 = (phiV * EV) / H_PLANCK / 1e14; const k = (f: number) => (H_PLANCK * f * 1e14) / EV - phiV; return `M${gx(0)},${gy(k(0))} L${gx(32)},${gy(k(32))}` + ` M${gx(f0)},${gy(0)}`; };
   const fNow = pe.f / 1e14;
   const reset = () => { setMetal("sodium"); setL(400); setInten(50); setV(0); sim.current = { photons: [], electrons: [], acc: 0, hits: [], t: 0, rand: rng(11) }; setRunning(!reduce); };

@@ -423,12 +423,12 @@ export function CrossProduct3D({ params }: SimProps) {
   const arm = leverArm(Rx, Ry, px_, py_);
   const rMag = Math.hypot(Rx, Ry), bMag = Math.hypot(px_, py_);
   const angle = rMag && bMag ? (Math.acos(Math.max(-1, Math.min(1, (Rx * px_ + Ry * py_) / (rMag * bMag)))) * 180) / Math.PI : 0;
-  const H = 300, cx = 240, cy = 170, U = 26;
+  const H = 300, cx = 240, cy = 168, U = 31;
   const A = (az * Math.PI) / 180, E = (el * Math.PI) / 180;
   const P = (x: number, y: number, z: number) => { const q = project(x, y, z, A, E); return [cx + q.X * U, cy - q.Y * U] as const; };
-  const bScale = torque ? 0.35 : 0.25; // world units per N (or per kg·m/s)
-  const zScale = 0.12;
-  const zLen = Math.max(-4.5, Math.min(4.5, tz * zScale));
+  const bScale = torque ? 0.45 : 0.3; // world units per N (or per kg·m/s)
+  const zScale = 0.25;
+  const zLen = Math.max(-4.2, Math.min(4.2, tz * zScale));
   const [ox, oy] = P(0, 0, 0);
   const [rX, rY] = P(Rx, Ry, 0);
   const [fX, fY] = P(Rx + px_ * bScale, Ry + py_ * bScale, 0);
@@ -436,7 +436,7 @@ export function CrossProduct3D({ params }: SimProps) {
   const [zX, zY] = P(0, 0, zLen);
   const grid = [];
   for (let k = -4; k <= 4; k++) {
-    const [a1, a2] = P(k, -4, 0), [b1, b2] = P(k, 4, 0), [c1, c2] = P(-4, k, 0), [d1, d2] = P(4, k, 0);
+    const [a1, a2] = P(k, -4, 0), [b1, b2] = P(k, 4, 0), [c1, c2] = P(-4, k, 0), [d1, d2] = P(4, k, 0); // 1 m grid
     grid.push(<line key={`a${k}`} x1={a1} y1={a2} x2={b1} y2={b2} stroke="var(--line)" strokeWidth={k === 0 ? 0 : 1} />);
     grid.push(<line key={`b${k}`} x1={c1} y1={c2} x2={d1} y2={d2} stroke="var(--line)" strokeWidth={k === 0 ? 0 : 1} />);
   }
@@ -465,8 +465,8 @@ export function CrossProduct3D({ params }: SimProps) {
       visual={
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`3D view: r = (${fmt(Rx, 2)}, ${fmt(Ry, 2)}, 0) m and ${sym.b} = (${fmt(px_, 2)}, ${fmt(py_, 2)}, 0) ${sym.unitB}. ${sym.out} = r × ${sym.b} = (0, 0, ${fmt(tz, 2)}) ${sym.unitOut}, pointing ${dir}. Lever arm ${fmt(arm, 2)} m.`} className="block h-auto w-full select-none">
           {grid}
-          {axis(4.4, 0, 0)}{axis(0, 4.4, 0)}{axis(0, 0, 4.6)}
-          {axisLabel(4.9, 0, 0, "x")}{axisLabel(0, 4.9, 0, "y")}{axisLabel(0, 0, 5.1, "z")}
+          {axis(4.4, 0, 0)}{axis(0, 4.4, 0)}{axis(0, 0, 4.4)}
+          {axisLabel(4.8, 0, 0, "x")}{axisLabel(0, 4.8, 0, "y")}{axisLabel(0, 0, 4.7, "z")}
           {bm > 0 && <path d={`M${ox},${oy} L${rX},${rY} L${fX},${fY} L${f0X},${f0Y} Z`} fill="var(--success)" opacity={0.12} />}
           {bm > 0 && <line x1={l1x} y1={l1y} x2={l2x} y2={l2y} stroke="var(--danger)" strokeDasharray="2 4" opacity={0.7} />}
           {bm > 0 && arm > 0.01 && <line x1={ox} y1={oy} x2={ftX} y2={ftY} stroke="var(--math)" strokeWidth={2.5} strokeDasharray="5 3" />}
@@ -514,7 +514,7 @@ export function CrossProduct3D({ params }: SimProps) {
         `r runs from the pivot (origin) to where the ${torque ? "force acts" : "particle is"}; both r and ${sym.b} lie in the xy-plane, so ${sym.out} = r × ${sym.b} points along z with ${sym.out}z = x${sym.b}y − y${sym.b}x.`,
         `Right-hand rule: curl your fingers from r toward ${sym.b}; your thumb gives the direction. |${sym.out}| = r${sym.b} sin θ = r⊥${sym.b}, the area of the shaded parallelogram (drawn with ${sym.b} scaled to fit).`,
         torque ? "The dashed red line is the force's line of action; the lever arm r⊥ is the perpendicular distance from the pivot to it." : "A free particle moves in a straight line at constant velocity. Its lever arm r⊥ stays the same as it moves, so L is constant: no force, no torque.",
-        `Drawn scales: 1 grid square = 1 m; ${sym.b} at ${bScale} squares per ${sym.unitB}; ${sym.out} at ${zScale} squares per ${sym.unitOut}, capped at 4.5. Use the view sliders to turn and tilt the picture (tilt 90° is the top view).`,
+        `Drawn scales: 1 grid square = 1 m; ${sym.b} at ${bScale} squares per ${sym.unitB}; ${sym.out} at ${zScale} squares per ${sym.unitOut}, capped at 4.2. Use the view sliders to turn and tilt the picture (tilt 90° is the top view).`,
       ]}
     />
   );

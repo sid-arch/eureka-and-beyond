@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,60 @@ export default lesson({
       [r`\Delta H^\circ = -890.3\ \text{kJ}`, ""],
     ]),
     callout("application", "Where this shows up", r`Fuel energy ratings and rocket propellant design are computed from formation-enthalpy tables; food calories are combustion enthalpies too, measured by burning food in a calorimeter.`),
+    activity("hess-cycle", {
+      "title": "Assemble a target reaction from steps",
+      "params": {
+            "target": "c2h2"
+      }
+    }),
+    activity("hess-cycle", {
+      "title": "Walkthrough: reverse, scale, add",
+      "steps": [
+            {
+                  "title": "Two steps, one target",
+                  "body": "Target C + ½O₂ → CO. Step A (burn C) is already pointing the right way.",
+                  "params": {
+                        "target": "co",
+                        "s1": 1,
+                        "s2": 0
+                  }
+            },
+            {
+                  "title": "Reverse step B",
+                  "body": "Reversing CO + ½O₂ → CO₂ flips its sign to +283.0 kJ. CO₂ and ½O₂ cancel, and the path lands on −110.5 kJ.",
+                  "params": {
+                        "target": "co",
+                        "s1": 1,
+                        "s2": -1
+                  }
+            },
+            {
+                  "title": "Scale a step",
+                  "body": "For S + 3/2 O₂ → SO₃, reverse step B and take half of it: +197.8 becomes −98.9 kJ, giving −395.7 kJ in all.",
+                  "params": {
+                        "target": "so3",
+                        "s1": 1,
+                        "s2": -0.5
+                  }
+            },
+            {
+                  "title": "Three steps",
+                  "body": "C₂H₂ from its elements: reverse the acetylene combustion, double the carbon step, keep the hydrogen step: +226.8 kJ.",
+                  "params": {
+                        "target": "c2h2",
+                        "s1": -1,
+                        "s2": 2,
+                        "s3": 1
+                  }
+            }
+      ]
+    }, "watch"),
+    activity("formation-enthalpy", {
+      "title": "ΔH°rxn from formation enthalpies: methane",
+      "params": {
+            "reaction": "ch4"
+      }
+    }),
   ],
   questions: [
     num(2, r`Find ΔH° for 2CO + O₂ → 2CO₂ using $\Delta H^\circ_f$(CO) = −110.5 and $\Delta H^\circ_f$(CO₂) = −393.5 kJ/mol.`, -566, { unit: "kJ" }, ["$\\Delta H^\\circ = \\sum \\Delta H^\\circ_f(\\text{products}) - \\sum \\Delta H^\\circ_f(\\text{reactants})$, and O₂ is 0.", "Substitute with coefficients: $2(-393.5) - [2(-110.5) + 0]$."], r`$2(-393.5) - 2(-110.5)$.`),

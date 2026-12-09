@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,14 @@ export default lesson({
     ]),
     def("Forces that depend on position or velocity", r`If $F = F(x)$, use $a = v\frac{dv}{dx}$, so $\int mv\,dv = \int F\,dx$; this is the work–energy theorem. If $F = F(v)$, separate variables: $\int \frac{m\,dv}{F(v)} = \int dt$, as with air resistance.`),
     callout("application", "Where this shows up", r`Rocket engines whose thrust ramps up, cars whose engine force changes with speed, and robot arms with programmed force profiles are all modeled with F(t) or F(v).`),
+    activity("variable-force", {
+      title: "Integrate a changing force",
+      steps: [
+        { title: "F = 6t on 2 kg", body: "a = 3t, so v = 1.5t² and x = 0.5t³. At t = 2 s: v = 6 m/s and x = 4 m. The shaded area under F(t) is the impulse, 12 N·s.", params: { mode: "time", preset: "ramp", mass: 2, v0: 0, end: 2 } },
+        { title: "A fading force", body: "F = 12 − 3t on 3 kg. The force shrinks, but as long as it is positive the velocity still grows: v(4) = 8 m/s.", params: { mode: "time", preset: "fade", mass: 3, v0: 0, end: 4 } },
+        { title: "A braking force", body: "F = −t on 0.5 kg moving at 2 m/s. The velocity is 2 − t², which reaches zero at t ≈ 1.41 s.", params: { mode: "time", preset: "brake", mass: 0.5, v0: 2, end: 2 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`F(t) = 12 − 3t (N) acts on a 3 kg mass starting from rest. Find v at t = 4 s.`, 8, { unit: "m/s" }, ["a = F/m; integrate a from 0 to 4 s to find v.", "a = (12 − 3t)/3 = 4 − t, so v = 4t − t²/2 starting from rest. Evaluate at t = 4."], r`$a = 4 - t$, so $v = 4t - \frac{t^2}{2}$.`),

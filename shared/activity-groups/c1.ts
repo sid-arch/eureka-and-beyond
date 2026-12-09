@@ -32,6 +32,7 @@ export const DEFS_C1: ActivityDef[] = [
       { key: "solution", label: "Solution (single replacement)", type: "select", default: "CuSO4", options: ["CuSO4", "AgNO3", "ZnSO4", "FeSO4", "MgSO4", "HCl"] },
       { key: "solA", label: "Solution 1 (double replacement)", type: "select", default: "AgNO3", options: ["AgNO3", "NaCl", "BaCl2", "Na2SO4", "Pb(NO3)2", "KI", "NaOH", "CuSO4", "CaCl2", "Na2CO3", "KNO3"] },
       { key: "solB", label: "Solution 2 (double replacement)", type: "select", default: "NaCl", options: ["AgNO3", "NaCl", "BaCl2", "Na2SO4", "Pb(NO3)2", "KI", "NaOH", "CuSO4", "CaCl2", "Na2CO3", "KNO3"] },
+      { key: "progress", label: "Starting progress (0–1)", type: "number", default: 0, min: 0, max: 1, step: 0.05 },
     ],
   },
   {

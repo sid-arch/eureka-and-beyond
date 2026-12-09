@@ -31,7 +31,7 @@ export default lesson({
       title: "Walkthrough: fission and fusion on the binding-energy curve",
       steps: [
         { title: "Fission of uranium-235", body: "Splitting into barium-141 and krypton-92 raises the total binding energy by about 173 MeV; the fragments' later decays bring the total to about 200 MeV.", params: { mode: "fission" } },
-        { title: "Deuterium–tritium fusion", body: "D + T → He-4 + n releases 17.6 MeV. Per kilogram of fuel that is about four times more than fission.", params: { mode: "fusion", reaction: "dt" } },
+        { title: "Deuterium–tritium fusion", body: "D + T → He-4 + n releases 17.6 MeV. Per kilogram of fuel that is roughly four to five times more than fission.", params: { mode: "fusion", reaction: "dt" } },
         { title: "Deuterium–deuterium", body: "D + D → He-3 + n releases only 3.27 MeV, because helium-3 is much less tightly bound than helium-4.", params: { mode: "fusion", reaction: "dd" } },
       ],
     }, "watch"),

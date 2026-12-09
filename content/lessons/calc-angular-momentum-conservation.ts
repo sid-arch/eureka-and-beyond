@@ -30,7 +30,7 @@ export default lesson({
       params: { m: 0.05, v: 10, M: 0.6, L: 1, d: 1 },
       steps: [
         { title: "The lesson's example", body: "L = mvd = 0.5 kg·m²/s about the pivot before and after. I = ML²/3 + md² = 0.25 kg·m², so ω = 2 rad/s, and kinetic energy falls from 2.5 J to 0.5 J (80% lost).", params: { m: 0.05, v: 10, M: 0.6, L: 1, d: 1 } },
-        { title: "Linear momentum isn't conserved", body: "Compare the linear-momentum readout: 0.5 kg·m/s before, 0.4 after. The pivot pushed back on the rod with an impulse of −0.1 N·s, but that force has no torque about the pivot.", params: { m: 0.05, v: 10, M: 0.6, L: 1, d: 1 } },
+        { title: "Linear momentum isn't conserved", body: "Compare the linear-momentum readout: mv = 0.5 kg·m/s before, (ML/2 + md)ω = 0.7 kg·m/s after. Hit farther out than the sweet spot (2L/3), the rod's top would swing backward, so the pivot pushes it forward with an impulse of 0.2 N·s. That force has no torque about the pivot, so L is still conserved.", params: { m: 0.05, v: 10, M: 0.6, L: 1, d: 1 } },
         { title: "The sweet spot", body: "On a 1.5 m rod, hit at d = 2L/3 = 1.0 m. The pivot's impulse drops to zero: the rod would swing without any jolt at the hinge.", params: { m: 0.05, v: 10, M: 0.6, L: 1.5, d: 1 } },
       ],
     }),

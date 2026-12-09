@@ -76,7 +76,7 @@ export function MoleMap({ params }: SimProps) {
         <line x1={forward ? x1 : x2} y1={y} x2={forward ? x2 - 6 : x1 + 6} y2={y} stroke="var(--primary)" strokeWidth={3} />
         <polygon points={forward ? `${x2},${y} ${x2 - 9},${y - 6} ${x2 - 9},${y + 6}` : `${x1},${y} ${x1 + 9},${y - 6} ${x1 + 9},${y + 6}`} fill="var(--primary)" />
         <text x={(x1 + x2) / 2} y={124} textAnchor="middle" fontSize="13" fontWeight={700} fill="var(--primary)">{label}</text>
-        <text x={(x1 + x2) / 2} y={140} textAnchor="middle" fontSize="11" fill="var(--muted)">{sublabel}</text>
+        <text x={(x1 + x2) / 2} y={140} textAnchor="middle" fontSize="12" fill="var(--muted)">{sublabel}</text>
       </g>
     );
   };
@@ -94,9 +94,9 @@ export function MoleMap({ params }: SimProps) {
           {nodes.map((n) => (
             <g key={n.id}>
               <rect x={n.x - 68} y={26} width={136} height={76} rx={12} fill={n.id === given ? "var(--chem-soft)" : "var(--surface)"} stroke={n.id === given ? "var(--chem)" : "var(--line)"} strokeWidth={2} />
-              <text x={n.x} y={46} textAnchor="middle" fontSize="12" fontWeight={600} fill="var(--muted)">{n.title}{n.id === given ? " (given)" : ""}</text>
+              <text x={n.x} y={46} textAnchor="middle" fontSize="13" fontWeight={600} fill="var(--muted)">{n.title}{n.id === given ? " (given)" : ""}</text>
               <text x={n.x} y={72} textAnchor="middle" fontSize="17" fontWeight={700} fill="var(--ink)">{n.val}</text>
-              <text x={n.x} y={92} textAnchor="middle" fontSize="11" fill="var(--muted)">{n.unit}</text>
+              <text x={n.x} y={93} textAnchor="middle" fontSize="13" fill="var(--muted)">{n.unit}</text>
             </g>
           ))}
           {[0, 1].map(arrow)}
@@ -110,8 +110,8 @@ export function MoleMap({ params }: SimProps) {
               </g>
             );
           })}
-          <text x={20} y={244} fontSize="11.5" fill="var(--muted)">M = {segs.map((s) => `${s.n > 1 ? s.n : ""}(${fmt(ATOMIC_MASS[s.el], 3)})`).join(" + ")}</text>
-          <text x={20} y={266} fontSize="11.5" fill="var(--muted)">Each particle has {atomsPer} atom{atomsPer > 1 ? "s" : ""}, so the sample holds {sci(r.particles * atomsPer, 3)} atoms.</text>
+          <text x={20} y={244} fontSize="13" fill="var(--muted)">M = {segs.map((s) => { const m = ATOMIC_MASS[s.el].toFixed(ATOMIC_MASS[s.el] < 10 ? 3 : 2); return s.n > 1 ? `${s.n}(${m})` : m; }).join(" + ")}</text>
+          <text x={20} y={266} fontSize="13" fill="var(--muted)">Each particle has {atomsPer} atom{atomsPer > 1 ? "s" : ""}, so the sample holds {sci(r.particles * atomsPer, 3)} atoms.</text>
         </svg>
       }
       controls={
@@ -243,8 +243,10 @@ export function EmpiricalFormula({ params }: SimProps) {
   const emp = empirical(els, all);
   const mol = emp ? molecularFromEmpirical(emp, M) : null;
   const setPct = (i: number, v: number) => setPcts((p) => p.map((x, k) => (k === i ? Math.min(v, 100 - p.reduce((s, y, j) => (j === i ? s : s + y), 0)) : x)));
+  const totalAtoms = mol && emp ? emp.subs.reduce((a, b) => a + b, 0) * mol.n : 0;
   const atomsRow = mol && emp ? emp.rows.flatMap((r, i) => Array.from({ length: Math.min(24, emp.subs[i] * mol.n) }, () => r.el)) : [];
-  const per = Math.min(18, (W - 40) / Math.max(1, atomsRow.length) / 2.2);
+  const nRows = atomsRow.length > 12 ? 2 : 1, nCols = Math.ceil(atomsRow.length / nRows);
+  const per = Math.min(16, (W - 40) / Math.max(1, nCols) / 2.2);
   return (
     <SimShell
       subject="chemistry"
@@ -253,9 +255,9 @@ export function EmpiricalFormula({ params }: SimProps) {
       visual={
         <div className="p-3 sm:p-4">
           <svg viewBox={`0 0 ${W} 120`} role="img" aria-label={emp ? `Empirical formula ${emp.formula}; molecular formula ${mol!.formula} (molar mass ${fmt(M, 1)} is ${fmt(mol!.ratio, 2)} times ${fmt(emp.M, 2)}).` : "No data"} className="block h-auto w-full select-none">
-            <text x={W / 2} y={22} textAnchor="middle" fontSize="13" fill="var(--muted)">Empirical <tspan fontWeight={700} fill="var(--ink)">{emp?.formula}</tspan> ({fmt(emp?.M ?? NaN, 2)} g/mol) × {mol?.n} = molecular <tspan fontWeight={700} fill="var(--ink)">{mol?.formula}</tspan></text>
-            {atomsRow.map((el, i) => { const x = W / 2 + (i - (atomsRow.length - 1) / 2) * per * 2.2; return <g key={i}><circle cx={x} cy={66} r={per} fill={elFill(el, els.indexOf(el))} stroke="var(--ink)" strokeOpacity={0.3} />{per > 9 && <text x={x} y={70} textAnchor="middle" fontSize="10" fontWeight={700} fill="#fff">{el}</text>}</g>; })}
-            <text x={W / 2} y={108} textAnchor="middle" fontSize="11" fill="var(--muted)">atoms in one molecule{atomsRow.length >= 24 ? " (first 24 shown)" : ""}</text>
+            <text x={W / 2} y={22} textAnchor="middle" fontSize="14" fill="var(--muted)">Empirical <tspan fontWeight={700} fill="var(--ink)">{emp?.formula}</tspan> ({fmt(emp?.M ?? NaN, 2)} g/mol) × {mol?.n} = molecular <tspan fontWeight={700} fill="var(--ink)">{mol?.formula}</tspan></text>
+            {atomsRow.map((el, i) => { const row = Math.floor(i / nCols), col = i % nCols; const x = W / 2 + (col - (nCols - 1) / 2) * per * 2.2, y = nRows === 1 ? 64 : 48 + row * 34; return <g key={i}><circle cx={x} cy={y} r={per} fill={elFill(el, els.indexOf(el))} stroke="var(--ink)" strokeOpacity={0.3} />{per > 9 && <text x={x} y={y + 4} textAnchor="middle" fontSize="10" fontWeight={700} fill="#fff">{el}</text>}</g>; })}
+            <text x={W / 2} y={110} textAnchor="middle" fontSize="12" fill="var(--muted)">atoms in one molecule{totalAtoms > atomsRow.length ? ` (${atomsRow.length} of ${totalAtoms} shown)` : ""}</text>
           </svg>
           <div className="overflow-x-auto">
             <table className="mt-2 w-full text-sm tabular-nums">
@@ -267,7 +269,7 @@ export function EmpiricalFormula({ params }: SimProps) {
                     <td className="pr-2">{fmt(r.g, 1)} g</td>
                     <td className="pr-2">{fmt(r.mol, 3)} mol</td>
                     <td className="pr-2">{fmt(r.ratio, 2)}</td>
-                    <td className="font-semibold">{fmt(r.scaled, 2)} → {r.n}</td>
+                    <td className="whitespace-nowrap font-semibold">{fmt(r.scaled, 2)} → {r.n}</td>
                   </tr>
                 ))}
               </tbody>

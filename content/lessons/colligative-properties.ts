@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,55 @@ export default lesson({
       [r`\Pi = 2(0.15)(0.08206)(310) \approx 7.6\ \text{atm}`, "Why IV fluids must match blood's concentration."],
     ]),
     callout("application", "Where this shows up", r`Road salt, antifreeze, salting pasta water (a small effect, actually), and the swelling or shrinking of cells in the wrong solution.`),
+    activity("colligative", {
+      "title": "Lower the freezing point, raise the boiling point",
+      "params": {
+            "solute": "NaCl",
+            "grams": 29.2,
+            "water": 500
+      }
+    }),
+    activity("colligative", {
+      "title": "Walkthrough: it's the number of particles",
+      "steps": [
+            {
+                  "title": "Sugar, i = 1",
+                  "body": "0.50 mol of sugar per kg of water (171 g in 1 kg) lowers the freezing point by 1.86 × 0.50 = 0.93 °C.",
+                  "params": {
+                        "solute": "sugar",
+                        "grams": 42.8,
+                        "water": 250
+                  }
+            },
+            {
+                  "title": "NaCl, i = 2",
+                  "body": "The same 0.50 m of NaCl makes twice as many particles: ΔTf = 2 × 1.86 × 0.50 = 1.86 °C.",
+                  "params": {
+                        "solute": "NaCl",
+                        "grams": 7.3,
+                        "water": 250
+                  }
+            },
+            {
+                  "title": "CaCl₂, i = 3",
+                  "body": "Three particles per formula unit triple the effect: ΔTf = 2.79 °C at 0.50 m. That's why CaCl₂ is a strong road salt.",
+                  "params": {
+                        "solute": "CaCl2",
+                        "grams": 13.9,
+                        "water": 250
+                  }
+            },
+            {
+                  "title": "Lesson example",
+                  "body": "58.44 g of NaCl in 500 g of water is 2.00 m: ΔTf = 2(1.86)(2.00) = 7.44 °C, and the boiling point rises by 2.05 °C.",
+                  "params": {
+                        "solute": "NaCl",
+                        "grams": 58.44,
+                        "water": 500
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(2, r`Find the freezing point of 1.00 m NaCl in water.`, -3.72, { tolerance: 0.01, unit: "°C" }, ["Use $\\Delta T_f = iK_fm$ with $K_f$ = 1.86 °C/m for water.", "NaCl splits into Na⁺ and Cl⁻, so i = 2. Compute $2(1.86)(1.00)$ and subtract it from 0 °C."], r`$2(1.86)(1.00)$.`),

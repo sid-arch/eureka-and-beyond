@@ -42,8 +42,8 @@ export function DopplerWavefronts({ params }: SimProps) {
   const u = mach * C_DISP;
   const xs = (t: number) => W / 2 + u * (t - LAP / 2);
   const fronts: { x: number; r: number }[] = [];
-  for (let k = 0; k * PERIOD_DISP <= tau; k++) {
-    const te = k * PERIOD_DISP;
+  // Emission times run back before this pass, so the pattern is already established when the source wraps.
+  for (let te = Math.floor(tau / PERIOD_DISP) * PERIOD_DISP; C_DISP * (tau - te) < 280; te -= PERIOD_DISP) {
     fronts.push({ x: xs(te), r: C_DISP * (tau - te) });
   }
   const sx = xs(tau);
@@ -63,7 +63,7 @@ export function DopplerWavefronts({ params }: SimProps) {
             <ArrowDef id="dop-arrow" color="var(--physics)" />
           </defs>
           <g clipPath="url(#dop-clip)">
-            {fronts.map((c, i) => <circle key={i} cx={c.x} cy={cy} r={c.r} fill="none" stroke="var(--physics)" strokeWidth={1.6} opacity={0.35 + 0.65 * (1 - c.r / (C_DISP * LAP))} />)}
+            {fronts.map((c, i) => <circle key={i} cx={c.x} cy={cy} r={c.r} fill="none" stroke="var(--physics)" strokeWidth={1.6} opacity={Math.max(0.15, 1 - c.r / 300)} />)}
             {mach > 1 && (
               <path d={`M${sx},${cy} L${sx - coneLen * Math.cos(alpha)},${cy - coneLen * Math.sin(alpha)} M${sx},${cy} L${sx - coneLen * Math.cos(alpha)},${cy + coneLen * Math.sin(alpha)}`} stroke="var(--danger)" strokeWidth={2.5} strokeDasharray="6 4" fill="none" />
             )}

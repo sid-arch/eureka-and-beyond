@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,13 @@ export default lesson({
     ]),
     def("Systems", r`$\vec p_{tot} = \sum m_i\vec v_i = M\vec v_{cm}$, since $\vec v_{cm} = \frac{d\vec r_{cm}}{dt}$. If $\sum \vec F_{ext} = 0$, the center of mass keeps a constant velocity.`),
     callout("application", "Where this shows up", r`Conveyor belts, rockets (which lose mass) and water jets hitting turbine blades are all mass-flow problems.`),
+    activity("momentum-vectors", {
+      title: "Total momentum fixes the center-of-mass velocity",
+      steps: [
+        { title: "Opposite momenta", body: "2 kg at 3 m/s and 4 kg at −1.5 m/s: p_total = 0, so v_cm = 0. After they stick, they stop.", params: { m1: 2, m2: 4, v1x: 3, v1y: 0, v2x: -1.5, v2y: 0, stick: "stick" } },
+        { title: "Nonzero total", body: "4 kg at 3 m/s hits a 2 kg cart at rest: v_cm = 12/6 = 2 m/s, before and after the collision.", params: { m1: 4, m2: 2, v1x: 3, v1y: 0, v2x: 0, v2y: 0, stick: "stick" } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`p(t) = 4t − t² kg·m/s. Find the force at t = 1 s.`, 2, { unit: "N" }, ["F = dp/dt.", "dp/dt = 4 − 2t. Evaluate at t = 1 s."], r`$4 - 2t$.`),

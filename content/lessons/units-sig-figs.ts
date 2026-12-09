@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,14 @@ export default lesson({
       [r`8.55 \to 8.6`, "2.5 has two significant figures, so the answer gets two."],
     ]),
     callout("application", "Where this shows up", r`In 1999 NASA lost the Mars Climate Orbiter because one team used pound-seconds and another newton-seconds. Writing units at every step catches such errors.`),
+    activity("measurement-precision", {
+      title: "Measure a card: where significant figures come from",
+      steps: [
+        { title: "Centimeter ruler", body: "With marks every centimeter you can estimate to 0.1 cm, so each reading has two or three significant figures, and so does the area.", params: { ruler: "cm", unit: "cm²", seed: 3 } },
+        { title: "Millimeter ruler", body: "Finer marks let you estimate to 0.01 cm: one more significant figure in every reading and in the area.", params: { ruler: "mm", unit: "cm²", seed: 3 } },
+        { title: "Change the units", body: "Report the same area in m². The digits shift by powers of ten (1 cm² = 0.0001 m²), but the number of significant figures stays the same.", params: { ruler: "mm", unit: "m²", seed: 3 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Convert 90 km/h to m/s.`, 25, { unit: "m/s" }, ["Change kilometers to meters and hours to seconds: 1 km = 1000 m and 1 h = 3600 s.", "Multiply 90 by $\\frac{1000}{3600}$ and simplify."], r`$90 \times \frac{1000}{3600} = 25$.`),

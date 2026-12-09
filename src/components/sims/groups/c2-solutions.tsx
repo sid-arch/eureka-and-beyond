@@ -201,13 +201,15 @@ function buildParticles(key: string): Particle[] {
     const cells: { x: number; y: number; parity: number }[] = [];
     for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) cells.push({ x: 240 - (cols - 1) * 14 + col * 28, y: 236 - row * 28, parity: (row + col) % 2 });
     // fill parity-0 cells with the more numerous ion first so neighbours alternate where possible
-    const order = [...cells].sort((a, b) => a.parity - b.parity || b.y - a.y);
+    const byLevel = (a: { y: number; x: number }, b: { y: number; x: number }) => b.y - a.y || Math.abs(a.x - 240) - Math.abs(b.x - 240);
+    const p0 = cells.filter((c) => c.parity === 0).sort(byLevel), p1 = cells.filter((c) => c.parity === 1).sort(byLevel);
     const majority = cats.length >= ans.length ? cats : ans, minority = majority === cats ? ans : cats;
-    const seq = [...majority, ...minority];
-    seq.forEach((ion, i) => {
-      const c = order[i];
-      out.push({ ...ion, x0: c.x, y0: c.y, x1: 30 + r() * 420, y1: 26 + r() * 170, t: 0 });
-    });
+    // majority ions on one colour of the checkerboard, minority on the other; any overflow takes the remaining cells
+    const minCells = p1.slice(0, minority.length);
+    const majCells = [...p0, ...p1.slice(minority.length)].slice(0, majority.length);
+    const push = (ion: { kind: "cat" | "an"; label: string }, c: { x: number; y: number }) => out.push({ ...ion, x0: c.x, y0: c.y, x1: 30 + r() * 420, y1: 26 + r() * 170, t: 0 });
+    majority.forEach((ion, i) => push(ion, majCells[i]));
+    minority.forEach((ion, i) => push(ion, minCells[i]));
   } else {
     for (let u = 0; u < k.units; u++) {
       const col = u % 4, row = Math.floor(u / 4);

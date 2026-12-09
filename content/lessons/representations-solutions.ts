@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,53 @@ export default lesson({
       [r`[\text{SO}_4^{2-}] = 3(0.10) = 0.30\ \text{M}`, "Total ions: 0.50 M."],
     ]),
     callout("application", "Where this shows up", r`Electrolyte drinks are designed by ion concentrations; conductivity meters measure total ions in water samples.`),
+    activity("dissolving-ions", {
+      "title": "Dissolve CaCl₂: count the ions and orient the water",
+      "params": {
+            "compound": "CaCl2",
+            "concentration": 0.1
+      }
+    }),
+    activity("dissolving-ions", {
+      "title": "Walkthrough: ratios and hydration shells",
+      "steps": [
+            {
+                  "title": "NaCl: one of each",
+                  "body": "Each NaCl gives one Na⁺ and one Cl⁻. Water's O end (δ−) faces Na⁺; an H end (δ+) faces Cl⁻.",
+                  "params": {
+                        "compound": "NaCl",
+                        "concentration": 0.1,
+                        "progress": 1
+                  }
+            },
+            {
+                  "title": "CaCl₂: twice as many Cl⁻",
+                  "body": "One Ca²⁺ and two Cl⁻ per formula unit, so in 0.10 M CaCl₂ [Cl⁻] = 0.20 M.",
+                  "params": {
+                        "compound": "CaCl2",
+                        "concentration": 0.1,
+                        "progress": 1
+                  }
+            },
+            {
+                  "title": "Al₂(SO₄)₃",
+                  "body": "Two Al³⁺ and three SO₄²⁻: 0.10 M gives 0.20 M Al³⁺, 0.30 M SO₄²⁻ and 0.50 M of ions in all.",
+                  "params": {
+                        "compound": "Al2SO43",
+                        "concentration": 0.1,
+                        "progress": 1
+                  }
+            },
+            {
+                  "title": "Sugar stays whole",
+                  "body": "A molecular solute dissolves as intact molecules: no ions, so it does not conduct.",
+                  "params": {
+                        "compound": "sugar",
+                        "progress": 1
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(2, r`Find [NO₃⁻] in 0.25 M Ca(NO₃)₂.`, 0.5, { unit: "M" }, ["Each formula unit of Ca(NO₃)₂ releases two nitrate ions.", "Compute $[\\text{NO}_3^-] = 2 \\times 0.25$ M."], r`Two per formula unit.`),

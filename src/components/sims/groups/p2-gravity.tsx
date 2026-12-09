@@ -237,7 +237,8 @@ export function GravityField({ params }: SimProps) {
             {inside && x > 0 && <circle cx={cxp} cy={cyp} r={x * RP} fill="var(--physics)" opacity={0.45} />}
           </g>
           <line x1={cxp} y1={cyp} x2={px(4)} y2={cyp} stroke="var(--line)" strokeDasharray="3 4" />
-          {[1, 2, 3, 4].map((u) => <text key={u} x={px(u)} y={cyp + 30} textAnchor="middle" fontSize="11" fill="var(--muted)">{u}R</text>)}
+          {[1, 2, 3, 4].map((u) => <text key={u} x={px(u) + (u === 1 ? 4 : 0)} y={cyp + 30} textAnchor={u === 1 ? "start" : "middle"} fontSize="12" fill="var(--muted)">{u}R</text>)}
+          <text x={px(4)} y={cyp + 48} textAnchor="end" fontSize="11" fill="var(--muted)">distance from the center</text>
           {x > 0 && <Arrow x1={px(x)} y1={cyp - 16} x2={px(x) - arrow} y2={cyp - 16} color="var(--danger)" />}
           <circle cx={px(x)} cy={cyp} r={7} fill="var(--chem)" stroke="var(--surface)" strokeWidth={2} />
           {inside && <text x={cxp + 6} y={24} fontSize="11" fill="var(--physics)">dark: mass inside r pulls; outer shell: net pull zero</text>}
@@ -249,7 +250,6 @@ export function GravityField({ params }: SimProps) {
           <path d={curve} fill="none" stroke="var(--physics)" strokeWidth={2.5} />
           <circle cx={px(x)} cy={gy(g)} r={5} fill="var(--chem)" />
           <text x={px(0) + 4} y={gy(gs * 1.08) + 2} fontSize="11" fill="var(--muted)">g (N/kg); surface {fmt(gs, 2)}</text>
-          <text x={px(4)} y={gy(0) - 4} textAnchor="end" fontSize="11" fill="var(--muted)">distance from center</text>
         </svg>
       }
       controls={

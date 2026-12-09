@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,60 @@ export default lesson({
       [r`\text{Cu}^{2+},\ \text{SO}_4^{2-} \Rightarrow \text{CuSO}_4`, ""],
     ]),
     callout("application", "Where this shows up", r`Ingredient labels (sodium bicarbonate, calcium carbonate), fertilizers (ammonium nitrate) and the iron(II) sulfate in iron supplements.`),
+    activity("ionic-formula-builder", {
+      "title": "Build and name ionic compounds, including polyatomic ions",
+      "params": {
+        "cation": "Fe3",
+        "anion": "Cl",
+        "nCation": 1,
+        "nAnion": 1
+      }
+    }),
+    activity("ionic-formula-builder", {
+      "title": "Walkthrough: Roman numerals and parentheses",
+      "steps": [
+        {
+          "title": "Iron(III) chloride",
+          "body": "Fe³⁺ needs three Cl⁻: FeCl₃. The Roman numeral says which iron ion it is.",
+          "params": {
+            "cation": "Fe3",
+            "anion": "Cl",
+            "nCation": 1,
+            "nAnion": 3
+          }
+        },
+        {
+          "title": "Iron(II) chloride",
+          "body": "Fe²⁺ needs only two: FeCl₂, iron(II) chloride.",
+          "params": {
+            "cation": "Fe2",
+            "anion": "Cl",
+            "nCation": 1,
+            "nAnion": 2
+          }
+        },
+        {
+          "title": "Calcium phosphate",
+          "body": "3 Ca²⁺ (+6) balance 2 PO₄³⁻ (−6). More than one polyatomic ion needs parentheses: Ca₃(PO₄)₂.",
+          "params": {
+            "cation": "Ca",
+            "anion": "PO4",
+            "nCation": 3,
+            "nAnion": 2
+          }
+        },
+        {
+          "title": "Ammonium sulfate",
+          "body": "The cation can be polyatomic too: (NH₄)₂SO₄.",
+          "params": {
+            "cation": "NH4",
+            "anion": "SO4",
+            "nCation": 2,
+            "nAnion": 1
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     mc(1, r`Name K₂O.`, ["potassium oxide", "dipotassium oxide", "potassium(II) oxide", "potassium oxygen"], 0, ["Ionic compounds are named metal first, then the nonmetal with an -ide ending.", "Potassium is in group 1 and has only one possible charge. Do ionic names use prefixes like di-, or a Roman numeral here?"], r`Group 1 has only one charge.`),
