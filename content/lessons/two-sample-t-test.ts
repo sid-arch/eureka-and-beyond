@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,15 @@ export default lesson({
     ]),
     callout("warning", "Failing to reject isn't proving no effect", r`A real effect of about 2 cm is still plausible; a larger experiment might detect it.`),
     callout("application", "Where this shows up", r`Clinical trials comparing mean blood pressure between treatment groups and education studies comparing two teaching methods use this test.`),
+    activity("significance-test-lab", { title: "Fertilizer and plant growth: a two-sample t test", params: { test: "two-mean", mean1: 15.2, sd1: 3, n1: 20, mean2: 13, sd2: 4, n2: 20, tail: "two", alpha: 0.05 } }),
+    activity("significance-test-lab", {
+      title: "Walkthrough: degrees of freedom and sample size",
+      steps: [
+        { title: "Technology df", body: "t ≈ 1.97 with df ≈ 35.2: two-sided P ≈ 0.057, so fail to reject at α = 0.05.", params: { test: "two-mean", mean1: 15.2, sd1: 3, n1: 20, mean2: 13, sd2: 4, n2: 20, tail: "two", alpha: 0.05 } },
+        { title: "Conservative df", body: "Using df = 19 gives a slightly larger P-value, about 0.064.", params: { test: "two-mean", mean1: 15.2, sd1: 3, n1: 20, mean2: 13, sd2: 4, n2: 20, tail: "two", alpha: 0.05, conservative: true } },
+        { title: "A larger experiment", body: "With 50 plants per group the same 2.2 cm difference gives P well below 0.05.", params: { test: "two-mean", mean1: 15.2, sd1: 3, n1: 50, mean2: 13, sd2: 4, n2: 50, tail: "two", alpha: 0.05 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`$\bar{x}_1 - \bar{x}_2 = 3$, $s_1 = 6$, $n_1 = 36$, $s_2 = 8$, $n_2 = 64$. Find $t$ to two decimal places.`, 2.12, { tolerance: 0.01 }, ["$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{SE}$, with $SE = \\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}$.", "$SE = \\sqrt{\\frac{36}{36} + \\frac{64}{64}} = \\sqrt{2}$."], r`$\frac{3}{1.414} \approx 2.12$.`),

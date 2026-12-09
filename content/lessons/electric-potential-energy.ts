@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,8 @@ export default lesson({
       [r`v \approx 5.9\times10^6\ \text{m/s}`, ""],
     ]),
     callout("application", "Where this shows up", r`Chemical bond energies, battery energy storage and the energy released when ions combine are all electric potential energy.`),
+    activity("charge-assembly", {"title": "Drag charges and watch the system's potential energy", "params": {"count": "2", "q1": 2, "q2": 3, "x1": -0.05, "y1": 0, "x2": 0.05, "y2": 0}}),
+    activity("charge-assembly", {"title": "Walkthrough: adding pair energies", "steps": [{"title": "One pair", "body": "+2 μC and +3 μC 0.1 m apart: U = kq₁q₂/r ≈ 0.54 J. Positive, because like charges had to be pushed together.", "params": {"count": "2", "q1": 2, "q2": 3, "x1": -0.05, "y1": 0, "x2": 0.05, "y2": 0}}, {"title": "Twice as far", "body": "At 0.2 m the energy halves to about 0.27 J: U ∝ 1/r.", "params": {"count": "2", "q1": 2, "q2": 3, "x1": -0.1, "y1": 0, "x2": 0.1, "y2": 0}}, {"title": "Opposite charges", "body": "Make q₂ negative and U becomes negative: the field did the work bringing them together, and you would have to supply energy to separate them.", "params": {"count": "2", "q1": 2, "q2": -3, "x1": -0.05, "y1": 0, "x2": 0.05, "y2": 0}}, {"title": "Three charges", "body": "With three charges, add the three pair energies once each. The total is the work needed to assemble the whole group from far apart.", "params": {"count": "3"}}]}, "watch"),
   ],
   questions: [
     num(2, r`Find U for +1 μC and −1 μC charges 0.3 m apart, to three decimal places.`, -0.03, { tolerance: 0.0002, unit: "J" }, ["Use the potential energy of a pair of charges, $U = \\frac{kq_1q_2}{r}$, keeping the signs.", "Here $q_1q_2 = (10^{-6})(-10^{-6}) = -10^{-12}$ C². Substitute with k = 8.99 × 10⁹ and r = 0.3 m."], r`$\frac{8.99\times10^9(-10^{-12})}{0.3} \approx -0.030$.`),

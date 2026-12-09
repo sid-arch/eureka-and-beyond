@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,15 @@ export default lesson({
       [r`n = 1068`, "Round up."],
     ]),
     callout("application", "Where this shows up", r`National polls of about 1,000 people report margins near ±3 points, exactly this calculation.`),
+    activity("ci-capture", { title: "Is a majority plausible? Check the claim against the interval", params: { kind: "prop", p: 0.52, n: 600, conf: 0.95, claim: 0.5, plan: true } }),
+    activity("ci-capture", {
+      title: "Walkthrough: claims, width and sample size",
+      steps: [
+        { title: "0.5 inside the interval", body: "When 0.5 is inside the interval, a majority isn't established, but it isn't ruled out either.", params: { kind: "prop", p: 0.52, n: 600, conf: 0.95, claim: 0.5 } },
+        { title: "A clear majority", body: "If support is really 55%, samples of 2000 give intervals that sit entirely above 0.5 nearly every time: convincing evidence of a majority.", params: { kind: "prop", p: 0.55, n: 2000, conf: 0.95, claim: 0.5 } },
+        { title: "Planning n", body: "For a 95% margin of error of 3 points with p* = 0.5 you need n = 1068. Try other margins with the planning slider.", params: { kind: "prop", p: 0.52, n: 1068, conf: 0.95, claim: 0.5, plan: true } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`A 95% interval for $p$ is (0.31, 0.39). Is $p = 0.4$ plausible?`, ["Yes", "No", "Only at 90%", "Can't tell"], 1, ["A confidence interval gives the plausible values for the parameter.", "Is 0.4 between 0.31 and 0.39?"], r`0.4 is outside the interval.`),

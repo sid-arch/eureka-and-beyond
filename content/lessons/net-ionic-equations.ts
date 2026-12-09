@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,57 @@ export default lesson({
       [r`m = 0.00500(143.32) \approx 0.717\ \text{g}`, ""],
     ]),
     callout("application", "Where this shows up", r`Removing lead from water by precipitation, gravimetric analysis, and kidney stones (calcium oxalate precipitating).`),
+    activity("net-ionic", {
+      "title": "Mix two solutions and find the spectators",
+      "params": {
+            "reaction": "agcl"
+      }
+    }),
+    activity("net-ionic", {
+      "title": "Walkthrough: what really reacts",
+      "steps": [
+            {
+                  "title": "Silver chloride",
+                  "body": "Ag⁺ and Cl⁻ meet and form solid AgCl; Na⁺ and NO₃⁻ drift around unchanged. They are spectators.",
+                  "params": {
+                        "reaction": "agcl",
+                        "concA": 0.1,
+                        "volA": 50,
+                        "concB": 0.1,
+                        "volB": 50,
+                        "progress": 1
+                  }
+            },
+            {
+                  "title": "Lead iodide needs 2 I⁻",
+                  "body": "Pb²⁺ + 2I⁻ → PbI₂(s). With equal moles of Pb(NO₃)₂ and KI, I⁻ runs out first and Pb²⁺ is left over.",
+                  "params": {
+                        "reaction": "pbi2",
+                        "concA": 0.1,
+                        "volA": 50,
+                        "concB": 0.1,
+                        "volB": 50,
+                        "progress": 1
+                  }
+            },
+            {
+                  "title": "Neutralization",
+                  "body": "For HCl + NaOH the net ionic equation is H⁺ + OH⁻ → H₂O: water is the product, Na⁺ and Cl⁻ are spectators.",
+                  "params": {
+                        "reaction": "water",
+                        "progress": 1
+                  }
+            },
+            {
+                  "title": "No reaction",
+                  "body": "NaCl + KNO₃: no solid, no water, no gas. Every ion is a spectator, so there is no net ionic equation.",
+                  "params": {
+                        "reaction": "none",
+                        "progress": 1
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     mc(2, r`What is the net ionic equation for HCl(aq) + NaOH(aq)?`, ["HCl + NaOH → NaCl + H₂O", "H⁺ + OH⁻ → H₂O", "Na⁺ + Cl⁻ → NaCl", "H⁺ + Cl⁻ → HCl"], 1, ["Split the strong acid, strong base and soluble salt into ions, then cancel ions that appear on both sides.", "Complete ionic equation: H⁺ + Cl⁻ + Na⁺ + OH⁻ → Na⁺ + Cl⁻ + H₂O. Now cancel."], r`Na⁺ and Cl⁻ are spectators.`),

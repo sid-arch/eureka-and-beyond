@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,7 @@ export default lesson({
     ]),
     callout("note", "Coupling needs a mechanism", r`You can't just add two reactions on paper. They are coupled only if they actually share an intermediate or happen in the same molecular machinery, as with an enzyme.`),
     callout("application", "Where this shows up", r`Metal refining, recharging batteries, photosynthesis and almost all of metabolism: your body uses ATP hydrolysis to build proteins, contract muscles and pump ions.`),
+    activity("coupled-reactions", {"title": "Drive an uphill reaction", "steps": [{"title": "Smelting copper", "body": "Cu₂S → 2Cu + S (+86.2 kJ) is driven by burning the sulfur (−300.1 kJ): overall −213.9 kJ.", "params": {"process": "copper", "amount": 1}}, {"title": "ATP in cells", "body": "Glutamine synthesis (+14.2 kJ) coupled to one ATP hydrolysis (−30.5 kJ) gives −16.3 kJ.", "params": {"process": "glutamine", "amount": 1}}, {"title": "Electrical work", "body": "Splitting water needs +474 kJ. The power supply provides −nFE; find the minimum voltage, 1.23 V.", "params": {"process": "electrolysis", "amount": 1.0}}, {"title": "Light", "body": "Photosynthesis is driven by absorbed light: 48 mol of 680 nm photons provide more than enough free energy in principle.", "params": {"process": "photo", "amount": 48}}]}),
   ],
   questions: [
     num(2, r`Smelting copper couples Cu₂S → 2Cu + S (ΔG° = +86.2 kJ) with S + O₂ → SO₂ (ΔG° = −300.1 kJ). Find the overall ΔG°.`, -213.9, { tolerance: 0.1, unit: "kJ" }, ["Free energies of coupled steps add, like enthalpies in Hess's law.", "Compute $86.2 + (-300.1)$."], r`$86.2 + (-300.1) = -213.9$ kJ.`),

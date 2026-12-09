@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,8 @@ export default lesson({
     ]),
     callout("warning", "Common mistake", r`Put the base on top. Writing $\log\frac{[\text{HA}]}{[\text{A}^-]}$ flips the sign of the correction. Sanity check: more base than acid must give pH above pKa.`),
     callout("application", "Where this shows up", r`Blood: the H₂CO₃/HCO₃⁻ pair has pKa 6.10 at body temperature, so pH 7.40 needs [HCO₃⁻]/[H₂CO₃] = 20. Doctors read acid–base disorders straight from this ratio.`),
+    activity("acid-ratio", {"title": "Design a buffer with Henderson–Hasselbalch", "steps": [{"title": "Target pH 5.00", "body": "With 0.10 M acetic acid in 1.00 L, pH 5.00 needs [A⁻]/[HA] = 10^0.26 = 1.82: 0.182 mol, or 14.9 g, of sodium acetate.", "params": {"acid": "acetic", "pH": 5.0, "acidConc": 0.1}}, {"title": "Base on top", "body": "More base than acid must give pH above pKa. NH₃/NH₄⁺ with a ratio of 1.5 gives pH 9.43.", "params": {"acid": "ammonium", "pH": 9.43, "acidConc": 0.2}}, {"title": "Blood", "body": "At 37 °C the H₂CO₃/HCO₃⁻ pKa is 6.10, so pH 7.40 needs a bicarbonate-to-carbonic-acid ratio of 20.", "params": {"acid": "carbonic", "pH": 7.4, "acidConc": 0.01}}, {"title": "Choose the right acid", "body": "A good buffer has pKa within 1 of the target. For pH 7.2 pick phosphate, not acetate.", "params": {"acid": "phosphate", "pH": 7.2, "acidConc": 0.1}}]}),
+    activity("buffer", {"title": "Test the buffer: add strong acid or base", "params": {"acid": 0.1, "base": 0.182, "added": 0.02}}),
   ],
   questions: [
     num(2, r`Find the pH of 0.30 M NH₃ with 0.20 M NH₄Cl (pKa 9.25), to two decimal places.`, 9.43, { tolerance: 0.01 }, ["Use pH = pKa + log([base]/[acid]), with NH₃ as the base and NH₄⁺ as the acid.", "Compute $9.25 + \\log\\frac{0.30}{0.20}$."], r`$9.25 + \log 1.5 = 9.43$.`),

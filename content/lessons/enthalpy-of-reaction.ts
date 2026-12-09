@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,46 @@ export default lesson({
       [r`q = 4.96\ \text{mol}\times\tfrac{-572\ \text{kJ}}{2\ \text{mol H}_2} \approx -1420\ \text{kJ}`, ""],
     ]),
     callout("application", "Where this shows up", r`Rocket designers choose fuels by heat per kilogram; hydrogen releases about 142 kJ per gram, three times as much as gasoline.`),
+    activity("reaction-heat", {
+      "title": "How much heat from 10 g of hydrogen?",
+      "params": {
+            "reaction": "h2",
+            "species": 0,
+            "grams": 10
+      }
+    }),
+    activity("reaction-heat", {
+      "title": "Walkthrough: grams → moles → moles of reaction → kJ",
+      "steps": [
+            {
+                  "title": "Burn 10.0 g of H₂",
+                  "body": "10.0 g ÷ 2.016 g/mol = 4.96 mol H₂, which is 2.48 mol of reaction (2 H₂ per reaction): q = 2.48 × (−571.6) ≈ −1420 kJ.",
+                  "params": {
+                        "reaction": "h2",
+                        "species": 0,
+                        "grams": 10
+                  }
+            },
+            {
+                  "title": "Count by O₂ instead",
+                  "body": "The same reaction measured by O₂ (coefficient 1): 10.0 g of O₂ is 0.3125 mol of reaction, only −179 kJ.",
+                  "params": {
+                        "reaction": "h2",
+                        "species": 1,
+                        "grams": 10
+                  }
+            },
+            {
+                  "title": "An endothermic reaction",
+                  "body": "Decomposing 50 g of CaCO₃ is 0.500 mol of reaction and absorbs +89 kJ.",
+                  "params": {
+                        "reaction": "caco3",
+                        "species": 0,
+                        "grams": 50
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(2, r`CH₄ + 2O₂ → CO₂ + 2H₂O, ΔH = −890 kJ. What is ΔH, in kJ with its sign, for burning 8.02 g of CH₄ (16.04 g/mol)?`, -445, { unit: "kJ" }, ["Find moles of CH₄; ΔH is per mole of CH₄ as written.", "Released heat carries a negative sign."], r`0.500 mol × −890.`),

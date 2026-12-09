@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,15 @@ export default lesson({
     ]),
     callout("warning", "Mutually exclusive ≠ independent", r`If $A$ and $B$ are mutually exclusive with positive probabilities, knowing $A$ happened tells you $B$ didn't, so they are dependent.`),
     callout("application", "Where this shows up", r`Reliability engineers compute the chance a system fails using these rules: parallel backups fail only if all fail ('and'), while a chain fails if any link fails ('or').`),
+    activity("probability-rules-venn", { title: "Hearts or face cards: the addition rule", params: { pa: 0.25, pb: 0.2308, pab: 0.0577, view: "venn" } }),
+    activity("probability-rules-venn", {
+      title: "Walkthrough: or, and, and independence",
+      steps: [
+        { title: "Don't double count", body: "P(heart) = 13/52, P(face) = 12/52, and 3 cards are both. P(heart or face) = 0.25 + 0.231 − 0.058 = 0.423.", params: { pa: 0.25, pb: 0.2308, pab: 0.0577, view: "venn" } },
+        { title: "Independent", body: "Here P(face | heart) = 3/13 = P(face): knowing the card is a heart doesn't change the chance it's a face card. The tree's branches for face have the same probability.", params: { pa: 0.25, pb: 0.2308, pab: 0.0577, view: "tree" } },
+        { title: "Mutually exclusive is dependent", body: "If A and B can't both happen, P(A and B) = 0. Then knowing A happened makes P(B | A) = 0, so they are not independent.", params: { pa: 0.3, pb: 0.4, pab: 0, view: "tree" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$P(A) = 0.5$, $P(B) = 0.4$ and $P(A \text{ and } B) = 0.2$. Find $P(A \text{ or } B)$.`, 0.7, { tolerance: 0.001 }, ["Use the general addition rule: $P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$.", "Substitute: $0.5 + 0.4 - 0.2$."], r`$0.5 + 0.4 - 0.2 = 0.7$.`),

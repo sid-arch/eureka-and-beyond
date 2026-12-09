@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,8 @@ export default lesson({
     ]),
     def("Solenoids and toroids", r`A rectangular loop half inside a long solenoid gives $BL = \mu_0nLI$, so $B = \mu_0nI$ inside (n turns per meter) and nearly zero outside. In a toroid of N turns, a circular loop gives $B = \frac{\mu_0NI}{2\pi r}$, confined inside the windings.`),
     callout("application", "Where this shows up", r`Solenoids are electromagnets, relays and MRI bores; tokamak fusion reactors use toroidal fields to confine plasma.`),
+    activity("ampere-loop", {"title": "Move an Amperian loop through currents", "params": {"mode": "wire", "current": 10, "radius": 4, "loop": 2}}),
+    activity("ampere-loop", {"title": "Walkthrough: symmetry plus enclosed current", "steps": [{"title": "Inside a thick wire", "body": "R = 4 mm, 10 A. A loop at r = 2 mm encloses a quarter of the current, so B = μ₀I r/(2πR²) = 0.25 mT.", "params": {"mode": "wire", "current": 10, "radius": 4, "loop": 2}}, {"title": "Outside", "body": "At r = 8 mm all 10 A is enclosed and B = μ₀I/(2πr): the wire looks like a thin wire from outside.", "params": {"mode": "wire", "current": 10, "radius": 4, "loop": 8}}, {"title": "Solenoid", "body": "A rectangular loop with one edge inside and one outside encloses nℓ turns, giving B = μ₀nI inside.", "params": {"mode": "solenoid", "current": 2, "turnsPerMetre": 1000, "height": 1.5}}, {"title": "Toroid", "body": "Inside the windings the loop encloses NI, so B = μ₀NI/(2πr); in the hole or outside it encloses nothing net, so B = 0.", "params": {"mode": "toroid", "current": 2, "turns": 500, "inner": 10, "outer": 15, "toroidLoop": 12}}]}, "watch"),
   ],
   questions: [
     num(2, r`A solenoid with 2000 turns/m carries 3 A. Find B inside, in mT, to two decimal places.`, 7.54, { tolerance: 0.01, unit: "mT" }, ["Inside an ideal solenoid, B = μ₀nI.", "Evaluate $(4\\pi\\times10^{-7})(2000)(3)$ T, then convert to mT."], r`$4\pi\times10^{-7}(2000)(3)$.`),

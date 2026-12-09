@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     ]),
     callout("tip", "The arithmetic test", r`If computing an average of the values would make sense, the variable is quantitative. ZIP codes, jersey numbers and phone numbers fail the test.`),
     callout("application", "Where this shows up", r`The type of variable decides everything that follows: bar and pie charts for categorical data; dot plots, histograms and box plots, with means and standard deviations, for quantitative data.`),
+    activity("variable-types", { title: "Sort the columns: categorical, discrete or continuous?", params: { variable: "bus", quiz: true } }),
+    activity("variable-types", {
+      title: "Walkthrough: the arithmetic test",
+      steps: [
+        { title: "Numbers that are labels", body: "Bus route numbers are digits, but averaging them means nothing. Route is categorical, so a bar chart fits.", params: { variable: "bus", quiz: false } },
+        { title: "Counts", body: "Absences are counted: 0, 1, 2, … An average makes sense, so the variable is quantitative and discrete. A dot plot shows each count.", params: { variable: "absences", quiz: false } },
+        { title: "Measurements", body: "Commute time can be any value in an interval, like 13.5 minutes: quantitative and continuous. A histogram groups the values into touching bins.", params: { variable: "commute", quiz: false } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`A ZIP code is…`, ["Quantitative, discrete", "Quantitative, continuous", "Categorical", "Neither"], 2, ["Quantitative data are numbers you can meaningfully do arithmetic with.", "Would an average ZIP code mean anything?"], r`ZIP codes are labels for regions.`),

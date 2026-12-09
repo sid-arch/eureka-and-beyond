@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
       [r`308\ \text{K}: \approx 3.3\times10^{-9}`, "A 10 K rise nearly doubles it."],
     ]),
     callout("application", "Where this shows up", r`Atmospheric chemists model ozone with dozens of elementary steps; enzyme active sites work partly by holding reactants in the right orientation.`),
+    activity("collision-model", {"title": "Collide particles: energy, orientation and rate laws", "steps": [{"title": "A + B collisions", "body": "Only collisions between A and B count. A collision reacts if it has at least Eₐ and the right orientation; the rate law is k[A][B].", "params": {"step": "bi", "nA": 12, "nB": 12, "T": 300, "Ea": 8, "orientation": true}}, {"title": "Raise the temperature", "body": "At 600 K the distribution spreads out and the shaded fraction above Eₐ, e^(−Eₐ/RT), grows, so more collisions succeed.", "params": {"step": "bi", "nA": 12, "nB": 12, "T": 600, "Ea": 8, "orientation": true}}, {"title": "Orientation", "body": "Turn off the orientation requirement: every energetic collision now reacts, about three times as many.", "params": {"step": "bi", "nA": 12, "nB": 12, "T": 300, "Ea": 8, "orientation": false}}, {"title": "2A → products", "body": "For a step where two A collide, rate = k[A]²: doubling [A] quadruples the rate.", "params": {"step": "di", "nA": 16, "T": 300, "Ea": 8, "orientation": true}}]}),
   ],
   questions: [
     mc(2, r`What is the rate law for the elementary step NO + O₃ → NO₂ + O₂?`, ["k[NO]", "k[NO][O₃]", "k[NO]²[O₃]", "k[NO₂][O₂]"], 1, ["For an elementary step, each reactant's coefficient becomes its exponent in the rate law.", "NO and O₃ each have coefficient 1, and products never appear in a rate law."], r`Bimolecular.`),

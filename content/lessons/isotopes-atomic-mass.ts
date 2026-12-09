@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,55 @@ export default lesson({
       [r`x = \tfrac{11.009 - 10.81}{0.996} \approx 0.20`, "About 20% B-10."],
     ]),
     callout("application", "Where this shows up", r`Carbon-14 dating, uranium enrichment and isotope-ratio tests that catch counterfeit honey and doping athletes.`),
+    activity("isotope-spectrum", {
+      "title": "Slide isotope abundances and watch the average atomic mass move",
+      "params": {
+        "element": "Cl"
+      }
+    }),
+    activity("atom-builder", {
+      "title": "Make isotopes of carbon: change only the neutrons",
+      "params": {
+        "protons": 6,
+        "neutrons": 6,
+        "electrons": 6
+      }
+    }),
+    activity("isotope-spectrum", {
+      "title": "Walkthrough: a weighted average is a balance point",
+      "steps": [
+        {
+          "title": "Chlorine",
+          "body": "75.78% Cl-35 and 24.22% Cl-37 balance at 35.45 u: closer to 35 because Cl-35 is more common.",
+          "params": {
+            "element": "Cl"
+          }
+        },
+        {
+          "title": "Equal abundances",
+          "body": "At 50% each the average would sit exactly halfway, at about 35.97 u.",
+          "params": {
+            "element": "Cl",
+            "lighter": 50
+          }
+        },
+        {
+          "title": "Working backward",
+          "body": "Boron's average is 10.81 u. Slide B-10's abundance until the average matches: about 20% B-10.",
+          "params": {
+            "element": "B",
+            "lighter": 19.9
+          }
+        },
+        {
+          "title": "Three isotopes",
+          "body": "Magnesium has three isotopes; the same weighted sum gives 24.31 u.",
+          "params": {
+            "element": "Mg"
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(2, r`Copper is 69.15% Cu-63 (62.930 u) and 30.85% Cu-65 (64.928 u). Find its average atomic mass, to two decimal places.`, 63.55, { tolerance: 0.01, unit: "u" }, ["Average atomic mass is a weighted average: multiply each isotope's mass by its fractional abundance and add.", "Compute 0.6915 × 62.930 + 0.3085 × 64.928, then round to two decimal places."], r`$0.6915(62.930) + 0.3085(64.928)$.`),

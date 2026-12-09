@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,15 @@ export default lesson({
     ]),
     callout("tip", "The distribution is always skewed right", r`$P(X = 1) = p$ is the most likely single value, and each later probability is $(1 - p)$ times the one before.`),
     callout("application", "Where this shows up", r`Sales calls until the first sale, attempts until a network connection succeeds, and screenings until finding a matching donor are geometric.`),
+    activity("binomial-geometric", { title: "Roll until a 6: the geometric distribution", params: { dist: "geometric", p: 0.17, k: 3, event: "eq" } }),
+    activity("binomial-geometric", {
+      title: "Walkthrough: waiting for the first success",
+      steps: [
+        { title: "First 6 on roll 3", body: "(5/6)²(1/6) ≈ 0.116. Each bar is (1 − p) times the one before, so the distribution is always skewed right. (p is rounded to 0.17 here.)", params: { dist: "geometric", p: 0.17, k: 3, event: "eq" } },
+        { title: "Longer than k trials", body: "P(X > 5) = (1 − p)⁵: the first five trials all fail.", params: { dist: "geometric", p: 0.17, k: 6, event: "ge" } },
+        { title: "Mean 1/p", body: "With p = 0.25 the mean is 4 trials. Simulate 1000 runs and compare.", params: { dist: "geometric", p: 0.25, k: 4, event: "le" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$p = 0.2$. Find $P(X = 2)$.`, 0.16, { tolerance: 0.001 }, ["In a geometric setting, $P(X = k) = (1-p)^{k-1}p$: k − 1 failures, then a success.", "With k = 2: one failure then a success, so compute $0.8 \\cdot 0.2$."], r`$0.8 \cdot 0.2 = 0.16$.`),

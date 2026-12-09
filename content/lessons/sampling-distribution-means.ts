@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,15 @@ export default lesson({
     ]),
     callout("tip", "Individuals vs averages", r`Averages vary less than individuals. A single value 3 cm above average is common; a sample mean 3 cm above average is unusual.`),
     callout("application", "Where this shows up", r`Elevator capacity limits are set using the distribution of the mean weight of a group of riders.`),
+    activity("sampling-distribution-lab", { title: "Heights: averages vary less than individuals", params: { stat: "mean", shape: "normal", mu1: 170, sigma1: 10, n1: 25, cutoff: 173, direction: "greater" } }),
+    activity("sampling-distribution-lab", {
+      title: "Walkthrough: center, spread and shape of x̄",
+      steps: [
+        { title: "σ/√n", body: "Samples of 25 heights: x̄ has mean 170 and SD 10/5 = 2. P(x̄ > 173) = P(Z > 1.5) ≈ 0.067.", params: { stat: "mean", shape: "normal", mu1: 170, sigma1: 10, n1: 25, cutoff: 173, direction: "greater" } },
+        { title: "A skewed population, small n", body: "From a strongly skewed population, means of 5 values are still skewed.", params: { stat: "mean", shape: "skewed", mu1: 50, sigma1: 20, n1: 5, cutoff: 60, direction: "greater" } },
+        { title: "Central limit theorem", body: "With n = 40 the same skewed population gives a nearly normal distribution of x̄.", params: { stat: "mean", shape: "skewed", mu1: 50, sigma1: 20, n1: 40, cutoff: 55, direction: "greater" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$\sigma = 20$, $n = 100$. Find $\sigma_{\bar{x}}$.`, 2, {}, ["The standard deviation of $\\bar{x}$ is $\\frac{\\sigma}{\\sqrt{n}}$.", "$\\sqrt{100} = 10$, so compute $\\frac{20}{10}$."], r`$\frac{20}{10} = 2$.`),

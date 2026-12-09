@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
       [r`t = 3:\ \omega = 18\ \text{rad/s},\ \theta = 18\ \text{rad}`, "About 2.9 revolutions."],
     ]),
     callout("application", "Where this shows up", r`Hard drives and centrifuges spin up with programmed α(t) profiles to limit stress, and wind turbines' controllers track ω(t) continuously.`),
+    activity("wheel-kinematics", {
+      title: "Integrate α(t) = 4t: the ω–t graph's area is the angle",
+      params: { profile: "changing", w0: 0, alpha: 0, k: 4, r: 0.3 },
+      steps: [
+        { title: "α grows with time", body: "From rest with α = 4t: ω = ∫α dt = 2t² and θ = ∫ω dt = 2t³/3. Play to t = 3 s: ω = 18 rad/s and the shaded area is θ = 18 rad.", params: { profile: "changing", w0: 0, alpha: 0, k: 4, r: 0.3 } },
+        { title: "Constant α for comparison", body: "With α fixed at 4 rad/s², the ω–t graph is a straight line and the constant-α equations apply: at t = 3 s, ω = 12 rad/s and θ = 18 rad.", params: { profile: "constant", w0: 0, alpha: 4, r: 0.3 } },
+        { title: "An initial spin", body: "Add ω₀ = 5 rad/s to α = 4t. The whole ω curve shifts up by 5, and θ gains 5t.", params: { profile: "changing", w0: 5, alpha: 0, k: 4, r: 0.3 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`θ(t) = t³ − 3t (rad). When is the object momentarily not rotating? (t > 0)`, 1, { unit: "s" }, ["ω = dθ/dt; set it to zero and solve for t > 0.", "ω = 3t² − 3. Solve 3t² − 3 = 0 and keep the positive root."], r`$\omega = 3t^2 - 3 = 0$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,15 @@ export default lesson({
       [r`F(2) = -24 + 6 = -18\ \text{N}`, ""],
     ]),
     callout("application", "Where this shows up", r`Chemical bonds sit at the minimum of an interatomic potential, molecular models compute forces as $-\nabla U$, and a ball balanced on a hill is an unstable equilibrium.`),
+    activity("potential-graph", {
+      title: "Read force and equilibrium from U(x)",
+      steps: [
+        { title: "U = 2x³ − 6x", body: "The slope is zero at x = ±1. x = 1 is a minimum (stable); x = −1 is a maximum (unstable). Release near x = 1 and it oscillates.", params: { potential: "cubic", x0: 0.4, v0: 0 } },
+        { title: "Over the hump", body: "Start with more energy: when E rises above the maximum at x = −1, nothing turns the particle back and it leaves the graph.", params: { potential: "cubic", x0: 1, v0: -4.5 } },
+        { title: "Double well", body: "U = x⁴ − 2x² has two stable minima at x = ±1 and an unstable maximum at 0. With low energy the particle is trapped in one well.", params: { potential: "double", x0: 0.5, v0: 0 } },
+        { title: "Enough energy for both wells", body: "Give it E > 0 and it rolls over the central hump, visiting both wells.", params: { potential: "double", x0: 1.5, v0: 0 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`U(x) = x⁴ − 2x². Find F at x = 0.5 m, to two decimal places.`, 1.5, { tolerance: 0.01, unit: "N" }, ["F = −dU/dx; evaluate at x = 0.5.", "dU/dx = 4x³ − 4x, so F = −4x³ + 4x. Substitute x = 0.5."], r`$F = -4x^3 + 4x = -0.5 + 2$.`),

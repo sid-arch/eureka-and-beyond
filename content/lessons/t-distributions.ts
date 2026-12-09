@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,16 @@ export default lesson({
     ]),
     callout("tip", "Three kinds of 'error'", r`Standard deviation: spread of the data. Standard error: estimated spread of a statistic. Margin of error: critical value × standard error, the half-width of an interval. None of them accounts for bias.`),
     callout("application", "Where this shows up", r`William Gosset developed the t distribution at the Guinness brewery to make reliable decisions from small samples of barley and beer.`),
+    activity("t-distribution", { title: "t curves vs the normal curve", params: { df: 5, conf: 0.95 } }),
+    activity("t-distribution", {
+      title: "Walkthrough: t* shrinks toward z*",
+      steps: [
+        { title: "df = 5", body: "Heavy tails: t* = 2.571 for 95% confidence, about 31% more than z* = 1.960.", params: { df: 5, conf: 0.95 } },
+        { title: "df = 10", body: "t* = 2.228.", params: { df: 10, conf: 0.95 } },
+        { title: "df = 30", body: "t* = 2.042: the t curve is now close to the normal.", params: { df: 30, conf: 0.95 } },
+      ],
+    }, "watch"),
+    activity("ci-capture", { title: "Using z* with s for a small sample: intervals that miss too often", params: { kind: "mean", mu: 52, sigma: 8, n: 5, conf: 0.95, useZ: true } }),
   ],
   questions: [
     num(1, r`$s = 12$, $n = 9$. Find the standard error of $\bar{x}$.`, 4, {}, ["The standard error of $\\bar{x}$ is $\\frac{s}{\\sqrt{n}}$.", "$\\sqrt{9} = 3$, so compute $\\frac{12}{3}$."], r`$\frac{12}{3} = 4$.`),

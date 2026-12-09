@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,16 @@ export default lesson({
     ]),
     callout("note", "Real Earth", r`Earth's density isn't uniform (its iron core is dense), so g actually rises slightly below the surface before falling; the uniform model is the AP approximation.`),
     callout("application", "Where this shows up", r`Gravimeters map oil and mineral deposits from tiny changes in g, and GRACE satellites track melting ice sheets the same way.`),
+    activity("planet-gravity-field", {
+      title: "Field inside and outside a uniform planet",
+      params: { planet: "earth", r: 1, m: 1 },
+      steps: [
+        { title: "Surface", body: "g = GM/R² ≈ 9.82 N/kg, the peak of the graph.", params: { planet: "earth", r: 1, m: 1 } },
+        { title: "Halfway to the center", body: "Only the mass inside r pulls: (1/2)³ = 1/8 of M, at half the distance. g = GMr/R³ ≈ 4.91 N/kg, half the surface value.", params: { planet: "earth", r: 0.5, m: 1 } },
+        { title: "At the center", body: "No mass is inside r = 0, and the shells around you pull equally in every direction: g = 0.", params: { planet: "earth", r: 0, m: 1 } },
+        { title: "At 2R", body: "Outside, the planet acts like a point mass: g = GM/(2R)² ≈ 2.45 N/kg, a quarter of the surface value.", params: { planet: "earth", r: 2, m: 1 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`At what height above Earth's surface (as a multiple of R) is g a quarter of its surface value?`, 1, {}, ["g ∝ 1/r². For g/4, how far from Earth's center must you be?", "Height is measured from the surface, not the center."], r`At $r = 2R$, a height of 1R.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,15 @@ export default lesson({
     ]),
     callout("tip", "Width depends on three things", r`Larger confidence → wider. Larger $s$ → wider. Larger $n$ → narrower (by a factor of $\sqrt{n}$).`),
     callout("application", "Where this shows up", r`Manufacturers estimate mean product lifetimes, and researchers report mean blood pressure changes, with t intervals.`),
+    activity("ci-capture", { title: "Battery life: t intervals for a mean", params: { kind: "mean", mu: 52, sigma: 8, n: 16, conf: 0.95 } }),
+    activity("ci-capture", {
+      title: "Walkthrough: why t and not z",
+      steps: [
+        { title: "t intervals work", body: "Samples of 16 batteries: x̄ ± 2.131·s/√16. About 95% of the intervals capture μ = 52.", params: { kind: "mean", mu: 52, sigma: 8, n: 16, conf: 0.95, useZ: false } },
+        { title: "z* with s falls short", body: "Using z* = 1.96 with s ignores how much s varies: with n = 5 the capture rate drops to around 88%.", params: { kind: "mean", mu: 52, sigma: 8, n: 5, conf: 0.95, useZ: true } },
+        { title: "Larger n", body: "With n = 64 the intervals are about half as wide as with 16 (√64 = 2√16).", params: { kind: "mean", mu: 52, sigma: 8, n: 64, conf: 0.95 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`Find the standard error $\frac{s}{\sqrt{n}}$ for $s = 10$ and $n = 25$.`, 2, {}, ["Substitute into $\\frac{s}{\\sqrt{n}}$.", "$\\sqrt{25} = 5$, so compute $\\frac{10}{5}$."], r`$\frac{10}{5} = 2$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,14 @@ export default lesson({
     ]),
     callout("warning", "No outward force", r`"Centrifugal force" isn't a real force on the object. If the string breaks, the ball flies off along the tangent, not outward along the radius.`),
     callout("application", "Where this shows up", r`Highway curves are banked and given speed limits so that friction plus the tilted normal force can supply $\frac{mv^2}{r}$; centrifuges spin samples to separate them.`),
+    activity("circular-motion", {
+      title: "Whirl a ball, then cut the string",
+      steps: [
+        { title: "Velocity is tangent", body: "At constant speed the velocity arrow is always tangent to the circle, while the acceleration v²/r points to the center. Press Play.", params: { radius: 1.2, speed: 4, mass: 0.5, at: 0 } },
+        { title: "Double the speed", body: "At 8 m/s on the same circle the centripetal acceleration and the tension become four times as large: F = mv²/r.", params: { radius: 1.2, speed: 8, mass: 0.5, at: 0 } },
+        { title: "Cut the string", body: "Press Play, then Cut the string. With no inward force the ball moves off in a straight line along the tangent. It does not fly outward.", params: { radius: 1.5, speed: 3, mass: 0.5, at: 0 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find the centripetal acceleration of a point moving at 6 m/s on a circle of radius 3 m.`, 12, { unit: "m/s²" }, ["Centripetal acceleration is $a_c = \\frac{v^2}{r}$.", "Substitute $v = 6$ m/s and $r = 3$ m: $\\frac{6^2}{3}$."], r`$\frac{36}{3}$.`),

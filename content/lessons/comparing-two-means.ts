@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,8 @@ export default lesson({
     ]),
     def("Paired data", r`If the two measurements come in natural pairs (same person before and after, twins, matched subjects), compute each pair's difference and use one-sample t procedures on the differences. Treating paired data as two independent samples wastes the pairing.`),
     callout("application", "Where this shows up", r`Agricultural trials compare mean yields of two varieties; studies of training programs compare before-and-after scores with paired t procedures.`),
+    activity("significance-test-lab", { title: "Two teaching methods: interval and test for μ₁ − μ₂", params: { test: "two-mean", mean1: 78, sd1: 10, n1: 30, mean2: 72, sd2: 12, n2: 35, tail: "two", alpha: 0.05, conservative: true } }),
+    activity("sampling-distribution-lab", { title: "Why the standard error adds variances: simulate x̄₁ − x̄₂", params: { stat: "diffMeans", shape: "normal", mu1: 78, sigma1: 10, n1: 30, mu2: 72, sigma2: 12, n2: 35, cutoff: 0, direction: "less" } }),
   ],
   questions: [
     num(1, r`$\bar{x}_1 = 54$ and $\bar{x}_2 = 49$. Find the observed difference $\bar{x}_1 - \bar{x}_2$.`, 5, {}, ["Subtract the second mean from the first.", "Compute $54 - 49$."], r`$54 - 49 = 5$.`),

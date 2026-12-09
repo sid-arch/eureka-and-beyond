@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,8 @@ export default lesson({
       [r`R = \int_0^L\tfrac{\rho\,dx}{\pi\left(a + \tfrac{(b - a)x}{L}\right)^2} = \tfrac{\rho L}{\pi ab}`, ""],
     ]),
     callout("application", "Where this shows up", r`Strain gauges and thermistors measure force and temperature through resistance changes; power lines use thick aluminum to keep R low.`),
+    activity("drift-wire", {"title": "Resistance from resistivity, shape and temperature", "params": {"focus": "resistance", "metal": "copper", "current": 10, "diameter": 1.13, "length": 10, "temperature": 20}}),
+    activity("drift-wire", {"title": "Walkthrough: from E = ρJ to R = ρL/A", "steps": [{"title": "10 m of copper", "body": "1 mm² and 10 m: R = ρL/A ≈ 0.168 Ω. E = ρJ times the length gives V = IR.", "params": {"focus": "resistance", "metal": "copper", "current": 10, "diameter": 1.13, "length": 10, "temperature": 20}}, {"title": "50 °C hotter", "body": "At 70 °C, ρ = ρ₀(1 + αΔT) rises by about 20%, so R ≈ 0.201 Ω.", "params": {"focus": "resistance", "metal": "copper", "current": 10, "diameter": 1.13, "length": 10, "temperature": 70}}, {"title": "A tapered conductor", "body": "Let the diameter grow from 1 mm to 3 mm. Thin slices add in series: R = ρL/(πab). J, E and the drift are largest at the narrow end.", "params": {"focus": "resistance", "metal": "copper", "current": 10, "diameter": 1, "diameter2": 3, "length": 10, "temperature": 20}}]}, "watch"),
   ],
   questions: [
     num(2, r`A 2 m nichrome wire (ρ = 1.1 × 10⁻⁶ Ω·m) has a cross-section of 0.5 mm². Find its resistance.`, 4.4, { unit: "Ω" }, ["R = ρL/A; convert mm² to m².", "0.5 mm² = $5\\times10^{-7}$ m². Evaluate $\\frac{(1.1\\times10^{-6})(2)}{5\\times10^{-7}}$ Ω."], r`$\frac{1.1\times10^{-6}(2)}{5\times10^{-7}}$.`),

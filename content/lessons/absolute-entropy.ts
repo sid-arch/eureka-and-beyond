@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,7 @@ export default lesson({
     ]),
     callout("warning", "Common mistakes", r`Multiply by coefficients, include elements (their S° is not zero) and keep units straight: ΔS° comes out in J/K while ΔH° is in kJ. Convert before combining them in ΔG.`),
     callout("application", "Where this shows up", r`Engineers use tabulated entropies to find the maximum efficiency of engines and the conditions that make industrial reactions such as ammonia synthesis worthwhile.`),
+    activity("entropy-sum", {"title": "Entropy from zero kelvin, and ΔS° from a table", "steps": [{"title": "Third law", "body": "A perfect crystal at 0 K has S = 0. Warming water from 0 K, entropy climbs, with jumps when it melts and boils.", "params": {"mode": "third", "T": 298}}, {"title": "Ammonia synthesis", "body": "N₂ + 3H₂ → 2NH₃: products 385.0, reactants 583.7, so ΔS° = −198.7 J/K, as predicted from 4 → 2 mol of gas.", "params": {"mode": "reaction", "reaction": "nh3"}}, {"title": "Gas produced", "body": "CaCO₃ → CaO + CO₂ makes a gas from a solid: ΔS° = +159.0 J/K.", "params": {"mode": "reaction", "reaction": "caco3"}}, {"title": "Check the sign", "body": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O(g): 6 mol gas becomes 7, so ΔS° should be positive. Is it?", "params": {"mode": "reaction", "reaction": "propane"}}]}),
   ],
   questions: [
     num(2, r`Find ΔS° for CaCO₃(s) → CaO(s) + CO₂(g). S° values: CaCO₃ 92.9, CaO 38.1, CO₂ 213.8 J/(mol·K).`, 159.0, { tolerance: 0.2, unit: "J/K" }, ["ΔS° = ΣS°(products) − ΣS°(reactants).", "Compute $(38.1 + 213.8) - 92.9$."], r`$38.1 + 213.8 - 92.9 = 159.0$ J/K.`),

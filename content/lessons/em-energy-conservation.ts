@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,8 @@ export default lesson({
       [r`r_{min} \approx 4.5\times10^{-14}\ \text{m}`, "Rutherford used this to bound the nucleus's size."],
     ]),
     callout("application", "Where this shows up", r`Rutherford scattering, ion implantation in chip making and particle accelerators are all energy-conservation problems.`),
+    activity("closest-approach", {"title": "Head-on encounters: closest approach and escape", "params": {"system": "nucleus", "energy": 5, "Z": 79}}),
+    activity("closest-approach", {"title": "Walkthrough: reading the energy diagram", "steps": [{"title": "Alpha on gold", "body": "A 5 MeV alpha heads at a gold nucleus. It slows where U = kqQ/r rises to meet the total energy, about 45 fm (4.5 × 10⁻¹⁴ m) from the centre.", "params": {"system": "nucleus", "energy": 5, "Z": 79}}, {"title": "More energy", "body": "Double the energy and r_min halves: K = kqQ/r_min.", "params": {"system": "nucleus", "energy": 10, "Z": 79}}, {"title": "Repelling beads", "body": "A bead launched at a like charge turns around where K + U equals U alone.", "params": {"system": "beads", "Q": 2, "q": 1, "v0": 6}}, {"title": "Escape", "body": "With opposite charges, launch the bead away. Below the escape speed it falls back; above it, the total energy is positive and it never returns.", "params": {"system": "beads", "Q": 2, "q": -1, "v0": 9}}]}, "watch"),
   ],
   questions: [
     num(3, r`A proton is released from rest 1 cm from a fixed +2 nC point charge. Find its speed far away, in units of $10^5$ m/s, to two decimal places.`, 5.87, { tolerance: 0.02 }, ["All the initial potential energy kqQ/r becomes kinetic energy far away.", "Solve ½mv² = kqQ/r for v; use r = 0.01 m."], r`$\frac12mv^2 = \frac{kqQ}{r}$: $v = \sqrt{\frac{2(8.99\times10^9)(1.6\times10^{-19})(2\times10^{-9})}{1.67\times10^{-27}(0.01)}}$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,20 @@ export default lesson({
     ]),
     def("Parallel-axis theorem", r`$I = I_{cm} + Md^2$ for an axis a distance $d$ from a parallel axis through the center of mass. Check: rod about its center, $\frac{1}{12}ML^2 + M\left(\frac L2\right)^2 = \frac13ML^2$.`),
     callout("application", "Where this shows up", r`Engineers compute I for turbine blades, flywheels and figure skaters' body positions; rims are made light because $r^2$ weights them heavily.`),
+    activity("inertia-elements", {
+      title: "Build I = ∫r² dm from slices",
+      params: { shape: "rod-end", M: 2, size: 1, n: 4 },
+      steps: [
+        { title: "A rod about one end, 4 pieces", body: "Four 0.5 kg pieces at their midpoints: Σmr² = 0.65625 kg·m², about 1.6% below the exact ML²/3 ≈ 0.6667 kg·m².", params: { shape: "rod-end", M: 2, size: 1, n: 4 } },
+        { title: "100 pieces", body: "As N grows the sum becomes the integral ∫₀ᴸ x² λ dx = ML²/3; the error is now a few thousandths of a percent.", params: { shape: "rod-end", M: 2, size: 1, n: 100 } },
+        { title: "A disk from rings", body: "Each thin ring at radius r has mass (2M r dr)/R² and adds r² dm. The rings sum to ½MR².", params: { shape: "disk", M: 2, size: 0.5, n: 20 } },
+        { title: "Density λ = 3x", body: "A 2 m rod with λ = 3x has M = 6 kg, with most of it at the far end. ∫₀² 3x · x² dx = 12 kg·m², as in the lesson's example.", params: { shape: "rod-linear", M: 6, size: 2, n: 50 } },
+      ],
+    }),
+    activity("pivoted-rod", {
+      title: "Parallel-axis theorem: I = ML²/12 + Md²",
+      params: { M: 2, L: 1.5, d: 0.75, angle: 90, ball: false },
+    }),
   ],
   questions: [
     num(2, r`Find I of a 4 kg, 3 m uniform rod about its center.`, 3, { unit: "kg·m²" }, ["A rod about its center: I = (1/12)ML².", "I = (1/12)(4)(3²)."], r`$\frac{1}{12}(4)(9)$.`),

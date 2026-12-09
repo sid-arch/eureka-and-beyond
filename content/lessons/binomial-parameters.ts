@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,15 @@ export default lesson({
     def("Shape", r`Symmetric when $p = 0.5$; skewed right when $p$ is small; skewed left when $p$ is large. As $n$ grows the shape becomes approximately normal; a common check is $np \ge 10$ and $n(1 - p) \ge 10$.`),
     callout("tip", "Using the normal approximation", r`With the example above ($np = 20$, $n(1 - p) = 30$), $P(X \ge 27) \approx P\left(Z \ge \frac{27 - 20}{3.46}\right) = P(Z \ge 2.02) \approx 0.022$. Technology gives the exact binomial value.`),
     callout("application", "Where this shows up", r`Airlines overbook flights using the binomial mean and SD of no-shows.`),
+    activity("binomial-geometric", { title: "Mean, SD and shape of a binomial distribution", params: { dist: "binomial", n: 50, p: 0.4, k: 27, event: "ge", normal: true } }),
+    activity("binomial-geometric", {
+      title: "Walkthrough: shape and the normal approximation",
+      steps: [
+        { title: "Polling 50 voters", body: "μ = 50(0.4) = 20 and σ = √12 ≈ 3.46. np = 20 and n(1 − p) = 30 are both at least 10, so the normal curve fits well.", params: { dist: "binomial", n: 50, p: 0.4, k: 27, event: "ge", normal: true } },
+        { title: "Small p: skewed right", body: "With n = 20 and p = 0.05 the distribution piles up at 0 and 1 and the normal curve fits badly (np = 1).", params: { dist: "binomial", n: 20, p: 0.05, k: 2, event: "ge", normal: true } },
+        { title: "p = 0.5: symmetric", body: "With p = 0.5 the bars are symmetric about np.", params: { dist: "binomial", n: 20, p: 0.5, k: 10, event: "eq", normal: true } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$n = 80$, $p = 0.25$. Find $\mu$.`, 20, {}, ["The mean of a binomial distribution is $\\mu = np$.", "Compute $80(0.25)$."], r`$80(0.25) = 20$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
       [r`s = \tfrac{K_{sp}}{(10^{-4})^2} = 5.6\times10^{-4}\ \text{M}`, "Buffered at pH 10, so [OH⁻] is fixed at 10⁻⁴ M."],
     ]),
     callout("application", "Where this shows up", r`Acid rain dissolves limestone and marble; tooth enamel (a hydroxide mineral) erodes in acidic drinks; antacids like Mg(OH)₂ dissolve in stomach acid.`),
+    activity("ph-solubility", {"title": "Change the pH and watch salts with basic anions dissolve", "steps": [{"title": "Mg(OH)₂ at pH 10", "body": "Buffered at pH 10, [OH⁻] = 10⁻⁴ M and s = Ksp/[OH⁻]² = 5.6 × 10⁻⁴ M.", "params": {"salt": "MgOH2", "pH": 10}}, {"title": "Lower the pH", "body": "Each pH unit lower divides [OH⁻] by 10 and multiplies the solubility of Mg(OH)₂ by 100. Antacids dissolve in stomach acid.", "params": {"salt": "MgOH2", "pH": 8}}, {"title": "Carbonate", "body": "CaCO₃ dissolves in acid because H⁺ turns CO₃²⁻ into HCO₃⁻ and H₂CO₃: acid rain on marble.", "params": {"salt": "CaCO3", "pH": 5}}, {"title": "No effect", "body": "AgCl's solubility is flat: Cl⁻ is the anion of a strong acid and doesn't react with H⁺.", "params": {"salt": "AgCl", "pH": 2}}]}),
   ],
   questions: [
     num(3, r`Find the solubility of Mg(OH)₂ (Ksp = 5.6 × 10⁻¹²) in a solution buffered at pH 9, in units of $10^{-2}$ M.`, 5.6, { tolerance: 0.01 }, ["At pH 9, pOH = 5, so [OH⁻] = 10⁻⁵ M is fixed by the buffer.", "Ksp = [Mg²⁺][OH⁻]²; solve for [Mg²⁺]."], r`$[\text{OH}^-] = 10^{-5}$; $\frac{5.6\times10^{-12}}{10^{-10}}$.`),

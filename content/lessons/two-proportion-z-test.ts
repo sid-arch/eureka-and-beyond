@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,14 @@ export default lesson({
       [r`\text{reject } H_0`, "Convincing evidence the new drug causes a higher improvement rate for subjects like these."],
     ]),
     callout("application", "Where this shows up", r`A/B tests on websites run this test on conversion rates before a company switches designs.`),
+    activity("significance-test-lab", { title: "New drug vs standard: a two-proportion z test", params: { test: "two-prop", n1: 200, x1: 120, n2: 200, x2: 90, tail: "greater", alpha: 0.05 } }),
+    activity("significance-test-lab", {
+      title: "Walkthrough: pooling and sample size",
+      steps: [
+        { title: "Pooled proportion", body: "p̂c = 210/400 = 0.525, SE ≈ 0.0499, z ≈ 3.0 and P ≈ 0.0013: reject H₀.", params: { test: "two-prop", n1: 200, x1: 120, n2: 200, x2: 90, tail: "greater", alpha: 0.05 } },
+        { title: "Same rates, smaller groups", body: "12 of 20 vs 9 of 20 is the same 60% vs 45%, but z ≈ 0.95 and the difference could easily be chance.", params: { test: "two-prop", n1: 20, x1: 12, n2: 20, x2: 9, tail: "greater", alpha: 0.05 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$x_1 = 30$, $n_1 = 100$, $x_2 = 50$, $n_2 = 150$. Find $\hat{p}_c$.`, 0.32, { tolerance: 0.001 }, ["The pooled proportion is total successes ÷ total sample size.", "Compute $\\frac{30 + 50}{100 + 150}$."], r`$\frac{80}{250} = 0.32$.`),

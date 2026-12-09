@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,16 @@ export default lesson({
       [r`R_{Al} = 1.2(27)^{1/3} = 3.6\ \text{fm}`, ""],
     ]),
     callout("application", "Where this shows up", r`Isotopes power carbon dating, medical imaging and nuclear energy; neutron stars are essentially giant nuclei at nuclear density.`),
+    activity("nucleus-builder", { title: "Build a nucleus from protons and neutrons", params: { protons: 6, neutrons: 6 } }),
+    activity("nucleus-builder", {
+      title: "Walkthrough: isotopes, size and stability",
+      steps: [
+        { title: "Carbon-12", body: "6 protons make it carbon; 6 neutrons make A = 12. Equal numbers of protons and neutrons are stable for light nuclei.", params: { protons: 6, neutrons: 6 } },
+        { title: "Carbon-14", body: "Still carbon (Z = 6), but 8 neutrons: an isotope. It is radioactive, which is what makes carbon dating work.", params: { protons: 6, neutrons: 8 } },
+        { title: "Aluminum-27", body: "R = 1.2 × 27^(1/3) = 3.6 fm. Its density is the same as carbon's: about 2 × 10¹⁷ kg/m³.", params: { protons: 13, neutrons: 14 } },
+        { title: "Uranium-238", body: "92 protons need 146 neutrons, far more than N = Z, to hold together; even so it is radioactive. The radius is still only about 7.4 fm.", params: { protons: 92, neutrons: 146 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`How many neutrons are in iron-56 (Z = 26)?`, 30, {}, ["The mass number A counts protons plus neutrons; the atomic number Z counts protons.", "Neutrons N = A − Z. Use A = 56 and Z = 26."], r`$56 - 26$.`),

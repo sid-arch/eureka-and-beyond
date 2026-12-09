@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,17 @@ export default lesson({
     ]),
     def("Evidence", r`In 1927 Davisson and Germer saw electrons diffract off a nickel crystal, exactly as de Broglie predicted. Fired one at a time through two slits, electrons still build up an interference pattern: each one's arrival point is random, but the probabilities follow the wave.`),
     callout("application", "Where this shows up", r`Electron microscopes resolve detail far finer than light microscopes because electrons' wavelengths are thousands of times shorter than visible light's.`),
+    activity("matter-waves", { title: "Fire electrons one at a time through two slits", params: { particle: "electron", speed: 1000000, separation: 500 } }),
+    activity("matter-waves", {
+      title: "Walkthrough: particles that land like waves",
+      steps: [
+        { title: "Electrons at 10⁶ m/s", body: "λ = h/mv ≈ 0.73 nm. Each electron lands at a random spot, but after hundreds of hits the bright and dark fringes of a wave appear.", params: { particle: "electron", speed: 1000000, separation: 500 } },
+        { title: "Slower electrons, longer wavelength", body: "At 3 × 10⁵ m/s the wavelength more than triples, so the fringes spread out.", params: { particle: "electron", speed: 300000, separation: 500 } },
+        { title: "Neutrons show it too", body: "Thermal neutrons at 2200 m/s have λ ≈ 0.18 nm: wave behaviour is not just for electrons.", params: { particle: "neutron", speed: 2200, separation: 200 } },
+        { title: "A baseball", body: "At 40 m/s, λ ≈ 1.1 × 10⁻³⁴ m. The fringes would be far smaller than an atom, so a baseball just behaves like a particle.", params: { particle: "baseball", speed: 40, separation: 500 } },
+      ],
+    }, "watch"),
+    activity("photoelectric", { title: "Particle evidence: light frees electrons one photon at a time", params: { metal: "potassium", wavelength: 450, intensity: 60 } }),
   ],
   questions: [
     num(2, r`Find the momentum of a 500 nm photon, in units of $10^{-27}$ kg·m/s, to two decimal places.`, 1.33, { tolerance: 0.01 }, ["A photon's momentum is $p = \\frac{h}{\\lambda}$.", "Use h = 6.626 × 10⁻³⁴ J·s and λ = 5 × 10⁻⁷ m, then write the answer in units of $10^{-27}$ kg·m/s."], r`$\frac{6.626\times10^{-34}}{5\times10^{-7}}$.`),

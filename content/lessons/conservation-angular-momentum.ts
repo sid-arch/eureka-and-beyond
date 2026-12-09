@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,19 @@ export default lesson({
     ]),
     def("Orbits", r`Gravity points toward the Sun, so it exerts no torque about it, and a planet's angular momentum is conserved. At closest approach (perihelion) the planet moves fastest: $r_p v_p = r_a v_a$. That's Kepler's second law.`),
     callout("application", "Where this shows up", r`Helicopters need a tail rotor to keep the body from spinning opposite the main rotor; neutron stars can spin dozens of times per second after collapsing.`),
+    activity("spin-conservation", {
+      title: "A child steps onto a spinning merry-go-round",
+      params: { mode: "platform", Ip: 200, wp: 1, child: 40, rc: 2 },
+      steps: [
+        { title: "Before", body: "The platform alone: I = 200 kg·m², ω = 1 rad/s, L = 200 kg·m²/s and K = 100 J.", params: { mode: "platform", Ip: 200, wp: 1, child: 40, rc: 2 } },
+        { title: "The child steps on", body: "Choose Steps on. A 40 kg child at 2 m adds 160 kg·m², so ω = 200/360 ≈ 0.56 rad/s. L is unchanged, but K falls to about 56 J: the rest became heat as the child's feet were dragged up to speed.", params: { mode: "platform", Ip: 200, wp: 1, child: 40, rc: 2 } },
+        { title: "Walk inward", body: "With the child on, slide the child's distance down to 0.5 m. I shrinks to 210 kg·m² and ω climbs back to about 0.95 rad/s.", params: { mode: "platform", Ip: 200, wp: 1, child: 40, rc: 2 } },
+      ],
+    }),
+    activity("orbit-launcher", {
+      title: "Kepler's second law: equal areas in equal times",
+      params: { r0: 7, v: 9, areas: true },
+    }),
   ],
   questions: [
     num(2, r`Earth's distance from the Sun ranges from 1.47 to 1.52 × 10¹¹ m. Its speed at perihelion is 30.3 km/s. Find its speed at aphelion, in km/s.`, 29.3, { tolerance: 0.05, unit: "km/s" }, ["At perihelion and aphelion, velocity is perpendicular to r, so L = mrv is conserved.", "Set $r_p v_p = r_a v_a$: $v_a = 30.3 \\times \\frac{1.47}{1.52}$ km/s."], r`$30.3 \cdot \frac{1.47}{1.52} \approx 29.3$.`),

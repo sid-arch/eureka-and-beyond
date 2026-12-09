@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,59 @@ export default lesson({
       [r`\text{HClO}_2:\ \text{chlorous acid}`, "-ite → -ous."],
     ]),
     callout("application", "Where this shows up", r`Nitrous oxide (N₂O) is laughing gas; carbon monoxide is a deadly pollutant; sulfuric acid is one of the most-produced industrial chemicals in the world.`),
+    activity("molecular-acid-namer", {
+      "title": "Name molecular compounds and acids",
+      "params": {
+        "mode": "molecular",
+        "first": "N",
+        "second": "O",
+        "n1": 2,
+        "n2": 5
+      }
+    }),
+    activity("molecular-acid-namer", {
+      "title": "Walkthrough: prefixes and acid suffixes",
+      "steps": [
+        {
+          "title": "Carbon monoxide",
+          "body": "One C and one O: no mono- on the first element, and mono + oxide becomes monoxide.",
+          "params": {
+            "mode": "molecular",
+            "first": "C",
+            "second": "O",
+            "n1": 1,
+            "n2": 1
+          }
+        },
+        {
+          "title": "Tetraphosphorus decoxide",
+          "body": "P₄O₁₀: tetra- for 4 phosphorus, deca- for 10 oxygen, which drops its a before oxide.",
+          "params": {
+            "mode": "molecular",
+            "first": "P",
+            "second": "O",
+            "n1": 4,
+            "n2": 10
+          }
+        },
+        {
+          "title": "Hydrochloric acid",
+          "body": "Chloride ends in -ide, so the acid is hydro- + chlor + -ic acid.",
+          "params": {
+            "mode": "acid",
+            "anion": "Cl"
+          }
+        },
+        {
+          "title": "Sulfuric and sulfurous acid",
+          "body": "Sulfate (-ate) gives sulfuric acid, H₂SO₄; sulfite (-ite) would give sulfurous acid.",
+          "params": {
+            "mode": "acid",
+            "anion": "SO4"
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     mc(1, r`Name N₂O₄.`, ["nitrogen oxide", "dinitrogen tetroxide", "nitrogen(IV) oxide", "dinitrogen oxide"], 1, ["N₂O₄ is two nonmetals, so name it with Greek prefixes for each element.", "Use the prefix for 2 on nitrogen and the prefix for 4 on oxygen, ending the second name in -ide."], r`Prefixes for both elements.`),

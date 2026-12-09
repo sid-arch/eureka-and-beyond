@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,8 @@ export default lesson({
     def("Three ways to charge", r`Friction: rubbing transfers electrons between materials (rubber takes electrons from fur). Conduction: touching a charged object shares charge, so the object ends with the same sign. Induction: bring a charged rod near a conductor (without touching), ground the far side, remove the ground, then the rod; the conductor ends with the opposite sign.`),
     def("Polarization and grounding", r`A charged object shifts charges within a nearby neutral object (polarization), so the neutral object is attracted. Grounding connects an object to Earth, a huge reservoir that can supply or absorb electrons.`),
     callout("application", "Where this shows up", r`Fuel trucks ground themselves before pumping, and electroscopes, whose leaves spread when charged, were among the first instruments used to detect radiation.`),
+    activity("charging-electroscope", {"title": "Charge an electroscope by friction, conduction and induction"}),
+    activity("charging-electroscope", {"title": "Walkthrough: three ways to charge, one conserved total", "steps": [{"title": "Friction", "body": "Rubbing the rubber rod with fur moved electrons onto the rod: rod −8, fur +8. Nothing was created; the total is still zero.", "params": {"rod": "rubber", "rubs": 4, "position": "far"}}, {"title": "Polarization", "body": "Bring the rod near without touching. Electrons in the electroscope are pushed down into the leaves, which spread even though the net charge is still zero.", "params": {"rod": "rubber", "rubs": 4, "position": "near"}}, {"title": "Ground it", "body": "With the rod still near, ground the electroscope: electrons escape to Earth until the leaves are neutral. The electroscope is now positive overall.", "params": {"rod": "rubber", "rubs": 4, "position": "near", "grounded": true}}, {"title": "Induction result", "body": "Remove the ground, then the rod. The positive charge spreads into the leaves: charging by induction gives the opposite sign to the rod.", "params": {"rod": "rubber", "rubs": 4, "position": "far", "scope": 8}}]}, "watch"),
   ],
   questions: [
     num(2, r`Three identical spheres hold +8, 0 and −2 nC. Sphere A touches B, then B touches C. Find C's final charge.`, 1, { unit: "nC" }, ["When two identical conducting spheres touch, they share their total charge equally.", "First A (+8) and B (0) touch: each gets half of +8 nC. Then B touches C (−2 nC): average B's new charge with −2."], r`A and B: +4 each. B and C: $\frac{4 - 2}{2} = 1$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     ]),
     callout("warning", "K isn't speed", r`Burning sugar has an enormous K, yet sugar sits in air for years: the activation energy is high. Thermodynamics says where a reaction ends; kinetics says how fast it gets there.`),
     callout("application", "Where this shows up", r`Car engines produce NO only because the high temperature raises K for N₂ + O₂; catalytic converters then help it decompose.`),
+    activity("reversible-rates", {"title": "How big is K? Equilibrium mixtures from 10⁻¹⁰ to 10¹⁰", "steps": [{"title": "K = 1", "body": "For A ⇌ B with K = 1, equilibrium has equal amounts of A and B.", "params": {"reaction": "AB", "logK": 0, "start": "reactants", "speed": 1}}, {"title": "K ≫ 1", "body": "With K = 10⁴ the reaction is essentially complete: more than 99.99% B.", "params": {"reaction": "AB", "logK": 4, "start": "reactants", "speed": 1}}, {"title": "K ≪ 1", "body": "With K = 10⁻⁴ almost nothing reacts: about 0.01% B.", "params": {"reaction": "AB", "logK": -4, "start": "reactants", "speed": 1}}, {"title": "K isn't speed", "body": "Keep K = 10⁴ but lower the speed: the same final mixture takes much longer to reach. K says where, not how fast.", "params": {"reaction": "AB", "logK": 4, "start": "reactants", "speed": 0.2}}]}),
   ],
   questions: [
     mc(2, r`A reaction has K = 2 × 10⁻⁸. At equilibrium the mixture is…`, ["mostly products", "mostly reactants", "equal amounts", "empty"], 1, ["K is products over reactants. What does a tiny ratio tell you?", "$2 \\times 10^{-8}$ is far less than 1, so the denominator must be much larger than the numerator."], r`K ≪ 1.`),

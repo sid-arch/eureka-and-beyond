@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     callout("warning", "Correlation is not causation", r`Ice-cream sales and drownings are positively correlated: both rise in hot weather, a lurking variable. Only a randomized experiment can show cause and effect.`),
     callout("warning", "r = 0 doesn't mean no relationship", r`Points on a parabola like $y = x^2$ for $x$ from −3 to 3 have $r = 0$ even though $y$ is determined exactly by $x$. Always look at the scatterplot.`),
     callout("application", "Where this shows up", r`Investors use correlation between assets to build diversified portfolios; scientists report correlations as a first step before running experiments.`),
+    activity("regression-lab", { title: "Drag points and watch r change", params: { dataset: "study", line: false, quadrants: true } }),
+    activity("regression-lab", {
+      title: "Walkthrough: what r does and doesn't measure",
+      steps: [
+        { title: "The lesson example", body: "Points in the green quadrants (both above or both below the means) push r up. Here r ≈ 0.775: a fairly strong positive linear association.", params: { dataset: "example", line: false, quadrants: true } },
+        { title: "A perfect pattern with r = 0", body: "Points on y = x² have r = 0: the positive and negative products cancel. r only measures linear association.", params: { dataset: "parabola", line: false, quadrants: true } },
+        { title: "One point can make r", body: "Ten scattered points have a weak correlation. One far point, high and to the right, pushes r from about 0.17 up to 0.88.", params: { dataset: "influential", line: false, quadrants: true } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`Which $r$ shows the strongest linear relationship?`, ["0.62", "−0.91", "0.05", "0.88"], 1, ["The strength of a linear relationship depends on how close $|r|$ is to 1; the sign only gives direction.", "Take the absolute value of each option: 0.62, 0.91, 0.05, 0.88. Which is largest?"], r`Strength is $|r|$; the sign is direction.`),

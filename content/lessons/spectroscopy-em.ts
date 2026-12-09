@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
       [r`\times 6.022\times10^{23} \approx 471\ \text{kJ/mol}`, "More than a C–C bond (347 kJ/mol), which is why UV sterilizes."],
     ]),
     callout("application", "Where this shows up", r`Microwave ovens spin water molecules; IR spectra identify functional groups; UV lamps disinfect water; sunscreen absorbs UV before it reaches skin.`),
+    activity("em-spectroscopy", {"title": "Sweep the spectrum: what each kind of light does to a molecule", "steps": [{"title": "Microwaves rotate", "body": "At 12 cm (a microwave oven) photons carry only about 0.001 kJ/mol: enough to set molecules rotating.", "params": {"logLambda": -0.92, "bond": "CC"}}, {"title": "Infrared vibrates", "body": "At 10 µm, infrared photons make bonds stretch and bend: the basis of IR spectroscopy and the greenhouse effect.", "params": {"logLambda": -5, "bond": "CC"}}, {"title": "Visible light excites electrons", "body": "At 500 nm photons carry about 239 kJ/mol, enough to move valence electrons but not to break a C–C bond.", "params": {"logLambda": -6.301, "bond": "CC"}}, {"title": "UV breaks bonds", "body": "254 nm UV gives 471 kJ/mol, more than the 347 kJ/mol of a C–C bond, which is why UV lamps sterilize. Find the longest wavelength that can break Cl–Cl.", "params": {"logLambda": -6.595, "bond": "CC"}}]}),
   ],
   questions: [
     mc(2, r`Infrared radiation mainly causes…`, ["electronic transitions", "bond vibrations", "molecular rotation", "ionization"], 1, ["Each region of the spectrum has a different photon energy, and each causes a different kind of molecular change.", "UV and visible photons move electrons, and microwaves make molecules rotate. IR energy falls in between."], r`IR spectroscopy measures vibrations.`),

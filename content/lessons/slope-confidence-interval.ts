@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     ]),
     callout("tip", "Reading computer output", r`Regression output lists the slope in the row for the explanatory variable: 'Coef' is $b$ and 'SE Coef' is $SE_b$. The value labeled S is the residual standard deviation, not $SE_b$.`),
     callout("application", "Where this shows up", r`Economists report intervals for slopes such as the effect of an extra year of education on earnings.`),
+    activity("slope-inference", { title: "Sample many regression lines and build t intervals for β", params: { beta: 2.4, sigma: 9.6, n: 12, conf: 0.95, mode: "interval" } }),
+    activity("slope-inference", {
+      title: "Walkthrough: what changes the interval",
+      steps: [
+        { title: "Sample slopes vary", body: "Each sample of 12 cars gives a different slope b. About 95% of the intervals b ± t*·SE capture the true β = 2.4.", params: { beta: 2.4, sigma: 9.6, n: 12, conf: 0.95, mode: "interval" } },
+        { title: "More data", body: "With 40 cars the slopes vary much less and the intervals are narrower, yet still capture β about 95% of the time.", params: { beta: 2.4, sigma: 9.6, n: 40, conf: 0.95, mode: "interval" } },
+        { title: "Less scatter", body: "When points sit closer to the line (smaller σ), SE of b shrinks and intervals tighten.", params: { beta: 2.4, sigma: 3, n: 12, conf: 0.95, mode: "interval" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`How many degrees of freedom for slope inference with $n = 20$?`, 18, {}, ["Inference for a regression slope uses df = n − 2.", "Compute 20 − 2."], r`$n - 2 = 18$.`),

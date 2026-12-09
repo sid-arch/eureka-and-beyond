@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
     callout("note", "Picture it", r`On an energy diagram, ΔG° is the drop from reactants to products and Eₐ is the hill in between. A deep drop behind a tall hill is favorable but slow; a catalyst lowers the hill without changing the drop.`),
     def("Kinetic vs thermodynamic product", r`When two products are possible, the one with the lower barrier forms faster (kinetic product). The one with the lower free energy is favored at equilibrium (thermodynamic product). Low temperature and short times favor the kinetic product; high temperature and long times let the system reach the thermodynamic one.`),
     callout("application", "Where this shows up", r`Wood and gasoline are thermodynamically unstable in air but need a spark to get over the barrier. Living cells survive because their molecules are kinetically stable, and enzymes choose which favorable reactions actually run.`),
+    activity("kinetic-thermo-control", {"title": "Race to the kinetic product, settle on the thermodynamic one", "steps": [{"title": "Short time", "body": "After 1 s at 300 K, B has formed over the lower barrier (60 kJ/mol) even though C is more stable: kinetic control.", "params": {"T": 300, "EaB": 60, "EaC": 90, "GB": -10, "GC": -30, "logTime": 0}}, {"title": "Long time", "body": "Move to about 10⁷ s (months). B slowly converts back through A to the more stable C: thermodynamic control.", "params": {"T": 300, "EaB": 60, "EaC": 90, "GB": -10, "GC": -30, "logTime": 7}}, {"title": "Cold", "body": "At 220 K the high barrier to C is almost never crossed: B is all you get on any practical time scale.", "params": {"T": 220, "EaB": 60, "EaC": 90, "GB": -10, "GC": -30, "logTime": 4}}, {"title": "Hot", "body": "At 450 K both barriers are crossed quickly, and the mixture reaches the thermodynamic product within seconds.", "params": {"T": 450, "EaB": 60, "EaC": 90, "GB": -10, "GC": -30, "logTime": 1}}]}),
   ],
   questions: [
     num(2, r`Find ΔG° for C(diamond) → C(graphite) at 298 K, given ΔH° = −1.9 kJ and ΔS° = +3.3 J/K. One decimal place.`, -2.9, { tolerance: 0.1, unit: "kJ" }, ["Convert ΔS° to kJ/K: 3.3 J/K = 0.0033 kJ/K, then use ΔG° = ΔH° − TΔS°.", "Compute $-1.9 - 298(0.0033)$."], r`$-1.9 - 0.98 = -2.9$ kJ.`),

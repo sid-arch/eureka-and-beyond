@@ -1,4 +1,197 @@
 // Activity definitions added by group p3 (see shared/activities.ts for the shape).
 import type { ActivityDef } from "../activities.ts";
 
-export const DEFS_P3: ActivityDef[] = [];
+export const DEFS_P3: ActivityDef[] = [
+  {
+    id: "doppler-wavefronts",
+    title: "Doppler effect and sonic booms",
+    subject: "physics",
+    summary: "Watch wavefronts bunch up ahead of a moving source and spread out behind it, hear the shifted frequencies, and break the sound barrier to see a Mach cone.",
+    params: [
+      { key: "mach", label: "Source speed (Mach)", type: "number", default: 0.5, min: 0, max: 2, step: 0.05 },
+      { key: "frequency", label: "Source frequency (Hz)", type: "number", default: 500, min: 100, max: 1000, step: 10 },
+    ],
+  },
+  {
+    id: "pulse-boundary",
+    title: "Pulses at a boundary",
+    subject: "physics",
+    summary: "Send a pulse along a string into a fixed end, a free end or a second string, and see when the reflection is inverted and how much is transmitted.",
+    params: [
+      { key: "boundary", label: "Boundary", type: "select", default: "fixed", options: ["fixed", "free", "junction"] },
+      { key: "speedRatio", label: "Speed in string 2 ÷ string 1", type: "number", default: 0.5, min: 0.25, max: 4, step: 0.05 },
+    ],
+  },
+  {
+    id: "polarizers",
+    title: "Polarizers and Malus's law",
+    subject: "physics",
+    summary: "Pass unpolarized light through two or three polarizers, rotate them, and compare the transmitted intensity with I = I₀cos²θ.",
+    params: [
+      { key: "intensity", label: "Light in (W/m²)", type: "number", default: 100, min: 10, max: 200, step: 5 },
+      { key: "angle", label: "Last polarizer angle (°)", type: "number", default: 60, min: 0, max: 180, step: 1 },
+      { key: "middle", label: "Middle polarizer", type: "boolean", default: false },
+      { key: "middleAngle", label: "Middle polarizer angle (°)", type: "number", default: 45, min: 0, max: 180, step: 1 },
+    ],
+  },
+  {
+    id: "thin-film",
+    title: "Thin-film interference",
+    subject: "physics",
+    summary: "Change a soap film's, oil slick's or lens coating's thickness and index and see its reflected colour, its reflectance spectrum and the half-wave phase shifts.",
+    params: [
+      { key: "setup", label: "Film", type: "select", default: "soap", options: ["soap", "oil", "coating"] },
+      { key: "thickness", label: "Thickness (nm)", type: "number", default: 100, min: 0, max: 1000, step: 5 },
+      { key: "index", label: "Film index", type: "number", default: 1.33, min: 1.1, max: 2, step: 0.01 },
+    ],
+  },
+  {
+    id: "em-spectrum",
+    title: "The electromagnetic spectrum",
+    subject: "physics",
+    summary: "Slide from gamma rays to radio waves and read the wavelength, frequency, photon energy and region, with everyday examples.",
+    params: [
+      { key: "logLambda", label: "log₁₀ of wavelength in metres", type: "number", default: -6.26, min: -12.5, max: 3.5, step: 0.01 },
+    ],
+  },
+  {
+    id: "blackbody",
+    title: "Blackbody radiation and Wien's law",
+    subject: "physics",
+    summary: "Heat a blackbody from body temperature to a blue star and watch its spectrum's peak shift (Wien's law) and its total power soar, compared with the classical prediction.",
+    params: [
+      { key: "temperature", label: "Temperature (K)", type: "number", default: 5800, min: 300, max: 10000, step: 10 },
+      { key: "classical", label: "Show classical prediction", type: "boolean", default: false },
+    ],
+  },
+  {
+    id: "photoelectric",
+    title: "The photoelectric effect",
+    subject: "physics",
+    summary: "Shine light of any wavelength and brightness on a metal, watch photons free electrons, apply a stopping voltage and read K_max = hf − φ off a live graph.",
+    params: [
+      { key: "metal", label: "Metal", type: "select", default: "sodium", options: ["sodium", "potassium", "zinc", "copper"] },
+      { key: "wavelength", label: "Wavelength (nm)", type: "number", default: 400, min: 100, max: 800, step: 5 },
+      { key: "intensity", label: "Brightness (%)", type: "number", default: 50, min: 0, max: 100, step: 5 },
+      { key: "voltage", label: "Opposing voltage (V)", type: "number", default: 0, min: 0, max: 6, step: 0.05 },
+    ],
+  },
+  {
+    id: "compton-scattering",
+    title: "Compton scattering",
+    subject: "physics",
+    summary: "Scatter an X-ray photon off an electron at any angle and see the wavelength shift Δλ = (h/mₑc)(1 − cos θ), the photon's energy loss and the electron's recoil.",
+    params: [
+      { key: "wavelength", label: "Incoming wavelength (pm)", type: "number", default: 71, min: 2, max: 100, step: 0.5 },
+      { key: "angle", label: "Scattering angle (°)", type: "number", default: 90, min: 0, max: 180, step: 1 },
+    ],
+  },
+  {
+    id: "matter-waves",
+    title: "Matter waves: one particle at a time",
+    subject: "physics",
+    summary: "Fire electrons, neutrons or a baseball one at a time through two slits; random hits build an interference pattern set by the de Broglie wavelength λ = h/mv.",
+    params: [
+      { key: "particle", label: "Particle", type: "select", default: "electron", options: ["electron", "neutron", "baseball"] },
+      { key: "speed", label: "Speed (m/s)", type: "number", default: 1000000, min: 1, max: 10000000, step: 1 },
+      { key: "separation", label: "Slit separation (nm)", type: "number", default: 500, min: 100, max: 2000, step: 10 },
+    ],
+  },
+  {
+    id: "nucleus-builder",
+    title: "Build a nucleus",
+    subject: "physics",
+    summary: "Add protons and neutrons to build any nucleus up to uranium; read its notation, isotope, radius and density and see where it sits relative to the valley of stability.",
+    params: [
+      { key: "protons", label: "Protons Z", type: "number", default: 6, min: 1, max: 92, step: 1 },
+      { key: "neutrons", label: "Neutrons N", type: "number", default: 6, min: 0, max: 146, step: 1 },
+    ],
+  },
+  {
+    id: "binding-energy",
+    title: "Binding energy, fission and fusion",
+    subject: "physics",
+    summary: "Compute mass defects and binding energies, explore the binding-energy-per-nucleon curve, and see how much energy fission and fusion reactions release.",
+    params: [
+      { key: "mode", label: "Show", type: "select", default: "nucleus", options: ["nucleus", "fission", "fusion"] },
+      { key: "nuclide", label: "Nucleus", type: "select", default: "He-4", options: ["H-2", "H-3", "He-3", "He-4", "Li-6", "Li-7", "Be-9", "C-12", "N-14", "O-16", "Ne-20", "Mg-24", "Si-28", "S-32", "Ca-40", "Fe-56", "Ni-62", "Kr-92", "Sn-120", "Ba-141", "Pb-208", "U-235", "U-238"] },
+      { key: "reaction", label: "Fusion reaction", type: "select", default: "dt", options: ["dt", "dd", "pli"] },
+    ],
+  },
+  {
+    id: "fluid-pressure",
+    title: "Pressure at depth and hydraulic lifts",
+    subject: "physics",
+    summary: "Drag a probe through water, seawater, oil or mercury in differently shaped tanks to see P = P₀ + ρgh, then multiply force with a hydraulic lift.",
+    params: [
+      { key: "mode", label: "Experiment", type: "select", default: "depth", options: ["depth", "hydraulic"] },
+      { key: "fluid", label: "Fluid", type: "select", default: "water", options: ["water", "seawater", "oil", "mercury"] },
+      { key: "shape", label: "Container", type: "select", default: "straight", options: ["straight", "funnel", "bottle"] },
+      { key: "depth", label: "Probe depth (m)", type: "number", default: 5, min: 0, max: 10, step: 0.1 },
+      { key: "force", label: "Input force (N)", type: "number", default: 100, min: 10, max: 500, step: 5 },
+      { key: "a1", label: "Small piston area (cm²)", type: "number", default: 10, min: 1, max: 50, step: 1 },
+      { key: "a2", label: "Large piston area (cm²)", type: "number", default: 500, min: 50, max: 2000, step: 10 },
+      { key: "push", label: "Push distance (cm)", type: "number", default: 10, min: 0, max: 20, step: 0.5 },
+    ],
+  },
+  {
+    id: "bernoulli-pipe",
+    title: "Continuity, Bernoulli and Torricelli",
+    subject: "physics",
+    summary: "Squeeze water through a narrowing, rising pipe and watch speed rise and pressure fall; then drain a tank and see the jet leave at √(2gh).",
+    params: [
+      { key: "mode", label: "Experiment", type: "select", default: "pipe", options: ["pipe", "tank"] },
+      { key: "a1", label: "Area A₁ (cm²)", type: "number", default: 8, min: 2, max: 20, step: 0.5 },
+      { key: "a2", label: "Area A₂ (cm²)", type: "number", default: 2, min: 1, max: 20, step: 0.5 },
+      { key: "v1", label: "Speed v₁ (m/s)", type: "number", default: 1.5, min: 0.5, max: 4, step: 0.1 },
+      { key: "p1", label: "Pressure P₁, gauge (kPa)", type: "number", default: 150, min: 50, max: 300, step: 5 },
+      { key: "rise", label: "Section 2 higher by (m)", type: "number", default: 0, min: 0, max: 5, step: 0.1 },
+      { key: "depth", label: "Water above the hole (m)", type: "number", default: 5, min: 0.5, max: 10, step: 0.1 },
+      { key: "hole", label: "Hole above the ground (m)", type: "number", default: 3, min: 0.5, max: 5, step: 0.1 },
+    ],
+  },
+  {
+    id: "heating-curve",
+    title: "Heating curve and calorimetry",
+    subject: "physics",
+    summary: "Heat ice at −30 °C until it is steam and watch temperature climb and pause at the phase changes; or drop a hot metal into water and find the final temperature.",
+    params: [
+      { key: "mode", label: "Experiment", type: "select", default: "heat", options: ["heat", "mix"] },
+      { key: "mass", label: "Mass (kg)", type: "number", default: 1, min: 0.1, max: 2, step: 0.1 },
+      { key: "power", label: "Heater power (W)", type: "number", default: 1000, min: 200, max: 2000, step: 50 },
+      { key: "heat", label: "Heat added (fraction of total)", type: "number", default: 0, min: 0, max: 1, step: 0.002 },
+      { key: "material", label: "Hot object", type: "select", default: "copper", options: ["copper", "iron", "aluminum", "water"] },
+      { key: "objMass", label: "Object mass (kg)", type: "number", default: 0.5, min: 0.1, max: 2, step: 0.05 },
+      { key: "objTemp", label: "Object temperature (°C)", type: "number", default: 100, min: 0, max: 100, step: 1 },
+      { key: "waterMass", label: "Water mass (kg)", type: "number", default: 0.3, min: 0.1, max: 2, step: 0.05 },
+      { key: "waterTemp", label: "Water temperature (°C)", type: "number", default: 20, min: 0, max: 100, step: 1 },
+    ],
+  },
+  {
+    id: "heat-conduction",
+    title: "Heat conduction through a slab",
+    subject: "physics",
+    summary: "Change a wall's material, area, thickness and temperature difference and see the conduction rate P = kAΔT/L, compared across copper, glass, wood, fiberglass and air.",
+    params: [
+      { key: "material", label: "Material", type: "select", default: "glass", options: ["copper", "aluminum", "steel", "glass", "wood", "fiberglass", "air"] },
+      { key: "area", label: "Area (m²)", type: "number", default: 1, min: 0.1, max: 10, step: 0.1 },
+      { key: "thickness", label: "Thickness (mm)", type: "number", default: 4, min: 1, max: 200, step: 1 },
+      { key: "inside", label: "Inside (°C)", type: "number", default: 20, min: -10, max: 40, step: 1 },
+      { key: "outside", label: "Outside (°C)", type: "number", default: 0, min: -20, max: 40, step: 1 },
+    ],
+  },
+  {
+    id: "entropy-spread",
+    title: "Entropy: spreading out",
+    subject: "physics",
+    summary: "Remove a partition and watch a gas spread out as ln W climbs to its maximum; then see why heat flows from hot to cold by adding up ΔS = Q/T.",
+    params: [
+      { key: "mode", label: "Experiment", type: "select", default: "gas", options: ["gas", "heat"] },
+      { key: "particles", label: "Particles", type: "number", default: 60, min: 10, max: 200, step: 10 },
+      { key: "hot", label: "Hot reservoir (K)", type: "number", default: 400, min: 250, max: 600, step: 5 },
+      { key: "cold", label: "Cold reservoir (K)", type: "number", default: 300, min: 200, max: 400, step: 5 },
+      { key: "heat", label: "Heat Q (J)", type: "number", default: 1000, min: 100, max: 5000, step: 50 },
+      { key: "reverse", label: "Cold → hot", type: "boolean", default: false },
+    ],
+  },
+];

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
       [r`E_a = 250 - 200 = 50\ \text{kJ}`, ""],
     ]),
     callout("application", "Where this shows up", r`Hand warmers (exothermic iron oxidation), cold packs (endothermic dissolving) and photosynthesis (endothermic, driven by light).`),
+    activity("reaction-profile", {"title": "Exothermic or endothermic? Read ΔH and Eₐ", "steps": [{"title": "Exothermic", "body": "Products sit 150 kJ/mol below the reactants: ΔH = −150 kJ/mol, and Eₐ = 50 kJ/mol, as in the worked example.", "params": {"steps": 1, "dH": -150, "Ea1": 50, "bonds": false, "catalyst": false}}, {"title": "Endothermic", "body": "Products above reactants: energy is absorbed, ΔH > 0. The reverse barrier is now smaller than the forward one.", "params": {"steps": 1, "dH": 80, "Ea1": 120, "bonds": false}}, {"title": "Bonds broken and formed", "body": "Breaking reactant bonds takes energy (up); forming product bonds releases energy (down). ΔH = broken − formed.", "params": {"steps": 1, "dH": -150, "Ea1": 50, "bonds": true, "broken": 600}}]}),
   ],
   questions: [
     num(2, r`Reactants at 80 kJ, products at 130 kJ. Find ΔH.`, 50, { unit: "kJ" }, ["ΔH = energy of products − energy of reactants.", "Compute $130 - 80$ kJ."], r`Endothermic.`),

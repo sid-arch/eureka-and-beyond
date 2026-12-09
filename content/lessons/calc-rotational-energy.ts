@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,15 @@ export default lesson({
       [r`v_{tip} = \omega L = \sqrt{3gL} \approx 6.64\ \text{m/s}`, "Faster than an object dropped 1.5 m (5.42 m/s)."],
     ]),
     callout("application", "Where this shows up", r`Flywheel energy storage, falling trees, and swinging gates all follow this energy bookkeeping.`),
+    activity("pivoted-rod", {
+      title: "Energy bookkeeping for a swinging rod",
+      params: { M: 2, L: 1.5, d: 0.75, angle: 90, ball: false },
+      steps: [
+        { title: "The lesson's example", body: "The center of mass drops L/2 = 0.75 m, so Mg(L/2) = ½(ML²/3)ω² and ω = √(3g/L) ≈ 4.43 rad/s at the bottom; the tip moves at about 6.64 m/s. Watch U turn into K.", params: { M: 2, L: 1.5, d: 0.75, angle: 90, ball: false } },
+        { title: "Pivot nearer the center", body: "With d = 0.45 m the center of mass drops less, but I is smaller (0.78 kg·m²), so ω at the bottom is a little larger, about 4.76 rad/s.", params: { M: 2, L: 1.5, d: 0.45, angle: 90, ball: false } },
+        { title: "A smaller swing", body: "Released at 30° from vertical, the center of mass drops only d(1 − cos 30°) ≈ 0.10 m, and ω at the bottom is about 1.62 rad/s.", params: { M: 2, L: 1.5, d: 0.75, angle: 30, ball: false } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`A uniform 0.6 m rod pivoted at one end swings down from horizontal. Find ω at the bottom, to two decimal places.`, 7, { tolerance: 0.01, unit: "rad/s" }, ["The center of mass drops L/2. Set Mg(L/2) = ½(⅓ML²)ω².", "M cancels and ω² = 3g/L. Substitute L = 0.6 m and take the square root."], r`$\sqrt{\frac{3(9.8)}{0.6}} = \sqrt{49}$.`),

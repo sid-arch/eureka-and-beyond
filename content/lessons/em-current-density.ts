@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,8 @@ export default lesson({
     ]),
     callout("note", "Why lights turn on instantly", r`Electrons crawl, but the electric field that pushes them spreads along the wire at nearly the speed of light, so every electron starts moving almost at once.`),
     callout("application", "Where this shows up", r`Wire gauges limit current density to prevent overheating; electroplating deposits mass in proportion to ∫I dt.`),
+    activity("drift-wire", {"title": "Watch electrons drift: current density and drift speed", "params": {"focus": "current", "metal": "copper", "current": 10, "diameter": 1.13}}),
+    activity("drift-wire", {"title": "Walkthrough: why electrons crawl", "steps": [{"title": "10 A in copper", "body": "A 1 mm² copper wire with 10 A: J = 10⁷ A/m² and v = J/(nq) ≈ 7.3 × 10⁻⁴ m/s, under a millimetre per second.", "params": {"focus": "current", "metal": "copper", "current": 10, "diameter": 1.13}}, {"title": "Thicker wire", "body": "Double the diameter: the area is 4 times larger, so J and the drift speed drop to a quarter for the same current.", "params": {"focus": "current", "metal": "copper", "current": 10, "diameter": 2.26}}, {"title": "More free electrons", "body": "Aluminum has about twice as many free electrons per m³ as copper, so the same J needs only about half the drift speed.", "params": {"focus": "current", "metal": "aluminum", "current": 10, "diameter": 1.13}}]}, "watch"),
   ],
   questions: [
     num(2, r`$I(t) = 4e^{-t}$ A. How much charge passes from t = 0 to ∞?`, 4, { unit: "C" }, ["Charge is the integral of current over time: Q = ∫I dt.", "Evaluate $\\int_0^\\infty 4e^{-t}\\,dt = \\left[-4e^{-t}\\right]_0^\\infty$."], r`$\int_0^\infty 4e^{-t}\,dt$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,14 @@ export default lesson({
     ]),
     def("Paired t test", r`For paired data, compute the differences and test $H_0: \mu_{\text{diff}} = 0$ with a one-sample t test on the differences.`),
     callout("application", "Where this shows up", r`Regulators test whether mean emissions exceed a limit; coaches test whether training changed mean sprint times (paired, before and after).`),
+    activity("significance-test-lab", { title: "Bottle fills: a one-sample t test", params: { test: "one-mean", mu0: 500, mean1: 497.8, sd1: 5, n1: 25, tail: "two", alpha: 0.05 } }),
+    activity("significance-test-lab", {
+      title: "Walkthrough: what drives t",
+      steps: [
+        { title: "The example", body: "t = (497.8 − 500)/(5/√25) = −2.2 with df = 24; two-sided P ≈ 0.038 < 0.05.", params: { test: "one-mean", mu0: 500, mean1: 497.8, sd1: 5, n1: 25, tail: "two", alpha: 0.05 } },
+        { title: "More variable fills", body: "With s = 10 the standard error doubles, t = −1.1 and the same 2.2 mL gap is no longer convincing.", params: { test: "one-mean", mu0: 500, mean1: 497.8, sd1: 10, n1: 25, tail: "two", alpha: 0.05 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$\bar{x} = 52$, $\mu_0 = 50$, $s = 6$, $n = 36$. Find $t$.`, 2, {}, ["Use $t = \\frac{\\bar{x} - \\mu_0}{s/\\sqrt{n}}$.", "Substitute: $t = \\frac{52 - 50}{6/\\sqrt{36}}$."], r`$\frac{2}{6/6} = 2$.`),

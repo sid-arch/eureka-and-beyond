@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,16 @@ export default lesson({
     ]),
     callout("note", "Energy", r`Each photon carries energy $E = hf$. Higher-frequency light (UV, X-rays) carries more energy per photon, which is why it can damage cells while radio waves can't.`),
     callout("application", "Where this shows up", r`Wi-Fi (2.4 and 5 GHz), microwave ovens, TV remotes (infrared), medical X-rays and sunscreen (UV protection) each use a different band.`),
+    activity("em-spectrum", { title: "Slide across the spectrum: wavelength, frequency and photon energy together", params: { logLambda: 0.477 } }),
+    activity("em-spectrum", {
+      title: "Walkthrough: one rule, c = fλ, from radio to gamma rays",
+      steps: [
+        { title: "FM radio", body: "A 100 MHz station has λ = c/f = 3 m. Each photon carries only about 4 × 10⁻⁷ eV.", params: { logLambda: 0.477 } },
+        { title: "Green light", body: "λ = 550 nm gives f ≈ 5.5 × 10¹⁴ Hz and about 2.3 eV per photon: enough to trigger the eye's pigments.", params: { logLambda: -6.26 } },
+        { title: "Ultraviolet", body: "At 300 nm each photon carries about 4 eV, enough to break bonds in DNA. That's why UV burns and radio doesn't.", params: { logLambda: -6.52 } },
+        { title: "Gamma rays", body: "At 1 pm the frequency is 3 × 10²⁰ Hz and each photon carries over 1 MeV. Shorter wavelength always means higher frequency and more energy per photon.", params: { logLambda: -12 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`Find the wavelength of 2.4 GHz Wi-Fi, in meters.`, 0.125, { tolerance: 0.001, unit: "m" }, ["Radio waves travel at $c = 3 \\times 10^8$ m/s, and $\\lambda = \\frac{c}{f}$.", "2.4 GHz is $2.4 \\times 10^9$ Hz. Compute $\\frac{3 \\times 10^8}{2.4 \\times 10^9}$."], r`$\frac{3 \times 10^8}{2.4 \times 10^9}$.`),

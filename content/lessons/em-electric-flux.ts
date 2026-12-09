@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,9 @@ export default lesson({
     ]),
     callout("note", "Coming next", r`For any closed surface, the net flux equals $\frac{Q_{enc}}{\varepsilon_0}$: a 3 nC charge anywhere inside gives about 339 N·m²/C, whatever the surface's shape. That's Gauss's law.`),
     callout("application", "Where this shows up", r`Flux is the same idea as water flow through a net, and it underlies sensors that measure field strength across a known area.`),
+    activity("flux-tilt", {"title": "Tilt a surface in a uniform electric field", "params": {"kind": "electric", "field": 500, "area": 0.02, "angle": 30}}),
+    activity("gauss-count", {"title": "Count field lines through a closed surface", "params": {"q1": 2, "q2": 1, "x2": 270, "y2": 70}}),
+    activity("gauss-count", {"title": "Walkthrough: why only enclosed charge matters", "steps": [{"title": "Charge inside", "body": "Every line from +2 μC crosses the surface once on the way out: net 16 lines out, Φ = q/ε₀.", "params": {"q1": 2, "q2": 0}}, {"title": "Off-centre", "body": "Move the charge off-centre: lines cross at different places, but the count out is the same.", "params": {"q1": 2, "x1": 190, "y1": 160, "q2": 0}}, {"title": "Charge outside", "body": "A charge outside sends some lines in and out again: each entry (orange) is matched by an exit (green), net zero.", "params": {"q1": 2, "x1": 270, "y1": 130, "q2": 0}}, {"title": "Both", "body": "With one charge in and one out, the net count matches only the inside charge.", "params": {"q1": 2, "q2": -2, "x2": 270, "y2": 70}}]}, "watch"),
   ],
   questions: [
     num(2, r`A 2 nC charge sits inside a closed balloon. Find the net flux through the balloon, to the nearest unit.`, 226, { tolerance: 1, unit: "N·m²/C" }, ["Gauss's law: net flux = $Q_{enc}/\\varepsilon_0$, whatever the surface's shape.", "Substitute: $\\Phi = \\frac{2\\times10^{-9}}{8.854\\times10^{-12}}$ N·m²/C."], r`$\frac{2\times10^{-9}}{8.854\times10^{-12}}$.`),

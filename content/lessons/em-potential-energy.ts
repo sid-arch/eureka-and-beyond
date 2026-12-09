@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,8 @@ export default lesson({
       [r`U = \tfrac{8.99\times10^9(11\times10^{-12})}{0.1} \approx 0.989\ \text{J}`, "Positive: work had to be done to push them together."],
     ]),
     callout("application", "Where this shows up", r`Lattice energies of ionic crystals, the energy released in nuclear fission (the fragments' Coulomb repulsion) and the binding of atoms are all sums like this.`),
+    activity("charge-assembly", {"title": "Assemble charges: pair energies, total work and the U(r) curve", "params": {"count": "3", "q1": 1, "q2": 2, "q3": 3, "x1": -0.05, "y1": -0.0289, "x2": 0.05, "y2": -0.0289, "x3": 0, "y3": 0.0577}}),
+    activity("charge-assembly", {"title": "Walkthrough: from the work integral to U = kq₁q₂/r", "steps": [{"title": "Work as area", "body": "On the F(r) graph the shaded area from r out to infinity is ∫F dr = kq₁q₂/r: the work to bring q₂ in from far away.", "params": {"count": "2", "graph": "F", "q1": 2, "q2": 3, "x1": -0.05, "y1": 0, "x2": 0.05, "y2": 0}}, {"title": "The energy curve", "body": "The same number is U(r). Pull the charges apart and U falls toward zero, its value at infinity.", "params": {"count": "2", "graph": "U", "q1": 2, "q2": 3, "x1": -0.1, "y1": 0, "x2": 0.1, "y2": 0}}, {"title": "Assemble three", "body": "Charges of 1, 2 and 3 μC at the corners of an equilateral triangle with 0.1 m sides: add the three pairs once each, k(2 + 3 + 6) μC²/0.1 m ≈ 0.99 J. Dragging any charge shows W(field) = −ΔU.", "params": {"count": "3", "q1": 1, "q2": 2, "q3": 3, "x1": -0.05, "y1": -0.0289, "x2": 0.05, "y2": -0.0289, "x3": 0, "y3": 0.0577}}]}, "watch"),
   ],
   questions: [
     num(2, r`Find U for +4 μC and −2 μC charges 0.2 m apart, to three decimal places.`, -0.36, { tolerance: 0.001, unit: "J" }, ["U = kq₁q₂/r; keep the signs of the charges.", "Substitute: $U = \\frac{(8.99\\times10^9)(4\\times10^{-6})(-2\\times10^{-6})}{0.2}$ J."], r`$\frac{8.99\times10^9(-8\times10^{-12})}{0.2} \approx -0.360$.`),

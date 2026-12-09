@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     callout("note", "Bases mirror acids", r`A strong acid has a negligibly weak conjugate base. Amines are bases because the N lone pair can accept H⁺; electron-withdrawing groups near nitrogen make that lone pair less available and the base weaker.`),
     callout("application", "Where this shows up", r`Drug designers tune pKa with substituents so a molecule is charged or neutral at the pH of blood or the stomach, controlling absorption.`),
+    activity("acid-strength", {"title": "Rank acids by structure", "steps": [{"title": "Down a group", "body": "HF < HCl < HBr < HI: the H–X bond gets longer and weaker, so H⁺ leaves more easily. HF is weak despite fluorine's electronegativity.", "params": {"family": "hx", "member": 0}}, {"title": "Across a period", "body": "CH₄ < NH₃ < H₂O < HF: the more electronegative the atom holding H, the more stable the conjugate base.", "params": {"family": "period", "member": 3}}, {"title": "More oxygens", "body": "HClO < HClO₂ < HClO₃ < HClO₄: each extra O spreads the negative charge of the conjugate base further.", "params": {"family": "oxo", "member": 3}}, {"title": "Inductive effect", "body": "Each Cl on acetic acid pulls charge away from COO⁻: chloroacetic acid (pKa 2.85) is about 80 times stronger than acetic acid.", "params": {"family": "acetic", "member": 1}}]}),
   ],
   questions: [
     num(2, r`Chloroacetic acid has Ka = 1.4 × 10⁻³. Find its pKa, to two decimal places.`, 2.85, { tolerance: 0.01 }, ["pKa = −log Ka.", "Compute $-\\log(1.4\\times10^{-3})$."], r`$-\log(1.4\times10^{-3}) = 2.85$.`),

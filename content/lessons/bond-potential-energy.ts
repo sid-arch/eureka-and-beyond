@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
     ]),
     def("Trends", r`Higher bond order means shorter and stronger: C–C 154 pm and 347 kJ/mol; C=C 134 pm and 614 kJ/mol; C≡C 120 pm and 839 kJ/mol. Larger atoms make longer, weaker bonds (H–F stronger than H–I). For ions, Coulomb's law $E \propto \frac{q_1q_2}{r}$ means higher charges and smaller ions bond more strongly.`),
     callout("application", "Where this shows up", r`Infrared spectroscopy probes the curvature of these wells; the strong N≡N bond is why making fertilizer from air takes so much energy.`),
+    activity("bond-pe-curve", {"title": "Drag two atoms together: find the bond length and bond energy", "steps": [{"title": "The H–H well", "body": "Drag the orange atom in from far away. The energy drops to a minimum of −436 kJ/mol at 74 pm (the bond length) and climbs steeply when the nuclei get too close.", "params": {"mode": "covalent", "bond": "H2", "compare": "none", "r": 250}}, {"title": "Bond order", "body": "Compare C–C with C≡C: the triple bond's well is deeper (839 vs 347 kJ/mol) and its minimum sits closer in (120 vs 154 pm).", "params": {"mode": "covalent", "bond": "CtC", "compare": "CC", "r": 154}}, {"title": "Atom size", "body": "H–F against H–I: the larger iodine atom gives a longer, weaker bond.", "params": {"mode": "covalent", "bond": "HF", "compare": "HI", "r": 120}}, {"title": "Coulomb's law for ions", "body": "Switch to ion pairs: Mg²⁺O²⁻ has four times the charge product of Na⁺Cl⁻ and smaller ions, so its well is several times deeper.", "params": {"mode": "ionic", "pair": "MgO", "pair2": "NaCl", "r": 400}}]}),
   ],
   questions: [
     mc(2, r`On a potential-energy curve, the bond length is where…`, ["energy is zero", "energy is minimum", "repulsion begins", "the curve ends"], 1, ["Atoms settle where the system is most stable. Where on the curve is that?", "Too far apart, attraction is weak; too close, the nuclei repel. The bond length is the balance point between them."], r`The most stable separation.`),

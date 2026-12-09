@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -34,6 +34,17 @@ export default lesson({
       [r`K_{max} = 4.96 - 2.28 \approx 2.68\ \text{eV}`, ""],
     ]),
     callout("application", "Where this shows up", r`Solar cells, camera sensors and the photomultipliers in medical scanners all rely on photons freeing electrons. Einstein's 1921 Nobel Prize was for this explanation.`),
+    activity("photoelectric", { title: "Shine light on a metal: find the threshold and the stopping voltage", params: { metal: "sodium", wavelength: 400, intensity: 50, voltage: 0 } }),
+    activity("photoelectric", {
+      title: "Walkthrough: why brightness can't replace frequency",
+      steps: [
+        { title: "Below threshold", body: "Bright red 700 nm light on sodium: each photon has only 1.77 eV, less than the 2.28 eV work function. No electrons leave, however bright the light.", params: { metal: "sodium", wavelength: 700, intensity: 100, voltage: 0 } },
+        { title: "Above threshold", body: "Dim 400 nm light: each 3.10 eV photon frees an electron with up to 0.82 eV, instantly.", params: { metal: "sodium", wavelength: 400, intensity: 20, voltage: 0 } },
+        { title: "Brighter means more electrons, not faster ones", body: "Same 400 nm light at full brightness: many more electrons, but K_max is still 0.82 eV.", params: { metal: "sodium", wavelength: 400, intensity: 100, voltage: 0 } },
+        { title: "The example: 250 nm UV", body: "Each photon carries 4.96 eV, so K_max = 2.68 eV. An opposing voltage of 2.68 V stops even the fastest electrons; the current drops to zero.", params: { metal: "sodium", wavelength: 250, intensity: 100, voltage: 2.68 } },
+      ],
+    }, "watch"),
+    activity("blackbody", { title: "Heat a blackbody: watch the peak shift with Wien's law", params: { temperature: 5800 } }),
   ],
   questions: [
     num(2, r`Find the threshold frequency for sodium (φ = 2.28 eV), in units of $10^{14}$ Hz.`, 5.51, { tolerance: 0.02 }, ["At the threshold frequency, a photon's energy just equals the work function: $hf_0 = \\phi$.", "Convert φ to joules ($1\\text{ eV} = 1.602 \\times 10^{-19}$ J), then divide by $h = 6.626 \\times 10^{-34}$ J·s.", "Compute $\\frac{2.28 \\times 1.602 \\times 10^{-19}}{6.626 \\times 10^{-34}}$ and write it in units of $10^{14}$ Hz."], r`$f_0 = \frac{\phi}{h} = \frac{2.28(1.602\times10^{-19})}{6.626\times10^{-34}}$.`),

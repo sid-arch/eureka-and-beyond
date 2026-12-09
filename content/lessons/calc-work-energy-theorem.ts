@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,14 @@ export default lesson({
     ]),
     callout("note", "Frames", r`Kinetic energy depends on the reference frame: a passenger has zero K relative to the train but plenty relative to the ground. The work–energy theorem holds in any single inertial frame.`),
     callout("application", "Where this shows up", r`Braking distance grows with v², because brakes must remove all the kinetic energy: doubling speed quadruples the stopping distance.`),
+    activity("variable-force", {
+      title: "Net work becomes kinetic energy",
+      steps: [
+        { title: "F = 3x² on 2 kg", body: "From x = 0 to 2 m the work is ∫3x² dx = 8 J, the shaded area. Starting from rest, ½(2)v² = 8 gives v ≈ 2.83 m/s.", params: { mode: "position", preset: "square", mass: 2, v0: 0, end: 2 } },
+        { title: "F = 10 − 2x on 1 kg", body: "The force fades to zero at x = 5 m, but all of its work, 25 J, goes into kinetic energy: v ≈ 7.07 m/s.", params: { mode: "position", preset: "decrease", mass: 1, v0: 0, end: 5 } },
+        { title: "Negative work", body: "A spring force F = −4x opposes the motion. Its negative work drains kinetic energy until the object stops and turns back.", params: { mode: "position", preset: "spring", mass: 1, v0: 4, end: 2.5 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`A net force F = 10 − 2x (N) acts on a 1 kg cart from rest, from x = 0 to 5 m. Find its final speed, to two decimal places.`, 7.07, { tolerance: 0.01, unit: "m/s" }, ["W = ∫F dx from 0 to 5 m; then W = ½mv².", "∫(10 − 2x) dx from 0 to 5 = 50 − 25 = 25 J.", "Set 25 = ½(1)v² and solve for v."], r`$W = 50 - 25 = 25$ J $= \frac12v^2$.`),

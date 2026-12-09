@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,25 @@ export default lesson({
     ]),
     callout("note", "Glare", r`Light reflecting off water is partly polarized horizontally, completely so at Brewster's angle, $\tan\theta_B = n$ (about 53° for water). Polarized sunglasses block horizontal polarization.`),
     callout("application", "Where this shows up", r`LCD screens, 3D movie glasses, photographers' filters, and the proof that sound (longitudinal) can't be polarized while light can.`),
+    activity("pulse-boundary", { title: "Send a pulse into a boundary: inverted or upright?", params: { boundary: "fixed" } }),
+    activity("pulse-boundary", {
+      title: "Walkthrough: four boundaries, one rule",
+      steps: [
+        { title: "Fixed end", body: "The end can't move, so the string pulls it back down: the reflected pulse comes back inverted at full height.", params: { boundary: "fixed" } },
+        { title: "Free end", body: "A ring sliding on a pole overshoots and the pulse reflects upright.", params: { boundary: "free" } },
+        { title: "Into a slower, heavier string", body: "Part reflects inverted and part transmits upright. The transmitted pulse is narrower because the wave is slower there.", params: { boundary: "junction", speedRatio: 0.5 } },
+        { title: "Into a faster, lighter string", body: "Now the reflection is upright. The transmitted pulse is never inverted in either case.", params: { boundary: "junction", speedRatio: 2 } },
+      ],
+    }, "watch"),
+    activity("polarizers", { title: "Rotate polarizers and test Malus's law", params: { intensity: 100, angle: 60, middle: false } }),
+    activity("polarizers", {
+      title: "Walkthrough: crossed polarizers and the surprise third one",
+      steps: [
+        { title: "The example: 60°", body: "100 W/m² of unpolarized light drops to 50 W/m² through the first polarizer, then to 50 cos²60° = 12.5 W/m².", params: { intensity: 100, angle: 60, middle: false } },
+        { title: "Crossed polarizers", body: "At 90° nothing gets through: the light leaving the first polarizer has no field component along the second axis.", params: { intensity: 100, angle: 90, middle: false } },
+        { title: "Add a polarizer in between", body: "Insert a third polarizer at 45° between the crossed pair and light gets through again: 50 × cos²45° × cos²45° = 12.5 W/m².", params: { intensity: 100, angle: 90, middle: true, middleAngle: 45 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`Polarized light of 80 W/m² meets a polarizer at 30° to its polarization. Find the transmitted intensity.`, 60, { unit: "W/m²" }, ["For already-polarized light passing a polarizer, use Malus's law: $I = I_0\\cos^2\\theta$.", "Here $\\cos 30° = \\frac{\\sqrt3}{2}$, so $\\cos^2 30° = 0.75$. Multiply by 80 W/m²."], r`$80\cos^2 30° = 80(0.75)$.`),

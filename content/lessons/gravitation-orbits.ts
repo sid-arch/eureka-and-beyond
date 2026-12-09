@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,19 @@ export default lesson({
     ]),
     callout("note", "Weightlessness", r`Astronauts on the ISS still have about 90% of their surface weight. They feel weightless because they and the station fall around Earth together.`),
     callout("application", "Where this shows up", r`GPS satellites, weather satellites and the Moon all follow the same rule; geostationary satellites orbit at the one radius where the period matches Earth's rotation (one sidereal day, about 23 h 56 min).`),
+    activity("planet-gravity-field", {
+      title: "Inverse square: how gravity weakens with distance",
+      params: { planet: "earth", r: 1, m: 70 },
+      steps: [
+        { title: "At the surface", body: "g = GM/R² ≈ 9.82 N/kg, so a 70 kg person weighs about 687 N.", params: { planet: "earth", r: 1, m: 70 } },
+        { title: "Twice as far", body: "At 2R from the center the pull is (1/2)² = a quarter: about 2.45 N/kg.", params: { planet: "earth", r: 2, m: 70 } },
+        { title: "Three times as far", body: "At 3R it is a ninth: about 1.09 N/kg. Doubling or tripling the distance divides the force by 4 or 9.", params: { planet: "earth", r: 3, m: 70 } },
+      ],
+    }),
+    activity("orbit-launcher", {
+      title: "Orbit speed: the ISS 420 km up",
+      params: { r0: 6.79, v: 7.66, areas: false },
+    }),
   ],
   questions: [
     mc(1, r`If the distance between two masses triples, the gravitational force becomes…`, ["1/3 as large", "1/9 as large", "3 times as large", "9 times as large"], 1, ["Gravity follows an inverse-square law: $F \\propto \\frac{1}{r^2}$.", "Replace $r$ with $3r$. What is $\\frac{1}{3^2}$?"], r`Inverse square.`),

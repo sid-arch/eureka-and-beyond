@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,8 @@ export default lesson({
       [r`F = ILB = (3)(0.2)(0.4) = 0.24\ \text{N}`, ""],
     ]),
     callout("application", "Where this shows up", r`Electric motors spin because of forces on current loops; MRI machines use fields of about 1.5–3 T; Earth's field steers solar wind particles into the auroras.`),
+    activity("wire-field-force", {"title": "Probe the field around a wire, then find magnetic forces", "params": {"mode": "field", "current": 10, "distance": 2}}),
+    activity("wire-field-force", {"title": "Walkthrough: fields from currents and forces on moving charges", "steps": [{"title": "Circles around a wire", "body": "10 A out of the page: the field lines are counterclockwise circles. At 2 cm, B = μ₀I/(2πr) = 100 μT, twice Earth's field.", "params": {"mode": "field", "current": 10, "distance": 2}}, {"title": "Farther away", "body": "Move out to 4 cm and B halves to 50 μT: the field falls off as 1/r. Reverse the current and the circles turn clockwise.", "params": {"mode": "field", "current": -10, "distance": 4}}, {"title": "Force on a wire", "body": "A 0.2 m wire carrying 3 A at right angles to 0.4 T feels F = ILB sin θ = 0.24 N, out of or into the page by the right-hand rule.", "params": {"mode": "force", "object": "wire", "wireCurrent": 3, "length": 0.2, "field": 0.4, "angle": 90}}, {"title": "Only the perpendicular part counts", "body": "A moving charge at 30° to B feels half the maximum force (sin 30° = 0.5). At 0° or 180° the force vanishes.", "params": {"mode": "force", "object": "charge", "charge": 2, "speed": 500, "field": 0.4, "angle": 30}}]}, "watch"),
   ],
   questions: [
     num(2, r`A proton ($q = 1.6\times10^{-19}$ C) moves at $1\times10^6$ m/s perpendicular to a 1 T field. Find the force, in units of $10^{-13}$ N.`, 1.6, { tolerance: 0.01 }, ["The magnetic force on a moving charge perpendicular to the field is $F = qvB$.", "Compute $(1.6 \\times 10^{-19})(1 \\times 10^6)(1)$, then express it in units of $10^{-13}$ N."], r`$qvB = 1.6\times10^{-13}$ N.`),

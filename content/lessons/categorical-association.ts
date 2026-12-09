@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,14 @@ export default lesson({
     def("Segmented bar charts", r`Each bar represents 100% of one group, divided into segments for the categories of the other variable. If the segments line up across bars, there's no association.`),
     callout("warning", "Compare percents, not counts", r`Raw counts mislead when groups differ in size: 72 juniors vs 32 seniors exaggerates the difference.`),
     callout("application", "Where this shows up", r`Public health reports compare vaccination rates across age groups; marketers compare product preferences across regions.`),
+    activity("two-way-table", { title: "Compare conditional distributions with segmented bars", params: { dataset: "homework", mode: "association" } }),
+    activity("two-way-table", {
+      title: "Walkthrough: is there an association?",
+      steps: [
+        { title: "Compare percents", body: "60% of juniors prefer online homework but only 40% of seniors. The segments don't line up, so grade and preference are associated in these data.", params: { dataset: "homework", mode: "association" } },
+        { title: "Three groups", body: "With three age groups, compare the favorite news source within each age group. The bars differ a lot: a strong association.", params: { dataset: "survey", mode: "association" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`In a table, 45 of 75 dog owners exercise daily. What percent is that?`, 60, { unit: "%" }, ["Percent = part ÷ whole × 100, where the whole is all dog owners.", "Compute $\\frac{45}{75}$ and write it as a percent."], r`$45/75 = 0.6$.`),

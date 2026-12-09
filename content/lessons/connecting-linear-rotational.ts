@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,24 @@ export default lesson({
       [r`v_{bike} = 0.35(15) = 5.25\ \text{m/s}`, ""],
     ]),
     callout("application", "Where this shows up", r`Gear shifting trades pedaling speed for force, car transmissions do the same for engines, and centrifuges are rated by the acceleration at their rim.`),
+    activity("wheel-kinematics", {
+      title: "A point on a turning wheel: tangential and centripetal acceleration",
+      params: { profile: "constant", w0: 4, alpha: 2, r: 0.3 },
+      steps: [
+        { title: "The lesson's example at t = 0", body: "r = 0.3 m, ω = 4 rad/s, α = 2 rad/s²: v = 1.2 m/s, aₜ = 0.6 m/s² along the rim and a꜀ = 4.8 m/s² toward the axle, for a total of about 4.84 m/s².", params: { profile: "constant", w0: 4, alpha: 2, r: 0.3 } },
+        { title: "Let it run", body: "Press Play. aₜ = rα stays the same, but a꜀ = rω² grows with the square of ω, so the total acceleration swings toward the axle.", params: { profile: "constant", w0: 4, alpha: 2, r: 0.3 } },
+        { title: "Steady spin", body: "With α = 0 there is no tangential acceleration at all; the point still accelerates toward the center because its direction keeps changing.", params: { profile: "constant", w0: 4, alpha: 0, r: 0.3 } },
+      ],
+    }),
+    activity("belt-drive", {
+      title: "Chain drive: the small sprocket spins faster",
+      params: { r1: 0.1, r2: 0.04, w1: 6, wheel: true, wheelR: 0.35 },
+      steps: [
+        { title: "The bicycle example", body: "Front sprocket 0.10 m at 6 rad/s moves the chain at 0.6 m/s. The 0.04 m rear sprocket must match that speed, so ω₂ = 0.6/0.04 = 15 rad/s, and the 0.35 m wheel's rim moves at 5.25 m/s.", params: { r1: 0.1, r2: 0.04, w1: 6, wheel: true, wheelR: 0.35 } },
+        { title: "Swap the sprockets", body: "Now the rear sprocket is the big one. Same chain speed, but ω₂ = 0.6/0.1 = 2.4 rad/s and the bike crawls at 0.84 m/s: an easy climbing gear.", params: { r1: 0.04, r2: 0.1, w1: 15, wheel: true, wheelR: 0.35 } },
+        { title: "Equal pulleys", body: "With equal radii the driven pulley turns at the same ω as the driver. Only the ratio of radii matters.", params: { r1: 0.08, r2: 0.08, w1: 4, wheel: false } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`Two gears mesh: a 0.05 m gear at 20 rad/s drives a 0.2 m gear. Find the large gear's ω.`, 5, { unit: "rad/s" }, ["Meshed gears share the same rim speed: v = ωr for both.", "The rim speed is 0.05 × 20 m/s; divide it by the large gear's radius, 0.2 m."], r`$\frac{0.05(20)}{0.2}$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,14 @@ export default lesson({
     ]),
     def("Degrees of freedom", r`$df = (r - 1)(c - 1)$ for $r$ rows and $c$ columns: once those cells are filled in, the totals force the rest.`),
     callout("application", "Where this shows up", r`Expected counts are the benchmark for every chi-square test of homogeneity or independence.`),
+    activity("two-way-table", { title: "Expected counts: what no association would look like", params: { dataset: "gender", mode: "expected" } }),
+    activity("two-way-table", {
+      title: "Walkthrough: where the formula comes from",
+      steps: [
+        { title: "Overall percent", body: "120 of 200 people say yes: 60%. With no association, 60% of the 100 men would say yes, so the expected count is 100 × 120 ÷ 200 = 60.", params: { dataset: "gender", mode: "expected" } },
+        { title: "Bigger tables", body: "Each expected count is row total × column total ÷ table total. A 3 × 3 table has (3 − 1)(3 − 1) = 4 degrees of freedom.", params: { dataset: "survey", mode: "expected" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`Row total 50, column total 80, table total 200. Find the expected count.`, 20, {}, ["Expected count = (row total × column total) ÷ table total.", "Compute $\\frac{50 \\cdot 80}{200}$."], r`$\frac{50 \cdot 80}{200} = 20$.`),

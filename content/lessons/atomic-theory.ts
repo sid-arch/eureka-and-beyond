@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,53 @@ export default lesson({
       [r`^{24}_{12}\text{Mg}^{2+}:\ 12\ p,\ 12\ n,\ 12 - 2 = 10\ e^-`, "Positive ions have lost electrons."],
     ]),
     callout("application", "Where this shows up", r`Rutherford-style scattering is still used to analyze materials; mass spectrometers sort atoms by mass to identify substances.`),
+    activity("gold-foil", {
+      "title": "Fire alpha particles at gold: plum pudding or nucleus?",
+      "params": {
+        "model": "plum",
+        "energy": 5
+      }
+    }),
+    activity("atom-builder", {
+      "title": "Build atoms and ions from protons, neutrons and electrons",
+      "params": {
+        "protons": 17,
+        "neutrons": 20,
+        "electrons": 17
+      }
+    }),
+    activity("atom-builder", {
+      "title": "Walkthrough: counting particles",
+      "steps": [
+        {
+          "title": "Chlorine-37",
+          "body": "17 protons make it chlorine; 37 − 17 = 20 neutrons; a neutral atom has 17 electrons.",
+          "params": {
+            "protons": 17,
+            "neutrons": 20,
+            "electrons": 17
+          }
+        },
+        {
+          "title": "The Mg²⁺ ion",
+          "body": "12 protons and 12 neutrons; losing 2 electrons leaves 10, so the charge is +2.",
+          "params": {
+            "protons": 12,
+            "neutrons": 12,
+            "electrons": 10
+          }
+        },
+        {
+          "title": "Change protons, change element",
+          "body": "Add one proton to magnesium and it becomes aluminum. The proton count alone fixes the element.",
+          "params": {
+            "protons": 13,
+            "neutrons": 14,
+            "electrons": 13
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(1, r`How many neutrons are in iron-56 (Z = 26)?`, 30, {}, ["The mass number counts protons plus neutrons, and Z is the number of protons.", "Subtract the atomic number from the mass number: 56 − 26."], r`$56 - 26$.`),

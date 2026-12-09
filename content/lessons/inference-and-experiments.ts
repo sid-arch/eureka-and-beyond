@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,14 @@ export default lesson({
     ]),
     def("Scope of inference", r`Random sampling allows generalizing to the population sampled. Random assignment to treatments allows cause-and-effect conclusions. Most experiments use volunteers: causation is supported, but only for subjects like these.`),
     callout("application", "Where this shows up", r`Randomization tests are used in clinical research and A/B testing because they rely only on the random assignment actually performed.`),
+    activity("randomization-test", { title: "Reshuffle the outcomes: is 18 vs 9 just chance?", params: { n1: 30, x1: 18, n2: 30, x2: 9 } }),
+    activity("randomization-test", {
+      title: "Walkthrough: statistically significant or not",
+      steps: [
+        { title: "18 of 30 vs 9 of 30", body: "A difference of 0.30. Reshuffle 1000 times: differences this large come up only about 2% of the time, so the result is statistically significant.", params: { n1: 30, x1: 18, n2: 30, x2: 9 } },
+        { title: "15 vs 12", body: "A difference of 0.10 shows up often by chance alone: not statistically significant.", params: { n1: 30, x1: 15, n2: 30, x2: 12 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`A result is statistically significant when it is…`, ["large in practical terms", "unlikely to occur by chance alone if there is no real effect", "based on a big sample", "from an observational study"], 1, ["Statistical significance is about chance, not about how big or important a result is.", "Ask: if there were no real effect, how often would random chance produce a result like this?"], r`Significance is about chance, not importance.`),

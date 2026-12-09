@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,8 @@ export default lesson({
       [r`\tau_{max} = (1)(0.2) = 0.2\ \text{N·m}`, "When the coil's plane is parallel to B."],
     ]),
     callout("application", "Where this shows up", r`Electric motors, loudspeakers, hard-drive heads and MRI scanners (which align the proton dipoles in your body) all rely on dipoles in fields.`),
+    activity("dipole-torque", {"title": "Release a current loop in a field: torque and magnetic moment", "params": {"mode": "loop", "turns": 50, "current": 2, "side": 10, "field": 0.2, "angle": 90}}),
+    activity("dipole-torque", {"title": "Walkthrough: dipoles everywhere", "steps": [{"title": "Maximum torque", "body": "A 50-turn coil, 0.01 m², 2 A: μ = NIA = 1 A·m². In 0.2 T with μ perpendicular to B (coil plane parallel to B), τ = μB = 0.2 N·m.", "params": {"mode": "loop", "turns": 50, "current": 2, "side": 10, "field": 0.2, "angle": 90}}, {"title": "Aligned", "body": "When μ points along B the forces on the sides line up and the torque is zero: the lowest-energy position, like a compass needle.", "params": {"mode": "loop", "turns": 50, "current": 2, "side": 10, "field": 0.2, "angle": 0}}, {"title": "Cut the magnet", "body": "A bar magnet is a dipole too: field lines leave N and return to S.", "params": {"mode": "magnet", "pieces": 1}}, {"title": "No lone poles", "body": "Cut it into three: every piece has its own N and S. Isolated magnetic poles have never been found.", "params": {"mode": "magnet", "pieces": 3}}]}, "watch"),
   ],
   questions: [
     num(2, r`A 100-turn coil of area 0.002 m² carries 0.5 A. Find its magnetic moment.`, 0.1, { unit: "A·m²" }, ["The magnetic dipole moment of a coil is $\\mu = NIA$.", "Substitute N = 100, I = 0.5 A and A = 0.002 m² and multiply."], r`$100(0.5)(0.002)$.`),

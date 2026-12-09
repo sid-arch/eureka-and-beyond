@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
     ]),
     def("Properties", r`Strong attractions give high melting points and hardness. A shift in the lattice lines up like charges, which repel, so ionic crystals are brittle. They conduct only when melted or dissolved.`),
     callout("application", "Where this shows up", r`MgO lines furnaces because it melts so high; the brittleness of ceramics comes from their ionic bonding.`),
+    activity("ionic-lattice", {"title": "Build, compare and crack an ionic lattice", "steps": [{"title": "Alternating ions", "body": "In NaCl every ion is surrounded by ions of the opposite charge. There are no separate molecules, only a repeating lattice.", "params": {"salt": "NaCl", "shift": 0, "state": "solid"}}, {"title": "Charge and size", "body": "Switch to MgO: charges of ±2 and smaller ions raise q₁q₂/r about 4.7 times, and the lattice energy and melting point jump to match.", "params": {"salt": "MgO", "shift": 0, "state": "solid"}}, {"title": "Why crystals shatter", "body": "Push the top layers one spacing sideways. Like charges line up across the slip plane and the layer energy turns repulsive: the crystal cracks.", "params": {"salt": "NaCl", "shift": 1, "state": "solid"}}, {"title": "Conducting", "body": "Melt or dissolve the solid. Now the ions can move, so the bulb lights.", "params": {"salt": "NaCl", "shift": 0, "state": "molten"}}]}),
   ],
   questions: [
     mc(2, r`Which has the largest lattice energy?`, ["KCl", "NaCl", "CaO", "KBr"], 2, ["Coulomb's law: attraction grows with the product of the charges and falls with distance.", "Look for the compound with the largest ion charges first."], r`+2 and −2 charges.`),

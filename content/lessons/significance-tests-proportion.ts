@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,14 @@ export default lesson({
     ]),
     callout("tip", "Tests and intervals agree", r`A two-sided test at $\alpha = 0.05$ and a 95% confidence interval usually tell the same story: if $p_0$ is inside the interval, you'd fail to reject.`),
     callout("application", "Where this shows up", r`Election officials test whether a sample of audited ballots matches the reported vote share; manufacturers test whether a defect rate exceeds a contract limit.`),
+    activity("significance-test-lab", { title: "Do 30% of students bike to school?", params: { test: "one-prop", p0: 0.3, n1: 200, x1: 72, tail: "two", alpha: 0.05 } }),
+    activity("significance-test-lab", {
+      title: "Walkthrough: one- and two-sided tests",
+      steps: [
+        { title: "Two-sided", body: "p̂ = 0.36, z ≈ 1.85. Both tails count: P ≈ 0.064 > 0.05, so fail to reject. The 95% interval contains 0.30.", params: { test: "one-prop", p0: 0.3, n1: 200, x1: 72, tail: "two", alpha: 0.05 } },
+        { title: "One-sided", body: "If we had suspected more than 30% in advance, only the upper tail counts: P ≈ 0.032.", params: { test: "one-prop", p0: 0.3, n1: 200, x1: 72, tail: "greater", alpha: 0.05 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`$H_0: p = 0.4$, $n = 150$, $\hat{p} = 0.48$. Find $z$.`, 2, { tolerance: 0.01 }, ["$z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0(1 - p_0)/n}}$.", "$\\sqrt{0.4 \\cdot 0.6/150} = 0.04$, and $\\hat{p} - p_0 = 0.08$."], r`$\frac{0.08}{0.04} = 2$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,8 @@ export default lesson({
       [r`C = \left(\tfrac{1}{80} + \tfrac{1}{20}\right)^{-1} = 16\ \text{pF}`, ""],
     ]),
     callout("application", "Where this shows up", r`Nearly every real capacitor uses a dielectric (ceramic, plastic film or oxide) to pack more capacitance in less space; dielectrics also raise the breakdown voltage.`),
+    activity("capacitor-lab", {"title": "Insert a dielectric with and without the battery", "params": {"area": 100, "gap": 2, "kappa": 1, "voltage": 9}}),
+    activity("capacitor-lab", {"title": "Walkthrough: battery-connected versus isolated", "steps": [{"title": "Connected, κ = 4", "body": "The battery holds V. The slab's bound surface charge cuts its internal field, so more free charge flows on: C, Q and U all rise by κ.", "params": {"area": 100, "gap": 2, "kappa": 4, "voltage": 9, "battery": true}}, {"title": "Isolated, κ = 4", "body": "Charged at 9 V then disconnected: Q is fixed, so V, E and U drop by a factor of 4. Fewer field lines cross the slab.", "params": {"area": 100, "gap": 2, "kappa": 4, "voltage": 9, "battery": false}}, {"title": "Half filled", "body": "A κ = 4 slab filling half the gap acts like two capacitors in series: C = 1.6 C₀ (16 pF if C₀ = 10 pF). The field is four times weaker in the slab than in the air.", "params": {"area": 100, "gap": 2, "kappa": 4, "fill": 0.5, "voltage": 9}}]}, "watch"),
   ],
   questions: [
     num(2, r`A 50 pF capacitor connected to 12 V has a κ = 3 dielectric inserted. Find the new charge, in pC.`, 1800, { unit: "pC" }, ["Still connected, so V stays 12 V while C becomes κC. Then Q = CV.", "The new capacitance is 3 × 50 pF; multiply by 12 V to get Q in pC."], r`$3(50)(12)$.`),

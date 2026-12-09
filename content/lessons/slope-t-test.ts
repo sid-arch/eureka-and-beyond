@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,14 @@ export default lesson({
     ]),
     callout("tip", "Computer output", r`Most software reports $t$ and a two-sided P-value for $H_0: \beta = 0$ in the slope row. For a one-sided alternative, halve the P-value if $b$ is in the direction of $H_a$.`),
     callout("application", "Where this shows up", r`Scientists test whether a dose is linearly related to a response before using the slope to make predictions.`),
+    activity("slope-inference", { title: "Test H₀: β = 0 with t = b ÷ SE", params: { beta: 2.4, sigma: 9.6, n: 12, mode: "test" } }),
+    activity("slope-inference", {
+      title: "Walkthrough: rejection rates",
+      steps: [
+        { title: "A real relationship", body: "With β = 2.4 and 12 cars, most samples give |t| well above 2.23 and small P-values. The rejection rate estimates the power.", params: { beta: 2.4, sigma: 9.6, n: 12, mode: "test" } },
+        { title: "No relationship", body: "Set β = 0. Now H₀ is true, and only about 5% of samples reject at α = 0.05: those are Type I errors.", params: { beta: 0, sigma: 9.6, n: 12, mode: "test" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$b = -1.2$, $SE_b = 0.4$. Find $t$.`, -3, {}, ["The test statistic for a slope is $t = \\frac{b - 0}{SE_b}$.", "Compute $\\frac{-1.2}{0.4}$."], r`$\frac{-1.2}{0.4} = -3$.`),

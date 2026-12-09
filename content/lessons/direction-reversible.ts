@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
       [r`K\ \text{is unchanged}`, "Same equilibrium ratio at the same temperature: either starting point works."],
     ]),
     callout("application", "Where this shows up", r`Rechargeable batteries are run forward to discharge and backward to recharge.`),
+    activity("reversible-rates", {"title": "Run N₂O₄ ⇌ 2NO₂ forward and backward", "steps": [{"title": "From N₂O₄", "body": "Start with colorless N₂O₄. The forward rate is larger, so NO₂ forms and the brown color deepens until the rates meet.", "params": {"reaction": "N2O4", "start": "reactants", "logK": -2.34, "speed": 1}}, {"title": "From NO₂", "body": "Start with pure NO₂: the reverse rate is larger at first, so the color fades as N₂O₄ forms.", "params": {"reaction": "N2O4", "start": "products", "logK": -2.34, "speed": 1}}, {"title": "Same equilibrium", "body": "From either side the final mixture is the same, because K is the same at the same temperature. A catalyst (speed) only gets there faster.", "params": {"reaction": "N2O4", "start": "mix", "logK": -2.34, "speed": 3}}]}),
   ],
   questions: [
     mc(2, r`Starting with only products, the net reaction initially goes…`, ["forward", "in reverse", "nowhere", "it can't happen"], 1, ["With no reactants present, which reaction is the only one possible at first?", "Only species that are present can collide and react. At the start, those are the products."], r`Only the reverse reaction can occur at first.`),

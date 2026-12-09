@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,46 @@ export default lesson({
       [r`m = 0.250(58.44) = 14.6\ \text{g}`, ""],
     ]),
     callout("application", "Where this shows up", r`Every recipe in a chemistry lab, drug dosages calculated per mole, and the reason a teaspoon of water holds roughly as many molecules as there are stars in the observable universe.`),
+    activity("mole-map", {
+      "title": "Convert grams, moles and particles on the mole map",
+      "params": {
+        "substance": "H2O",
+        "given": "mass",
+        "value": 36.04
+      }
+    }),
+    activity("mole-map", {
+      "title": "Walkthrough: two conversions, both directions",
+      "steps": [
+        {
+          "title": "Grams to moles to molecules",
+          "body": "36.04 g of water ÷ 18.02 g/mol = 2.000 mol, and × 6.022 × 10²³ gives about 1.20 × 10²⁴ molecules.",
+          "params": {
+            "substance": "H2O",
+            "given": "mass",
+            "value": 36.04
+          }
+        },
+        {
+          "title": "Moles to grams",
+          "body": "0.250 mol of NaCl × 58.44 g/mol = 14.6 g.",
+          "params": {
+            "substance": "NaCl",
+            "given": "moles",
+            "value": 0.25
+          }
+        },
+        {
+          "title": "Particles to grams",
+          "body": "6.022 × 10²³ glucose molecules is one mole: 180.16 g.",
+          "params": {
+            "substance": "C6H12O6",
+            "given": "particles",
+            "value": 6.022
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(1, r`Find the molar mass of CO₂ (C 12.01, O 16.00).`, 44.01, { tolerance: 0.01, unit: "g/mol" }, ["Molar mass is the sum of the atomic masses of all atoms in the formula.", "CO₂ has one C and two O: add 12.01 + 2(16.00)."], r`$12.01 + 2(16.00)$.`),

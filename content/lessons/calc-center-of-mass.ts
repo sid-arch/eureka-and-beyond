@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,15 @@ export default lesson({
     ]),
     def("Systems", r`Summing Newton's second law over every particle, internal forces cancel in pairs, leaving $\sum\vec F_{ext} = M\vec a_{cm}$. The center of mass moves like a single particle carrying all the mass.`),
     callout("application", "Where this shows up", r`Aircraft are loaded to keep the center of mass in a safe range, and a diver's center of mass follows a parabola however they twist.`),
+    activity("rod-density", {
+      title: "Integrate to find a rod's balance point",
+      steps: [
+        { title: "λ = 3x on a 2 m rod", body: "M = ∫3x dx = 6 kg and x_cm = (1/6)∫3x² dx = 1.33 m, past the middle, toward the dense end.", params: { a: 0, b: 3, power: 1, length: 2, slices: 4 } },
+        { title: "Slices become an integral", body: "Raise the number of slices: treating each slice as a point mass, Σmx/Σm approaches the exact integral.", params: { a: 0, b: 3, power: 1, length: 2, slices: 40 } },
+        { title: "λ = 6x² on a 1 m rod", body: "Steeper growth pushes the center of mass farther out: x_cm = 0.75 m.", params: { a: 0, b: 6, power: 2, length: 1, slices: 10 } },
+        { title: "Uniform rod", body: "With b = 0 the density is constant and the center of mass sits at the geometric middle.", params: { a: 3, b: 0, power: 1, length: 3, slices: 10 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`A 2 m rod has λ = 2 + x kg/m. Find its mass.`, 6, { unit: "kg" }, ["M = ∫λ dx over the rod's length.", "Integrate 2 + x from 0 to 2: the antiderivative is 2x + x²/2."], r`$2x + \frac{x^2}{2}$ from 0 to 2.`),

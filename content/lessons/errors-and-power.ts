@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,16 @@ export default lesson({
     ]),
     def("Increasing power", r`Power goes up with a larger sample size, a larger $\alpha$ (at the cost of more Type I errors), a larger true effect (the farther the truth is from $H_0$), and less variability in the data.`),
     callout("application", "Where this shows up", r`Clinical trials are planned with a target power, often 80% or 90%, by choosing enough patients to detect the smallest effect that would matter medically.`),
+    activity("power-explorer", { title: "See α, β and power as areas", params: { mu0: 500, muA: 503, sigma: 10, n: 25, alpha: 0.05, tail: "greater" } }),
+    activity("power-explorer", {
+      title: "Walkthrough: four ways to raise power",
+      steps: [
+        { title: "Start", body: "H₀: μ = 500, true mean 503, σ = 10, n = 25, α = 0.05: power is only about 0.44.", params: { mu0: 500, muA: 503, sigma: 10, n: 25, alpha: 0.05, tail: "greater" } },
+        { title: "Larger sample", body: "n = 100 narrows both curves; power rises to about 0.91.", params: { mu0: 500, muA: 503, sigma: 10, n: 100, alpha: 0.05, tail: "greater" } },
+        { title: "Larger α", body: "α = 0.10 moves the cutoff left: more power, but more Type I errors.", params: { mu0: 500, muA: 503, sigma: 10, n: 25, alpha: 0.1, tail: "greater" } },
+        { title: "Bigger effect", body: "A true mean of 506 is easier to detect: power about 0.91 with n = 25.", params: { mu0: 500, muA: 506, sigma: 10, n: 25, alpha: 0.05, tail: "greater" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`A Type I error is…`, ["Failing to reject a false H₀", "Rejecting a true H₀", "Using the wrong test", "A calculation mistake"], 1, ["Type I and Type II errors differ in what you decided about $H_0$ and whether $H_0$ was actually true.", "A Type I error is a \"false alarm\": concluding there is an effect when there isn't one. Which decision about $H_0$ does that?"], r`A false alarm.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
       [r`\Delta G \approx -6.7\ \text{kJ/mol}`, "Favorable, though endothermic: entropy wins."],
     ]),
     callout("application", "Where this shows up", r`Instant cold packs, and why some gases (with negative ΔS of dissolving) become less soluble as temperature rises.`),
+    activity("dissolving-energy", {"title": "Why do cold packs dissolve? Weigh ΔH against TΔS", "steps": [{"title": "Endothermic but favorable", "body": "NH₄NO₃: separating the lattice costs a little more than hydration releases, so ΔH = +25.7 kJ/mol. But ΔS = +108.7, and at 298 K ΔG = −6.7 kJ/mol.", "params": {"substance": "NH4NO3", "T": 298}}, {"title": "Temperature", "body": "Cool NH₄NO₃ below about 236 K and −TΔS no longer outweighs ΔH: dissolving stops being favorable.", "params": {"substance": "NH4NO3", "T": 230}}, {"title": "Exothermic", "body": "CaCl₂ releases more energy on hydration than its lattice costs: a hot pack.", "params": {"substance": "CaCl2", "T": 298}}, {"title": "A gas", "body": "O₂ dissolving has ΔS < 0, so it gets less favorable as the water warms: warm water holds less oxygen.", "params": {"substance": "O2", "T": 330}}]}),
   ],
   questions: [
     num(2, r`A salt dissolves with ΔH = +15 kJ/mol and ΔS = +40 J/(mol·K). Find ΔG at 298 K, to one decimal place.`, 3.1, { tolerance: 0.1, unit: "kJ/mol" }, ["ΔG = ΔH − TΔS; convert ΔS to kJ/(mol·K) first.", "Compute $15 - 298(0.040)$ kJ/mol."], r`$15 - 298(0.040) = 3.08$: not favorable.`),

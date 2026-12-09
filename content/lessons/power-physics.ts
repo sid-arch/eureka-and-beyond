@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,14 @@ export default lesson({
       [r`P = 2000(25) = 50{,}000\ \text{W} = 50\ \text{kW}`, ""],
     ]),
     callout("application", "Where this shows up", r`Electricity bills charge for energy in kilowatt-hours: a 1000 W heater running for 1 hour uses 1 kWh = 3.6 million joules.`),
+    activity("crane-power", {
+      title: "Lift a crate: power is force times speed",
+      steps: [
+        { title: "The worked example", body: "Lift 50 kg through 3 m in 2 s (1.5 m/s). The motor pulls with 490 N, so P = Fv = 735 W, about 1 horsepower.", params: { mode: "steady", mass: 50, speed: 1.5, height: 3, accel: 1 } },
+        { title: "Half the time", body: "Lift the same load twice as fast. The work is the same 1470 J, but it takes half the time, so the power doubles.", params: { mode: "steady", mass: 50, speed: 3, height: 3, accel: 1 } },
+        { title: "Work is the area", body: "A 500 kg load lifted 10 m at 1 m/s. The power is constant, so the power–time graph is flat and its area, P × t, is the work.", params: { mode: "steady", mass: 500, speed: 1, height: 10, accel: 1 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A motor does 6000 J of work in 20 s. Find its power, in watts.`, 300, { unit: "W" }, ["Power is work divided by time: $P = \\frac{W}{t}$.", "Divide 6000 J by 20 s."], r`$\frac{6000}{20}$.`),

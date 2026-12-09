@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     callout("tip", "Quick table", r`pH − pKa = −2, −1, 0, +1, +2 gives about 1%, 9%, 50%, 91%, 99% as A⁻. Indicators change color across this ±1 window, which is why their ranges span about 2 pH units.`),
     callout("application", "Where this shows up", r`Aspirin (pKa 3.5) is mostly neutral in the stomach and can cross cell membranes there; amino acids switch charge states as pH moves past each pKa, which lets electrophoresis separate proteins by charge.`),
+    activity("acid-ratio", {"title": "Slide pH past pKa: which form wins?", "steps": [{"title": "pH = pKa + 1", "body": "Acetic acid (pKa 4.74) at pH 5.74: [A⁻]/[HA] = 10, so 91% is acetate.", "params": {"acid": "acetic", "pH": 5.74}}, {"title": "pH = pKa", "body": "At pH 4.74 the two forms are equal: 50% each.", "params": {"acid": "acetic", "pH": 4.74}}, {"title": "Stomach-like", "body": "At pH 2.74 the ratio is 0.01: about 1% acetate, almost all neutral HA.", "params": {"acid": "acetic", "pH": 2.74}}, {"title": "Every unit is ×10", "body": "Try pKa − 2, − 1, 0, + 1, + 2 and check the quick table: about 1%, 9%, 50%, 91%, 99% as A⁻.", "params": {"acid": "phosphate", "pH": 9.21}}]}),
   ],
   questions: [
     num(2, r`An acid with pKa 4.0 is in a solution of pH 6.0. Find the ratio [A⁻]/[HA].`, 100, { tolerance: 0.5 }, ["Use pH = pKa + log([A⁻]/[HA]).", "So $\\frac{[A^-]}{[HA]} = 10^{(6.0 - 4.0)}$."], r`$10^{2} = 100$.`),

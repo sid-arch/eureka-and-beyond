@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,19 @@ export default lesson({
     ]),
     callout("tip", "Systems", r`For a mass hanging from a pulley with rotational inertia $I$: $mg - T = ma$, $TR = I\alpha$ and $a = R\alpha$. Then $a = \frac{mg}{m + I/R^2}$.`),
     callout("application", "Where this shows up", r`Falling chimneys break apart because the top wants a larger tangential acceleration than free fall allows; trebuchets exploit the same physics.`),
+    activity("pivoted-rod", {
+      title: "A rod released from horizontal: its tip outruns free fall",
+      params: { M: 2, L: 1.5, d: 0.75, angle: 90, ball: true },
+      steps: [
+        { title: "The lesson's example", body: "A 1.5 m rod pivoted at one end: Στ = Mg(L/2) and I = ML²/3, so α = 3g/(2L) = 9.8 rad/s². The far tip starts with aₜ = αL = 1.5g, faster than the orange ball dropped beside it.", params: { M: 2, L: 1.5, d: 0.75, angle: 90, ball: true } },
+        { title: "Mass doesn't matter", body: "Change M to 5 kg: torque and I both scale with M, so α is unchanged.", params: { M: 5, L: 1.5, d: 0.75, angle: 90, ball: true } },
+        { title: "Released at 30°", body: "Gravity's torque is Mgd sin θ, so starting closer to hanging down gives half the torque and half the α: 4.9 rad/s².", params: { M: 2, L: 1.5, d: 0.75, angle: 30, ball: false } },
+      ],
+    }),
+    activity("massive-pulley", {
+      title: "Pulley system: a = mg/(m + I/R²)",
+      params: { m: 2, M: 4, R: 0.1, shape: "disk" },
+    }),
   ],
   questions: [
     num(2, r`A uniform 2 m rod pivoted at one end is released horizontal. Find α.`, 7.35, { unit: "rad/s²" }, ["τ = Mg(L/2) about the pivot, and I = ⅓ML². Then α = τ/I.", "M cancels: α = (gL/2)/(L²/3) = 3g/(2L). Substitute L = 2 m."], r`$\frac{3(9.8)}{4}$.`),

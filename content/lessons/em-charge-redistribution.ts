@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,8 @@ export default lesson({
       [r`\tfrac{\sigma_1}{\sigma_2} = \tfrac{q_1/r_1^2}{q_2/r_2^2} = \tfrac{r_2}{r_1} = 3`, "But the small sphere has 3 times the surface density and field."],
     ]),
     callout("application", "Where this shows up", r`This is why charge (and sparking) concentrates at sharp tips, and why grounding a charged object drains nearly all its charge to the enormous Earth.`),
+    activity("charge-sharing", {"title": "Connect two spheres and watch the charge redistribute", "params": {"r1": 10, "r2": 30, "q1": 10, "q2": 0}}),
+    activity("charge-sharing", {"title": "Walkthrough: equal potentials, unequal densities", "steps": [{"title": "Before", "body": "10 nC sits on the 0.1 m sphere; the 0.3 m sphere is neutral. Their potentials differ.", "params": {"r1": 10, "r2": 30, "q1": 10, "q2": 0}}, {"title": "Connected", "body": "Joined by a wire, charge flows until V₁ = V₂, so q₁/r₁ = q₂/r₂: 2.5 nC and 7.5 nC.", "params": {"r1": 10, "r2": 30, "q1": 10, "q2": 0, "connected": true}}, {"title": "Sharper is denser", "body": "The small sphere ends with less charge but three times the surface density (σ ∝ 1/r) and a stronger surface field: why charge crowds at sharp points.", "params": {"r1": 3, "r2": 30, "q1": 10, "q2": 0, "connected": true}}]}, "watch"),
   ],
   questions: [
     num(2, r`Spheres of radii 2 cm and 6 cm are joined and share 16 nC. Find the charge on the small sphere.`, 4, { unit: "nC" }, ["Joined spheres reach equal potential kQ/r, so each charge is proportional to its radius.", "The small sphere gets the fraction $\\frac{2}{2 + 6}$ of the 16 nC."], r`$16\cdot\frac{2}{8}$.`),

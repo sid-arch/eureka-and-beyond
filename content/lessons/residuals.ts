@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,15 @@ export default lesson({
       [r`\text{about 60\% of the variation in } y \text{ is explained by the linear relationship with } x`, ""],
     ]),
     callout("application", "Where this shows up", r`Appraisers look at large positive residuals to spot homes priced high for their size; scientists check residual plots before trusting a model.`),
+    activity("regression-lab", { title: "Residuals and the residual plot", params: { dataset: "example", line: true, residuals: true, residPlot: true } }),
+    activity("regression-lab", {
+      title: "Walkthrough: reading residual plots",
+      steps: [
+        { title: "Residuals", body: "Residual = y − ŷ: green segments are positive (above the line), red are negative. For the lesson data they are −0.8, 0.6, 1.0, −0.6, −0.2, adding to 0.", params: { dataset: "example", line: true, residuals: true, residPlot: true } },
+        { title: "Random scatter", body: "Study time and score: the residual plot shows no pattern, so a line is a good model. r² tells you the share of variation the line explains.", params: { dataset: "study", line: true, residuals: true, residPlot: true } },
+        { title: "A curved pattern", body: "Stopping distance curves upward. Even with r near 1, the residual plot's U shape says a line is the wrong model.", params: { dataset: "curved", line: true, residuals: true, residPlot: true } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`A model predicts 140 and the actual value is 132. What is the residual?`, -8, {}, ["Residual = actual − predicted.", "Compute $132 - 140$."], r`$132 - 140 = -8$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,14 @@ export default lesson({
       [r`F_{avg} = \tfrac{1.0}{0.01} = 100\ \text{N}`, ""],
     ]),
     callout("application", "Where this shows up", r`Airbags and crumple zones stretch the collision time so the same impulse comes with a smaller average force; force plates in sports labs integrate F(t) to measure jump impulses.`),
+    activity("impulse-graph", {
+      title: "Impulse is the area under F(t)",
+      steps: [
+        { title: "A smooth hit", body: "F(t) = 6J·t(Δt − t)/Δt³ with J = 1 N·s over 10 ms: the peak is 150 N and the average 100 N, like the bat example (0.1 kg, 10 m/s).", params: { mass: 0.1, speed: 10, time: 0.01, bounce: 0, shape: "smooth" } },
+        { title: "Same impulse, other shapes", body: "Switch between constant, triangle and smooth: the area (impulse) and average force stay the same while the peak changes.", params: { mass: 0.1, speed: 10, time: 0.01, bounce: 0, shape: "triangle" } },
+        { title: "Twice as long", body: "Double the contact time: the same impulse needs half the average force.", params: { mass: 0.1, speed: 10, time: 0.02, bounce: 0, shape: "smooth" } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`F(t) = 4t² N acts from t = 0 to 3 s. Find the impulse.`, 36, { unit: "N·s" }, ["Impulse J = ∫F dt.", "The antiderivative of 4t² is (4/3)t³. Evaluate from 0 to 3."], r`$\frac43t^3$ from 0 to 3.`),

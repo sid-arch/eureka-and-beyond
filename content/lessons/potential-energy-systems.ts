@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,15 @@ export default lesson({
       [r`U = \tfrac12(200)(0.1)^2 = 1\ \text{J}`, ""],
     ]),
     callout("application", "Where this shows up", r`Pumped-storage hydroelectric plants store energy as water's gravitational potential energy, and bows store it as elastic potential energy.`),
+    activity("potential-graph", {
+      title: "Ride a potential-energy curve",
+      steps: [
+        { title: "Earth–ball system", body: "U = mgy for a 1 kg ball dropped from 4 m. As it falls, U turns into kinetic energy; the total stays at 39.2 J and it turns around where U = E.", params: { potential: "ball", x0: 4, v0: 0 } },
+        { title: "A spring", body: "U = ½kx² is a bowl. Released from x = 2 m, the mass oscillates between the two turning points where U = E.", params: { potential: "spring", x0: 2, v0: 0 } },
+        { title: "Force is minus the slope", body: "Watch the force arrow: it always points downhill on the graph, toward lower U. At the bottom of a well the force is zero: a stable equilibrium.", params: { potential: "double", x0: 1.6, v0: 0 } },
+      ],
+    }),
+    activity("energy-track", { title: "Kinetic and potential energy on a track", params: { height: 4, mass: 2, friction: 0 } }),
   ],
   questions: [
     num(1, r`Find the change in gravitational potential energy when a 2 kg book is lifted 3 m.`, 58.8, { tolerance: 0.01, unit: "J" }, ["ΔU = mgΔh.", "Substitute m = 2 kg, g = 9.8 m/s² and Δh = 3 m."], r`$2(9.8)(3)$.`),

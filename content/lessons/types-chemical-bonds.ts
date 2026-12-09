@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
     ]),
     callout("note", "Exceptions", r`Bond type is a model. Real bonds have mixed character, and AP questions usually ask you to justify a classification with electronegativity and the kinds of elements involved.`),
     callout("application", "Where this shows up", r`Bond polarity sets solubility, boiling points and how drugs bind to proteins.`),
+    activity("bond-polarity", {"title": "Pull on shared electrons: place bonds on the polarity continuum", "steps": [{"title": "Equal sharing", "body": "Two chlorine atoms have the same electronegativity, so Δχ = 0 and the electrons are shared equally: nonpolar covalent.", "params": {"a": "Cl", "b": "Cl"}}, {"title": "Polar covalent", "body": "In H–Cl, Δχ = 0.96. The electron cloud shifts toward Cl, which carries δ−; the dipole arrow points from H (δ+) to Cl.", "params": {"a": "H", "b": "Cl"}}, {"title": "Mostly ionic", "body": "Na–Cl has Δχ = 2.23: an electron is essentially transferred and the ions are held by attraction.", "params": {"a": "Na", "b": "Cl"}}, {"title": "Metallic", "body": "Two metals, such as Cu and Zn in brass, pool their valence electrons into a delocalized sea. Try ranking C–H, O–H and Na–O yourself.", "params": {"a": "Cu", "b": "Zn"}}]}),
   ],
   questions: [
     num(2, r`Find Δχ for a C–O bond (C 2.55, O 3.44), to two decimal places.`, 0.89, { tolerance: 0.001 }, ["Δχ is the difference between the two electronegativities: larger minus smaller.", "Compute $3.44 - 2.55$."], r`Polar covalent.`),

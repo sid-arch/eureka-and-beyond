@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,16 @@ export default lesson({
       [r`\hat{y} = e^{2.4} \approx 11.0`, "Back-transform."],
     ]),
     callout("application", "Where this shows up", r`Biologists fit power models (metabolism vs body mass) on log-log scales; epidemiologists fit early outbreak data on a log scale.`),
+    activity("regression-lab", { title: "Influential points and transformations", params: { dataset: "influential", line: true, residPlot: true } }),
+    activity("regression-lab", {
+      title: "Walkthrough: unusual points and straightening curves",
+      steps: [
+        { title: "High leverage", body: "The orange point's x-value is far from x̄. Drag it down to the cluster's level and watch the slope and r collapse: it is influential.", params: { dataset: "influential", line: true, residPlot: true } },
+        { title: "Exponential growth", body: "Bacteria counts curve upward and the residual plot shows a clear U.", params: { dataset: "exponential", line: true, residPlot: true, transform: "none" } },
+        { title: "Take ln y", body: "On a log scale the points fall on a line and the residuals scatter randomly. Back-transform with e to predict.", params: { dataset: "exponential", line: true, residPlot: true, transform: "logy" } },
+        { title: "Power model: log-log", body: "Metabolic rate vs body mass follows y = axᵖ. Taking ln of both variables straightens it; the slope estimates p.", params: { dataset: "power", line: true, residPlot: true, transform: "loglog" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`A point with an unusually large residual is…`, ["high-leverage", "an outlier", "always influential", "the mean"], 1, ["A residual measures how far a point is from the regression line vertically.", "Leverage is about extreme x-values, and influence is about changing the line. Which term describes a point far from the line in the y-direction?"], r`Outliers in regression are far from the line vertically.`),

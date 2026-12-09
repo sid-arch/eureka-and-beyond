@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     def("Fusion", r`Light nuclei fuse into heavier ones, for example deuterium + tritium → helium-4 + neutron, releasing 17.6 MeV. Nuclei must get close enough for the strong force despite electric repulsion, which takes temperatures of millions of kelvin, like those in stars' cores.`),
     def("Nuclear excitation", r`Like atoms, nuclei have discrete energy levels. A nucleus left excited after a decay or collision drops to its ground state by emitting a gamma-ray photon of a specific energy (keV to MeV).`),
     callout("application", "Where this shows up", r`Nuclear plants supply about 10% of the world's electricity; the Sun fuses 600 million tonnes of hydrogen per second; fusion reactors like ITER aim to reproduce that on Earth.`),
+    activity("binding-energy", { title: "Split uranium and fuse hydrogen: where does the energy come from?", params: { mode: "fission" } }),
+    activity("binding-energy", {
+      title: "Walkthrough: fission and fusion on the binding-energy curve",
+      steps: [
+        { title: "Fission of uranium-235", body: "Splitting into barium-141 and krypton-92 raises the total binding energy by about 173 MeV; the fragments' later decays bring the total to about 200 MeV.", params: { mode: "fission" } },
+        { title: "Deuterium–tritium fusion", body: "D + T → He-4 + n releases 17.6 MeV. Per kilogram of fuel that is roughly four to five times more than fission.", params: { mode: "fusion", reaction: "dt" } },
+        { title: "Deuterium–deuterium", body: "D + D → He-3 + n releases only 3.27 MeV, because helium-3 is much less tightly bound than helium-4.", params: { mode: "fusion", reaction: "dd" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`Convert the 17.6 MeV released by one D–T fusion to joules, in units of $10^{-12}$ J, to two decimal places.`, 2.82, { tolerance: 0.01 }, ["Convert using 1 eV = 1.602 × 10⁻¹⁹ J, and 1 MeV = 10⁶ eV.", "Multiply $17.6\\times10^6$ by $1.602\\times10^{-19}$ J, then express the result in units of $10^{-12}$ J."], r`$17.6\times10^6 \times 1.602\times10^{-19}$.`),

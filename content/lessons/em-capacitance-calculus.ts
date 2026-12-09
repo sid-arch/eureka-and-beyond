@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,8 @@ export default lesson({
     ]),
     def("Energy", r`Charging takes work $\int_0^Q\frac{q}{C}\,dq = \frac{Q^2}{2C} = \frac12CV^2$. The energy lives in the field with density $u = \frac12\varepsilon_0E^2$ (J/m³).`),
     callout("application", "Where this shows up", r`Coaxial cables have a capacitance per meter that limits signal speed; supercapacitors store kilojoules in porous electrodes with huge effective areas.`),
+    activity("capacitor-geometry", {"title": "Integrate the field to find capacitance", "params": {"geometry": "spherical", "a": 4, "b": 12, "charge": 5, "probe": 8}}),
+    activity("capacitor-geometry", {"title": "Walkthrough: one recipe, three geometries", "steps": [{"title": "Parallel plates", "body": "E is uniform between plates, so ∫E dr is a rectangle: ΔV = Ed and C = ε₀A/d.", "params": {"geometry": "parallel", "a": 4, "b": 6, "charge": 5, "probe": 6}}, {"title": "Spherical", "body": "E = kQ/r² falls off, so the area under E(r) from a to b is kQ(1/a − 1/b), giving C = 4πε₀ab/(b − a).", "params": {"geometry": "spherical", "a": 4, "b": 12, "charge": 5, "probe": 12}}, {"title": "Cylindrical", "body": "E ∝ 1/r between coaxial cylinders, so ΔV involves ln(b/a), giving C = 2πε₀L/ln(b/a).", "params": {"geometry": "cylindrical", "a": 2, "b": 10, "charge": 5, "probe": 10}}, {"title": "Energy density", "body": "Slide r to see u = ½ε₀E²: most of the energy is stored near the inner conductor, where the field is strongest.", "params": {"geometry": "cylindrical", "a": 2, "b": 10, "charge": 5, "probe": 2.5}}]}, "watch"),
   ],
   questions: [
     num(2, r`Find the energy density in a 1 × 10⁵ V/m field, in mJ/m³, to two decimal places.`, 44.27, { tolerance: 0.05, unit: "mJ/m³" }, ["Energy density u = ½ε₀E²; convert J/m³ to mJ/m³.", "Substitute: $u = \\frac12(8.854\\times10^{-12})(10^5)^2$ J/m³, then multiply by 1000."], r`$\frac12(8.854\times10^{-12})(10^{10})$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,14 @@ export default lesson({
       [r`\tfrac{14}{4} = 3.5\ \text{m/s}`, "Average speed."],
     ]),
     callout("application", "Where this shows up", r`A runner who finishes a 400 m lap where they started has zero displacement and zero average velocity, but a very nonzero average speed.`),
+    activity("displacement-distance", {
+      title: "Displacement is the signed area; distance is the total area",
+      steps: [
+        { title: "Out and back", body: "v(t) = 3 − t for 6 s: the object goes forward, turns around at t = 3 s and returns. The green and red areas cancel: Δx = 0, but the distance is 9 m.", params: { v0: 3, a: -1, x0: 0, duration: 6, t: 6 } },
+        { title: "Stop at the turnaround", body: "Scrub time back to 3 s: so far displacement and distance are both 4.5 m. They differ only after the velocity changes sign.", params: { v0: 3, a: -1, x0: 0, duration: 6, t: 3 } },
+        { title: "Negative velocity", body: "v = −3 î m/s: the displacement is negative while the speed and distance stay positive.", params: { v0: -3, a: 0, x0: 5, duration: 4, t: 4 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`An object moves from x = −3 m to x = 5 m in 4 s. Find its average velocity.`, 2, { unit: "m/s" }, ["Average velocity = displacement ÷ time; displacement is final minus initial position.", "Displacement is 5 − (−3) m. Divide it by 4 s."], r`$\frac{8}{4}$.`),

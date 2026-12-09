@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
       [r`s = \tfrac{1.8\times10^{-10}}{0.10} = 1.8\times10^{-9}\ \text{M}`, "About 7000 times less than in pure water."],
     ]),
     callout("application", "Where this shows up", r`Salting out soap in manufacturing, and gravimetric analysis, where excess reagent is added to precipitate an ion completely.`),
+    activity("ksp-solubility", {"title": "Add a common ion and watch solubility drop", "steps": [{"title": "Pure water", "body": "AgCl dissolves to 1.3 × 10⁻⁵ M in pure water.", "params": {"salt": "AgCl", "mode": "dissolve", "common": "none"}}, {"title": "In 0.10 M NaCl", "body": "With 0.10 M Cl⁻ already present, s = Ksp/0.10 = 1.8 × 10⁻⁹ M, about 7000 times less.", "params": {"salt": "AgCl", "mode": "dissolve", "common": "anion", "logCommon": -1}}, {"title": "Squared common ion", "body": "For CaF₂ in 0.10 M F⁻, s = Ksp/(0.10)² because [F⁻] is squared in Ksp. Compare with adding Ca²⁺ instead.", "params": {"salt": "CaF2", "mode": "dissolve", "common": "anion", "logCommon": -1}}]}),
   ],
   questions: [
     num(3, r`Find the solubility of CaF₂ (Ksp = 3.9 × 10⁻¹¹) in 0.10 M NaF, in units of $10^{-9}$ M.`, 3.9, { tolerance: 0.01 }, ["CaF₂ → Ca²⁺ + 2F⁻. The F⁻ already present (0.10 M) dwarfs what dissolves.", "Ksp ≈ s(0.10)²."], r`$s(0.10)^2 = 3.9\times10^{-11}$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,8 @@ export default lesson({
       [r`\text{cost} = 9 \times 0.15 = \$1.35`, ""],
     ]),
     callout("application", "Where this shows up", r`An LED bulb gives the same light as a 60 W incandescent at about 9 W, so swapping cuts that cost by 85%. Circuit breakers trip when total current (total power ÷ 120 V) exceeds about 15–20 A.`),
+    activity("household-power", {"title": "Run the bill: power, kilowatt-hours and cost of household devices", "params": {"device": "bulb", "hours": 5, "price": 15}}),
+    activity("household-power", {"title": "Walkthrough: where the electricity bill comes from", "steps": [{"title": "A 60 W bulb", "body": "On 120 V a 60 W bulb draws I = P/V = 0.5 A and acts like a 240 Ω resistor. Five hours a day for 30 days is 9 kWh, which costs 1.35 dollars at 15 cents per kWh.", "params": {"device": "bulb", "hours": 5, "price": 15}}, {"title": "Swap to LED", "body": "An LED bulb gives the same light at 9 W. Same hours, same price: the monthly cost drops by 85%.", "params": {"device": "led", "hours": 5, "price": 15}}, {"title": "Big power, short time", "body": "A 1800 W hair dryer draws 15 A, right at a typical breaker's limit, but used 12 minutes a day it costs less per month than the refrigerator, which runs all day.", "params": {"device": "dryer", "hours": 0.2, "price": 15}}, {"title": "Higher voltage, less current", "body": "On a 230 V supply the same 1800 W needs only about 7.8 A, since P = IV.", "params": {"device": "dryer", "hours": 0.2, "price": 15, "voltage": "230"}}]}, "watch"),
   ],
   questions: [
     num(1, r`A toaster draws 10 A at 120 V. Find its power.`, 1200, { unit: "W" }, ["Electrical power is $P = IV$.", "Multiply 10 A by 120 V."], r`$10 \times 120$.`),

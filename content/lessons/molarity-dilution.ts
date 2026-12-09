@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,63 @@ export default lesson({
     ]),
     callout("warning", "Safety", r`When diluting concentrated acids, add acid to water, never water to acid: the heat released can make water boil and spatter.`),
     callout("application", "Where this shows up", r`IV saline (0.154 M NaCl), blood tests reported in mmol/L, and lab stock solutions diluted for each experiment.`),
+    activity("molarity-dilution", {
+      "title": "Make a solution from a solid",
+      "params": {
+            "mode": "solid",
+            "solute": "CuSO4",
+            "mass": 8,
+            "volume": 250
+      }
+    }),
+    activity("molarity-dilution", {
+      "title": "Walkthrough: same moles, more water",
+      "steps": [
+            {
+                  "title": "Weigh and dissolve",
+                  "body": "8.00 g of CuSO₄ is 0.0501 mol. Filled to 250 mL of solution it is 0.200 M.",
+                  "params": {
+                        "mode": "solid",
+                        "solute": "CuSO4",
+                        "mass": 8,
+                        "volume": 250
+                  }
+            },
+            {
+                  "title": "Take some stock",
+                  "body": "50 mL of 2.0 M stock holds 0.100 mol of solute: count the dots.",
+                  "params": {
+                        "mode": "dilute",
+                        "solute": "CuSO4",
+                        "M1": 2,
+                        "V1": 50,
+                        "V2": 50
+                  }
+            },
+            {
+                  "title": "Dilute to 200 mL",
+                  "body": "Add water to 200 mL. The dots don't change, they just spread out: M₂ = 2.0 × 50 ÷ 200 = 0.50 M, and the colour fades.",
+                  "params": {
+                        "mode": "dilute",
+                        "solute": "CuSO4",
+                        "M1": 2,
+                        "V1": 50,
+                        "V2": 200
+                  }
+            },
+            {
+                  "title": "Ten-fold dilution",
+                  "body": "Diluting 10 mL to 100 mL divides the concentration by 10, whatever the stock.",
+                  "params": {
+                        "mode": "dilute",
+                        "solute": "KMnO4",
+                        "M1": 1,
+                        "V1": 10,
+                        "V2": 100
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(2, r`How many grams of NaOH (40.00 g/mol) make 500. mL of 0.200 M solution?`, 4, { tolerance: 0.01, unit: "g" }, ["Moles of solute = molarity × volume in liters, then grams = moles × molar mass.", "Moles = 0.200 M × 0.500 L. Multiply that by 40.00 g/mol."], r`$0.200(0.500)(40.00)$.`),

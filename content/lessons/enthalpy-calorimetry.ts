@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,52 @@ export default lesson({
     ]),
     def("Hess's law", r`If a reaction is the sum of steps, its ΔH is the sum of their ΔH values, whatever the path.`),
     callout("application", "Where this shows up", r`Food calorie values come from bomb calorimetry; engineers compare fuels by kJ per gram; Hess's law gives ΔH for reactions too slow or dangerous to measure.`),
+    activity("coffee-cup-calorimeter", {
+      "title": "Measure ΔH of neutralization",
+      "params": {
+            "process": "neut",
+            "volA": 50,
+            "volB": 50
+      }
+    }),
+    activity("coffee-cup-calorimeter", {
+      "title": "Walkthrough: from ΔT to ΔH",
+      "steps": [
+            {
+                  "title": "The lesson's experiment",
+                  "body": "50.0 mL of 1.00 M HCl + 50.0 mL of 1.00 M NaOH: 100 g of solution warms by about 6.7 °C.",
+                  "params": {
+                        "process": "neut",
+                        "volA": 50,
+                        "volB": 50
+                  }
+            },
+            {
+                  "title": "q_rxn = −q_soln",
+                  "body": "The solution gains about 2.79 kJ, so the reaction released 2.79 kJ while forming 0.0500 mol of water: ΔH ≈ −55.8 kJ/mol.",
+                  "params": {
+                        "process": "neut",
+                        "volA": 50,
+                        "volB": 50
+                  }
+            },
+            {
+                  "title": "Excess acid changes nothing",
+                  "body": "With 100 mL of HCl but only 50 mL of NaOH, still only 0.0500 mol of water forms; the extra liquid just dilutes the heat, so ΔT is smaller but ΔH is the same.",
+                  "params": {
+                        "process": "neut",
+                        "volA": 100,
+                        "volB": 50
+                  }
+            }
+      ]
+    }, "watch"),
+    activity("hess-cycle", {
+      "title": "Hess's law: build C + ½O₂ → CO from two combustions",
+      "params": {
+            "target": "co"
+      }
+    }),
   ],
   questions: [
     num(2, r`2H₂ + O₂ → 2H₂O has ΔH = −572 kJ. Find ΔH for forming 1 mol of water.`, -286, { unit: "kJ" }, ["ΔH scales with the amount of reaction: changing the coefficients changes ΔH by the same factor.", "The given equation makes 2 mol of water. Divide the equation, and its ΔH, by 2."], r`Halve the equation.`),

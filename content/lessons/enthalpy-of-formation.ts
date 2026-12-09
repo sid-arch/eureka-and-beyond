@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,47 @@ export default lesson({
       [r`\Delta H^\circ = -1366.7\ \text{kJ}`, ""],
     ]),
     callout("application", "Where this shows up", r`Every thermodynamic table in engineering and the energy content of biofuels are computed this way.`),
+    activity("formation-enthalpy", {
+      "title": "Products minus reactants on an energy diagram",
+      "params": {
+            "reaction": "ethanol"
+      }
+    }),
+    activity("formation-enthalpy", {
+      "title": "Walkthrough: the elements are the zero",
+      "steps": [
+            {
+                  "title": "Ethanol combustion",
+                  "body": "Products sum to −1644.4 kJ and reactants to −277.7 kJ (O₂ is 0): ΔH° = −1366.7 kJ.",
+                  "params": {
+                        "reaction": "ethanol"
+                  }
+            },
+            {
+                  "title": "Phase matters",
+                  "body": "Make the water a gas (−241.8 instead of −285.8 kJ/mol) and less heat is released: −1234.7 kJ.",
+                  "params": {
+                        "reaction": "ethanol",
+                        "waterGas": true
+                  }
+            },
+            {
+                  "title": "Double the equation",
+                  "body": "Scaling by 2 doubles every term and doubles ΔH°.",
+                  "params": {
+                        "reaction": "nh3",
+                        "factor": 2
+                  }
+            },
+            {
+                  "title": "Endothermic",
+                  "body": "CaCO₃ → CaO + CO₂: products lie above reactants, so ΔH° = +178.3 kJ.",
+                  "params": {
+                        "reaction": "caco3"
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     num(2, r`Find ΔH° for CaCO₃(s) → CaO(s) + CO₂(g) ($\Delta H^\circ_f$: CaCO₃ −1207, CaO −635, CO₂ −393.5 kJ/mol), to one decimal place.`, 178.5, { tolerance: 0.1, unit: "kJ" }, ["ΔH° = Σ $\\Delta H^\\circ_f$(products) − Σ $\\Delta H^\\circ_f$(reactants).", "Compute $[(-635) + (-393.5)] - (-1207)$."], r`$-635 - 393.5 + 1207$.`),

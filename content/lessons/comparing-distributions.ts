@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,15 @@ export default lesson({
     ]),
     callout("warning", "Don't overreach", r`If these are two class sections, the difference doesn't prove one teacher is better: the students weren't randomly assigned. Comparisons of existing groups describe differences; they don't explain them.`),
     callout("application", "Where this shows up", r`Doctors compare blood-pressure distributions for treatment and control groups; manufacturers compare output from two machines for consistency (spread), not just average (center).`),
+    activity("parallel-distributions", { title: "Compare two classes' quiz scores", params: { dataset: "classes", means: false } }),
+    activity("parallel-distributions", {
+      title: "Walkthrough: center, spread and consistency",
+      steps: [
+        { title: "Two classes", body: "Class A is centered higher than Class B and is less variable. Class B is skewed left with a low outlier at 31.", params: { dataset: "classes", means: false } },
+        { title: "Means move, medians resist", body: "Mark the means. Class B's outlier drags its mean below its median; the median and IQR barely notice it.", params: { dataset: "classes", means: true } },
+        { title: "Same center, different spread", body: "Two filling machines both center at about 50 g, but Machine B is far more variable. Consistency (spread) matters as much as the average.", params: { dataset: "machines", means: true } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`Group 1 has median 45 and Group 2 has median 38. How much greater is Group 1's median?`, 7, {}, ["To find how much greater one value is, subtract.", "Compute $45 - 38$."], r`$45 - 38 = 7$.`),

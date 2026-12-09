@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,8 @@ export default lesson({
       [r`\text{iron core}\ (\mu_r = 200):\ B \approx 0.50\ \text{T}`, "Iron saturates near 2 T, so $\\mu_r$ falls at high fields."],
     ]),
     callout("application", "Where this shows up", r`Electromagnets in scrapyards, transformer cores and magnetic shielding all use high-permeability metals; a strong enough magnet can levitate a frog, because water is diamagnetic.`),
+    activity("solenoid-core", {"title": "Fill a solenoid with different cores", "params": {"core": "air", "turns": 1000, "current": 2}}),
+    activity("solenoid-core", {"title": "Walkthrough: ferro-, para- and diamagnetic", "steps": [{"title": "Air core", "body": "1000 turns/m carrying 2 A: B = μ₀nI ≈ 2.5 × 10⁻³ T, about 50 times Earth's field.", "params": {"core": "air", "turns": 1000, "current": 2}}, {"title": "Iron core", "body": "With iron (μᵣ = 200) the domains line up and B jumps to about 0.50 T.", "params": {"core": "iron", "turns": 1000, "current": 2}}, {"title": "Aluminum", "body": "Paramagnetic: μᵣ = 1.000022, so the field rises by only 22 parts per million.", "params": {"core": "aluminum", "turns": 1000, "current": 2}}, {"title": "Bismuth", "body": "Diamagnetic: μᵣ is just below 1, so the induced dipoles weaken the field slightly. Water behaves the same way.", "params": {"core": "bismuth", "turns": 1000, "current": 2}}]}, "watch"),
   ],
   questions: [
     num(2, r`Find B inside an air-core solenoid with 500 turns/m and 4 A, in mT, to two decimal places.`, 2.51, { tolerance: 0.01, unit: "mT" }, ["The field inside a long solenoid is $B = \\mu_0 nI$; an air core has relative permeability about 1.", "Compute $(4\\pi\\times10^{-7})(500)(4)$ in tesla, then convert to mT."], r`$4\pi\times10^{-7}(500)(4)$.`),

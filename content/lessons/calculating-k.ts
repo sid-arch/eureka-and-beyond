@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
       [r`K_p = \tfrac{320}{0.08206(1000)} \approx 3.9`, ""],
     ]),
     callout("application", "Where this shows up", r`Thermodynamic databases list K values measured this way, and they're used to design every chemical plant.`),
+    activity("ice-table", {"title": "Fill an ICE table and calculate K", "steps": [{"title": "H₂ + I₂ ⇌ 2HI", "body": "Start with 1.00 M of each; at equilibrium [HI] = 1.56 M, so x = 0.78 and K ≈ 50. Δn = 0 so Kp = Kc.", "params": {"reaction": "HI", "c1": 1, "c2": 1, "measured": 1.56, "T": 500}}, {"title": "Coefficients in the change row", "body": "2SO₂ + O₂ ⇌ 2SO₃: each species changes by its coefficient times x. Read Kc from the equilibrium row.", "params": {"reaction": "SO3", "c1": 1, "c2": 0.6, "measured": 0.8, "T": 1000}}, {"title": "Kp from Kc", "body": "Δn = −1 here, so Kp = Kc/(RT). Change the temperature and watch Kp change while Kc stays put.", "params": {"reaction": "SO3", "c1": 1, "c2": 0.6, "measured": 0.8, "T": 500}}]}),
   ],
   questions: [
     num(2, r`For PCl₅ ⇌ PCl₃ + Cl₂ at equilibrium, [PCl₅] = 0.20 M and [PCl₃] = [Cl₂] = 0.10 M. Find K.`, 0.05, { tolerance: 0.0001 }, ["K = [PCl₃][Cl₂] / [PCl₅], with the equilibrium concentrations.", "Compute $\\frac{(0.10)(0.10)}{0.20}$."], r`$\frac{0.01}{0.20}$.`),

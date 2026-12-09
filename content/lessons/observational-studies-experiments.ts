@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,14 @@ export default lesson({
       [r`\text{conclusion: association only}`, ""],
     ]),
     callout("application", "Where this shows up", r`Early observational studies suggested hormone therapy protected women's hearts; a large randomized experiment later found it didn't. Confounding by healthier lifestyles explained the original association.`),
+    activity("random-assignment", { title: "Observational study vs experiment: watch confounding", params: { design: "self", effect: 0, lurking: 20 } }),
+    activity("random-assignment", {
+      title: "Walkthrough: an effect that isn't there",
+      steps: [
+        { title: "No real effect", body: "The program does nothing (true effect 0), but people who choose it are fitter, so they score higher anyway. The observational study 'finds' an effect.", params: { design: "self", effect: 0, lurking: 20 } },
+        { title: "Impose the treatment", body: "In an experiment, random assignment breaks the link with fitness and the estimates center on 0.", params: { design: "random", effect: 0, lurking: 20 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`Researchers randomly assign 60 volunteers to drink coffee or decaf and measure reaction time. This is…`, ["An observational study", "An experiment", "A sample survey", "A census"], 1, ["Did the researchers just observe the volunteers, or did they decide who gets which drink?", "When researchers impose treatments by random assignment, what kind of study is it?"], r`Treatments are imposed.`),

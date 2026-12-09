@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,15 @@ export default lesson({
       [r`\text{compare redness on the two arms for each person}`, "Differences within a person remove person-to-person variation."],
     ]),
     callout("application", "Where this shows up", r`New medicines are approved after randomized, double-blind, placebo-controlled trials, the strongest design for showing cause and effect.`),
+    activity("random-assignment", { title: "Random assignment balances what you can't control", params: { design: "random", effect: 5, lurking: 20 } }),
+    activity("random-assignment", {
+      title: "Walkthrough: comparison, randomization and blocking",
+      steps: [
+        { title: "Volunteers choose", body: "Fitter people sign up for the program, so its effect is mixed up with fitness: the estimates are far too high.", params: { design: "self", effect: 5, lurking: 20 } },
+        { title: "Random assignment", body: "Chance balances fitness on average: the estimates center on the true effect of 5.", params: { design: "random", effect: 5, lurking: 20 } },
+        { title: "Matched pairs", body: "Pairing similar subjects removes most of the fitness variation, so the estimates are much less variable.", params: { design: "pairs", effect: 5, lurking: 20 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`What is the main purpose of random assignment?`, ["To make the sample represent the population", "To create groups that are similar except for the treatment", "To make the experiment cheaper", "To blind the subjects"], 1, ["Random assignment decides which subjects get which treatment. Random sampling is a different step.", "If chance decides the groups, how should the groups compare on everything other than the treatment?"], r`Random assignment balances other variables across groups, allowing causal conclusions.`),

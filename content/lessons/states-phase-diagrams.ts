@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
       [r`\text{cross the solid–liquid line}`, "It melts: unusual, because ice is less dense than water."],
     ]),
     callout("application", "Where this shows up", r`Pressure cookers raise the boiling point to cook faster; supercritical CO₂ decaffeinates coffee.`),
+    activity("phase-diagram", {"title": "Move around a phase diagram and watch the particles", "steps": [{"title": "Room conditions", "body": "Water at 298 K and 1 atm is a liquid. The particle box shows molecules close together but moving.", "params": {"substance": "water", "T": 298, "logP": 0}}, {"title": "Boiling on Everest", "body": "At about 0.33 atm the liquid–gas line is crossed near 345 K (72 °C): boiling happens when vapor pressure equals the outside pressure.", "params": {"substance": "water", "T": 345, "logP": -0.48}}, {"title": "Pressure melts ice", "body": "Ice at 263 K (−10 °C). Raise the pressure: past about 1100 atm the point crosses the solid–liquid line, which leans left for water.", "params": {"substance": "water", "T": 263, "logP": 3.1}}, {"title": "Dry ice sublimes", "body": "CO₂'s triple point is at 5.1 atm, above 1 atm. At 1 atm, warming the solid past 195 K takes it straight to gas. Then try beyond the critical point (304 K, 73 atm).", "params": {"substance": "co2", "T": 185, "logP": 0}}]}),
   ],
   questions: [
     mc(2, r`Which liquid has the highest vapor pressure at 25 °C?`, ["water", "ethanol", "diethyl ether", "glycerol"], 2, ["Vapor pressure is high when molecules escape easily, that is, when IMFs are weak.", "Which liquid can't hydrogen bond with itself?"], r`Weakest IMFs.`),

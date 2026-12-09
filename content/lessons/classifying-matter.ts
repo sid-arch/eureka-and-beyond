@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,45 @@ export default lesson({
       [r`\text{mass percent salt} = \tfrac{20}{20 + 80}\times100\% = 20\%`, "A homogeneous mixture; evaporation recovers the salt."],
     ]),
     callout("application", "Where this shows up", r`Water treatment plants filter, settle and disinfect; oil refineries use fractional distillation; forensic labs use chromatography to identify inks and drugs.`),
+    activity("matter-particles", {
+      "title": "Zoom into nine samples: element, compound or mixture?",
+      "params": {
+        "sample": "water"
+      }
+    }),
+    activity("matter-particles", {
+      "title": "Walkthrough: what the particles tell you",
+      "steps": [
+        {
+          "title": "One kind of atom",
+          "body": "Helium: every particle is the same single atom, so it is an element.",
+          "params": {
+            "sample": "helium"
+          }
+        },
+        {
+          "title": "Molecules can still be an element",
+          "body": "Oxygen gas is made of O₂ molecules, but there is only one kind of atom: still an element.",
+          "params": {
+            "sample": "oxygen"
+          }
+        },
+        {
+          "title": "Compound or mixture?",
+          "body": "Iron(II) sulfide has iron and sulfur bonded in a fixed 1 : 1 ratio, a compound. Compare iron filings mixed with sulfur: separate grains, a heterogeneous mixture a magnet can sort.",
+          "params": {
+            "sample": "iron-sulfide"
+          }
+        },
+        {
+          "title": "Solutions look uniform",
+          "body": "In salt water the ions spread evenly among the water molecules: a homogeneous mixture, separated by evaporation or distillation, not filtration.",
+          "params": {
+            "sample": "salt-water"
+          }
+        }
+      ]
+    }, "watch"),
   ],
   questions: [
     mc(1, r`Which is a compound?`, ["oxygen gas", "salt water", "carbon dioxide", "brass"], 2, ["A compound is two or more different elements chemically bonded in a fixed ratio.", "For each option, ask: is it one element, a mixture you could separate physically, or a single substance made of several elements?"], r`CO₂ has two elements chemically combined.`),

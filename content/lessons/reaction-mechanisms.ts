@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ]),
     def("Fast pre-equilibrium", r`If a fast reversible step comes first, express the intermediate through its equilibrium constant. For 2NO ⇌ N₂O₂ (fast), then N₂O₂ + O₂ → 2NO₂ (slow): $[\text{N}_2\text{O}_2] = K[\text{NO}]^2$, so rate $= k_2K[\text{NO}]^2[\text{O}_2]$.`),
     callout("application", "Where this shows up", r`Drug designers target the rate-determining step of enzyme mechanisms; chlorine radicals destroy ozone through a two-step catalytic mechanism.`),
+    activity("mechanism-explorer", {"title": "Test mechanisms against the observed rate law", "steps": [{"title": "Slow first step", "body": "NO₂ + CO: if step 1 (2NO₂ → NO₃ + NO) is slow, rate = k₁[NO₂]², matching the data. NO₃ is an intermediate and cancels.", "params": {"mechanism": "no2co", "slow": 1}}, {"title": "Wrong slow step", "body": "Make step 2 slow instead. The predicted law now contains CO and NO, which doesn't match k[NO₂]².", "params": {"mechanism": "no2co", "slow": 2}}, {"title": "Fast pre-equilibrium", "body": "2NO + O₂: a fast reversible step forms N₂O₂, then a slow step uses it. Substituting [N₂O₂] = K₁[NO]² gives k₂K₁[NO]²[O₂].", "params": {"mechanism": "no_o2", "slow": 2}}, {"title": "A catalyst", "body": "Cl destroys ozone: it is used in step 1 and regenerated in step 2, so it's a catalyst, while ClO is an intermediate.", "params": {"mechanism": "ozone", "slow": 1}}]}),
   ],
   questions: [
     mc(2, r`An intermediate…`, ["appears in the overall equation", "forms and is then consumed", "is a catalyst", "is the slowest step"], 1, ["Think about where an intermediate shows up in the sequence of mechanism steps.", "Add up the steps and cancel species on both sides. Does an intermediate survive into the overall equation?"], r`It never appears overall.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -21,6 +21,7 @@ export default lesson({
       [r`E_{a,2} > E_{a,1}`, "Step 2 has the larger barrier, so it's rate-determining."],
     ]),
     callout("application", "Where this shows up", r`Enzyme diagrams have several humps, and catalysts change the shape by replacing one big hump with several small ones.`),
+    activity("reaction-profile", {"title": "Read a multistep energy profile", "steps": [{"title": "Two peaks, two steps", "body": "Two transition states mean two elementary steps and one intermediate in the valley between them.", "params": {"steps": 2, "dH": -50, "Ea1": 40, "Ea2": 70, "I1": 20, "catalyst": false, "bonds": false}}, {"title": "Biggest climb", "body": "Step 2 climbs 70 kJ/mol from its own valley, more than step 1's 40, so step 2 is rate-determining. Raise Eₐ1 above 70 and watch the label move.", "params": {"steps": 2, "dH": -50, "Ea1": 90, "Ea2": 70, "I1": 20}}, {"title": "Three steps", "body": "Three peaks: three steps and two intermediates. Find the rate-determining step.", "params": {"steps": 3, "dH": -80, "Ea1": 50, "Ea2": 30, "Ea3": 65, "I1": 10, "I2": -20}}, {"title": "Catalyst", "body": "A catalyst replaces tall humps with lower ones (dashed) without changing ΔH.", "params": {"steps": 2, "dH": -50, "Ea1": 40, "Ea2": 70, "I1": 20, "catalyst": true}}]}),
   ],
   questions: [
     mc(2, r`An energy profile with three peaks represents…`, ["three intermediates", "three elementary steps", "one step", "two catalysts"], 1, ["Ask what each peak on an energy profile represents.", "Each peak is a transition state, and each elementary step has exactly one."], r`One transition state per step.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,8 @@ export default lesson({
     ]),
     callout("tip", "Why pool for the test?", r`The test assumes $H_0: p_1 = p_2$, so we combine both samples to estimate that one common proportion.`),
     callout("application", "Where this shows up", r`A/B tests compare click-through rates for two web page designs; vaccine trials compare infection rates between vaccine and placebo groups.`),
+    activity("significance-test-lab", { title: "New drug vs standard: interval and test for p₁ − p₂", params: { test: "two-prop", n1: 200, x1: 120, n2: 200, x2: 90, tail: "two", alpha: 0.05 } }),
+    activity("sampling-distribution-lab", { title: "Simulate p̂₁ − p̂₂ when the drugs truly differ", params: { stat: "diffProps", p1: 0.6, n1: 200, p2: 0.45, n2: 200, cutoff: 0, direction: "less" } }),
   ],
   questions: [
     num(1, r`Group 1: 60 of 200 succeed. Group 2: 50 of 200. Find $\hat{p}_1 - \hat{p}_2$.`, 0.05, { tolerance: 0.001 }, ["Find each sample proportion, then subtract.", "$\\hat{p}_1 = \\frac{60}{200}$ and $\\hat{p}_2 = \\frac{50}{200}$. Subtract the second from the first."], r`$0.30 - 0.25 = 0.05$.`),

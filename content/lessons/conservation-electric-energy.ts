@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,8 @@ export default lesson({
     ]),
     callout("note", "Why use eV", r`Through the same voltage, an electron and a proton gain the same energy (in eV), but the electron is about 43 times faster: $\sqrt{1836} \approx 43$.`),
     callout("application", "Where this shows up", r`X-ray tubes accelerate electrons through tens of kilovolts, and particle accelerators and mass spectrometers start by accelerating ions through known voltages.`),
+    activity("charge-accelerator", {"title": "Release a charge between plates and track K + qV", "params": {"particle": "proton", "voltage": 2000}}),
+    activity("charge-accelerator", {"title": "Walkthrough: same voltage, different particles", "steps": [{"title": "Proton through 2000 V", "body": "The proton gains 2000 eV = 3.2 × 10⁻¹⁶ J and reaches about 6.2 × 10⁵ m/s. Kinetic energy rises exactly as qV falls.", "params": {"particle": "proton", "voltage": 2000}}, {"title": "Alpha through 1000 V", "body": "Charge 2e through 1000 V also gives 2000 eV, from half the voltage. It is heavier, so it ends slower than the proton did.", "params": {"particle": "alpha", "voltage": 1000}}, {"title": "Electron through 2000 V", "body": "An electron starts at the low-potential plate and gains the same 2000 eV, but it is about 43 times faster than the proton.", "params": {"particle": "electron", "voltage": 2000}}, {"title": "The gap doesn't matter", "body": "Widen the gap: the field gets weaker and the trip takes longer, but the final speed depends only on ΔV.", "params": {"particle": "proton", "voltage": 2000, "gap": 5}}]}, "watch"),
   ],
   questions: [
     num(2, r`An electron accelerates from rest through 500 V. Find its kinetic energy, in units of $10^{-17}$ J.`, 8.01, { tolerance: 0.01 }, ["The work done by the field becomes kinetic energy: $K = |q|\\Delta V$.", "Multiply 1.602 × 10⁻¹⁹ C by 500 V, then express the result in units of $10^{-17}$ J."], r`$500 \times 1.602\times10^{-19}$.`),

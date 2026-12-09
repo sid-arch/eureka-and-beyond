@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,16 @@ export default lesson({
       [r`t = \tfrac{550}{4(1.38)} \approx 99.6\ \text{nm}`, ""],
     ]),
     callout("application", "Where this shows up", r`Camera lenses and eyeglasses use anti-reflective coatings; peacock feathers, butterfly wings and oil slicks get their shimmering colors from thin layers.`),
+    activity("thin-film", { title: "Thin films: change the thickness and watch the reflected colour", params: { setup: "soap", thickness: 100, index: 1.33 } }),
+    activity("thin-film", {
+      title: "Walkthrough: phase shifts decide the colour",
+      steps: [
+        { title: "A very thin soap film looks dark", body: "At almost zero thickness the two reflections cancel, because only the top one is shifted by half a wavelength.", params: { setup: "soap", thickness: 10, index: 1.33 } },
+        { title: "The example: 100 nm soap film", body: "With one phase shift, 2nt = (m + ½)λ is bright. For m = 0, λ = 4(1.33)(100) = 532 nm: the film reflects green most strongly.", params: { setup: "soap", thickness: 100, index: 1.33 } },
+        { title: "Thicker films, repeating colours", body: "At 500 nm thick several orders fit in the visible range, so the colour is a mix and the bands in the strip repeat.", params: { setup: "soap", thickness: 500, index: 1.33 } },
+        { title: "Anti-reflective coating", body: "On glass both reflections are shifted, so the conditions swap: t = λ/(4n) = 550/(4 × 1.38) ≈ 100 nm cancels the middle of the spectrum.", params: { setup: "coating", thickness: 100, index: 1.38 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`Find the thinnest coating (n = 1.25) on glass that cancels reflected 600 nm light.`, 120, { unit: "nm" }, ["Count phase shifts: air→coating (1 to 1.25) and coating→glass (1.25 to about 1.5) both go to higher n, so both reflections shift.", "With equal shifts, cancellation needs a path difference $2t = \\frac{\\lambda}{2n}$, so $t = \\frac{\\lambda}{4n}$. Substitute 600 nm and n = 1.25."], r`$\frac{600}{4(1.25)}$.`),

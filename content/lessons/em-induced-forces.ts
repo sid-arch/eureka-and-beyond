@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,8 @@ export default lesson({
     ]),
     def("Terminal velocity", r`If a constant force F pulls the rod (gravity on a vertical rail, say), it speeds up until $F = \frac{B^2L^2v}{R}$: $v_T = \frac{FR}{B^2L^2}$.`),
     callout("application", "Where this shows up", r`Eddy-current brakes on trains and roller coasters, induction cooktops, and the damping of balance needles all use induced currents.`),
+    activity("rail-rod", {"title": "Slide a rod on rails: magnetic braking and terminal velocity", "params": {"mode": "coast", "field": 0.8, "length": 0.5, "resistance": 2, "mass": 0.1, "v0": 4}}),
+    activity("rail-rod", {"title": "Walkthrough: exponential slowdown and terminal speed", "steps": [{"title": "Coasting", "body": "0.1 kg rod, L = 0.5 m, 0.8 T, 2 Ω, starting at 4 m/s: τ = mR/(B²L²) = 1.25 s. After one τ, v = 4/e ≈ 1.47 m/s.", "params": {"mode": "coast", "field": 0.8, "length": 0.5, "resistance": 2, "mass": 0.1, "v0": 4}}, {"title": "Stronger field", "body": "Drag goes as B², so a stronger field brakes much faster.", "params": {"mode": "coast", "field": 1.5, "length": 0.5, "resistance": 2, "mass": 0.1, "v0": 4}}, {"title": "Constant pull", "body": "Pull with 0.2 N from rest: the rod speeds up until the drag B²L²v/R equals 0.2 N, at v_T = FR/(B²L²) = 2.5 m/s.", "params": {"mode": "pull", "field": 0.8, "length": 0.5, "resistance": 2, "mass": 0.1, "v0": 0, "force": 0.2}}]}, "watch"),
   ],
   questions: [
     num(2, r`A rod (L = 0.5 m) slides on rails joined by a 2 Ω resistor in a 0.8 T field. A constant 0.4 N force pulls the rod. Find its terminal speed.`, 5, { unit: "m/s" }, ["At terminal speed the magnetic drag B²L²v/R equals the applied force.", "With B = 0.8 T, L = 0.5 m, R = 2 Ω, solve $0.4 = \\frac{B^2L^2v}{R}$ for v."], r`$\frac{0.4(2)}{0.16}$.`),

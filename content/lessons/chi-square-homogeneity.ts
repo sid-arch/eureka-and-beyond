@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,14 @@ export default lesson({
     ]),
     callout("tip", "Follow-up", r`Look at the components $\frac{(O - E)^2}{E}$: the largest ones show where the distributions differ most.`),
     callout("application", "Where this shows up", r`Researchers compare the distribution of political party, product preference or side effects across several groups.`),
+    activity("two-way-table", { title: "Test for homogeneity: treatment vs placebo", params: { dataset: "treatment", mode: "test", alpha: 0.05 } }),
+    activity("two-way-table", {
+      title: "Walkthrough: comparing distributions across groups",
+      steps: [
+        { title: "Two distributions", body: "60% improved on the treatment and 40% on the placebo. H₀ says the two groups have the same distribution of outcomes.", params: { dataset: "treatment", mode: "association" } },
+        { title: "Contributions", body: "Expected counts are 50 in every cell, so each cell contributes 10² ÷ 50 = 2 and χ² = 8 with df = 1 (P ≈ 0.005).", params: { dataset: "treatment", mode: "test" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`Random samples are taken from three high schools and students report their favorite subject. Which test?`, ["Goodness of fit", "Homogeneity", "Independence", "Two-sample t"], 1, ["Count the samples and the categorical variables.", "Three separate random samples (one per school), compared on one categorical variable. Which chi-square test compares distributions across groups?"], r`Several samples, one categorical variable.`),

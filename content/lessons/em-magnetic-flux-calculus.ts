@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,8 @@ export default lesson({
       [r`\Phi = (2\times10^{-7})(10)(0.2)\ln 3 \approx 4.39\times10^{-7}\ \text{Wb}`, ""],
     ]),
     callout("application", "Where this shows up", r`Transformer cores are shaped to guide flux through both coils; current clamps measure the flux around a wire without touching it.`),
+    activity("wire-loop-flux", {"title": "Slice the loop into strips to find the flux of a non-uniform field", "params": {"current": 10, "near": 0.05, "width": 0.1, "height": 0.2, "strips": 5}}),
+    activity("wire-loop-flux", {"title": "Walkthrough: from strips to a logarithm", "steps": [{"title": "One strip", "body": "Using one value of B for the whole loop gives a rough answer: B is not uniform, it falls as 1/x.", "params": {"current": 10, "near": 0.05, "width": 0.1, "height": 0.2, "strips": 1}}, {"title": "More strips", "body": "Ten strips, each with nearly constant B: the sum is within a fraction of a percent.", "params": {"current": 10, "near": 0.05, "width": 0.1, "height": 0.2, "strips": 10}}, {"title": "The integral", "body": "With 40 strips the sum matches Φ = (μ₀Ih/2π) ln(0.15/0.05) ≈ 4.4 × 10⁻⁷ Wb.", "params": {"current": 10, "near": 0.05, "width": 0.1, "height": 0.2, "strips": 40}}]}, "watch"),
   ],
   questions: [
     num(2, r`B = 0.3x T (perpendicular to a rectangular loop from x = 0 to 2 m, height 1 m). Find the flux.`, 0.6, { unit: "Wb" }, ["Φ = ∫B dA with dA = (1 m) dx; integrate from 0 to 2.", "Evaluate $\\int_0^2 0.3x\\,dx = \\left[0.15x^2\\right]_0^2$."], r`$\int_0^2 0.3x\,dx$.`),

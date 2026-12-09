@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,16 @@ export default lesson({
     ]),
     callout("warning", "Bias isn't fixed by size", r`Sampling variability shrinks as $n$ grows; bias doesn't. A huge sample with undercoverage is precisely wrong.`),
     callout("application", "Where this shows up", r`Pollsters weight responses and test question wording because nonresponse and wording have shifted real election and health-survey results.`),
+    activity("survey-sampling", { title: "Random samples that are still biased", params: { method: "srs", problem: "undercoverage", problems: true, n: 40 } }),
+    activity("survey-sampling", {
+      title: "Walkthrough: three sources of bias",
+      steps: [
+        { title: "Undercoverage", body: "Southfield, the neighborhood least in favor, isn't on the list. Even a random sample from the list overestimates support.", params: { method: "srs", problem: "undercoverage", problems: true, n: 40 } },
+        { title: "Nonresponse", body: "Opponents hang up more often than supporters, so the people who answer lean toward yes.", params: { method: "srs", problem: "nonresponse", problems: true, n: 40 } },
+        { title: "Response bias", body: "A leading question makes some opponents say yes. Again the estimates are too high.", params: { method: "srs", problem: "response", problems: true, n: 40 } },
+        { title: "Size doesn't fix bias", body: "With n = 120 the estimates cluster tightly, but around the wrong value: precisely wrong.", params: { method: "srs", problem: "undercoverage", problems: true, n: 120 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`A survey on internet use is conducted only online. What problem is most likely?`, ["Nonresponse", "Undercoverage of people without internet access", "Wording", "None"], 1, ["Ask who can't possibly be included when a survey is only online.", "Which bias happens when part of the population has no chance of being selected?"], r`People offline can't be selected.`),

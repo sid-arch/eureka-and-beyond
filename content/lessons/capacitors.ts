@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,8 @@ export default lesson({
     ]),
     def("Combinations", r`Parallel (same V): $C = C_1 + C_2$. Series (same Q): $\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$, which is the reverse of the rules for resistors.`),
     callout("application", "Where this shows up", r`Camera flashes dump stored energy in a millisecond, defibrillators store hundreds of joules, and touchscreens sense the change in capacitance from your finger.`),
+    activity("capacitor-lab", {"title": "Build a parallel-plate capacitor: area, gap and dielectric", "params": {"area": 100, "gap": 1, "kappa": 1, "voltage": 9}}),
+    activity("capacitor-lab", {"title": "Walkthrough: what sets capacitance and stored energy", "steps": [{"title": "Baseline", "body": "100 cm² plates 1 mm apart in air: C = ε₀A/d ≈ 88.5 pF. At 9 V the plates hold Q = CV ≈ 800 pC.", "params": {"area": 100, "gap": 1, "kappa": 1, "voltage": 9}}, {"title": "Double the area", "body": "Doubling A doubles C, so at the same voltage the plates hold twice the charge: look at the denser + and − signs.", "params": {"area": 200, "gap": 1, "kappa": 1, "voltage": 9}}, {"title": "Widen the gap", "body": "Doubling d halves C. The battery keeps V fixed, so E = V/d halves too: the field lines spread out.", "params": {"area": 100, "gap": 2, "kappa": 1, "voltage": 9}}, {"title": "Add a dielectric", "body": "Fill the gap with κ = 3 while connected: C, Q and the stored energy ½CV² all triple.", "params": {"area": 100, "gap": 1, "kappa": 3, "voltage": 9}}]}, "watch"),
   ],
   questions: [
     num(2, r`Find the equivalent of 2 μF and 3 μF capacitors in series.`, 1.2, { unit: "μF" }, ["For capacitors in series, the reciprocals add: $\\frac{1}{C_{eq}} = \\frac{1}{C_1} + \\frac{1}{C_2}$.", "Compute $\\frac{1}{2} + \\frac{1}{3}$ in 1/μF, then take the reciprocal."], r`$\frac{1}{1/2 + 1/3}$.`),

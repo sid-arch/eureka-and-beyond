@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,52 @@ export default lesson({
     ]),
     def("Strong and weak", r`Strong acids ionize completely in water: HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄. Weak acids only partly: acetic acid, HF, carbonic acid. "Strong" describes ionization, not concentration.`),
     callout("application", "Where this shows up", r`Stomach acid (HCl), antacids (bases), vinegar (acetic acid), and ocean acidification from dissolved CO₂.`),
+    activity("proton-transfer", {
+      "title": "Pass the proton: find the conjugate pairs",
+      "params": {
+            "reaction": "nh3"
+      }
+    }),
+    activity("proton-transfer", {
+      "title": "Walkthrough: donors, acceptors, strong and weak",
+      "steps": [
+            {
+                  "title": "HCl in water",
+                  "body": "HCl donates H⁺ to water. HCl/Cl⁻ and H₃O⁺/H₂O are conjugate pairs. It's strong: every HCl ionizes.",
+                  "params": {
+                        "reaction": "hcl",
+                        "logC": -1,
+                        "progress": 1
+                  }
+            },
+            {
+                  "title": "Acetic acid is weak",
+                  "body": "At 0.10 M only about 1.3% of CH₃COOH molecules give up their proton. Strong and weak describe ionization, not concentration.",
+                  "params": {
+                        "reaction": "acetic",
+                        "logC": -1,
+                        "progress": 1
+                  }
+            },
+            {
+                  "title": "Water as the acid",
+                  "body": "With NH₃, water donates the proton and becomes OH⁻: water can be an acid or a base.",
+                  "params": {
+                        "reaction": "nh3",
+                        "logC": -1,
+                        "progress": 1
+                  }
+            },
+            {
+                  "title": "No water at all",
+                  "body": "HCl + NH₃ in the gas phase is a Brønsted–Lowry acid–base reaction but not an Arrhenius one.",
+                  "params": {
+                        "reaction": "hclnh3",
+                        "progress": 1
+                  }
+            }
+      ]
+    }, "watch"),
   ],
   questions: [
     mc(1, r`Which is a strong acid?`, ["HF", "CH₃COOH", "HNO₃", "H₂CO₃"], 2, ["The six common strong acids are HCl, HBr, HI, HNO₃, H₂SO₄ and HClO₄.", "Check each option against that list. HF, acetic acid and carbonic acid ionize only partly."], r`One of the six common strong acids.`),

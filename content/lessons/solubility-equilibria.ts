@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     ]),
     def("Predicting precipitation", r`Compute Q from the ion concentrations after mixing. Q > Ksp: precipitate forms. Q < Ksp: no precipitate. Q = Ksp: saturated.`),
     callout("application", "Where this shows up", r`Kidney stones, hard-water scale, fluoride strengthening tooth enamel, and barium sulfate X-ray contrast (very low Ksp, so safe).`),
+    activity("ksp-solubility", {"title": "Dissolve slightly soluble salts and predict precipitates", "steps": [{"title": "AgCl", "body": "Ksp = s² for AgCl, so s = √(1.8 × 10⁻¹⁰) = 1.3 × 10⁻⁵ M.", "params": {"salt": "AgCl", "mode": "dissolve", "common": "none"}}, {"title": "CaF₂", "body": "For CaF₂, Ksp = 4s³, so s = 2.1 × 10⁻⁴ M: more soluble than AgCl despite a smaller Ksp.", "params": {"salt": "CaF2", "mode": "dissolve", "common": "none"}}, {"title": "Q < Ksp", "body": "Mix solutions to give 10⁻⁶ M each of Ag⁺ and Cl⁻: Q = 10⁻¹² is below Ksp, so no precipitate.", "params": {"salt": "AgCl", "mode": "mix", "logM": -6, "logX": -6}}, {"title": "Q > Ksp", "body": "Raise both to 10⁻⁴ M: Q = 10⁻⁸ exceeds Ksp, so AgCl precipitates until Q falls back to Ksp.", "params": {"salt": "AgCl", "mode": "mix", "logM": -4, "logX": -4}}]}),
   ],
   questions: [
     num(2, r`BaSO₄ has s = 1.05 × 10⁻⁵ M. Find Ksp, in units of $10^{-10}$, to one decimal place.`, 1.1, { tolerance: 0.01 }, ["BaSO₄ → Ba²⁺ + SO₄²⁻, so both ions have concentration s.", "Ksp = [Ba²⁺][SO₄²⁻]."], r`$s^2$.`),

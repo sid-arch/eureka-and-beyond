@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,15 @@ export default lesson({
     ]),
     callout("tip", "The target picture", r`Bias is like a rifle sighted off-center: shots cluster in the wrong place. Variability is like a shaky hand: shots scatter. You want both small.`),
     callout("application", "Where this shows up", r`Statisticians compare estimation methods by simulating thousands of samples and measuring each method's bias and variability before using it on real data.`),
+    activity("estimator-bias", { title: "Estimate the largest serial number", params: { target: "max", n: 10 } }),
+    activity("estimator-bias", {
+      title: "Walkthrough: bias and variability",
+      steps: [
+        { title: "The sample maximum is biased", body: "A sample's largest value can't exceed 100 and rarely equals it, so its sampling distribution centers below 100.", params: { target: "max", n: 10 } },
+        { title: "Larger samples", body: "With n = 40 every estimator is less variable, and the sample maximum's bias shrinks.", params: { target: "max", n: 40 } },
+        { title: "Why divide by n − 1", body: "Dividing by n underestimates σ² on average; s² (dividing by n − 1) is unbiased.", params: { target: "variance", n: 5 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`An estimator's sampling distribution is centered exactly at the parameter. It is…`, ["biased", "unbiased", "always precise", "a parameter"], 1, ["Bias means the estimator is systematically off, on average, from the parameter.", "If its sampling distribution is centered exactly at the parameter, is it systematically off?"], r`That's the definition.`),

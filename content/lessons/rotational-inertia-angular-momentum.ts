@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,23 @@ export default lesson({
     ]),
     callout("note", "Rolling races", r`Rolling down a ramp, a solid sphere beats a solid disk, which beats a hoop. Shapes with less of their mass far out put less energy into spinning and more into moving forward, whatever their mass or radius.`),
     callout("application", "Where this shows up", r`Divers tuck to spin faster, cats right themselves in midair, and a collapsing star's spin speeds up enormously to form a pulsar.`),
+    activity("inertia-elements", {
+      title: "Where the mass sits: hoop, disk and sphere",
+      params: { shape: "disk", M: 2, size: 0.5, n: 40 },
+      steps: [
+        { title: "Hoop", body: "All 2 kg sits at R = 0.5 m, so every piece contributes m R² and I = MR² = 0.5 kg·m².", params: { shape: "hoop", M: 2, size: 0.5, n: 40 } },
+        { title: "Solid disk", body: "Same mass and radius, but much of the mass is near the axle, where r² is small. The rings add up to ½MR² = 0.25 kg·m².", params: { shape: "disk", M: 2, size: 0.5, n: 40 } },
+        { title: "Solid sphere", body: "Even more mass is close to the axis: I = ⅖MR² = 0.2 kg·m². The bars on the right rank the shapes; this is why a sphere wins a rolling race.", params: { shape: "sphere", M: 2, size: 0.5, n: 40 } },
+      ],
+    }),
+    activity("spin-conservation", {
+      title: "Pull the arms in: L stays fixed, ω climbs",
+      params: { mode: "skater", hand: 2, r: 0.85, w0: 2 },
+      steps: [
+        { title: "Arms out", body: "Hands with 2 kg each at 0.85 m: I = 1 + 2(2)(0.85²) ≈ 3.89 kg·m², spinning at 2 rad/s, so L ≈ 7.8 kg·m²/s.", params: { mode: "skater", hand: 2, r: 0.85, w0: 2 } },
+        { title: "Arms in", body: "Now drag the hands' distance slider down to 0.3 m. I drops to 1.36 kg·m², and since L can't change, ω rises to about 5.7 rad/s. The K bar grows almost three times: her muscles did that work.", params: { mode: "skater", hand: 2, r: 0.85, w0: 2 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`Find the rotational inertia of a 3 kg hoop of radius 0.2 m.`, 0.12, { tolerance: 0.001, unit: "kg·m²" }, ["For a thin hoop, all the mass is at radius $R$, so $I = MR^2$.", "Substitute: $3 \\times 0.2^2$."], r`$MR^2 = 3(0.04)$.`),

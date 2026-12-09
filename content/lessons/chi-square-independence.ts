@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,15 @@ export default lesson({
       [r`\text{reject } H_0`, "Convincing evidence of an association between playing a sport and grades among the school's students; no causal claim."],
     ]),
     callout("application", "Where this shows up", r`Survey researchers test whether opinions are associated with age group, region or education level.`),
+    activity("two-way-table", { title: "Test for independence: sports and grades", params: { dataset: "sports", mode: "test", alpha: 0.05 } }),
+    activity("two-way-table", {
+      title: "Walkthrough: from table to P-value",
+      steps: [
+        { title: "Observed vs expected", body: "Every cell is 10 away from its expected count (40 or 60). The contributions add to χ² ≈ 8.33.", params: { dataset: "sports", mode: "expected" } },
+        { title: "The P-value", body: "With df = 1, a χ² of 8.33 is far in the right tail: P ≈ 0.004. Simulate tables with no association to see how rarely chance alone gets this large.", params: { dataset: "sports", mode: "test" } },
+        { title: "Three by three", body: "Age group and news source in one sample: df = 4, and the biggest contributions show where the association is strongest.", params: { dataset: "survey", mode: "test" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`One random sample of adults is classified by smoking status and exercise level. Which test?`, ["Homogeneity", "Independence", "Goodness of fit", "Paired t"], 1, ["Count the samples and the categorical variables.", "One random sample, with each person classified on two categorical variables. Which chi-square test fits that?"], r`One sample, two categorical variables.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,14 @@ export default lesson({
       [r`P(\hat{p}_A - \hat{p}_B < 0) = P\left(Z < \tfrac{-0.1}{0.0638}\right) = P(Z < -1.57) \approx 0.058`, "About a 6% chance the samples show B ahead."],
     ]),
     callout("application", "Where this shows up", r`Comparing two polls, two treatment groups or two web designs always involves a difference of proportions and its variability.`),
+    activity("sampling-distribution-lab", { title: "Two cities: the difference of two sample proportions", params: { stat: "diffProps", p1: 0.6, n1: 100, p2: 0.5, n2: 150, cutoff: 0, direction: "less" } }),
+    activity("sampling-distribution-lab", {
+      title: "Walkthrough: center, spread and shape of p̂₁ − p̂₂",
+      steps: [
+        { title: "The example", body: "Mean 0.6 − 0.5 = 0.1, SD √(0.24/100 + 0.25/150) ≈ 0.0638. P(p̂A − p̂B < 0) ≈ 0.058.", params: { stat: "diffProps", p1: 0.6, n1: 100, p2: 0.5, n2: 150, cutoff: 0, direction: "less" } },
+        { title: "Large counts fail", body: "With p₂ = 0.05 and n₂ = 40, n₂p₂ = 2: the simulated distribution is lumpy and skewed, so the normal model is poor.", params: { stat: "diffProps", p1: 0.1, n1: 40, p2: 0.05, n2: 40, cutoff: 0, direction: "less" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$p_1 = 0.7$, $p_2 = 0.55$. Find the mean of $\hat{p}_1 - \hat{p}_2$.`, 0.15, { tolerance: 0.001 }, ["The mean of $\\hat{p}_1 - \\hat{p}_2$ is $p_1 - p_2$.", "Compute $0.7 - 0.55$."], r`$0.7 - 0.55 = 0.15$.`),

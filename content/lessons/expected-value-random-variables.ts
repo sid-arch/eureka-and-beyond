@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,14 @@ export default lesson({
       [r`\sigma_X = \sqrt{0.5} \approx 0.707`, "Typical distance from the mean of 1 head."],
     ]),
     callout("application", "Where this shows up", r`Insurance premiums and casino games are priced from expected values: the insurer's expected payout per policy is less than the premium, which is how the business stays solvent.`),
+    activity("discrete-random-variable", { title: "Expected value as a balance point and a long-run average", params: { dataset: "heads", event: "eq", k: 1 } }),
+    activity("discrete-random-variable", {
+      title: "Walkthrough: μ and σ",
+      steps: [
+        { title: "Two coin flips", body: "Values 0, 1, 2 with probabilities 0.25, 0.5, 0.25. The histogram balances at μ = 1 and σ = √0.5 ≈ 0.707.", params: { dataset: "heads", event: "eq", k: 1 } },
+        { title: "A raffle", body: "Net gain is −5, 15 or 95 dollars. μ = −2: on average a buyer loses 2 dollars per ticket, even though −2 is never an actual outcome. Run 1000 trials to watch the average settle there.", params: { dataset: "raffle", event: "ge", k: 1 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$X$ takes values 1, 2, 3 with probabilities 0.2, 0.5, 0.3. Find $\mu_X$.`, 2.1, { tolerance: 0.001 }, ["The mean of a discrete random variable is $\\mu_X = \\sum x \\cdot P(x)$.", "Compute $1(0.2) + 2(0.5) + 3(0.3)$."], r`$0.2 + 1.0 + 0.9 = 2.1$.`),

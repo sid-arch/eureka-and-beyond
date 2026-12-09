@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,15 @@ export default lesson({
     ]),
     callout("tip", "At least one", r`$P(X \ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n$.`),
     callout("application", "Where this shows up", r`Quality control (defective items in a batch), clinical trials (patients who respond), and genetics (offspring with a trait) all use binomial models.`),
+    activity("binomial-geometric", { title: "Three-point shots: binomial probabilities", params: { dist: "binomial", n: 5, p: 0.3, k: 2, event: "eq" } }),
+    activity("binomial-geometric", {
+      title: "Walkthrough: binomial probabilities",
+      steps: [
+        { title: "Exactly 2 of 5", body: "C(5, 2)(0.3)²(0.7)³ = 0.3087. The mean is np = 1.5 makes.", params: { dist: "binomial", n: 5, p: 0.3, k: 2, event: "eq" } },
+        { title: "At least one", body: "P(X ≥ 1) = 1 − P(X = 0) = 1 − 0.7⁵ ≈ 0.832.", params: { dist: "binomial", n: 5, p: 0.3, k: 1, event: "ge" } },
+        { title: "Simulate", body: "Run 1000 sets of 5 shots: the black ticks (simulated relative frequencies) settle onto the bars.", params: { dist: "binomial", n: 5, p: 0.3, k: 2, event: "le" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`Flip a fair coin 4 times. Find $P(\text{exactly 3 heads})$.`, 0.25, { tolerance: 0.001 }, ["This is binomial with n = 4 and p = 0.5: $P(X = k) = \\binom{n}{k}p^k(1-p)^{n-k}$.", "Compute $\\binom{4}{3}(0.5)^3(0.5)^1$. How many ways can 3 heads land among 4 flips?"], r`$\binom{4}{3}(0.5)^4 = \frac{4}{16} = 0.25$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, formula, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, formula, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,15 @@ export default lesson({
     ]),
     callout("warning", "Extrapolation", r`Predicting far outside the range of the $x$ data is unreliable; the linear pattern may not continue.`),
     callout("application", "Where this shows up", r`Regression is how analysts estimate the effect of one variable on another: price per square meter, calories burned per minute, or yield per unit of fertilizer.`),
+    activity("regression-lab", { title: "Beat the least-squares line (you can't)", params: { dataset: "example", line: true, squares: true, guess: true } }),
+    activity("regression-lab", {
+      title: "Walkthrough: the least-squares line",
+      steps: [
+        { title: "Squared errors", body: "Each orange square is a residual squared. The least-squares line ŷ = 2.2 + 0.6x makes their total area, 2.4, as small as possible.", params: { dataset: "example", line: true, squares: true } },
+        { title: "Through the means", body: "The line always passes through (x̄, ȳ) = (3, 4), marked by the ring.", params: { dataset: "example", line: true, quadrants: true } },
+        { title: "Interpreting the slope", body: "Study data: the slope is the predicted increase in score for each extra hour studied. Predicting far beyond 8 hours would be extrapolation.", params: { dataset: "study", line: true } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`$r = 0.8$, $s_x = 2$, $s_y = 5$. Find the slope $b$.`, 2, {}, ["The least-squares slope is $b = r\\frac{s_y}{s_x}$.", "Substitute: $b = 0.8 \\cdot \\frac{5}{2}$."], r`$0.8 \cdot \frac{5}{2} = 2$.`),

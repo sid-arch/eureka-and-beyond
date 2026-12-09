@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,15 @@ export default lesson({
       [r`K: 2.5\ \text{J} \to \tfrac12(0.25)(4) = 0.5\ \text{J}`, "80% of the kinetic energy is lost: perfectly inelastic."],
     ]),
     callout("application", "Where this shows up", r`Batters and tennis players aim for the sweet spot, where the impact sends no jolt to the hands; spacecraft docking maneuvers must conserve the combined angular momentum.`),
+    activity("clay-rod-collision", {
+      title: "Clay sticks to a pivoted rod: what is conserved?",
+      params: { m: 0.05, v: 10, M: 0.6, L: 1, d: 1 },
+      steps: [
+        { title: "The lesson's example", body: "L = mvd = 0.5 kg·m²/s about the pivot before and after. I = ML²/3 + md² = 0.25 kg·m², so ω = 2 rad/s, and kinetic energy falls from 2.5 J to 0.5 J (80% lost).", params: { m: 0.05, v: 10, M: 0.6, L: 1, d: 1 } },
+        { title: "Linear momentum isn't conserved", body: "Compare the linear-momentum readout: mv = 0.5 kg·m/s before, (ML/2 + md)ω = 0.7 kg·m/s after. Hit farther out than the sweet spot (2L/3), the rod's top would swing backward, so the pivot pushes it forward with an impulse of 0.2 N·s. That force has no torque about the pivot, so L is still conserved.", params: { m: 0.05, v: 10, M: 0.6, L: 1, d: 1 } },
+        { title: "The sweet spot", body: "On a 1.5 m rod, hit at d = 2L/3 = 1.0 m. The pivot's impulse drops to zero: the rod would swing without any jolt at the hinge.", params: { m: 0.05, v: 10, M: 0.6, L: 1.5, d: 1 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`A 0.1 kg ball at 6 m/s hits a door (I = 2 kg·m²) perpendicular, 0.8 m from the hinge, and stops dead. Find the door's ω.`, 0.24, { unit: "rad/s" }, ["The ball's angular momentum about the hinge, mvr, all goes to the door: Iω = mvr.", "mvr = 0.1(6)(0.8) = 0.48 kg·m²/s. Divide by I = 2 kg·m²."], r`$\frac{0.1(6)(0.8)}{2}$.`),

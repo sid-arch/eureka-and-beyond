@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,19 @@ export default lesson({
       [r`L = mvr_\perp = 0.1(3)(0.5) = 0.15\ \text{kg·m}^2/\text{s}`, ""],
     ]),
     callout("application", "Where this shows up", r`Spacecraft use small thrusters for a measured time to change their spin, and a figure skater's push-off sets the angular momentum she keeps throughout a spin.`),
+    activity("angular-impulse", {
+      title: "Angular impulse: the area under τ–t is ΔL",
+      params: { shape: "pulse", tau: 5, dur: 2, I: 0.5, w0: 0 },
+      steps: [
+        { title: "The lesson's example", body: "5 N·m for 2 s gives an angular impulse of 10 N·m·s. The disk (I = 0.5 kg·m²) starts at rest, so it ends with L = 10 kg·m²/s and ω = 20 rad/s.", params: { shape: "pulse", tau: 5, dur: 2, I: 0.5, w0: 0 } },
+        { title: "A triangular pulse", body: "Same peak and duration, but the torque ramps up and down. The area is half as big, so ΔL = 5 kg·m²/s and ω ends at 10 rad/s.", params: { shape: "triangle", tau: 5, dur: 2, I: 0.5, w0: 0 } },
+        { title: "Braking", body: "The disk spins at 10 rad/s (L = 5 kg·m²/s). A −5 N·m torque for 1 s removes exactly 5 kg·m²/s and the disk stops.", params: { shape: "pulse", tau: -5, dur: 1, I: 0.5, w0: 10 } },
+      ],
+    }),
+    activity("cross-product-3d", {
+      title: "A ball moving in a straight line has angular momentum L = mvr⊥",
+      params: { mode: "momentum", rx: -2, ry: -0.5, Fx: 3, Fy: 0, mass: 0.5, az: 0, el: 90 },
+    }),
   ],
   questions: [
     num(2, r`Find the angular momentum of a 2 kg solid disk (R = 0.3 m) spinning at 10 rad/s.`, 0.9, { tolerance: 0.001, unit: "kg·m²/s" }, ["L = Iω, with I = ½MR² for a solid disk.", "I = ½(2)(0.3)² kg·m²; multiply it by 10 rad/s."], r`$\frac12(2)(0.09)(10)$.`),

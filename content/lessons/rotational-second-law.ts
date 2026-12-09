@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,25 @@ export default lesson({
     ]),
     def("Parallel-axis theorem", r`For an axis parallel to one through the center of mass, a distance $d$ away: $I = I_{cm} + Md^2$. A uniform rod: $I_{cm} = \frac{1}{12}ML^2$, so about one end $I = \frac{1}{12}ML^2 + M\left(\frac L2\right)^2 = \frac13ML^2$.`),
     callout("application", "Where this shows up", r`Flywheels resist speed changes, and a tightrope walker's long pole has a large I, so a small torque gives a small, correctable wobble.`),
+    activity("massive-pulley", {
+      title: "A massive pulley slows the fall",
+      params: { m: 2, M: 4, R: 0.1, shape: "disk" },
+      steps: [
+        { title: "The lesson's example", body: "2 kg hangs from a 4 kg solid-disk pulley of radius 0.1 m: a = 4.9 m/s², T = 9.8 N and α = 49 rad/s². Release it and compare the bars.", params: { m: 2, M: 4, R: 0.1, shape: "disk" } },
+        { title: "Massless pulley", body: "Set M = 0: no rotational inertia, no tension needed, and the mass falls at g = 9.8 m/s².", params: { m: 2, M: 0, R: 0.1, shape: "disk" } },
+        { title: "Hoop pulley", body: "Same 4 kg as a hoop: all its mass is at the rim, so I = MR² and a drops to 19.6/6 ≈ 3.27 m/s².", params: { m: 2, M: 4, R: 0.1, shape: "hoop" } },
+        { title: "Bigger radius", body: "Back to the disk with R = 0.2 m. The mass's a and T don't change (I/R² = M/2 either way), but α = a/R is halved to 24.5 rad/s².", params: { m: 2, M: 4, R: 0.2, shape: "disk" } },
+      ],
+    }),
+    activity("pivoted-rod", {
+      title: "Parallel-axis theorem: move the pivot along a rod",
+      params: { M: 2, L: 1.5, d: 0.75, angle: 90, ball: false },
+      steps: [
+        { title: "Pivot at the end", body: "d = L/2, so I = ML²/12 + M(L/2)² = ML²/3 = 1.5 kg·m², and released horizontally α = Mgd/I = 9.8 rad/s².", params: { M: 2, L: 1.5, d: 0.75, angle: 90, ball: false } },
+        { title: "Pivot closer to the center", body: "d = 0.45 m: gravity's lever arm is shorter, but I falls faster (0.78 kg·m²), so α rises to about 11.3 rad/s².", params: { M: 2, L: 1.5, d: 0.45, angle: 90, ball: false } },
+        { title: "Pivot at the center", body: "d = 0: gravity acts at the pivot, there is no torque, and the rod stays where it is released.", params: { M: 2, L: 1.5, d: 0, angle: 90, ball: false } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`Find the rotational inertia of a 3 kg, 1 m rod about one end.`, 1, { unit: "kg·m²" }, ["A rod about one end: I = ⅓ML².", "Substitute M = 3 kg and L = 1 m."], r`$\frac13(3)(1)^2$.`),

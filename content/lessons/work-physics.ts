@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     ]),
     callout("tip", "Zero work", r`A force perpendicular to motion does no work: the normal force on a sliding box, or gravity on a satellite in a circular orbit.`),
     callout("application", "Where this shows up", r`Food energy is work capacity: 1 food Calorie = 4184 J, about enough to lift a 10 kg box up a 43 m building.`),
+    activity("work-angle", {
+      title: "Pull a sled: positive, negative and zero work",
+      steps: [
+        { title: "Pull at an angle", body: "50 N at 30° over 10 m: only F cos θ = 43.3 N acts along the motion, so the pull does 433 J. Press Pull to watch the work build up.", params: { force: 50, angle: 30, distance: 10, mass: 10, mu: 0 } },
+        { title: "Friction does negative work", body: "Add friction. It points against the motion, so its work is negative. The normal force and gravity are perpendicular to the motion and do zero work.", params: { force: 50, angle: 0, distance: 10, mass: 10, mu: 0.3 } },
+        { title: "Straight up does nothing", body: "Pull at 90°: the force is perpendicular to the motion and does no work at all, however hard you pull.", params: { force: 40, angle: 90, distance: 10, mass: 10, mu: 0 } },
+        { title: "Pull backward", body: "At 180° the force opposes the motion and does negative work, like a brake.", params: { force: 50, angle: 180, distance: 10, mass: 10, mu: 0 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A 20 N horizontal force pushes a cart 5 m. How much work does it do, in joules?`, 100, { unit: "J" }, ["When the force points along the displacement, work is $W = Fd$.", "Multiply the 20 N force by the 5 m distance."], r`$20 \times 5$.`),

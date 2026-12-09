@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,16 @@ export default lesson({
     ]),
     callout("warning", "Bad samples", r`A convenience sample (whoever is easy to reach) and a voluntary response sample (whoever chooses to respond) are biased: they systematically over-represent some groups. Bigger samples of this kind don't fix the bias.`),
     callout("application", "Where this shows up", r`National polls use stratified, multistage samples; manufacturers use systematic samples from production lines to check quality.`),
+    activity("survey-sampling", { title: "Survey a town four different ways", params: { method: "srs", n: 24 } }),
+    activity("survey-sampling", {
+      title: "Walkthrough: random and non-random samples",
+      steps: [
+        { title: "Simple random sample", body: "Every group of 24 houses is equally likely. Take 200 samples: the estimates center on the true 50%.", params: { method: "srs", n: 24 } },
+        { title: "Stratified", body: "An SRS of 6 from each neighborhood. The neighborhoods differ in opinion, so stratifying gives less variable estimates.", params: { method: "stratified", n: 24 } },
+        { title: "Cluster", body: "Pick 2 whole streets (columns) and survey everyone on them: cheap, and each street looks like the town.", params: { method: "cluster", n: 24 } },
+        { title: "Convenience", body: "Surveying the nearest houses samples only Hillside, where support is high. The estimates are consistently too high, and a bigger sample doesn't help.", params: { method: "convenience", n: 24 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`A radio host asks listeners to call in with their opinions. This is a…`, ["Simple random sample", "Voluntary response sample", "Stratified sample", "Cluster sample"], 1, ["Who decides whether a person is in this sample, the researcher or the listener?", "When people choose themselves by calling in, which type of sample is that?"], r`People choose to respond, typically those with strong opinions.`),

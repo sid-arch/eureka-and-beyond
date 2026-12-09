@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,14 @@ export default lesson({
       [r`P(\bar{x}_A - \bar{x}_B < 0) = P(Z < -1.41) \approx 0.079`, "About an 8% chance the B sample averages longer."],
     ]),
     callout("application", "Where this shows up", r`Before running a study, researchers use this distribution to see how likely they are to detect a real difference in means with the sample sizes they can afford.`),
+    activity("sampling-distribution-lab", { title: "Battery life: the difference of two sample means", params: { stat: "diffMeans", shape: "normal", mu1: 40, sigma1: 6, n1: 36, mu2: 38, sigma2: 8, n2: 64, cutoff: 0, direction: "less" } }),
+    activity("sampling-distribution-lab", {
+      title: "Walkthrough: variances add",
+      steps: [
+        { title: "Center and spread", body: "x̄A − x̄B has mean 40 − 38 = 2 and SD √(36/36 + 64/64) = √2 ≈ 1.41. P(x̄A − x̄B < 0) ≈ 0.079.", params: { stat: "diffMeans", shape: "normal", mu1: 40, sigma1: 6, n1: 36, mu2: 38, sigma2: 8, n2: 64, cutoff: 0, direction: "less" } },
+        { title: "Bigger samples", body: "With 150 batteries of each brand the SD of the difference falls to about 0.82, and the B sample rarely wins.", params: { stat: "diffMeans", shape: "normal", mu1: 40, sigma1: 6, n1: 150, mu2: 38, sigma2: 8, n2: 150, cutoff: 0, direction: "less" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`$\mu_1 = 75$, $\mu_2 = 70$. Find the mean of $\bar{x}_1 - \bar{x}_2$.`, 5, {}, ["The mean of $\\bar{x}_1 - \\bar{x}_2$ is $\\mu_1 - \\mu_2$.", "Compute $75 - 70$."], r`$75 - 70 = 5$.`),

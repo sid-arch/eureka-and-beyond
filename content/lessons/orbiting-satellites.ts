@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,16 @@ export default lesson({
     def("Orbital energy", r`$K = \frac{GMm}{2r}$ and $U = -\frac{GMm}{r}$, so $E = -\frac{GMm}{2r}$. A lower orbit has less total energy but more kinetic energy: drag makes a satellite spiral down and speed up. To escape completely, $E \ge 0$: $v_{esc} = \sqrt{\frac{2GM}{R}} \approx 11.2$ km/s from Earth's surface.`),
     def("Elliptical orbits", r`In an ellipse, energy and angular momentum about the central body are both conserved. The satellite is fastest at closest approach, where $U$ is most negative.`),
     callout("application", "Where this shows up", r`GPS satellites orbit at about 20,200 km with 12-hour periods; geostationary satellites at r ≈ 42,200 km take one sidereal day (about 23 h 56 min) and appear fixed in the sky.`),
+    activity("orbit-launcher", {
+      title: "Launch a satellite: circular, elliptical or escape",
+      params: { r0: 6.77, v: 7.67, areas: false },
+      steps: [
+        { title: "The ISS", body: "At r = 6.77 × 10⁶ m the circular speed is √(GM/r) ≈ 7.67 km/s, giving a period of about 92 minutes. K is exactly half the size of U, and E = −GMm/(2r).", params: { r0: 6.77, v: 7.67, areas: false } },
+        { title: "A little faster", body: "Launch at 8.5 km/s from 7 × 10⁶ m: E is still negative, so the path is a closed ellipse reaching about 5800 km altitude. Turn on the equal-time areas: the satellite is fastest at closest approach.", params: { r0: 7, v: 8.5, areas: true } },
+        { title: "Escape", body: "At 7 × 10⁶ m the escape speed is √(2GM/r) ≈ 10.67 km/s. At 10.7 km/s, E > 0 and the satellite never returns.", params: { r0: 7, v: 10.7, areas: false } },
+        { title: "Geostationary", body: "At r = 42,160 km the circular speed is about 3.07 km/s and the period is one sidereal day, about 23.9 h.", params: { r0: 42.16, v: 3.07, areas: false } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`A satellite's orbital radius is multiplied by 4. By what factor does its period change?`, 8, {}, ["Kepler's third law: T² ∝ r³, so T ∝ r^(3/2).", "Evaluate $4^{3/2}$: take the square root of 4, then cube it."], r`$T \propto r^{3/2} = 4^{1.5}$.`),

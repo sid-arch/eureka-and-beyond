@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,15 @@ export default lesson({
     ]),
     callout("tip", "Choosing a blocking variable", r`Block on a variable that you expect to affect the response (age, soil type, initial fitness), not one you're studying.`),
     callout("application", "Where this shows up", r`Agricultural field trials block by field location; taste tests use matched pairs, with each taster trying both products in random order.`),
+    activity("random-assignment", { title: "Compare completely randomized, block and matched pairs designs", params: { design: "block", effect: 5, lurking: 30 } }),
+    activity("random-assignment", {
+      title: "Walkthrough: which design is most precise?",
+      steps: [
+        { title: "Completely randomized", body: "Run 300 experiments. Unbiased, but chance imbalances in fitness make the estimates spread widely.", params: { design: "random", effect: 5, lurking: 30 } },
+        { title: "Randomized block", body: "Randomizing within a less-fit and a more-fit block keeps the groups balanced: the spread shrinks.", params: { design: "block", effect: 5, lurking: 30 } },
+        { title: "Matched pairs", body: "Blocks of two very similar subjects give the smallest spread.", params: { design: "pairs", effect: 5, lurking: 30 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`Why block in an experiment?`, ["To avoid randomization", "To reduce the variability due to a known source", "To create a placebo", "To increase bias"], 1, ["A block is a group of experimental units that are similar in a way expected to affect the response.", "If treatments are compared within groups of similar units, what happens to the variation caused by that known source?"], r`Comparisons happen within similar units.`),

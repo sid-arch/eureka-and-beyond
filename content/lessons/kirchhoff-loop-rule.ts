@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,8 @@ export default lesson({
     ]),
     callout("note", "Potential maps", r`Plotting the potential at each point around the loop shows rises at batteries and drops at resistors, ending where it started.`),
     callout("application", "Where this shows up", r`Jump-starting a car connects batteries in a loop, and the loop rule shows why reversing the cables is dangerous: the emfs add instead of cancelling.`),
+    activity("kirchhoff-circuit", {"title": "Walk a loop with two batteries: the potential map", "params": {"mode": "single", "emf1": 12, "emf2": 3, "r1": 1, "r2": 2}}),
+    activity("kirchhoff-circuit", {"title": "Walkthrough: signs around a loop", "steps": [{"title": "Opposing batteries", "body": "12 V and 3 V oppose each other with 1 Ω and 2 Ω: +12 − I(1) − 3 − I(2) = 0 gives I = 3 A. The potential map rises at ε₁, drops across each resistor and at ε₂, and ends where it started.", "params": {"mode": "single", "emf1": 12, "emf2": 3, "r1": 1, "r2": 2}}, {"title": "Charging the small battery", "body": "The current goes backward through the 3 V battery (from + to −), so that battery is being charged.", "params": {"mode": "single", "emf1": 12, "emf2": 3, "r1": 1, "r2": 2}}, {"title": "Batteries aiding", "body": "Flip ε₂ so both push the same way: the emfs add and I = 15/3 = 5 A. That is why reversed jumper cables are dangerous.", "params": {"mode": "single", "emf1": 12, "emf2": 3, "r1": 1, "r2": 2, "flip2": true}}, {"title": "Balanced", "body": "Equal emfs facing each other: no current, and every resistor drop is zero.", "params": {"mode": "single", "emf1": 6, "emf2": 6, "r1": 1, "r2": 2}}]}, "watch"),
   ],
   questions: [
     num(2, r`A 9 V battery drives current through 1 Ω, 2 Ω and 6 Ω in series. Find the voltage drop across the 6 Ω resistor.`, 6, { unit: "V" }, ["In a series circuit, the same current flows through every resistor. Find it from the total resistance.", "$R_{eq}$ = 1 + 2 + 6 Ω, so $I = \\frac{9}{R_{eq}}$. Then the drop across the 6 Ω resistor is $I \\times 6$."], r`$I = 1$ A, so $1 \times 6$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,16 @@ export default lesson({
       [r`E_B = 0.030376(931.5) \approx 28.3\ \text{MeV}`, "About 7.1 MeV per nucleon."],
     ]),
     callout("application", "Where this shows up", r`The Sun loses about 4 million tonnes of mass each second as it radiates energy; fission converts about 0.1% of the mass of the uranium that splits into energy.`),
+    activity("binding-energy", { title: "Compute the mass defect and binding energy of any nucleus", params: { mode: "nucleus", nuclide: "He-4" } }),
+    activity("binding-energy", {
+      title: "Walkthrough: the binding-energy curve",
+      steps: [
+        { title: "Helium-4", body: "The separate nucleons weigh 4.031882 u; the nucleus weighs 0.030376 u less. Times 931.5 MeV/u, that's 28.3 MeV, or 7.1 MeV per nucleon.", params: { mode: "nucleus", nuclide: "He-4" } },
+        { title: "Iron-56 near the peak", body: "About 8.8 MeV per nucleon: nuclei near iron and nickel are the most tightly bound.", params: { mode: "nucleus", nuclide: "Fe-56" } },
+        { title: "Uranium-235", body: "Only 7.6 MeV per nucleon. Splitting it into medium nuclei moves up the curve and releases energy.", params: { mode: "nucleus", nuclide: "U-235" } },
+        { title: "Fusion moves up from the left", body: "Deuterium and tritium fuse into helium-4: the binding energy jumps and 17.6 MeV is released.", params: { mode: "fusion", reaction: "dt" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`How much energy is released when 0.001 u of mass converts entirely to energy? Give MeV, to two decimal places.`, 0.93, { tolerance: 0.01, unit: "MeV" }, ["One atomic mass unit is equivalent to about 931.5 MeV of energy.", "Multiply 0.001 u by 931.5 MeV/u and round to two decimal places."], r`$0.001 \times 931.5$.`),

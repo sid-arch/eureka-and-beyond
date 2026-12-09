@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,8 @@ export default lesson({
     ], r`Check: $2.2 + (-0.8) = 1.4$. ✓`),
     callout("tip", "Strategy", r`Label each branch current with a guessed direction, write the junction equations, write enough loop equations to match the number of unknowns, and solve. Never redraw directions mid-problem; let the signs tell you.`),
     callout("application", "Where this shows up", r`Car electrical systems (alternator, battery and loads in parallel) and solar panels with storage batteries are multi-loop circuits solved exactly this way.`),
+    activity("kirchhoff-circuit", {"title": "Solve a two-loop circuit: junction and loop rules with live currents", "params": {"mode": "two", "emf1": 10, "emf2": 4, "r1": 2, "r2": 2, "r3": 4}}),
+    activity("kirchhoff-circuit", {"title": "Walkthrough: the lesson's two-battery circuit", "steps": [{"title": "Node voltages", "body": "10 V with 2 Ω, a 4 Ω middle branch, and 4 V with 2 Ω. Node A sits at 5.6 V. I₁ = 2.2 A, I₂ = −0.8 A, I₃ = 1.4 A.", "params": {"mode": "two", "emf1": 10, "emf2": 4, "r1": 2, "r2": 2, "r3": 4, "loop": "left"}}, {"title": "Junction rule", "body": "Into A: 2.2 + (−0.8) = 1.4 A out down the middle. The negative I₂ means current really flows down through the 4 V battery, charging it.", "params": {"mode": "two", "emf1": 10, "emf2": 4, "r1": 2, "r2": 2, "r3": 4, "loop": "right"}}, {"title": "Any loop sums to zero", "body": "Walk the outer loop: +10, −4.4 across R₁, −1.6 across R₂, −4 at ε₂. The map returns to 0 V.", "params": {"mode": "two", "emf1": 10, "emf2": 4, "r1": 2, "r2": 2, "r3": 4, "loop": "outer"}}, {"title": "Raise ε₂", "body": "With ε₂ = 12 V both batteries push current into A, and I₂ turns positive.", "params": {"mode": "two", "emf1": 10, "emf2": 12, "r1": 2, "r2": 2, "r3": 4, "loop": "left"}}]}, "watch"),
   ],
   questions: [
     num(1, r`3 A and 2 A flow into a junction; one wire carries 4 A out. Find the current in the other outgoing wire.`, 1, { unit: "A" }, ["Junction rule: the total current flowing in equals the total current flowing out.", "In: 3 + 2 A. Out: 4 A plus the unknown. Set them equal and solve."], r`$5 - 4$.`),

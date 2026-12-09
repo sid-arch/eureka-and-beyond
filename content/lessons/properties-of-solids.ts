@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
     ]),
     callout("note", "Crystalline vs amorphous", r`Crystalline solids have long-range order and sharp melting points; amorphous solids (glass, many plastics) soften over a temperature range.`),
     callout("application", "Where this shows up", r`Diamond cutting tools (network), silicon chips (network semiconductor), and why sugar melts in a pan while salt doesn't.`),
+    activity("solid-types", {"title": "Heat four kinds of solid and test their conductivity", "steps": [{"title": "Ionic", "body": "NaCl melts at 801 °C. As a solid it doesn't conduct; once melted its ions move and the bulb lights.", "params": {"substance": "NaCl", "T": 900}}, {"title": "Molecular", "body": "Dry ice (CO₂) is held only by dispersion forces and sublimes at −78 °C. Molecular solids never conduct.", "params": {"substance": "CO2", "T": -50}}, {"title": "Covalent network", "body": "SiO₂ stays solid until 1713 °C because melting means breaking covalent bonds, and it doesn't conduct either way.", "params": {"substance": "SiO2", "T": 1500}}, {"title": "Metallic", "body": "Copper conducts as a solid and as a liquid, because its electrons are delocalized.", "params": {"substance": "Cu", "T": 25}}]}),
   ],
   questions: [
     mc(2, r`A solid melts at 1400 °C and doesn't conduct, solid or melted. It's most likely…`, ["ionic", "molecular", "covalent network", "metallic"], 2, ["A very high melting point means strong bonds throughout. Then use conductivity to tell the remaining types apart.", "Ionic compounds conduct when molten; metals conduct as solids."], r`Molten ionic solids conduct.`),

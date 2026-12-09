@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     ], r`Interpretation: we are 95% confident that between 49.6% and 58.4% of all voters support the measure. Since the interval includes values below 50%, a majority isn't certain.`),
     callout("warning", "What 95% confidence means", r`If we took many random samples and built an interval from each, about 95% of those intervals would capture the true $p$. It does not mean there's a 95% probability that $p$ is in this particular interval.`),
     callout("application", "Where this shows up", r`Election polls, product defect rates and vaccination coverage surveys report confidence intervals, often as "± 3 percentage points."`),
+    activity("ci-capture", { title: "Build 95% intervals and count the captures", params: { kind: "prop", p: 0.54, n: 500, conf: 0.95 } }),
+    activity("ci-capture", {
+      title: "Walkthrough: what confidence means",
+      steps: [
+        { title: "95% of intervals", body: "Each sample of 500 voters gives a different interval. In the long run about 95% capture the true p = 0.54; any single one either does or doesn't.", params: { kind: "prop", p: 0.54, n: 500, conf: 0.95 } },
+        { title: "Higher confidence", body: "At 99% the intervals are wider and miss less often.", params: { kind: "prop", p: 0.54, n: 500, conf: 0.99 } },
+        { title: "Smaller sample", body: "With n = 50 the margin of error is about √10 ≈ 3.2 times as large.", params: { kind: "prop", p: 0.54, n: 50, conf: 0.95 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`Find the 95% margin of error for $\hat{p} = 0.5$ and $n = 400$, to three decimal places.`, 0.049, { tolerance: 0.001 }, ["The margin of error is $z^*\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$, with $z^* = 1.96$ for 95%.", "$\\hat{p}(1-\\hat{p}) = 0.25$, so compute $1.96\\sqrt{\\frac{0.25}{400}}$."], r`$1.96\sqrt{\frac{0.25}{400}} = 1.96(0.025) = 0.049$.`),

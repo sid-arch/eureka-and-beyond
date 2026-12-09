@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,9 @@ export default lesson({
     ]),
     callout("tip", "Using Lenz's law", r`Ask how the flux is changing. If it increases, the induced field points opposite to the applied field; if it decreases, along it. Then use the right-hand rule for loops to find the current's direction.`),
     callout("application", "Where this shows up", r`Eddy-current brakes on roller coasters and trains, metal detectors, and guitar pickups all depend on changing flux.`),
+    activity("flux-tilt", {"title": "Tilt a loop in a magnetic field: Φ = BA cos θ", "params": {"kind": "magnetic", "field": 0.4, "area": 0.05, "angle": 60}}),
+    activity("rail-rod", {"title": "Push a rod along rails: motional emf and Lenz's law", "params": {"mode": "steady", "field": 0.5, "length": 0.2, "resistance": 2, "v0": 3}}),
+    activity("flux-tilt", {"title": "Walkthrough: flux, angle and induction", "steps": [{"title": "Face-on", "body": "0.05 m² loop in 0.4 T with the normal along B: Φ = BA = 0.02 Wb. Every drawn line passes through.", "params": {"kind": "magnetic", "field": 0.4, "area": 0.05, "angle": 0}}, {"title": "At 60°", "body": "Tilt the normal 60° from B: only A cos 60° faces the field, so Φ = 0.01 Wb.", "params": {"kind": "magnetic", "field": 0.4, "area": 0.05, "angle": 60}}, {"title": "Edge-on", "body": "At 90° no field lines pass through: Φ = 0. Spinning the loop makes the flux change continuously, the idea behind a generator.", "params": {"kind": "magnetic", "field": 0.4, "area": 0.05, "angle": 90}}]}, "watch"),
   ],
   questions: [
     num(2, r`A 0.1 m² loop is perpendicular to a 0.3 T field. Find the flux.`, 0.03, { tolerance: 0.0001, unit: "Wb" }, ["Magnetic flux is $\\Phi = BA\\cos\\theta$, where θ is the angle between B and the loop's normal.", "The loop is perpendicular to the field, so its normal is along B and θ = 0. Multiply 0.3 T by 0.1 m²."], r`$\theta = 0$, $\cos 0 = 1$.`),

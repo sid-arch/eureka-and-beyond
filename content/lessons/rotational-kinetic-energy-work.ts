@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,19 @@ export default lesson({
       [r`W = 20(10\pi) \approx 628\ \text{J}`, "If the wheel started at rest with no friction, that's its final kinetic energy."],
     ]),
     callout("application", "Where this shows up", r`Flywheel energy storage smooths power grids, and regenerative braking turns a vehicle's kinetic energy into stored energy instead of heat.`),
+    activity("flywheel-work", {
+      title: "Work by a torque becomes rotational kinetic energy",
+      params: { profile: "constant", tau: 20, drive: 31.4, I: 10, friction: 0, w0: 0 },
+      steps: [
+        { title: "20 N·m through 5 revolutions", body: "W = τΔθ = 20 × 31.4 ≈ 628 J. With no friction all of it becomes ½Iω², so a 10 kg·m² flywheel ends at about 11.2 rad/s. Press Start.", params: { profile: "constant", tau: 20, drive: 31.4, I: 10, friction: 0, w0: 0 } },
+        { title: "Add friction", body: "A 5 N·m friction torque takes 5 J of every radian's 20 J as heat while the motor pushes, then brings the wheel to rest. When it stops, all 628 J has become heat.", params: { profile: "constant", tau: 20, drive: 31.4, I: 10, friction: 5, w0: 0 } },
+        { title: "Heavier flywheel", body: "Double I to 20 kg·m² without friction. The same 628 J of work gives the same kinetic energy, but ω is only √(2 × 628/20) ≈ 7.9 rad/s.", params: { profile: "constant", tau: 20, drive: 31.4, I: 20, friction: 0, w0: 0 } },
+      ],
+    }),
+    activity("massive-pulley", {
+      title: "Where the energy goes: falling mass and spinning pulley",
+      params: { m: 2, M: 4, R: 0.1, shape: "disk" },
+    }),
   ],
   questions: [
     num(2, r`A 0.5 kg·m² wheel starts at rest; a 4 N·m torque acts for 2π rad. Find its final ω, to two decimal places.`, 10.03, { tolerance: 0.02, unit: "rad/s" }, ["Work = τθ; it all becomes rotational kinetic energy ½Iω².", "W = 4(2π) = 8π J. Set $8\\pi = \\frac12(0.5)\\omega^2$ and solve for ω."], r`$W = 8\pi \approx 25.1$ J $= \frac12(0.5)\omega^2$, so $\omega = \sqrt{32\pi} \approx 10.03$.`),

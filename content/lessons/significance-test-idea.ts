@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,15 @@ export default lesson({
     ]),
     callout("warning", "What a P-value is not", r`A P-value of 0.014 doesn't mean there's a 1.4% chance $H_0$ is true. It's the chance of data this extreme if $H_0$ were true.`),
     callout("application", "Where this shows up", r`Drug trials, A/B tests on websites, and quality audits all use significance tests to decide whether an observed difference is bigger than chance alone would produce.`),
+    activity("significance-test-lab", { title: "Is the coin biased? Simulate flips assuming it's fair", params: { test: "one-prop", p0: 0.5, n1: 100, x1: 61, tail: "greater", alpha: 0.05 } }),
+    activity("significance-test-lab", {
+      title: "Walkthrough: from evidence to a P-value",
+      steps: [
+        { title: "61 heads in 100", body: "If the coin is fair, p̂ varies around 0.5 with SD 0.05. 61 heads is z = 2.2; the P-value 0.014 is the shaded tail.", params: { test: "one-prop", p0: 0.5, n1: 100, x1: 61, tail: "greater", alpha: 0.05 } },
+        { title: "55 heads", body: "z = 1: results this extreme happen about 16% of the time with a fair coin. Not convincing.", params: { test: "one-prop", p0: 0.5, n1: 100, x1: 55, tail: "greater", alpha: 0.05 } },
+        { title: "Same proportion, more flips", body: "550 heads in 1000 flips is the same p̂ = 0.55, but now z ≈ 3.2 and P ≈ 0.0008.", params: { test: "one-prop", p0: 0.5, n1: 1000, x1: 550, tail: "greater", alpha: 0.05 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     mc(1, r`A company claims 90% of customers are satisfied; you suspect fewer are. The alternative hypothesis is…`, [r`$p = 0.9$`, r`$p > 0.9$`, r`$p < 0.9$`, r`$\hat{p} < 0.9$`], 2, ["Hypotheses are always about the population parameter p, not the sample statistic $\\hat{p}$.", "The alternative hypothesis states what you suspect. Do you suspect the true proportion is above or below 0.9?"], r`$H_a$ states what you're seeking evidence for, about the parameter $p$.`),

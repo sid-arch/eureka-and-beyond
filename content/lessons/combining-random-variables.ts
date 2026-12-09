@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,15 @@ export default lesson({
     ]),
     callout("warning", "Why differences add variance", r`Subtracting one random quantity from another doesn't cancel uncertainty; both sources of variation remain. The variance of $X - Y$ is the same as that of $X + Y$ when they're independent.`),
     callout("application", "Where this shows up", r`Engineers stack part tolerances this way: the total length of several parts has a standard deviation equal to the square root of the summed variances.`),
+    activity("combine-random-variables", { title: "Add independent times: variances add", params: { op: "sum", muX: 8, sdX: 2, muY: 5, sdY: 1.5 } }),
+    activity("combine-random-variables", {
+      title: "Walkthrough: shifting, scaling, adding and subtracting",
+      steps: [
+        { title: "Celsius to Fahrenheit", body: "F = 32 + 1.8C. The mean becomes 1.8(20) + 32 = 68 and the SD becomes 1.8(5) = 9. Adding 32 shifts the center but not the spread.", params: { op: "linear", muX: 20, sdX: 5, a: 32, b: 1.8 } },
+        { title: "A sum", body: "Shower (8, SD 2) plus dressing (5, SD 1.5): mean 13 and SD √(4 + 2.25) = 2.5 minutes, not 3.5.", params: { op: "sum", muX: 8, sdX: 2, muY: 5, sdY: 1.5 } },
+        { title: "A difference", body: "X − Y has mean 3 but the same SD, 2.5: subtracting doesn't cancel variability.", params: { op: "diff", muX: 8, sdX: 2, muY: 5, sdY: 1.5 } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(2, r`$X$ and $Y$ are independent with $\sigma_X = 3$ and $\sigma_Y = 4$. Find $\sigma_{X - Y}$.`, 5, {}, ["For independent random variables, variances add, even for a difference: $\\sigma^2_{X-Y} = \\sigma_X^2 + \\sigma_Y^2$.", "Compute $\\sqrt{3^2 + 4^2}$."], r`$\sqrt{9 + 16} = 5$.`),

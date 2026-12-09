@@ -1,4 +1,4 @@
-import { callout, def, example, formula, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, formula, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,15 @@ export default lesson({
       [r`\text{fail to reject } H_0`, "No convincing evidence the die is unfair."],
     ]),
     callout("application", "Where this shows up", r`Geneticists test whether offspring match Mendel's predicted ratios, and auditors test whether digits follow an expected pattern.`),
+    activity("chi-square-gof", { title: "Is the die fair? Observed vs expected counts", params: { dataset: "die", alpha: 0.05 } }),
+    activity("chi-square-gof", {
+      title: "Walkthrough: three goodness-of-fit tests",
+      steps: [
+        { title: "A die", body: "60 rolls, 10 expected per face. χ² = 4.2 with df = 5 gives P ≈ 0.52: no convincing evidence the die is unfair.", params: { dataset: "die" } },
+        { title: "Candy colors", body: "Expected counts come from the company's claimed percents times n. Watch which colors contribute most to χ².", params: { dataset: "candy" } },
+        { title: "Mendel's peas", body: "Mendel's counts fit 9 : 3 : 3 : 1 remarkably well: χ² is tiny and the P-value is large.", params: { dataset: "mendel" } },
+      ],
+    }, "watch"),
   ],
   questions: [
     num(1, r`200 trials, hypothesized proportion 0.25 for one category. Find its expected count.`, 50, {}, ["Expected count = total number of trials × hypothesized proportion.", "Compute $200(0.25)$."], r`$200(0.25) = 50$.`),
