@@ -96,7 +96,10 @@ for (const file of readdirSync(join(ROOT, "content/outlines")).filter((f) => f.e
       if (!chapter) unit.chapters.push((chapter = { slug: m[1], title: m[2].trim(), items: [] }));
     } else if ((m = line.match(/^- (.+?)(?: => ([a-z0-9-]+))?$/))) {
       if (!chapter) return void errors.push(`${where}: lesson outside chapter`);
-      chapter.items.push({ title: m[1].trim(), ...(m[2] ? { lesson: m[2] } : {}) });
+      // In a course that extends another, repeating an inherited title replaces that entry's lesson.
+      const same = chapter.items.find((x) => x.title === m![1].trim());
+      if (same && m[2]) same.lesson = m[2];
+      else chapter.items.push({ title: m[1].trim(), ...(m[2] ? { lesson: m[2] } : {}) });
     } else {
       errors.push(`${where}: unrecognized line: ${line}`);
     }
@@ -342,6 +345,22 @@ section("Formulas", formulas);
 section("Formula topics", formulaTopics);
 const newLessons: string[] = [];
 for (const [slug, xs] of lessonStmts) if (section(`Lesson: ${slug}`, xs)) newLessons.push(slug);
+// Remaps: an outline entry that used to share another lesson now has its own.
+// Re-point that chapter's placement and the plan, without deleting anything.
+const remapFile = join(ROOT, "content/outlines/remaps.json");
+const remaps: { course: string; unit: string; chapter: string; title: string; from: string; to: string }[] = existsSync(remapFile) ? JSON.parse(readFileSync(remapFile, "utf8")) : [];
+const remapStmts: string[] = [];
+for (const r of remaps) {
+  const ch = courses.get(r.course)?.find((u) => u.slug === r.unit)?.chapters.find((c) => c.slug === r.chapter);
+  if (!ch || !ch.items.some((it) => it.title === r.title && it.lesson === r.to)) continue; // not switched over yet
+  const from = lessons.get(r.from), to = lessons.get(r.to);
+  if (!from || !to) throw new Error(`remaps.json: ${r.course}/${r.title} refers to a missing lesson`);
+  const cid = chapterId(r.course, r.unit, r.chapter), oldId = q(lessonIdOf(from)), newId = q(lessonIdOf(to));
+  if (!ch.items.some((it) => it.lesson === r.from))
+    remapStmts.push(`UPDATE chapter_lessons SET lesson_id = ${newId} WHERE chapter_id = ${cid} AND lesson_id = ${oldId} AND NOT EXISTS (SELECT 1 FROM chapter_lessons x WHERE x.chapter_id = ${cid} AND x.lesson_id = ${newId});`);
+  remapStmts.push(`UPDATE lesson_plans SET lesson_id = ${newId} WHERE id = ${q(`plan_${h(`${r.course}/${r.unit}/${r.chapter}/${r.title}`)}`)} AND lesson_id = ${oldId};`);
+}
+section("Remaps: entries that now have their own lesson.", remapStmts);
 section("Placements: each linked outline entry places its lesson in that chapter.", placements);
 if (corrections.length) out.push("", "-- Corrections to rows that already shipped (skipped if edited since)", ...corrections);
 out.push(
