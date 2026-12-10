@@ -137,7 +137,7 @@ export function SolutionFamily({ params }: SimProps) {
             <Slider label={<>Initial <Tex latex="y_0" /></>} value={y0} min={F.yr[0] * 0.9} max={F.yr[1] * 0.9} step={(F.yr[1] - F.yr[0]) / 200} onChange={setY0} />
           </div>
           <Check checked={wrongOn} onChange={setWrong}>Test a wrong candidate: <Tex latex={F.wrong.tex} /></Check>
-          <Note><Tex latex={`\\text{Particular solution: } ${F.formula(C, s)}`} /></Note>
+          <Note><Tex fit latex={`\\text{Particular solution: } ${F.formula(C, s)}`} /></Note>
           <Note tone="muted">The faint curves are other members of the general solution; the initial condition (orange dot) picks one. Orange dashed lines mark where the particular solution stops existing.</Note>
         </>
       }

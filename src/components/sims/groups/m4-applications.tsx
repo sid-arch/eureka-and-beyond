@@ -242,7 +242,7 @@ export function RelatedRates({ params }: SimProps) {
           <Slider label={<>Given rate <Tex latex={S0.given.replace("/", "/")} /></>} value={rate} min={S0.range[0]} max={S0.range[1]} step={S0.range[2]} unit={S0.unit} onChange={setRate} />
           <Slider label="Time" value={t} min={0} max={tMax} step={tMax / 400} format={(v) => fmt(v, 2)} unit={id === "cone" ? "min" : "s"} onChange={(v) => { setT(v); setRunning(false); }} />
           <PlayPause running={running} onToggle={() => { if (!running && t >= tMax) setT(0); setRunning((r) => !r); }} />
-          <Note><Tex latex={S0.eq(s)} /></Note>
+          <Note><Tex fit latex={S0.eq(s)} /></Note>
           <Note tone="muted">{S0.note}</Note>
         </>
       }

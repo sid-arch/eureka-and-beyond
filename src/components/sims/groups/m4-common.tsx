@@ -96,7 +96,7 @@ export function Panel({ xr, yr, h, label, title, children, w = W, xTicks = true,
   const x0 = xr[0] <= 0 && xr[1] >= 0 ? sx(0) : 0;
   return (
     <div className="relative">
-      {title && <div className="pointer-events-none absolute left-2 top-1.5 max-w-[90%] rounded bg-surface/85 px-1.5 py-0.5 text-sm">{title}</div>}
+      {title && <div className="mb-1 px-1 text-sm sm:pointer-events-none sm:absolute sm:left-2 sm:top-1.5 sm:mb-0 sm:max-w-[90%] sm:rounded sm:bg-surface/85 sm:px-1.5 sm:py-0.5">{title}</div>}
       <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className="block h-auto w-full select-none">
         {xs.map((x) => <line key={`gx${x}`} x1={sx(x)} x2={sx(x)} y1={0} y2={h} stroke="var(--line)" />)}
         {ys.map((y) => <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={0} x2={w} stroke="var(--line)" />)}

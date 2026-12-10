@@ -86,7 +86,7 @@ export function AntiderivativeFamily({ params }: SimProps) {
           <Segmented label="Integrand f(x)" value={id} options={(Object.keys(ANTI_CASES) as AntiCase[]).map((v) => ({ value: v, label: ANTI_CASES[v].label }))} onChange={pick} />
           <Slider label={<>Initial condition: <Tex latex="x_0" /></>} value={x0} min={A.xr[0] * 0.95} max={A.xr[1] * 0.95} step={0.05} onChange={setX0} />
           <Slider label={<>Initial condition: <Tex latex="y_0" /></>} value={y0} min={A.yr[0]} max={A.yr[1]} step={0.1} onChange={setY0} />
-          <Note><Tex latex={`${fmt(y0, 2)} = ${A.Ftex.replace(/x/g, `(${fmt(x0, 2)})`)} + C \\Rightarrow C = ${fmt(C, 3)}`} /></Note>
+          <Note><Tex fit latex={`${fmt(y0, 2)} = ${A.Ftex.replace(/x/g, `(${fmt(x0, 2)})`)} + C \\Rightarrow C = ${fmt(C, 3)}`} /></Note>
           <Note tone="muted">Every short segment in a column has the same slope f(x), so shifting a curve up or down keeps it fitting the segments. The initial condition picks one curve.</Note>
         </>
       }
@@ -161,7 +161,7 @@ export function IntegralProperties({ params }: SimProps) {
             <Slider label="c" value={c} min={P.xr[0]} max={P.xr[1]} step={0.05} onChange={setC} />
           </div>
           <Slider label={<>Constant multiple <Tex latex="k" /></>} value={k} min={-2} max={3} step={0.5} onChange={setK} />
-          <Note><Tex latex={`\\int_a^b + \\int_b^c = ${fmt(Iab, 3)} + (${fmt(Ibc, 3)}) = ${fmt(Iab + Ibc, 3)} = \\int_a^c`} /></Note>
+          <Note><Tex fit latex={`\\int_a^b + \\int_b^c = ${fmt(Iab, 3)} + (${fmt(Ibc, 3)}) = ${fmt(Iab + Ibc, 3)} = \\int_a^c`} /></Note>
           <Note tone="muted">Put b outside [a, c] or put the limits in reverse order: the rule still holds, because an integral with reversed limits is the negative, ∫ from b to a = −∫ from a to b. Area below the axis counts as negative.</Note>
         </>
       }
@@ -239,7 +239,7 @@ export function AverageValue({ params }: SimProps) {
             <Slider label={<>Start <Tex latex="a" /></>} value={a} min={C.xr[0]} max={C.xr[1] - span * 0.05} step={span / 200} onChange={setA} />
             <Slider label={<>End <Tex latex="b" /></>} value={b} min={C.xr[0] + span * 0.05} max={C.xr[1]} step={span / 200} onChange={setB} />
           </div>
-          <Note><Tex latex={`f_{\\text{avg}} = \\frac{1}{${fmt(b - a, 2)}}\\int_{${fmt(a, 2)}}^{${fmt(b, 2)}} f(x)\\,dx = \\frac{${fmt(integral, 3)}}{${fmt(b - a, 2)}} = ${fmt(avg, 3)}`} /></Note>
+          <Note><Tex fit latex={`f_{\\text{avg}} = \\frac{1}{${fmt(b - a, 2)}}\\int_{${fmt(a, 2)}}^{${fmt(b, 2)}} f(x)\\,dx = \\frac{${fmt(integral, 3)}}{${fmt(b - a, 2)}} = ${fmt(avg, 3)}`} /></Note>
           <Note tone="muted">The <span className="font-semibold text-success">green</span> part of the graph above the line exactly fills the <span className="font-semibold text-chem">orange</span> gap below it: level the region off and you get the dashed rectangle. Rings mark where f(c) equals the average.</Note>
         </>
       }
@@ -419,7 +419,7 @@ export function RationalSplit({ params }: SimProps) {
             <Slider label={<>Upper limit <Tex latex="b" /></>} value={b} min={C.lo + 0.1} max={C.hi} step={0.05} onChange={setB} />
           </div>
           <p className="text-sm font-semibold">{C.method}</p>
-          <Note><Tex latex={`\\int ${C.tex}\\,dx = ${C.anti}`} /></Note>
+          <Note><Tex fit latex={`\\int ${C.tex}\\,dx = ${C.anti}`} /></Note>
           {C.pieces.length > 1 && <Note tone="muted">Dashed curves are the pieces ({C.pieces.map((_p, i) => <span key={i} className="font-semibold" style={{ color: PIECE_COLORS[i] }}>{i ? " and " : ""}piece {i + 1}</span>)}). At every x their heights add up to the purple curve, so their integrals add up too.</Note>}
         </>
       }
@@ -493,7 +493,7 @@ export function PartsArea({ params }: SimProps) {
         <>
           <Segmented label="Integral" value={id} options={(Object.keys(PARTS_CASES) as PartsCase[]).map((v) => ({ value: v, label: PARTS_CASES[v].label }))} onChange={(v) => { setId(v); setB(PARTS_CASES[v].b0); }} />
           <Slider label={<>Upper limit <Tex latex="b" /></>} value={b} min={C.bRange[0]} max={C.bRange[1]} step={0.01} onChange={setB} />
-          <Note><Tex latex={`\\int_{${C.a}}^{${fmt(b, 2)}} ${C.integrand}\\,dx = \\Big[uv\\Big] - \\int v\\,du = ${fmt(R.uv, 3)} - ${fmt(R.I2, 3)} = ${fmt(R.I1, 3)}`} /></Note>
+          <Note><Tex fit latex={`\\int_{${C.a}}^{${fmt(b, 2)}} ${C.integrand}\\,dx = \\Big[uv\\Big] - \\int v\\,du = ${fmt(R.uv, 3)} - ${fmt(R.I2, 3)} = ${fmt(R.I1, 3)}`} /></Note>
           <Note tone="muted">Plot the point (v, u) as x runs from {C.a} to b. The <span className="font-semibold text-math">purple</span> region under the curve is ∫u dv, the integral you want. The <span className="font-semibold text-chem">orange</span> region beside it is ∫v du, usually easier. Together they make the dashed rectangle, uv. Antiderivative: <Tex latex={C.ans} />.</Note>
         </>
       }

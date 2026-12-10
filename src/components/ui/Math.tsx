@@ -49,7 +49,9 @@ export function Math({ latex, display = false, fit = display, className }: { lat
     const apply = () => {
       i.style.fontSize = "";
       // Inline math sizes to its own content, so compare against the space its line has.
-      const avail = display ? o.clientWidth : (o.parentElement?.clientWidth ?? o.clientWidth);
+      const par = o.parentElement;
+      const pad = par ? parseFloat(getComputedStyle(par).paddingLeft) + parseFloat(getComputedStyle(par).paddingRight) : 0;
+      const avail = display ? o.clientWidth : par ? par.clientWidth - pad : o.clientWidth;
       const natural = i.scrollWidth;
       if (avail > 0 && natural > avail + 2) {
         // Several formulas on one line: stack them instead of shrinking a lot.

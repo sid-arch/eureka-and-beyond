@@ -107,7 +107,7 @@ export function AreaBetween({ params }: SimProps) {
           {orients.length > 1 && <Segmented<Orient> label="Strips" value={orient} options={orients.map((k) => ({ value: k, label: k === "vertical" ? "Vertical (dx)" : "Horizontal (dy)" }))} onChange={setO} />}
           <Slider label="Number of strips" value={n} min={1} max={40} step={1} onChange={setN} />
           <Slider label={<>Sample strip at <Tex latex={v} /></>} value={pos} min={0} max={1} step={0.005} format={() => fmt(tp, 3)} onChange={setPos} />
-          <Note><Tex latex={`A = ${S.setup} = ${C.exactTex}`} /></Note>
+          <Note><Tex fit latex={`A = ${S.setup} = ${C.exactTex}`} /></Note>
           {S.splits.length > 0 && <Note tone="muted">The dashed line marks where the {orient === "vertical" ? "top or bottom" : "right or left"} boundary changes, so the integral splits there.</Note>}
         </>
       }
@@ -214,7 +214,7 @@ export function RevolveAxis({ params }: SimProps) {
           <Segmented label="Region" value={id} options={(Object.keys(REV_CASES) as RevCase[]).map((v) => ({ value: v, label: REV_CASES[v].label }))} onChange={(v) => { setId(v); setK(REV_CASES[v].k0); setXs((REV_CASES[v].a + REV_CASES[v].b) / 2); }} />
           <Slider label={<>Axis of rotation <Tex latex="y = k" /></>} value={k} min={C.kRange[0]} max={C.kRange[1]} step={0.25} onChange={setK} />
           <Slider label={<>Slice at <Tex latex="x" /></>} value={xs} min={C.a} max={C.b} step={(C.b - C.a) / 100} onChange={setXs} />
-          <Note><Tex latex={`V = \\pi\\int_{${C.a}}^{${C.b}} \\left(R(x)^2 - r(x)^2\\right)dx`} /></Note>
+          <Note><Tex fit latex={`V = \\pi\\int_{${C.a}}^{${C.b}} \\left(R(x)^2 - r(x)^2\\right)dx`} /></Note>
           <Note tone="muted">Radii are distances to the axis: <span className="font-semibold text-success">R</span> to the farther boundary, <span className="font-semibold text-physics">r</span> to the nearer one. When the region touches the axis all the way along, r = 0 and the washer is a disc.</Note>
         </>
       }
@@ -287,7 +287,7 @@ export function ArcLength({ params }: SimProps) {
           <Segmented label="Curve" value={id} options={(Object.keys(ARC_CASES) as ArcCase[]).map((v) => ({ value: v, label: ARC_CASES[v].label }))} onChange={(v) => { setId(v); setT(ARC_CASES[v].T0); }} />
           <Slider label={C.tVar === "b" ? <>Right end <Tex latex="b" /></> : <>End time <Tex latex="T" /></>} value={T} min={C.Trange[0]} max={C.Trange[1]} step={0.01} onChange={setT} />
           <Slider label="Polygon segments" value={n} min={1} max={64} step={1} onChange={setN} />
-          <Note><Tex latex={`L = ${C.integral}`} /></Note>
+          <Note><Tex fit latex={`L = ${C.integral}`} /></Note>
           {id === "circle" && T > 2 * Math.PI + 1e-6 && <p className="text-sm font-semibold text-chem">Past t = 2π the circle is traced a second time: the integral now counts distance traveled, more than the circle's length 2π.</p>}
         </>
       }
@@ -370,7 +370,7 @@ export function PolarArea({ params }: SimProps) {
         <>
           <Segmented label="Region" value={id} options={(Object.keys(POLAR_CASES) as PolarCase[]).map((v) => ({ value: v, label: POLAR_CASES[v].label }))} onChange={(v) => { setId(v); setF(1); }} />
           <Slider label={<>Sweep <Tex latex="\theta" /></>} value={f0} min={0} max={1} step={0.005} format={() => deg(th)} onChange={setF} />
-          <Note><Tex latex={`A = ${C.setup} = ${C.exactTex}`} /></Note>
+          <Note><Tex fit latex={`A = ${C.setup} = ${C.exactTex}`} /></Note>
           <Note tone="muted">{C.note} The orange segment runs from the inner curve to the outer one along the ray at angle θ.</Note>
         </>
       }

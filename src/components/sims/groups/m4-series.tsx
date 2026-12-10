@@ -166,7 +166,7 @@ export function SeriesTests({ params }: SimProps) {
           <Segmented label="Test" value={test} options={(Object.keys(SERIES_TESTS) as TestKind[]).map((v) => ({ value: v, label: SERIES_TESTS[v].label }))} onChange={(v) => { setTest(v); setSid(firstOf(v)); }} />
           <Segmented label="Series" value={sid} options={Object.keys(SERIES_TESTS[test].series).map((k) => ({ value: k, label: SERIES_TESTS[test].series[k].label }))} onChange={setSid} />
           <Slider label="Number of terms" value={N} min={2} max={80} step={1} onChange={setN} />
-          <Note><Tex latex={S.fTex ? `${S.tex},\\quad ${S.fTex}` : S.tex} /></Note>
+          <Note><Tex fit latex={S.fTex ? `${S.tex},\\quad ${S.fTex}` : S.tex} /></Note>
           {S.bench && <p className="text-sm">{S.bench.how}.</p>}
           <p className="text-sm font-semibold">{S.verdict}</p>
         </>

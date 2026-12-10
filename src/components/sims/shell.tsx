@@ -47,9 +47,9 @@ export function SimShell({
   const id = useId();
   return (
     <figure className="card overflow-clip" style={{ ["--accent" as string]: s.cssVar }} aria-label={title}>
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="grid-paper sim-visual relative flex min-w-0 items-center border-b border-line bg-canvas lg:border-b-0 lg:border-r"><div className="w-full">{visual}</div></div>
-        <div className="flex flex-col gap-4 p-4 sm:p-5">
+        <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <span className={cx("inline-flex items-center gap-1.5 text-xs font-bold", s.text)}>
               <s.Icon aria-hidden className="size-3.5" /> Simulation

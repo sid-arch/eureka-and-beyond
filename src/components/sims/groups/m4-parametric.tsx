@@ -99,8 +99,8 @@ export function ParametricMotion({ params }: SimProps) {
           <Segmented<Focus> label="Show" value={focus} options={[{ value: "slope", label: "Slope" }, { value: "concavity", label: "Concavity" }, { value: "vectors", label: "Vectors" }]} onChange={setFocus} />
           <Slider label={<>Parameter <Tex latex="t" /></>} value={t} min={P.tr[0]} max={P.tr[1]} step={0.01} onChange={(v) => { setT(v); setRunning(false); }} />
           <PlayPause running={running} onToggle={() => setRunning((r) => !r)} />
-          {focus === "slope" && <Note><Tex latex={`\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{${fmt(D.yp, 3)}}{${fmt(D.xp, 3)}}`} /></Note>}
-          {focus === "concavity" && <Note><Tex latex={`\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)}{dx/dt}`} /></Note>}
+          {focus === "slope" && <Note><Tex fit latex={`\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{${fmt(D.yp, 3)}}{${fmt(D.xp, 3)}}`} /></Note>}
+          {focus === "concavity" && <Note><Tex fit latex={`\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)}{dx/dt}`} /></Note>}
           <Note tone="muted">
             {focus === "vectors"
               ? <><span className="font-semibold text-physics">Blue arrow</span>: velocity, tangent to the path, its length is the speed. <span className="font-semibold text-chem">Orange arrow</span>: acceleration. Both are drawn at {P.vScale}× scale.</>
@@ -173,7 +173,7 @@ export function VectorIntegral({ params }: SimProps) {
           <Segmented label="Velocity" value={id} options={(Object.keys(VEC_CASES) as VecCase[]).map((v) => ({ value: v, label: VEC_CASES[v].label }))} onChange={(v) => { setId(v); setB(VEC_CASES[v].b0); }} />
           <Slider label={<>End time <Tex latex="b" /></>} value={b} min={C.bRange[0]} max={C.bRange[1]} step={0.01} onChange={setB} />
           <Slider label="Number of steps" value={n} min={1} max={60} step={1} onChange={setN} />
-          <Note><Tex latex={`\\mathbf{r}(b) = \\mathbf{r}(0) + \\int_0^{b} \\mathbf{v}(t)\\,dt = \\langle ${fmt(C.rx(0), 2)}, ${fmt(C.ry(0), 2)}\\rangle + \\langle ${fmt(dX, 3)}, ${fmt(dY, 3)}\\rangle`} /></Note>
+          <Note><Tex fit latex={`\\mathbf{r}(b) = \\mathbf{r}(0) + \\int_0^{b} \\mathbf{v}(t)\\,dt = \\langle ${fmt(C.rx(0), 2)}, ${fmt(C.ry(0), 2)}\\rangle + \\langle ${fmt(dX, 3)}, ${fmt(dY, 3)}\\rangle`} /></Note>
           <Note tone="muted"><span className="font-semibold text-chem">Orange arrows</span>: each is v(tᵢ)Δt, a small displacement. Placed head to tail they approximate the <span className="font-semibold text-math">purple path</span>; the <span className="font-semibold text-success">green arrow</span> is the exact displacement ∫v dt.</Note>
         </>
       }

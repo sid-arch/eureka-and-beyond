@@ -307,7 +307,7 @@ export function ChainRuleLinks({ params }: SimProps) {
           <Segmented label="Composition" value={id} options={(Object.keys(CHAIN_CASES) as ChainCase[]).map((v) => ({ value: v, label: CHAIN_CASES[v].label }))} onChange={(v) => { setId(v); setX(CHAIN_CASES[v].x0); }} />
           <Slider label={<>Input <Tex latex="x" /></>} value={x} min={C.xr[0]} max={C.xr[1] - dx} step={0.05} onChange={setX} />
           <Slider label={<>Step <Tex latex="\Delta x" /></>} value={dx} min={0.01} max={0.3} step={0.01} onChange={setDx} />
-          <Note><Tex latex={`\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx} = ${fmt(S.fp, 3)} \\times ${fmt(S.gp, 3)} = ${fmt(S.rate, 3)}`} /></Note>
+          <Note><Tex fit latex={`\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx} = ${fmt(S.fp, 3)} \\times ${fmt(S.gp, 3)} = ${fmt(S.rate, 3)}`} /></Note>
           <Note tone="muted">The bars under each line use one common magnification, so their lengths compare directly. A negative step means the interval is flipped.</Note>
         </>
       }
@@ -467,7 +467,7 @@ export function ImplicitTangents({ params }: SimProps) {
         <>
           <Segmented label="Curve" value={id} options={(Object.keys(IMP_CASES) as ImpCase[]).map((v) => ({ value: v, label: IMP_CASES[v].label }))} onChange={setId} />
           <Slider label="Move the point around the curve" value={deg} min={0} max={360} step={1} unit="°" onChange={setDeg} />
-          <Note><Tex latex={`\\frac{dy}{dx} = -\\frac{2x ${C.b === 0 ? "" : C.b > 0 ? "+ y" : "- y"}}{${C.b === 0 ? "" : C.b > 0 ? "x +" : "-x +"} ${2 * C.c}y}`} /></Note>
+          <Note><Tex fit latex={`\\frac{dy}{dx} = -\\frac{2x ${C.b === 0 ? "" : C.b > 0 ? "+ y" : "- y"}}{${C.b === 0 ? "" : C.b > 0 ? "x +" : "-x +"} ${2 * C.c}y}`} /></Note>
           <Note tone="muted"><span className="font-semibold text-success">Green dashed line</span>: numerator = 0. It meets the curve at the horizontal tangents. <span className="font-semibold text-chem">Orange dashed line</span>: denominator = 0, which meets it at the vertical tangents.</Note>
         </>
       }
