@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,15 @@ export default lesson({
     ]),
     callout("warning", "Pick the right pair of lines", r`In a figure with several lines, congruent angles prove parallel only the two lines that the transversal crosses to form those angles. Trace the angle's sides to see which lines they lie on.`),
     callout("application", "Where this shows up", r`Builders check that walls are parallel by measuring the angles a crossing beam makes with each. Surveyors verify that property lines are parallel the same way.`),
+    activity("transversal-angles", {
+      title: "Tilt a line until the angles prove it parallel",
+      params: { t: 65, tilt: 8, pair: "corresponding" },
+      steps: [
+        { title: "Not parallel", body: "Line m is tilted 8°. Corresponding angles ∠1 and ∠5 differ (115° and 123°), so the lines are not parallel.", params: { t: 65, tilt: 8, pair: "corresponding", which: 0 } },
+        { title: "Make them match", body: "With the tilt at 0°, ∠1 = ∠5 = 115°. By the Converse of the Corresponding Angles Postulate, ℓ ∥ m.", params: { t: 65, tilt: 0, pair: "corresponding", which: 0 } },
+        { title: "Same-side interior test", body: "If same-side interior angles add to 180°, the lines are parallel. With a −5° tilt, ∠4 + ∠6 is 115° + 70° = 185°, so they are not.", params: { t: 65, tilt: -5, pair: "same-side", which: 1 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Alternate interior angles measure $(3x + 12)^\circ$ and $(5x - 20)^\circ$. What value of $x$ makes the lines parallel?`, 16, {}, ["The lines are parallel exactly when alternate interior angles are congruent, so set the angles equal.", "Solve $3x + 12 = 5x - 20$ for $x$."], r`$2x = 32$, $x = 16$.`),

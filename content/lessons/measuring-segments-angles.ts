@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,16 @@ export default lesson({
     ]),
     callout("warning", "Name angles with the vertex in the middle", r`$\angle ABC$ and $\angle CBA$ are the same angle, but $\angle BAC$ is a different one, with vertex $A$. Use a single letter like $\angle B$ only when just one angle has that vertex.`),
     callout("application", "Where this shows up", r`Carpenters split boards with segment addition, surveyors measure angles with theodolites, and a protractor works because angle measure behaves like a number line wrapped around the vertex.`),
+    activity("measure-lab", {
+      title: "Segment and Angle Addition: drag the points and rays",
+      params: { mode: "segment" },
+      steps: [
+        { title: "Segment Addition", body: "A is at −6, B at 1 and C at 7. AB = 7 and BC = 6, so AC = 13.", params: { mode: "segment", a: -6, b: 1, c: 7 } },
+        { title: "A midpoint", body: "Move B to 0.5, the midpoint of AC. Now AB = BC = 6.5.", params: { mode: "segment", a: -6, b: 0.5, c: 7 } },
+        { title: "Angle Addition", body: "Ray OB lies inside ∠AOC, so 55° + 65° = 120°. ∠AOC is obtuse.", params: { mode: "angle", r1: 20, r2: 75, r3: 140 } },
+        { title: "An angle bisector", body: "With OB at 80°, ∠AOB = ∠BOC = 60°, so OB bisects ∠AOC.", params: { mode: "angle", r1: 20, r2: 80, r3: 140 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`On a number line, $P$ is at $-4$ and $Q$ is at $7$. Find $PQ$.`, 11, {}, ["Distance on a number line is $|a - b|$.", "Substitute the coordinates: $|-4 - 7|$."], r`$|-4 - 7| = 11$.`),

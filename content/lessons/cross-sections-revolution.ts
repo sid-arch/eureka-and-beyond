@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,16 @@ export default lesson({
     ], r`Rotating about the leg of length 3 instead gives a cone with $r = 4$, $h = 3$ and volume $16\pi$, a different solid.`),
     callout("tip", "Visualize with real objects", r`Cut a potato or clay shape, or spin a paper triangle taped to a pencil. Seeing the cross section once makes these questions much easier.`),
     callout("application", "Where this shows up", r`CT and MRI scans are stacks of cross sections. Pottery wheels and lathes make solids of revolution, and engineers use cross-section areas to compute beam strength and pipe flow.`),
+    activity("cross-section-solids", {
+      title: "Slice solids and spin shapes",
+      params: { mode: "slice", solid: "cone" },
+      steps: [
+        { title: "Slice a cone across", body: "A plane parallel to the base cuts a circle that shrinks toward the apex.", params: { mode: "slice", solid: "cone", dir: "horizontal", t: 0.6 } },
+        { title: "Slice a cone vertically", body: "Through the axis the section is a triangle; off the axis it is bounded by a hyperbola.", params: { mode: "slice", solid: "cone", dir: "vertical", t: 0 } },
+        { title: "Slice a pyramid", body: "A vertical plane off center gives a trapezoid.", params: { mode: "slice", solid: "pyramid", dir: "vertical", t: 0.4 } },
+        { title: "Revolve a triangle", body: "Spin a right triangle with legs 3 and 6 around the 6 leg: a cone of volume ⅓π(3²)(6) = 18π ≈ 56.55.", params: { mode: "revolve", profile: "triangle", r: 3, h: 6 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`What is the cross section of a sphere cut by any plane through it?`, ["Square", "Circle", "Ellipse", "Triangle"], 1, ["Imagine slicing an orange with a straight knife at any angle. What shape is the cut face?"], r`Always a circle.`),

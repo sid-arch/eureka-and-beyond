@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,22 @@ export default lesson({
       [r`x^4 + 8x^3 + 24x^2 + 32x + 16`, ""],
     ], r`Check at $x = 1$: $3^4 = 81$ and $1 + 8 + 24 + 32 + 16 = 81$.`),
     callout("application", "Where this shows up", r`Engineers rewrite transfer functions as quotient plus remainder to separate long-run behavior from short-lived effects.`),
+    activity("polynomial-zeros", {
+      title: "Factored form reveals zeros and end behavior",
+      params: { a: 0.25, r1: -3, m1: 1, r2: 1, m2: 2, r3: 4, m3: 1 },
+      steps: [
+        { title: "Zeros and multiplicity", body: "0.25(x + 3)(x − 1)²(x − 4): zeros −3, 1, 4. At 1 (even power) the graph touches.", params: { a: 0.25, r1: -3, m1: 1, r2: 1, m2: 2, r3: 4, m3: 1 } },
+        { title: "End behavior", body: "Degree 4 with a positive leading factor rises at both ends; make it negative and both ends fall.", params: { a: -0.25, r1: -3, m1: 1, r2: 1, m2: 2, r3: 4, m3: 1 } },
+      ],
+    }),
+    activity("rational-graph", {
+      title: "Quotient plus remainder: y = k + a/(x − h)",
+      params: { a: 2, h: 1, k: -1 },
+      steps: [
+        { title: "Division form", body: "(−x + 3)/(x − 1) = −1 + 2/(x − 1). The quotient −1 is the horizontal asymptote; the remainder term shrinks for large x.", params: { a: 2, h: 1, k: -1 } },
+        { title: "Another quotient", body: "(3x − 4)/(x − 2) = 3 + 2/(x − 2).", params: { a: 2, h: 2, k: 3 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`In the expansion of $(x + 1)^3$, what is the coefficient of $x$?`, 3, {}, ["Use Pascal's triangle or the binomial theorem.", "Expand $(x + 1)^3 = (x + 1)(x^2 + 2x + 1)$ and collect the x terms."], r`$x^3 + 3x^2 + 3x + 1$.`),

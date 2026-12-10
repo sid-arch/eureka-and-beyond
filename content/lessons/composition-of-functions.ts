@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
       [r`h = f \circ g`, ""],
     ]),
     callout("application", "Where this shows up", r`Unit conversions chain as compositions (inches → centimeters → meters), a discount then a tax is a composition, and computer programs pass one function's output into another constantly.`),
+    activity("function-machine", {"title": "Follow an input through f(g(x))", "params": {"mode": "compose", "pair": "A", "x": 1}, "steps": [{"title": "Inner function first", "body": "With f(x) = x² and g(x) = x + 2, start at x = 1: g(1) = 3.", "params": {"mode": "compose", "pair": "A", "x": 1}}, {"title": "Output becomes input", "body": "Slide across to y = x to move 3 onto the x-axis, then up to f: f(3) = 9.", "params": {"mode": "compose", "pair": "A", "x": 1}}, {"title": "Order matters", "body": "f(g(x)) = (x + 2)² but g(f(x)) = x² + 2. Switch the order and compare values.", "params": {"mode": "compose", "pair": "A", "x": 1}}, {"title": "Domain of a composition", "body": "f(x) = √x and g(x) = x − 3: f(g(x)) = √(x − 3) needs x ≥ 3. Try x = 2.", "params": {"mode": "compose", "pair": "B", "x": 2}}]}),
   ],
   questions: [
     num(1, r`$f(x) = x + 4$, $g(x) = 3x$. Find $f(g(2))$.`, 10, {}, ["Work from the inside out: evaluate $g(2)$ first.", "$g(2) = 3 \\cdot 2 = 6$. Now put 6 into f."], r`$g(2) = 6$, $f(6) = 10$.`),

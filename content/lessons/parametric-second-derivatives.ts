@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ]),
     callout("warning", "Not the ratio of second derivatives", r`$\frac{d^2y}{dx^2} \ne \frac{y''(t)}{x''(t)}$. For $x = t^2$, $y = t^3 - 3t$ at $t = 1$ that ratio is 3, not the correct $\frac{3}{2}$.`),
     callout("application", "Where this shows up", r`Concavity of a parametric path tells which way a vehicle is turning, which matters in designing safe road and track curves.`),
+    activity("parametric-motion", {"title": "Concavity of a parametric curve", "params": {"case": "cubic", "focus": "concavity", "t": 1}, "steps": [{"title": "At t = 1", "body": "d²y/dx² = 3/2 > 0: concave up. The wrong ratio y″/x″ gives 3.", "params": {"case": "cubic", "focus": "concavity", "t": 1}}, {"title": "Negative t", "body": "For t < 0, dx/dt < 0 and the curve is concave down.", "params": {"case": "cubic", "focus": "concavity", "t": -1}}, {"title": "An ellipse", "body": "On the top half of the ellipse the curve is concave down; on the bottom half, concave up.", "params": {"case": "ellipse", "focus": "concavity", "t": 1.2}}]}),
   ],
   questions: [
     num(1, r`$x = t$, $y = t^3$. Find $\frac{d^2y}{dx^2}$ at $t = 2$.`, 12, {}, ["Since x = t, derivatives with respect to x are the same as with respect to t.", "Differentiate $y = t^3$ twice, then substitute t = 2."], r`With $x = t$, it's just $6t$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,15 @@ export default lesson({
       [r`\cos 2\theta = \tfrac{9}{25} - \tfrac{16}{25} = -\tfrac{7}{25}`, r`Check: $\left(\frac{24}{25}\right)^2 + \left(\frac{7}{25}\right)^2 = 1$. ✓`],
     ]),
     callout("application", "Where this shows up", r`A projectile's range $R = \frac{v^2\sin 2\theta}{g}$ uses a double angle; it's largest when $2\theta = 90^\circ$, so a $45^\circ$ launch goes farthest (ignoring air resistance).`),
+    activity("angle-sum-formulas", {
+      title: "Double an angle: sin 2θ and cos 2θ",
+      params: { mode: "double", a: 30 },
+      steps: [
+        { title: "sin 2θ", body: "θ = 30°: 2 sin 30° cos 30° = √3/2 = sin 60°.", params: { mode: "double", a: 30 } },
+        { title: "Three forms of cos 2θ", body: "cos²θ − sin²θ, 2cos²θ − 1 and 1 − 2sin²θ all give cos 120° = −0.5 at θ = 60°.", params: { mode: "double", a: 60 } },
+        { title: "Not double the value", body: "sin 2θ is not 2 sin θ: at θ = 45°, sin 90° = 1 while 2 sin 45° ≈ 1.41.", params: { mode: "double", a: 45 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`Which equals $2\sin 15^\circ\cos 15^\circ$?`, [r`$\sin 30^\circ$`, r`$\cos 30^\circ$`, r`$\sin 15^\circ$`, r`$2\sin 30^\circ$`], 0, ["Recall the double-angle formula $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.", "Here θ = 15°. What is 2θ?"], r`$\sin 30^\circ = \frac{1}{2}$.`),

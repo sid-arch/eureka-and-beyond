@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -33,6 +33,16 @@ export default lesson({
     ]),
     callout("warning", "Use the whole secant", r`In the secant formulas, multiply the outside part by the entire secant (outside part plus the chord inside), not by the inside part alone.`),
     callout("application", "Where this shows up", r`A belt around two pulleys runs along tangent lines. The distance to the horizon from height $h$ above Earth (radius $R$) comes from the tangent-radius right triangle: $d = \sqrt{(R + h)^2 - R^2}$.`),
+    activity("chord-secant-tangent", {
+      title: "Tangents, chords and secants: products that stay equal",
+      params: { mode: "tangent" },
+      steps: [
+        { title: "Tangent ⊥ radius", body: "Each tangent meets its radius at 90°, and the two tangent segments from P are equal.", params: { mode: "tangent" } },
+        { title: "Intersecting chords", body: "AE · EB = CE · ED, whatever directions the chords take.", params: { mode: "chords" } },
+        { title: "Two secants", body: "Outside part times whole secant: PA · PB = PC · PD.", params: { mode: "secants" } },
+        { title: "Secant and tangent", body: "PT² = PA · PB.", params: { mode: "secant-tangent" } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A tangent from $P$ touches circle $O$ at $T$. $OT = 8$ and $PT = 15$. Find $PO$.`, 17, {}, ["A tangent is perpendicular to the radius at the point of tangency, so there is a right angle at T.", "$PO$ is the hypotenuse: compute $\\sqrt{8^2 + 15^2}$."], r`$\sqrt{64 + 225} = 17$.`),

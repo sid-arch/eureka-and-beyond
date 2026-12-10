@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,7 @@ export default lesson({
     callout("tip", "Keep units visible", r`Write the units at every step. Most scale errors are unit errors, such as mixing inches with feet or centimeters with kilometers.`),
     callout("warning", "Area is not multiplied by the scale", r`If every length is doubled, the area is multiplied by $2^2 = 4$, not 2. A model built at 1 : 10 has $\frac{1}{100}$ of the area and $\frac{1}{1000}$ of the volume of the real object.`),
     callout("application", "Where this shows up", r`Architects, engineers, model builders and anyone reading a hiking map use scales. A 1 : 24 model car that is 18.5 cm long represents a car $18.5 \times 24 = 444$ cm, about 4.4 m, long.`),
+    activity("scale-drawing", {"title": "Draw a room to scale on centimetre paper", "params": {"s": 2, "length": 12, "width": 8}, "steps": [{"title": "Read the scale", "body": "1 cm : 2 m means each centimetre on paper is 2 m. A 12 m wall is 6 cm.", "params": {"s": 2, "length": 12, "width": 8}}, {"title": "Too big", "body": "At 1 cm : 0.5 m the room needs 24 cm of paper: choose a smaller scale.", "params": {"s": 0.5, "length": 12, "width": 8}}, {"title": "Areas scale by the square", "body": "At 1 cm : 4 m each square centimetre is 16 m²: area scales by 4², not 4.", "params": {"s": 4, "length": 20, "width": 16}}]}),
   ],
   questions: [
     num(1, r`A map scale is 1 cm : 15 km. Two cities are 6 cm apart on the map. What is the actual distance in km?`, 90, { unit: "km" }, ["Each centimeter on the map stands for 15 km.", "6 cm on the map: multiply 6 by 15."], r`$6 \times 15 = 90$ km.`),

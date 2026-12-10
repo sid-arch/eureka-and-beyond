@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,7 @@ export default lesson({
     callout("warning", "Subtract every term", r`The most common error is changing only the first sign: $(x^2 + 3x) - (x^2 - 5x)$ is $x^2 + 3x - x^2 + 5x = 8x$, not $-2x$.`),
     callout("tip", "Vertical format", r`For long polynomials, line up like terms in columns, leaving gaps for missing powers. Then add each column, or change all the signs of the bottom row and add when subtracting.`),
     callout("application", "Where this shows up", r`A company's profit is revenue minus cost. If revenue is $-2x^2 + 90x$ and cost is $15x + 300$, profit is $-2x^2 + 75x - 300$. Polynomial arithmetic is how such formulas are combined.`),
+    activity("algebra-tiles", {"title": "Add and subtract polynomials with algebra tiles", "params": {"op": "subtract", "p2": 3, "p1": 2, "p0": -4, "q2": 1, "q1": -3, "q0": 2}, "steps": [{"title": "As written", "body": "Two trinomials: 3x² + 2x − 4 minus (x² − 3x + 2). Every tile shape is a different kind of term.", "params": {"op": "subtract", "stage": "written", "p2": 3, "p1": 2, "p0": -4, "q2": 1, "q1": -3, "q0": 2}}, {"title": "Flip the second polynomial", "body": "Subtracting means adding the opposite: every tile of the second polynomial changes color, including the −3x, which becomes +3x.", "params": {"op": "subtract", "stage": "grouped", "p2": 3, "p1": 2, "p0": -4, "q2": 1, "q1": -3, "q0": 2}}, {"title": "Simplify", "body": "Zero pairs cancel and like tiles combine: 2x² + 5x − 6, a degree-2 trinomial.", "params": {"op": "subtract", "stage": "simplified", "p2": 3, "p1": 2, "p0": -4, "q2": 1, "q1": -3, "q0": 2}}, {"title": "Adding instead", "body": "Adding the same polynomials keeps the second one's signs: 4x² − x − 2. Compare the two results.", "params": {"op": "add", "stage": "simplified", "p2": 3, "p1": 2, "p0": -4, "q2": 1, "q1": -3, "q0": 2}}]}),
   ],
   questions: [
     num(1, r`What is the degree of $6x^4 - x^2 + 9$?`, 4, {}, ["The highest exponent."], r`4.`),

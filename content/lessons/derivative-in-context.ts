@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,7 @@ export default lesson({
     ]),
     callout("warning", "Rate vs amount", r`$V(3)$ is an amount (liters). $V'(3)$ is a rate (liters per minute). Mixing them up is the most common error.`),
     callout("application", "Where this shows up", r`Economists call derivatives "marginal" quantities; physicians read the rate of change of a drug level, not just the level, to adjust doses.`),
+    activity("rate-in-context", {"title": "Interpret f′(a) with units", "params": {"case": "tank", "a": 3}, "steps": [{"title": "A draining tank", "body": "V′(3) = −2: at 3 minutes after noon, the water is decreasing at 2 liters per minute. That is a rate, not an amount.", "params": {"case": "tank", "a": 3}}, {"title": "Zero rate", "body": "At t = 2 min, V′ = 0: the amount is momentarily not changing, at its maximum.", "params": {"case": "tank", "a": 2}}, {"title": "Marginal cost", "body": "C′(200) = 11: the 201st item costs about 11 dollars.", "params": {"case": "cost", "a": 200}}]}),
   ],
   questions: [
     mc(1, r`$h(t)$ is a plant's height in cm, $t$ in days. The units of $h'(t)$ are…`, ["cm", "days", "cm per day", "days per cm"], 2, ["A derivative's units are output units per input unit. Which variable is the output here, and which is the input?"], r`Output units per input unit.`),

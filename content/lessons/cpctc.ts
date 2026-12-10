@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,15 @@ export default lesson({
     ]),
     callout("warning", "Prove congruence first", r`You can't use CPCTC until the triangles are proved congruent. And the parts must correspond: check the order in your congruence statement.`),
     callout("application", "Where this shows up", r`Engineers confirm two braces are the same length by showing they belong to congruent triangles. The same reasoning proves most properties of parallelograms, kites and rhombuses in the next unit.`),
+    activity("congruence-builder", {
+      title: "Congruent triangles: every corresponding part matches",
+      params: { crit: "SAS", b: 6, c: 7, A: 50 },
+      steps: [
+        { title: "Prove congruence first", body: "SAS gives △ABC ≅ △DEF. Compare the readouts: all six pairs of corresponding parts match.", params: { crit: "SAS", b: 6, c: 7, A: 50 } },
+        { title: "Then use the parts", body: "Change the given parts and the triangles stay congruent. The unmarked angles and side agree too: that's CPCTC.", params: { crit: "ASA", A: 40, B: 75, c: 6 } },
+        { title: "Not congruent, no CPCTC", body: "SSA can give two different triangles, so their other parts need not match.", params: { crit: "SSA", A: 35, b: 8, a: 5 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`What does CPCTC let you conclude?`, ["That two triangles are congruent", "That corresponding parts of congruent triangles are congruent", "That angles sum to 180°", "That triangles are similar"], 1, ["Spell out the acronym: Corresponding Parts of Congruent Triangles are Congruent.", "CPCTC is used after the triangles are already proven congruent. What does it then tell you about their parts?"], r`It's used after congruence is established.`),

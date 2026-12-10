@@ -1,4 +1,4 @@
-import { callout, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -33,6 +33,7 @@ export default lesson({
     callout("tip", "How many solutions?", r`After isolating, $(\ldots)^2 = k$ has two real solutions if $k > 0$, one if $k = 0$, and none if $k < 0$. Graphically: the parabola $y = (x - h)^2$ meets the line $y = k$ twice, once or not at all.`),
     callout("warning", "Don't forget ±", r`Writing only $x = 4$ for $x^2 = 16$ loses the solution $x = -4$. The symbol $\sqrt{16}$ means only 4, so you add the $\pm$ yourself when solving.`),
     callout("application", "Where this shows up", r`A rock dropped from 64 ft has height $h = 64 - 16t^2$. It lands when $16t^2 = 64$, so $t^2 = 4$ and $t = 2$ s (the negative root makes no sense for time). The area of a square, $A = s^2$, also gives $s = \sqrt{A}$.`),
+    activity("vertex-explorer", {"title": "See both square roots as the zeros of a parabola", "params": {"a": 1, "h": 1, "k": -4}, "steps": [{"title": "Two solutions", "body": "(x − 1)² = 4 is the same as (x − 1)² − 4 = 0: zeros at 1 + 2 and 1 − 2, so x = 3 or x = −1.", "params": {"a": 1, "h": 1, "k": -4}}, {"title": "Irrational answers", "body": "x² = 2 gives x = ±√2 ≈ ±1.41.", "params": {"a": 1, "h": 0, "k": -2}}, {"title": "One solution", "body": "(x + 2)² = 0 touches the axis once: x = −2.", "params": {"a": 1, "h": -2, "k": 0}}, {"title": "No real solution", "body": "(x + 2)² = −3: a square cannot be negative, and the parabola never reaches the x-axis.", "params": {"a": 1, "h": -2, "k": 3}}]}),
   ],
   questions: [
     short(1, r`Solve $x^2 = 81$. Enter both solutions, smaller first.`, ["-9,9"], ["Take the square root of both sides, remembering ±.", "Two numbers square to 81."], r`$x = \pm 9$.`),

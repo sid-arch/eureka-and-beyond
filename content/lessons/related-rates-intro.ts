@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ]),
     callout("warning", "Differentiate before substituting", r`If you plug in $r = 5$ first, $A = 25\pi$ is a constant and its derivative is 0. Values that change must stay variables until after differentiating.`),
     callout("application", "Where this shows up", r`Air traffic controllers compute how fast the distance between two planes is changing from each plane's speed: a related-rates calculation.`),
+    activity("related-rates", {"title": "Rates linked by an equation", "params": {"case": "ripple", "rate": 2, "t": 2}, "steps": [{"title": "A ripple", "body": "The radius grows at 2 cm/s. When r = 5 cm, dA/dt = 2π(5)(2) = 20π ≈ 62.8 cm²/s.", "params": {"case": "ripple", "rate": 2, "t": 2}}, {"title": "Later", "body": "The radius rate is the same, but the area rate keeps growing with r.", "params": {"case": "ripple", "rate": 2, "t": 6}}, {"title": "A balloon", "body": "Air goes in at a steady rate, but dr/dt shrinks as the balloon gets bigger.", "params": {"case": "balloon", "rate": 100, "t": 20}}]}),
   ],
   questions: [
     num(2, r`A balloon's radius grows at 0.5 cm/s. How fast is its volume growing, in cm³/s, when $r = 3$ cm? ($V = \frac{4}{3}\pi r^3$.) Round to two decimal places.`, 56.55, { tolerance: 0.02, unit: "cm³/s" }, ["Differentiate $V = \\frac{4}{3}\\pi r^3$ with respect to $t$, using the chain rule on $r$.", "$\\frac{dV}{dt} = 4\\pi r^2\\frac{dr}{dt}$. Substitute $r = 3$ and $\\frac{dr}{dt} = 0.5$, then round."], r`$4\pi r^2 \frac{dr}{dt} = 4\pi(9)(0.5) = 18\pi \approx 56.55$.`),

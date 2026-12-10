@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,15 @@ export default lesson({
       [r`2 \text{ min} = \tfrac{1}{4} \text{ turn}`, "Halfway up: at the midline, 25 m."],
     ]),
     callout("application", "Where this shows up", r`Tides, daylight hours, heartbeats, sound waves and alternating current are all periodic. Engineers and scientists describe them by period (or frequency) and amplitude.`),
+    activity("sinusoid", {
+      title: "Amplitude, midline and period of a repeating pattern",
+      params: { A: 2, B: 1, C: 0, D: 0 },
+      steps: [
+        { title: "Amplitude and midline", body: "Max 5 and min 1 give midline (5 + 1)/2 = 3 and amplitude (5 − 1)/2 = 2.", params: { A: 2, B: 1, C: 0, D: 3 } },
+        { title: "Period", body: "B = 2 makes the pattern repeat every 2π/2 = π.", params: { A: 2, B: 2, C: 0, D: 3 } },
+        { title: "Predict far ahead", body: "Because the pattern repeats every period, the value at any input equals the value one, two or a hundred periods earlier.", params: { A: 2, B: 0.5, C: 0, D: 3 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A periodic function has maximum 18 and minimum 4. What is its amplitude?`, 7, {}, ["Amplitude is half the distance between the maximum and the minimum.", "Compute $\\frac{18 - 4}{2}$."], r`$\frac{18 - 4}{2} = 7$.`),

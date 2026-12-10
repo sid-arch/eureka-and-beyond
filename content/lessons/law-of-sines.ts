@@ -1,4 +1,4 @@
-import { callout, def, example, formula, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, formula, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,16 @@ export default lesson({
     ]),
     callout("warning", "Check the supplement", r`$\sin^{-1}$ only returns angles up to $90^\circ$, but $\sin B = \sin(180^\circ - B)$. In SSA problems always test whether $180^\circ - B$ also fits in the triangle.`),
     callout("application", "Where this shows up", r`Surveyors and navigators find distances to points they can't reach by measuring two angles and one baseline (triangulation). GPS and astronomy use the same idea on a larger scale.`),
+    activity("oblique-triangle", {
+      title: "Solve AAS triangles and the ambiguous SSA case",
+      params: { case: "AAS", A: 40, B: 60, a: 6 },
+      steps: [
+        { title: "AAS", body: "∠A = 40°, ∠B = 60°, a = 6. Then ∠C = 80° and a/sin A = 9.33 gives b ≈ 8.08 and c ≈ 9.19.", params: { case: "AAS", A: 40, B: 60, a: 6 } },
+        { title: "SSA: two triangles", body: "∠A = 35°, b = 8, a = 5. sin B = 8 sin 35°/5 ≈ 0.918, so B ≈ 66.6° or 113.4°.", params: { case: "SSA", A: 35, b: 8, a: 5 } },
+        { title: "SSA: no triangle", body: "With a = 4 the side is shorter than the height 8 sin 35° ≈ 4.59, so it never reaches the base.", params: { case: "SSA", A: 35, b: 8, a: 4 } },
+        { title: "SSA: one triangle", body: "With a = 9 > b, only one triangle fits.", params: { case: "SSA", A: 35, b: 8, a: 9 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`In $\triangle ABC$, $A = 50^\circ$, $B = 60^\circ$, $a = 10$. Find $b$ to the nearest hundredth.`, 11.31, { tolerance: 0.006 }, ["Law of sines: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$.", "$b = \\frac{10\\sin 60^\\circ}{\\sin 50^\\circ}$."], r`$\frac{8.660}{0.7660} \approx 11.31$.`),

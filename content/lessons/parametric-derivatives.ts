@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     ]),
     callout("tip", "Eliminating t", r`Sometimes you can remove $t$: $x = \cos t$, $y = \sin t$ gives $x^2 + y^2 = 1$. But the parametric form also tells you direction and speed, which the $xy$-equation loses.`),
     callout("application", "Where this shows up", r`A projectile's path is parametric: $x = v_0\cos\theta\,t$, $y = v_0\sin\theta\,t - 4.9t^2$. The slope $\frac{dy}{dx}$ gives its direction of travel at each moment.`),
+    activity("parametric-motion", {"title": "Slopes along a parametric curve", "params": {"case": "cubic", "focus": "slope", "t": 2}, "steps": [{"title": "Slope at t = 2", "body": "x = t², y = t³ − 3t: at t = 2 the point is (4, 2) and dy/dx = 9/4.", "params": {"case": "cubic", "focus": "slope", "t": 2}}, {"title": "Horizontal tangents", "body": "dy/dt = 0 at t = ±1: the green marks.", "params": {"case": "cubic", "focus": "slope", "t": 1}}, {"title": "Vertical tangent", "body": "dx/dt = 0 at t = 0: the curve turns around in x, at the orange mark.", "params": {"case": "cubic", "focus": "slope", "t": 0}}]}),
   ],
   questions: [
     num(1, r`$x = \cos t$, $y = \sin t$. Find $\frac{dy}{dx}$ at $t = \frac{\pi}{4}$.`, -1, {}, ["For parametric curves, $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$.", "Here $\\frac{dy}{dx} = \\frac{\\cos t}{-\\sin t}$. Substitute $t = \\frac{\\pi}{4}$."], r`$\frac{\cos t}{-\sin t} = -1$.`),

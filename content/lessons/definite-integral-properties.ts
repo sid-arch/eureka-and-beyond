@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,7 @@ export default lesson({
     ]),
     callout("warning", "No product rule for integrals", r`$\int fg \ne \int f \cdot \int g$. Linearity covers sums and constant multiples only.`),
     callout("application", "Where this shows up", r`Total energy used over a day is the sum of the integrals over each hour, which is additivity in action.`),
+    activity("integral-properties", {"title": "Split, reverse and scale integrals", "params": {"case": "abs", "a": -2, "b": 0, "c": 3}, "steps": [{"title": "Two triangles", "body": "The integral of |x| from −2 to 3 is the sum of two triangle areas: 2 + 4.5 = 6.5.", "params": {"case": "abs", "a": -2, "b": 0, "c": 3}}, {"title": "b outside the interval", "body": "Put b at 3.5, beyond c: the integral from b to c becomes negative, and the sum still equals the integral from a to c.", "params": {"case": "abs", "a": -2, "b": 3.5, "c": 3}}, {"title": "Constant multiple", "body": "Doubling the function doubles every integral.", "params": {"case": "abs", "a": -2, "b": 0, "c": 3, "k": 2}}, {"title": "Signed area", "body": "For 2 − x, area below the axis counts as negative: from 0 to 4 the pieces cancel to 0.", "params": {"case": "line", "a": 0, "b": 2, "c": 4}}]}),
   ],
   questions: [
     num(1, r`If $\int_1^4 g(x)\,dx = 6$, find $\int_1^4 3g(x)\,dx$.`, 18, {}, ["Constant multiples factor out of an integral.", "$\\int_1^4 3g(x)\\,dx = 3\\int_1^4 g(x)\\,dx$. Use the given value."], r`$3 \cdot 6$.`),

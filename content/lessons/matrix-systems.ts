@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,8 @@ export default lesson({
       [r`y = 3,\ x = 5`, r`Check the third equation: $10 + 15 + 2 = 27$. ✓`],
     ]),
     callout("application", "Where this shows up", r`Engineers solve systems with thousands of unknowns (circuit analysis, structural loads) by row reduction on computers; GPS receivers solve small systems many times per second.`),
+    activity("matrix-lab", {"title": "Solve AX = B by finding the point A sends to B", "params": {"mode": "solve", "a": 2, "b": 1, "c": 1, "d": 3, "p": 5, "q": 5}, "steps": [{"title": "The system as AX = B", "body": "2x + y = 5 and x + 3y = 5: A = [2 1; 1 3], B = (5, 5).", "params": {"mode": "solve", "a": 2, "b": 1, "c": 1, "d": 3, "p": 5, "q": 5}}, {"title": "X = A⁻¹B", "body": "A⁻¹ exists since det A = 5. X = (2, 1): A maps it onto B.", "params": {"mode": "solve", "a": 2, "b": 1, "c": 1, "d": 3, "p": 5, "q": 5}}, {"title": "Singular matrix", "body": "With det A = 0 there is no unique X: the system has no solution or infinitely many.", "params": {"mode": "solve", "a": 2, "b": 1, "c": 4, "d": 2, "p": 5, "q": 5}}]}),
+    activity("elimination-lines", {"title": "Row operations on the augmented matrix", "params": {"a1": 2, "b1": 1, "c1": 5, "a2": 1, "b2": 3, "c2": 5, "k1": 1, "k2": -2}}),
   ],
   questions: [
     mc(1, r`Which matrix equation represents $3x - y = 4$, $x + 2y = 5$?`, [r`$\begin{bmatrix} 3 & -1 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 4 \\ 5 \end{bmatrix}$`, r`$\begin{bmatrix} 3 & 1 \\ -1 & 2 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 4 \\ 5 \end{bmatrix}$`, r`$\begin{bmatrix} 4 \\ 5 \end{bmatrix}\begin{bmatrix} x & y \end{bmatrix}$`, r`$\begin{bmatrix} 3 & -1 & 4 \end{bmatrix}$`], 0, ["In $AX = B$, the rows of A hold each equation's x and y coefficients.", "The first row should be the coefficients of $3x - y$, and B holds the constants 4 and 5."], r`Coefficients by row.`),

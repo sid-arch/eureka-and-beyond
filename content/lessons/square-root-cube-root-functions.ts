@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -37,6 +37,7 @@ export default lesson({
     ]),
     callout("warning", "Always check radical equations", r`Squaring both sides can create solutions that don't satisfy the original equation, because $(-1)^2$ and $1^2$ are equal. Substitute every answer back into the original.`),
     callout("application", "Where this shows up", r`The time for a dropped object to fall $d$ meters is $t = \sqrt{d/4.9}$ seconds, a pendulum's period grows with $\sqrt{L}$, and the side of a cube with volume $V$ is $\sqrt[3]{V}$.`),
+    activity("parent-transform", {"title": "Transform the square root and cube root parent functions", "params": {"parent": "sqrt", "a": 1, "h": 2, "k": -1}, "steps": [{"title": "Parent √x", "body": "Key points (0, 0), (1, 1), (4, 2), (9, 3). Domain x ≥ 0.", "params": {"parent": "sqrt", "a": 1, "h": 0, "k": 0}}, {"title": "Shift", "body": "y = √(x − 2) − 1 starts at (2, −1): domain x ≥ 2, range y ≥ −1.", "params": {"parent": "sqrt", "a": 1, "h": 2, "k": -1}}, {"title": "Reflect and stretch", "body": "y = −2√(x + 3) opens downward from (−3, 0); range y ≤ 0.", "params": {"parent": "sqrt", "a": -2, "h": -3, "k": 0}}, {"title": "Cube root", "body": "∛x accepts negatives: domain and range are all real numbers.", "params": {"parent": "cbrt", "a": 1, "h": 1, "k": 2}}]}),
   ],
   questions: [
     mc(1, r`What is the domain of $f(x) = \sqrt{x + 5}$?`, [r`$x \ge 5$`, r`$x \ge -5$`, "All real numbers", r`$x > 0$`], 1, ["The expression under a square root must be nonnegative.", "Require $x + 5 \\ge 0$ and solve."], r`$x \ge -5$.`),

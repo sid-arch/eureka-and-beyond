@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -33,6 +33,16 @@ export default lesson({
     text(r`Summary of valid criteria: SSS, SAS, ASA, AAS, and HL for right triangles. Not valid: AAA (it proves similarity, not congruence) and SSA in general.`),
     callout("tip", "Mark the diagram first", r`Before choosing a criterion, mark every given congruence, plus shared sides (reflexive), vertical angles, and right angles from perpendicular lines. Then read the pattern of S's and A's around each triangle.`),
     callout("application", "Where this shows up", r`Surveyors use ASA to measure across rivers: measure a baseline and two angles on your side, build a congruent triangle on land, and measure its side instead.`),
+    activity("congruence-builder", {
+      title: "Build triangles from ASA, AAS and HL",
+      params: { crit: "ASA" },
+      steps: [
+        { title: "ASA", body: "Angles 50° and 60° with the included side c = 7 give one triangle.", params: { crit: "ASA", A: 50, B: 60, c: 7 } },
+        { title: "AAS", body: "Two angles and a non-included side also work: the third angle is forced to be 70°.", params: { crit: "AAS", A: 50, B: 60, a: 5 } },
+        { title: "HL", body: "In a right triangle, the hypotenuse (8) and a leg (5) fix the triangle: the other leg must be √39.", params: { crit: "HL", c: 8, a: 5 } },
+        { title: "No triangle", body: "Angles of 100° and 90° add to more than 180°, so the rays never meet.", params: { crit: "ASA", A: 100, B: 90, c: 5 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`Two angles and the side between them are congruent. Which criterion applies?`, ["SAS", "ASA", "AAS", "HL"], 1, ["Notice the side is included: it lies between the two angles.", "Write the letters in order around the triangle: angle, then side, then angle."], r`Angle-included side-angle: ASA.`),

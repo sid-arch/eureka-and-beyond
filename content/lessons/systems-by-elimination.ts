@@ -1,4 +1,4 @@
-import { callout, example, lesson, mc, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, mc, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -36,6 +36,7 @@ export default lesson({
     ]),
     callout("warning", "Multiply every term", r`When scaling an equation, multiply both sides completely, including the constant: $2(3x - 2y = 11)$ is $6x - 4y = 22$. Forgetting the 11 is a common slip.`),
     callout("application", "Where this shows up", r`A chemistry lab mixes a 10% acid solution with a 40% solution to make 30 L of a 20% solution: $x + y = 30$ and $0.10x + 0.40y = 6$. Multiplying the first by $-0.10$ and adding gives $0.30y = 3$, so $y = 10$ L and $x = 20$ L.`),
+    activity("elimination-lines", {"title": "Add the equations and watch the new line", "params": {"a1": 2, "b1": 3, "c1": 12, "a2": 4, "b2": -1, "c2": 10, "k1": 1, "k2": 3}, "steps": [{"title": "Any combination passes through the solution", "body": "Try different multipliers: the dashed line always goes through (3, 2).", "params": {"a1": 2, "b1": 3, "c1": 12, "a2": 4, "b2": -1, "c2": 10, "k1": 1, "k2": 1}}, {"title": "Eliminate y", "body": "Multiply the second equation by 3: 3y and −3y cancel, leaving 14x = 42, the vertical line x = 3.", "params": {"a1": 2, "b1": 3, "c1": 12, "a2": 4, "b2": -1, "c2": 10, "k1": 1, "k2": 3}}, {"title": "Multiply both", "body": "3x + 2y = 7 and 2x − 3y = 9: use 3 and 2 to eliminate y.", "params": {"a1": 3, "b1": 2, "c1": 7, "a2": 2, "b2": -3, "c2": 9, "k1": 3, "k2": 2}}, {"title": "Parallel lines", "body": "x + 2y = 4 and 2x + 4y = 3: eliminating x leaves 0 = −5, so no solution.", "params": {"a1": 1, "b1": 2, "c1": 4, "a2": 2, "b2": 4, "c2": 3, "k1": -2, "k2": 1}}]}),
   ],
   questions: [
     short(1, r`Solve $x + y = 9$ and $x - y = 1$. Enter as (x,y).`, ["(5,4)"], ["The y-terms have opposite coefficients.", "Add the equations: $2x = 10$. Then substitute x back to find y."], r`$2x = 10$, $x = 5$, $y = 4$.`),

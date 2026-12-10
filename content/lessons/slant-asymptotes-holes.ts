@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
       [r`\text{VA } x = -3,\ \text{HA } y = 1`, ""],
     ]),
     callout("application", "Where this shows up", r`Average-cost and efficiency curves often have slant asymptotes, describing how a quantity behaves almost linearly at large scale.`),
+    activity("rational-holes", {"title": "Holes, vertical and slant asymptotes", "params": {"degN": 2, "degD": 1, "n1": 1, "n2": -2, "d1": 3}, "steps": [{"title": "Slant asymptote", "body": "(x − 1)(x + 2)/(x − 3): the top is one degree higher, so dividing gives y = x + 4.", "params": {"degN": 2, "degD": 1, "n1": 1, "n2": -2, "d1": 3}}, {"title": "A hole", "body": "(x − 1)(x + 2)/(x − 1) simplifies to x + 2 with a hole at (1, 3).", "params": {"degN": 2, "degD": 1, "n1": 1, "n2": -2, "d1": 1}}, {"title": "Hole and asymptote", "body": "(x − 1)(x + 2)(x − 3)/((x − 1)(x + 1)): a hole at x = 1, a vertical asymptote at x = −1, and a slant asymptote.", "params": {"degN": 3, "degD": 2, "n1": 1, "n2": -2, "n3": 3, "d1": 1, "d2": -1}}, {"title": "Horizontal instead", "body": "Equal degrees give a horizontal asymptote at the ratio of leading coefficients.", "params": {"degN": 2, "degD": 2, "n1": 2, "n2": -2, "d1": 1, "d2": -3, "k": 2}}]}),
   ],
   questions: [
     short(2, r`Find the slant asymptote of $f(x) = \dfrac{x^2 + 3x + 5}{x + 1}$. Use the format y=mx+b.`, ["y=x+2"], ["The numerator's degree is one more, so divide; the quotient without the remainder is the slant asymptote.", "Divide $x^2 + 3x + 5$ by $x + 1$, by long division or synthetic division with −1."], r`$x + 2 + \frac{3}{x + 1}$, so $y = x + 2$.`),

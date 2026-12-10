@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -33,6 +33,15 @@ export default lesson({
     ]),
     callout("warning", "Order the sides", r`When testing SSS~, match smallest with smallest, middle with middle and largest with largest. Pairing them in another order can make similar triangles look non-similar.`),
     callout("application", "Where this shows up", r`Indirect measurement with shadows or mirrors goes back to Thales measuring the Great Pyramid. Cameras, pinhole projectors and the human eye form similar triangles between object and image.`),
+    activity("similarity-builder", {
+      title: "Test AA, SSS and SAS similarity",
+      params: { mode: "criteria" },
+      steps: [
+        { title: "AA", body: "∠D = 50° and ∠E = 70° match ∠A and ∠B, so △DEF ~ △ABC. All three side ratios equal 1.5.", params: { mode: "criteria", D: 50, E: 70, k: 1.5 } },
+        { title: "One angle off", body: "Change ∠E to 80°. The side ratios are no longer all equal, so the triangles are not similar.", params: { mode: "criteria", D: 50, E: 80, k: 1.5 } },
+        { title: "Indirect measurement", body: "A 1.6 m person casts a 2 m shadow while a tree casts 15 m. Similar triangles give the tree's height: 12 m.", params: { mode: "shadow", person: 1.6, pShadow: 2, tShadow: 15 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`Two triangles each have angles of $35^\circ$ and $80^\circ$. Are they similar?`, ["Yes, by AA", "No", "Only if a side matches", "Yes, by SSS"], 0, ["Two angles of a triangle determine the third, since they sum to 180°.", "The AA criterion needs two pairs of congruent angles. Do these triangles have them?"], r`Two pairs of congruent angles: AA.`),

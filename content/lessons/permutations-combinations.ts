@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,15 @@ export default lesson({
     ]),
     callout("warning", "Repetition changes things", r`The formulas assume no repetition. If repetition is allowed (like a PIN where digits may repeat), use the counting principle: $10^4 = 10{,}000$.`),
     callout("application", "Where this shows up", r`Password strength, lottery odds, scheduling tournaments, and genetics (combinations of alleles) all rely on counting.`),
+    activity("permutations-combinations", {
+      title: "List arrangements and group them",
+      params: { n: 4, r: 2, order: true },
+      steps: [
+        { title: "Order matters", body: "Choosing 2 of 4 letters in order: 4 × 3 = 12 permutations.", params: { n: 4, r: 2, order: true } },
+        { title: "Order doesn't matter", body: "AB and BA are the same group, so there are 12 / 2! = 6 combinations.", params: { n: 4, r: 2, order: false } },
+        { title: "Bigger groups", body: "Choosing 3 of 5: 60 permutations, but each group has 3! = 6 orders, so 10 combinations.", params: { n: 5, r: 3, order: true } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Evaluate $6!$.`, 720, {}, ["$6!$ means the product of whole numbers from 6 down to 1.", "Compute $6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1$."], r`$720$.`),

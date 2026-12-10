@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ], "An association doesn't prove that playing a sport causes the preference."),
     callout("warning", "Which total?", r`"What percent of athletes prefer mornings?" divides by the athletes' total (120). "What percent of morning-preferring students are athletes?" divides by the morning total (80): $\frac{54}{80} = 67.5\%$. The wording decides the denominator.`),
     callout("application", "Where this shows up", r`Medical studies compare outcome rates for treated and untreated groups, marketers compare purchase rates across age groups, and schools compare course choices by grade, all with two-way tables.`),
+    activity("two-way-mosaic", {"title": "Joint, marginal and conditional frequencies", "params": {"view": "row"}, "steps": [{"title": "Counts and margins", "body": "Row and column totals are the marginal frequencies; the grand total is 120.", "params": {"view": "counts"}}, {"title": "Joint relative frequency", "body": "Divide each cell by 120: 42/120 = 0.35 of students play a sport and sleep 8+ hours.", "params": {"view": "joint"}}, {"title": "Conditional", "body": "Within each row: 70% of athletes but only about 42% of non-athletes sleep 8+ hours. That gap suggests an association.", "params": {"view": "row"}}, {"title": "No association", "body": "When the conditional percentages match, the variables are not associated.", "params": {"view": "row", "a": 30, "b": 30, "c": 20, "d": 20}}]}),
   ],
   questions: [
     num(1, r`A survey of 200 students asked whether they play a sport and whether they prefer morning or evening classes: $\begin{array}{l|cc|c} & \text{Morning} & \text{Evening} & \text{Total} \\ \hline \text{Sport} & 54 & 66 & 120 \\ \text{No sport} & 26 & 54 & 80 \\ \hline \text{Total} & 80 & 120 & 200 \end{array}$. How many students prefer evening classes?`, 120, {}, ["Find the Evening column in the table.", "Look at the column total."], r`120.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -35,6 +35,7 @@ export default lesson({
     ]),
     callout("warning", "Don't drop the 1", r`Factoring $3x$ out of $3x^2 + 3x$ gives $3x(x + 1)$, not $3x(x)$. Each term must leave something behind, and dividing a term by itself leaves 1.`),
     callout("application", "Where this shows up", r`Factoring out a GCF simplifies formulas, such as $A = 2\pi r^2 + 2\pi rh = 2\pi r(r + h)$ for a cylinder's surface area, and it is the first step in solving many polynomial equations.`),
+    activity("gcf-factoring", {"title": "Factor out the GCF as the side of a rectangle", "params": {"mode": "gcf", "c1": 12, "e1": 3, "c2": 18, "e2": 2, "c3": -6, "e3": 1}, "steps": [{"title": "Find the GCF", "body": "12x³ + 18x² − 6x: the coefficients share 2 · 3 = 6 and every term has at least x¹, so the GCF is 6x.", "params": {"mode": "gcf", "c1": 12, "e1": 3, "c2": 18, "e2": 2, "c3": -6, "e3": 1}}, {"title": "Divide each term", "body": "The widths are 2x², 3x and −1: 6x(2x² + 3x − 1). Multiply back to check.", "params": {"mode": "gcf", "c1": 12, "e1": 3, "c2": 18, "e2": 2, "c3": -6, "e3": 1}}, {"title": "A negative leading term", "body": "−8x² + 20x: factor out −4x to get −4x(2x − 5).", "params": {"mode": "gcf", "c1": -8, "e1": 2, "c2": 20, "e2": 1, "c3": 0, "e3": 0}}, {"title": "Grouping", "body": "2x³ + 3x² − 8x − 12 = x²(2x + 3) − 4(2x + 3) = (x² − 4)(2x + 3).", "params": {"mode": "grouping", "p": 2, "q": 3, "r": 1, "s": -4}}]}),
   ],
   questions: [
     mc(1, r`What is the GCF of $14a^3$ and $21a^2$?`, [r`$7a^3$`, r`$7a^2$`, r`$42a^3$`, r`$7a$`], 1, ["Take the GCF of the coefficients and the smaller power of a.", "gcd(14, 21): what is the largest number dividing both? The smaller power of a is $a^2$."], r`$7a^2$.`),

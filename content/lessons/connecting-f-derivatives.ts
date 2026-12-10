@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ]),
     callout("warning", "Use the right graph", r`If you're given the graph of $f'$, "f is increasing because the graph is going up" is wrong: you must point to $f' > 0$ (the graph of $f'$ is above the axis).`),
     callout("application", "Where this shows up", r`Economic reports talk about growth (first derivative) slowing or speeding up (second derivative); a recession starts when growth turns negative.`),
+    activity("sign-charts", {"title": "Read f, f′ and f″ together", "params": {"case": "cubic", "a": -1}, "steps": [{"title": "Rising and bending", "body": "Where f′ is in the green band f rises; where f″ is green f is concave up.", "params": {"case": "cubic", "a": -3}}, {"title": "The four shapes", "body": "Between −2 and 0, f′ < 0 and f″ < 0: f falls faster and faster (decreasing, concave down).", "params": {"case": "cubic", "a": -1}}, {"title": "Inflection", "body": "At x = 0, f″ changes sign: f′ is at its lowest and f switches from concave down to concave up.", "params": {"case": "cubic", "a": 0}}, {"title": "Another function", "body": "For x⁴ − 4x³, f″ changes sign at 0 and 2 (inflection points), while f′ only changes sign at 3 (a minimum).", "params": {"case": "quartic", "a": 2}}]}),
   ],
   questions: [
     mc(1, r`$f' < 0$ and $f'' > 0$ on an interval. The graph of $f$ is…`, ["rising faster", "rising slower", "falling, but less steeply", "falling more steeply"], 2, ["$f' < 0$ tells you the direction; $f'' > 0$ tells you the concavity.", "A decreasing, concave-up graph is like the left half of a U. Are its slopes getting steeper or flatter?"], r`Decreasing and concave up.`),

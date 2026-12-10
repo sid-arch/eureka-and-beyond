@@ -1,4 +1,4 @@
-import { callout, def, example, figure, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, figure, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
       [r`2k + 1 = 4 \Rightarrow k = 1.5`, "The pieces must meet."],
     ]),
     callout("application", "Where this shows up", r`Tax brackets and shipping rates are piecewise; engineers choose constants so connected pieces of a road or track join without a jump.`),
+    activity("continuity-lab", {"title": "Make the pieces meet", "params": {"case": "piecewise", "k": 0.5}, "steps": [{"title": "A jump", "body": "With k = 0.5 the left piece reaches 2 at x = 2, but the right piece starts at 4. The limit does not exist.", "params": {"case": "piecewise", "k": 0.5}}, {"title": "Continuous", "body": "With k = 1.5 both pieces reach 4 at x = 2: all three conditions hold.", "params": {"case": "piecewise", "k": 1.5}}, {"title": "A hole", "body": "A function can fail just because its value is missing: (x² − 9)/(x − 3) is undefined at 3.", "params": {"case": "removable", "k": 6, "defined": false}}]}),
   ],
   questions: [
     num(2, r`$f(x) = ax - 3$ for $x \le 1$ and $f(x) = 2x^2 + 1$ for $x > 1$. Find $a$ so $f$ is continuous.`, 6, {}, ["For continuity at $x = 1$, both pieces must give the same value there.", "Set $a(1) - 3$ equal to $2(1)^2 + 1$ and solve for $a$."], r`$a - 3 = 3$, so $a = 6$.`),

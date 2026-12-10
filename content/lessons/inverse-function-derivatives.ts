@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,7 @@ export default lesson({
     ]),
     callout("warning", "Evaluate at the right point", r`Use $f'$ at $f^{-1}(a)$, not at $a$. In the example, $f'(2) = 13$ would give the wrong answer.`),
     callout("application", "Where this shows up", r`If a thermometer's reading is a known function of temperature, the inverse converts readings back to temperature, and its derivative tells how sensitive that conversion is.`),
+    activity("inverse-slopes", {"title": "Mirror points, reciprocal slopes", "params": {"case": "cubic", "a": 1}, "steps": [{"title": "Reflect", "body": "f(x) = x³ + x passes through (1, 2), so f⁻¹ passes through (2, 1).", "params": {"case": "cubic", "a": 1}}, {"title": "Reciprocal slopes", "body": "f′(1) = 4, so (f⁻¹)′(2) = 1/4. The slope triangles are mirror images: rise and run swap.", "params": {"case": "cubic", "a": 1}}, {"title": "eˣ and ln x", "body": "At (a, eᵃ) the slope is eᵃ; at the mirror point on ln x it is 1/eᵃ = 1/x.", "params": {"case": "exp", "a": 1}}]}),
   ],
   questions: [
     num(1, r`$f(2) = 5$ and $f'(2) = 4$. Find $(f^{-1})'(5)$.`, 0.25, { tolerance: 0.001 }, ["$(f^{-1})'(b) = \\frac{1}{f'(a)}$, where $f(a) = b$.", "Since $f(2) = 5$, use $a = 2$: compute $\\frac{1}{f'(2)}$."], r`$\frac{1}{f'(2)} = \frac{1}{4}$.`),

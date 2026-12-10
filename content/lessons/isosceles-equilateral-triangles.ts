@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,15 @@ export default lesson({
     ]),
     callout("warning", "Match sides with opposite angles", r`The congruent base angles are opposite the congruent legs, not next to them. Trace from each angle across the triangle to find its opposite side.`),
     callout("application", "Where this shows up", r`Roof gables, A-frame ladders and many bridge trusses are isosceles triangles, so their two slopes match and loads balance. Equilateral triangles tile the plane and make geodesic domes.`),
+    activity("isosceles-triangle", {
+      title: "Equal legs make equal base angles",
+      params: { ab: 6, ac: 6, A: 40 },
+      steps: [
+        { title: "Isosceles Triangle Theorem", body: "Legs AB = AC = 6 and vertex angle 40° give base angles of (180° − 40°)/2 = 70° each.", params: { ab: 6, ac: 6, A: 40 } },
+        { title: "Break the symmetry", body: "Make AC = 8. The base angles are no longer equal; the larger angle faces the longer side.", params: { ab: 6, ac: 8, A: 40 } },
+        { title: "Equilateral", body: "Equal legs and a 60° vertex angle give a 60-60-60 triangle with three equal sides.", params: { ab: 6, ac: 6, A: 60 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`The base angles of an isosceles triangle are each $71^\circ$. Find the vertex angle.`, 38, { unit: "°" }, ["The three angles sum to 180°, and the two base angles are each 71°.", "Compute $180 - 2(71)$."], r`$180 - 2(71) = 38^\circ$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -34,6 +34,15 @@ export default lesson({
     ]),
     callout("warning", "Which leg is which?", r`In a 30-60-90 triangle, the short leg is opposite the $30^\circ$ angle and the long leg opposite $60^\circ$. Check: the hypotenuse must be the longest side, and $2 > \sqrt{3} \approx 1.73 > 1$.`),
     callout("application", "Where this shows up", r`Carpenters' 45° and 30-60 set squares, the diagonal of a square tile, the height of an equilateral roof truss and hexagonal bolt heads all use these ratios.`),
+    activity("special-right-triangles", {
+      title: "45-45-90 and 30-60-90 triangles",
+      params: { kind: "45", s: 4 },
+      steps: [
+        { title: "Half a square", body: "A square's diagonal splits it into two 45-45-90 triangles. Leg 4 gives hypotenuse 4√2.", params: { kind: "45", s: 4, origin: true } },
+        { title: "Half an equilateral triangle", body: "An equilateral triangle of side 6 splits into two 30-60-90 triangles with short leg 3, long leg 3√3 and hypotenuse 6.", params: { kind: "30", s: 3, origin: true } },
+        { title: "Scale it", body: "Short leg 5: long leg 5√3 ≈ 8.66, hypotenuse 10.", params: { kind: "30", s: 5 } },
+      ],
+    }),
   ],
   questions: [
     short(1, r`A 45-45-90 triangle has legs of 6. Find the hypotenuse in simplest radical form. Use the format 6sqrt(2).`, ["6sqrt(2)", "6√2", "6sqrt2"], ["In a 45-45-90 triangle, the sides are in the ratio $1 : 1 : \\sqrt{2}$.", "Multiply the leg length by $\\sqrt{2}$ to get the hypotenuse."], r`$6\sqrt{2}$.`),

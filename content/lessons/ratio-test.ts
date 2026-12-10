@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,7 @@ export default lesson({
     ]),
     callout("warning", "L = 1 tells you nothing", r`Both $\sum \frac{1}{n}$ (divergent) and $\sum \frac{1}{n^2}$ (convergent) give $L = 1$. Use another test for p-series-like terms.`),
     callout("application", "Where this shows up", r`The ratio test finds the radius of convergence of power series, telling where formulas like the series for $e^x$ or $\ln(1 + x)$ are valid.`),
+    activity("series-tests", {"title": "Watch the ratio of consecutive terms", "params": {"test": "ratio", "series": "twoFact", "n": 20}, "steps": [{"title": "L = 0", "body": "For 2ⁿ/n! the ratio is 2/(n + 1), which goes to 0: converges absolutely.", "params": {"test": "ratio", "series": "twoFact", "n": 20}}, {"title": "L = 1/3", "body": "For n/3ⁿ the ratio approaches 1/3: converges.", "params": {"test": "ratio", "series": "nThree", "n": 25}}, {"title": "L = 1 tells you nothing", "body": "1/n² converges and 1/n diverges, yet both have L = 1.", "params": {"test": "ratio", "series": "harmonic", "n": 60}}, {"title": "L > 1", "body": "For 2ⁿ/n² the ratio approaches 2 and the terms blow up: diverges.", "params": {"test": "ratio", "series": "twoN2", "n": 20}}]}),
   ],
   questions: [
     num(1, r`Find $L$ for $\sum \frac{5^n}{6^n}$.`, 0.833, { tolerance: 0.001 }, ["The ratio test uses $L = \\lim \\left|\\frac{a_{n+1}}{a_n}\\right|$.", "Here $\\frac{5^{n+1}/6^{n+1}}{5^n/6^n}$ simplifies to a constant. Write it as a decimal."], r`$\frac{5}{6}$: converges.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -38,6 +38,7 @@ export default lesson({
     ], r`Check: $\frac{4}{3 - 2.236} \approx 5.236$ and $3 + 2.236 = 5.236$. ✓`),
     callout("warning", "Squaring a binomial with a radical", r`$(1 + \sqrt{2})^2 \ne 1 + 2$. It's $1 + 2\sqrt{2} + 2 = 3 + 2\sqrt{2}$: don't forget the middle term.`),
     callout("application", "Where this shows up", r`Exact lengths from the Pythagorean theorem often need radical arithmetic: the perimeter of a right triangle with legs 1 and 2 is $3 + \sqrt{5}$. Conjugates reappear when dividing complex numbers in Algebra 2.`),
+    activity("radical-squares", {"title": "Combine like radicals and multiply conjugates", "params": {"mode": "combine", "a": 3, "m1": 8, "b": 1, "m2": 2}, "steps": [{"title": "Simplify first", "body": "3√8 + √2: √8 = 2√2, so 3√8 = 6√2. Now both are pieces of length √2: 7√2.", "params": {"mode": "combine", "a": 3, "m1": 8, "b": 1, "m2": 2}}, {"title": "Unlike radicals", "body": "√2 + √3 cannot combine: the piece lengths differ.", "params": {"mode": "combine", "a": 1, "m1": 2, "b": 1, "m2": 3}}, {"title": "Conjugates", "body": "(3 + √2)(3 − √2) = 9 − 2 = 7. The middle terms cancel.", "params": {"mode": "conjugate", "p": 3, "q": 2}}, {"title": "Rationalize", "body": "1/(3 + √2) = (3 − √2)/7: multiply top and bottom by the conjugate.", "params": {"mode": "conjugate", "p": 3, "q": 2}}]}),
   ],
   questions: [
     short(1, r`Simplify $7\sqrt{3} - 2\sqrt{3}$.`, ["5sqrt(3)", "5√3", "5sqrt3"], ["Like radicals combine."], r`$5\sqrt{3}$.`),

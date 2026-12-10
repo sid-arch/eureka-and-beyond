@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
       [r`k = 2`, ""],
     ]),
     callout("application", "Where this shows up", r`Computer algebra systems test candidate factors with these theorems, and evaluating P(c) by synthetic division is how calculators compute polynomial values efficiently (Horner's method).`),
+    activity("synthetic-division", {"title": "The remainder is P(c); a zero remainder means a factor", "params": {"poly": "p3", "c": 1}, "steps": [{"title": "Remainder equals P(c)", "body": "x³ + x² − 4x − 4 divided by x − 1 leaves −6, and the graph's height at x = 1 is −6.", "params": {"poly": "p3", "c": 1}}, {"title": "Factor Theorem", "body": "At c = −1 the remainder is 0, so x + 1 is a factor.", "params": {"poly": "p3", "c": -1}}, {"title": "Factor completely", "body": "The quotient x² − 4 = (x − 2)(x + 2), so P(x) = (x + 1)(x − 2)(x + 2).", "params": {"poly": "p3", "c": 2}}]}),
   ],
   questions: [
     num(1, r`What is the remainder when $P(x) = x^3 - 4x + 1$ is divided by $x - 2$?`, 1, {}, ["Remainder Theorem: the remainder on dividing by $x - c$ is $P(c)$.", "Compute $P(2) = 2^3 - 4(2) + 1$."], r`$8 - 8 + 1 = 1$.`),

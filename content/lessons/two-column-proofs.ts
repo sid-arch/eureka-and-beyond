@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -33,6 +33,15 @@ export default lesson({
     callout("tip", "Plan before you write", r`Start from what you want to prove and ask, "What would I need to know right before this?" Work backwards to the givens, then write the proof forwards.`),
     callout("warning", "Equal vs congruent", r`Measures are equal ($AB = CD$, $m\angle A = m\angle B$); figures are congruent ($\overline{AB} \cong \overline{CD}$). Switching between them needs the definition of congruence as a reason.`),
     callout("application", "Where this shows up", r`Structured proofs train the same skill as writing a convincing argument in an essay, debugging code step by step, or checking a contract: every claim needs support.`),
+    activity("proof-builder", {
+      title: "Build a two-column proof step by step",
+      params: { theorem: "segments", format: "two-column", a: 3, b: 2 },
+      steps: [
+        { title: "Given and goal", body: "Given AB = CD, prove AC = BD. Reveal the steps: each statement has a reason.", params: { theorem: "segments", format: "two-column", a: 3, b: 2 } },
+        { title: "Every case at once", body: "Change the lengths. The numbers change, but the same reasons still work.", params: { theorem: "segments", format: "two-column", a: 5, b: 1, complete: true } },
+        { title: "Congruent Supplements Theorem", body: "If ∠1 and ∠3 are supplements of congruent angles ∠2 and ∠4, then ∠1 ≅ ∠3.", params: { theorem: "supplements", format: "two-column", a: 70, complete: true } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`Which property justifies $\angle P \cong \angle P$?`, ["Symmetric", "Reflexive", "Transitive", "Substitution"], 1, ["Notice the angle is being compared with itself. Which property says any figure is congruent to itself?"], r`Anything is congruent to itself: the reflexive property.`),

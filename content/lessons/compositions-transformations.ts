@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,15 @@ export default lesson({
     def("Congruence by rigid motions", r`Two figures are congruent if and only if a sequence of rigid motions maps one onto the other. This definition works for any shape, not just polygons.`),
     callout("tip", "Check by tracking one point", r`To test a claimed composition, follow a single point (and maybe a second to check orientation) through every step.`),
     callout("application", "Where this shows up", r`Footprints form a glide-reflection pattern. Robot arms and animation rigs chain rotations and translations; programmers multiply transformation matrices to compose them, and the order of multiplication matters for exactly the reason shown here.`),
+    activity("compose-transformations", {
+      title: "Apply two transformations and find the single motion",
+      params: { first: "ry", second: "rxc", c: 3 },
+      steps: [
+        { title: "Two parallel reflections", body: "Reflect in the y-axis, then in x = 3: the result is a translation by ⟨6, 0⟩, twice the distance between the lines.", params: { first: "ry", second: "rxc", c: 3 } },
+        { title: "Two crossing reflections", body: "Reflect in the y-axis, then in y = x: a 270° rotation (90° clockwise) about the origin, twice the 45° angle between the lines.", params: { first: "ry", second: "ryx" } },
+        { title: "Order matters", body: "Translate ⟨3, −2⟩ then reflect in the x-axis, versus the reverse: the images differ.", params: { first: "translate", second: "rx", a: 3, b: -2 } },
+      ],
+    }),
   ],
   questions: [
     short(2, r`Translate $(1, -4)$ by $\langle 3, 2 \rangle$, then reflect across the $x$-axis. Enter as (x,y).`, ["(4,2)"], ["Apply the transformations in order: translate first, then reflect.", "The translation gives $(1 + 3, -4 + 2)$. Reflecting across the x-axis then changes the sign of $y$."], r`$(4, -2) \to (4, 2)$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,15 @@ export default lesson({
     ]),
     callout("warning", "Uniformity is an assumption", r`These ratios only work if every point is equally likely. A real dart player aims at the center, so a beginner's darts are closer to uniform than an expert's.`),
     callout("application", "Where this shows up", r`Estimating π by throwing random points (Monte Carlo methods), the chance a meteor hits land (about 29% of Earth's surface), and traffic-light waiting times use geometric probability.`),
+    activity("geometric-probability", {
+      title: "Throw darts: probability from lengths and areas",
+      params: { mode: "area", r: 3 },
+      steps: [
+        { title: "Length", body: "A target from 3 to 7 on a 10-unit segment: P = 4/10 = 0.4.", params: { mode: "segment", a: 3, b: 7 } },
+        { title: "Area", body: "A circle of radius 3 in a 10 × 10 square: P = 9π/100 ≈ 0.283. Drop darts to compare.", params: { mode: "area", r: 3 } },
+        { title: "Waiting time", body: "A bus every 15 minutes: the chance of waiting 5 minutes or less is 5/15 ≈ 0.333.", params: { mode: "wait", T: 15, w: 5 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A point is chosen on a segment from 0 to 20. What is P(it is greater than 15)?`, 0.25, {}, ["For a point on a segment, probability = length of the favorable part ÷ total length.", "The favorable part runs from 15 to 20. Divide its length by the total length 20."], r`$5 / 20 = 0.25$.`),

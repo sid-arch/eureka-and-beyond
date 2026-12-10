@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -34,6 +34,7 @@ export default lesson({
       [r`4.2 \times 10^{-5}`, "Move the decimal 5 places right to get 4.2; the number is small, so the exponent is negative."],
     ], r`Check: $4.2 \times 10^{-5} = 4.2 \times \frac{1}{100{,}000} = 0.000042$.`),
     callout("application", "Where this shows up", r`A red blood cell is about $8 \times 10^{-6}$ m across and a hydrogen atom about $1 \times 10^{-10}$ m. Computer memory uses powers of 2, and decibels and pH use negative powers of 10.`),
+    activity("exponent-tiles", {"title": "Why x⁰ = 1 and x⁻ⁿ = 1/xⁿ", "params": {"mode": "quotient", "base": 2, "m": 2, "n": 5}, "steps": [{"title": "Keep dividing", "body": "Each step left to right divides by 2, so 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4.", "params": {"mode": "pattern", "base": 2}}, {"title": "Equal exponents", "body": "2³/2³ cancels completely: 2⁰ = 1.", "params": {"mode": "quotient", "base": 2, "m": 3, "n": 3}}, {"title": "More on the bottom", "body": "2²/2⁵ leaves three 2s in the denominator: 2⁻³ = 1/8.", "params": {"mode": "quotient", "base": 2, "m": 2, "n": 5}}, {"title": "Small numbers", "body": "Base 10: 10⁻³ = 0.001, used in scientific notation like 4.2 × 10⁻³.", "params": {"mode": "pattern", "base": 10}}]}),
   ],
   questions: [
     num(1, r`Evaluate $7^0$.`, 1, {}, ["Any nonzero number to the zero power."], r`$7^0 = 1$.`),

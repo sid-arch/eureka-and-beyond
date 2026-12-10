@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     ]),
     callout("tip", "Multiplying by i is a rotation", r`$i = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2}$, so multiplying by $i$ rotates any complex number $90^\circ$ counterclockwise without changing its length.`),
     callout("application", "Where this shows up", r`Electrical engineers write AC voltages as phasors $r\angle\theta$, and multiplying phasors (adding angles) is how Ohm's law $V = IZ$ is applied to AC circuits.`),
+    activity("complex-polar", {
+      title: "Plot complex numbers and multiply them in polar form",
+      params: { mode: "polar", r: 2, t: 30 },
+      steps: [
+        { title: "Modulus and argument", body: "z = 2(cos 30° + i sin 30°) = √3 + i ≈ 1.732 + 1i.", params: { mode: "polar", r: 2, t: 30 } },
+        { title: "Multiply", body: "Multiply by w = 1.5 at 60°: moduli multiply to 3 and angles add to 90°, so zw = 3i.", params: { mode: "multiply", r: 2, t: 30, wr: 1.5, wt: 60 } },
+        { title: "Multiplying by i", body: "w = i has modulus 1 and argument 90°: multiplying by i rotates z by 90°.", params: { mode: "multiply", r: 2, t: 30, wr: 1, wt: 90 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find the modulus of $3 - 4i$.`, 5, {}, ["The modulus of $a + bi$ is its distance from the origin: $\\sqrt{a^2 + b^2}$.", "Compute $\\sqrt{3^2 + (-4)^2}$."], r`5.`),

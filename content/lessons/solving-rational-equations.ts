@@ -1,4 +1,4 @@
-import { callout, example, lesson, num, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,7 @@ export default lesson({
     ]),
     callout("warning", "Always check", r`List the excluded values before solving, and compare your answers against them.`),
     callout("application", "Where this shows up", r`Work rates, average speeds, lens equations ($\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i}$) and parallel resistors all lead to rational equations.`),
+    activity("graph-solve", {"title": "Clear denominators, then check for extraneous solutions", "params": {"mode": "lcd", "k": 6}, "steps": [{"title": "Multiply by the LCD", "body": "6/x = x − 1 becomes x² − x − 6 = 0, so x = 3 or x = −2. Both graphs meet at both.", "params": {"mode": "lcd", "k": 6}}, {"title": "An excluded value", "body": "x²/(x − 2) = 4/(x − 2) gives x = ±2, but x = 2 makes the denominators 0: only −2 works.", "params": {"mode": "hole", "p": 2}}, {"title": "Zero numerator", "body": "0/x = x − 1: clearing gives x = 0 or 1, and x = 0 is excluded.", "params": {"mode": "lcd", "k": 0}}]}),
   ],
   questions: [
     num(1, r`Solve $\dfrac{12}{x} = 4$.`, 3, {}, ["Multiply both sides by x to clear the fraction.", "That gives $12 = 4x$. Divide to find x."], r`$x = 3$.`),

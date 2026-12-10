@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,15 @@ export default lesson({
       [r`\text{the decreases shrink}`, "Rate of change increasing (toward 0): concave up."],
     ]),
     callout("application", "Where this shows up", r`"Sales are rising, but more slowly" describes an increasing function that's concave down. News and business reports describe concavity all the time without the word.`),
+    activity("change-in-tandem", {
+      title: "Trace increasing, decreasing and concavity",
+      params: { fn: "cubic", x: -2 },
+      steps: [
+        { title: "Increasing, concave down", body: "At x = −2 the cubic is rising but its rate is shrinking. The average rates on the steps decrease.", params: { fn: "cubic", x: -2 } },
+        { title: "Relative max and min", body: "The cubic turns at x = −1 (max) and x = 1 (min), where it switches between increasing and decreasing.", params: { fn: "cubic", x: 1 } },
+        { title: "Inflection point", body: "The logistic curve grows fastest at x = 0, where concavity switches from up to down.", params: { fn: "logistic", x: 0 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`$y$ values 10, 8, 5, 1 for equally spaced $x$. The function is…`, ["Increasing, concave up", "Decreasing, concave down", "Decreasing, concave up", "Increasing, concave down"], 1, ["Find the differences between consecutive y-values.", "Differences −2, −3, −4: is the function rising or falling, and are the changes getting larger or smaller?"], r`Decreasing, and the rate is decreasing (more negative): concave down.`),

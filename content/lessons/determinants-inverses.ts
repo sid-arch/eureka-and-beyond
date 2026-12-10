@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ], r`Check the top-left entry of $AA^{-1}$: $4(0.6) + 7(-0.2) = 1$. ✓`),
     def("3 × 3 determinant", r`Expand along the first row: $a(ei - fh) - b(di - fg) + c(dh - eg)$ for $\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}$.`),
     callout("application", "Where this shows up", r`Determinants find areas of triangles from coordinates ($\frac{1}{2}|\det|$), tell whether a system has a unique solution, and appear in cryptography (Hill ciphers) and 3D graphics.`),
+    activity("matrix-lab", {"title": "Determinant as area, and the inverse that undoes it", "params": {"mode": "transform", "a": 2, "b": 1, "c": 0, "d": 1}, "steps": [{"title": "Columns are images", "body": "A = [2 1; 0 1] sends (1, 0) to (2, 0) and (0, 1) to (1, 1). The square becomes a parallelogram.", "params": {"mode": "transform", "a": 2, "b": 1, "c": 0, "d": 1}}, {"title": "Area scale", "body": "det A = 2·1 − 1·0 = 2: every area doubles.", "params": {"mode": "transform", "a": 2, "b": 1, "c": 0, "d": 1}}, {"title": "Flip", "body": "Swap the columns and det becomes −2: same area, but the F is mirrored.", "params": {"mode": "transform", "a": 1, "b": 2, "c": 1, "d": 0}}, {"title": "Inverse", "body": "A⁻¹ undoes A. Its determinant is 1/2.", "params": {"mode": "inverse", "a": 2, "b": 1, "c": 0, "d": 1}}, {"title": "No inverse", "body": "[2 1; 2 1] has det 0: the square collapses onto a line and cannot be undone.", "params": {"mode": "inverse", "a": 2, "b": 1, "c": 2, "d": 1}}]}),
   ],
   questions: [
     num(1, r`Find $\det\begin{bmatrix} 3 & 5 \\ 1 & 2 \end{bmatrix}$.`, 1, {}, ["For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$, the determinant is $ad - bc$.", "Compute $3 \\cdot 2 - 5 \\cdot 1$."], r`$6 - 5 = 1$.`),

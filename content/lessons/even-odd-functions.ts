@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,15 @@ export default lesson({
     ]),
     callout("tip", "Power shortcut", r`A polynomial with only even powers (including constants) is even; with only odd powers, it's odd. $\cos x$ is even and $\sin x$, $\tan x$ are odd.`),
     callout("application", "Where this shows up", r`Symmetry halves the work in calculus (integrals of odd functions over $[-a, a]$ are 0) and in physics and signal processing, where signals split into even and odd parts.`),
+    activity("even-odd-symmetry", {
+      title: "Mirror and rotate graphs to test even and odd",
+      params: { fn: "x3mx" },
+      steps: [
+        { title: "Even", body: "f(x) = ½x²: the y-axis mirror f(−x) sits exactly on the graph.", params: { fn: "x2" } },
+        { title: "Odd", body: "(x³ − 4x)/4: rotating about the origin, −f(−x), matches the graph.", params: { fn: "x3mx" } },
+        { title: "Neither", body: "(x² + 2x)/3 matches neither overlay.", params: { fn: "x2px" } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`Which function is even?`, [r`$x^5$`, r`$x^2 + 7$`, r`$x^3 - x$`, r`$2x + 1$`], 1, ["An even function satisfies $f(-x) = f(x)$, so its graph is symmetric about the y-axis.", "Replace x with −x in each option. Which one stays exactly the same?"], r`Only even powers.`),

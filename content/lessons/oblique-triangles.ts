@@ -1,4 +1,4 @@
-import { callout, example, formula, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, example, formula, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,16 @@ export default lesson({
       [r`\cos C = \frac{64 + 25 - 49}{80} = 0.5 \Rightarrow C = 60^\circ`, ""],
     ]),
     callout("application", "Where this shows up", r`Surveyors, pilots and astronomers solve oblique triangles constantly: distances across lakes, flight paths with wind, and distances to nearby stars by parallax.`),
+    activity("oblique-triangle", {
+      title: "Choose the right law and solve any triangle",
+      params: { case: "SAS" },
+      steps: [
+        { title: "SAS: Law of Cosines", body: "Two sides and the included angle: find the third side with the Law of Cosines.", params: { case: "SAS", b: 8, c: 7, A: 40 } },
+        { title: "ASA: Law of Sines", body: "Two angles and a side: find ∠C = 180° − A − B, then use the Law of Sines.", params: { case: "ASA", A: 40, B: 60, c: 7 } },
+        { title: "SSA: check for two", body: "SSA may give 0, 1 or 2 triangles. Here there are two, each with its own area.", params: { case: "SSA", A: 35, b: 8, a: 5 } },
+        { title: "Area two ways", body: "Sides 6, 8, 7: ½ab sin C and Heron's formula both give about 20.33.", params: { case: "SSS", a: 6, b: 8, c: 7 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`You know two sides and the included angle. Which law do you use first?`, ["Law of Sines", "Law of Cosines", "Pythagorean theorem", "Either"], 1, ["With two sides and the included angle (SAS), you don't yet have any side paired with its opposite angle.", "The Law of Sines needs a known side–opposite-angle pair. Which law works directly from two sides and the angle between them?"], r`SAS: Law of Cosines.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -38,6 +38,8 @@ export default lesson({
     callout("warning", "Examples aren't proof, but one counterexample is enough", r`"$n^2 + n + 41$ is always prime" holds for $n = 0, 1, \dots, 39$, but at $n = 40$ it equals $41^2$. To disprove a general claim, a single counterexample suffices.`),
     callout("tip", "Write proofs in two columns", r`List each statement on the left and its reason on the right. Each reason should be a definition, a given, a property, or a previously proved fact.`),
     callout("application", "Where this shows up", r`Proof is how mathematics guarantees its results; it also underpins computer science (proving an algorithm always works) and cryptography, whose security rests on proved facts about integers.`),
+    activity("real-properties", {"title": "Examples, counterexamples and a proof", "params": {"mode": "parity", "a": 7, "b": 5}, "steps": [{"title": "Check examples", "body": "7 + 5 = 12 is even. So is 3 + 9. Examples suggest a pattern but do not prove it.", "params": {"mode": "parity", "a": 7, "b": 5}}, {"title": "Why it always works", "body": "Every odd number is pairs plus one extra; the two extras pair up. In symbols, (2m + 1) + (2n + 1) = 2(m + n + 1).", "params": {"mode": "parity", "a": 9, "b": 3}}, {"title": "One counterexample disproves", "body": "Is subtraction commutative? 7 − 3 = 4 but 3 − 7 = −4. One counterexample settles it.", "params": {"mode": "counter", "a": 7, "b": 3}}]}),
+    activity("balance-equation", {"title": "Justify each step of solving an equation", "params": {"a": 3, "b": 5, "c": 20}}),
   ],
   questions: [
     mc(1, r`Which property justifies going from $x + 7 = 12$ to $x = 5$?`, ["Addition property of equality", "Subtraction property of equality", "Distributive property", "Commutative property"], 1, ["Each property of equality is named for the operation applied to both sides of the equation.", "What was done to both sides to remove the + 7?"], r`7 was subtracted from both sides.`),

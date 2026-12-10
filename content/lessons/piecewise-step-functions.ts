@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,7 @@ export default lesson({
     ], "On a graph, each step has an open dot on the left and a closed dot on the right."),
     callout("warning", "Check the boundary", r`Most errors happen exactly at the boundary. For $x = 1$ above, read the conditions carefully: $x < 1$ excludes 1, and $x \ge 1$ includes it.`),
     callout("application", "Where this shows up", r`Tax brackets, shipping rates, phone plans with data caps, and overtime pay (regular rate up to 40 hours, 1.5 times after) are all piecewise functions.`),
+    activity("piecewise-graph", {"title": "Evaluate and graph piecewise rules", "params": {"mode": "custom"}, "steps": [{"title": "Pick the rule", "body": "For x < 1 use −x + 2; for x ≥ 1 use x − 2. At x = 1 the right piece applies: f(1) = −1.", "params": {"mode": "custom", "x": 1}}, {"title": "Open and closed", "body": "The left piece ends with a hollow dot at x = 1; the right piece starts with a filled dot.", "params": {"mode": "custom", "x": 0}}, {"title": "Absolute value", "body": "|x| is −x for x < 0 and x for x ≥ 0.", "params": {"mode": "abs", "x": -3}}, {"title": "Step function", "body": "Parking costs 3 dollars for the first hour and 2 dollars for each extra started hour: 2.25 h costs 7 dollars.", "params": {"mode": "parking", "x": 2.25}}]}),
   ],
   questions: [
     num(1, r`For $g(x) = \begin{cases} 2x, & x \le 3 \\ x + 10, & x > 3 \end{cases}$, find $g(3)$.`, 6, {}, ["Check which condition x = 3 satisfies; the boundary value belongs to only one piece.", "3 ≤ 3, so use the first rule, $2x$."], r`$g(3) = 2(3) = 6$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, figure, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, figure, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,7 @@ export default lesson({
     ]),
     callout("warning", "Matching slopes isn't enough", r`Both conditions are needed. Pieces with equal slopes that don't meet give a jump, which isn't even continuous.`),
     callout("application", "Where this shows up", r`Roller-coaster and road designers join curves so both position and slope match; a corner would mean a sudden change in direction.`),
+    activity("continuity-lab", {"title": "Join two pieces smoothly", "params": {"case": "differentiable", "a": 1, "b": 0}, "steps": [{"title": "Continuous but cornered", "body": "a = 1, b = 0: the pieces meet at (1, 1), but the slopes are 2 and 1. Continuous, not differentiable.", "params": {"case": "differentiable", "a": 1, "b": 0}}, {"title": "Matching slopes, no meeting", "body": "a = 2, b = 0: the slopes match but the right piece starts at 2. Not even continuous.", "params": {"case": "differentiable", "a": 2, "b": 0}}, {"title": "Smooth", "body": "a = 2, b = −1: the pieces meet and the slopes match. The right piece is the tangent line of x² at 1.", "params": {"case": "differentiable", "a": 2, "b": -1}}]}),
   ],
   questions: [
     mc(1, r`$f$ is differentiable at 3. Which must be true?`, ["f is continuous at 3", "f′(3) = 0", "f(3) = 0", "f is increasing"], 0, ["Recall the link between the two ideas: which one implies the other?", "Think of $|x|$: continuous at 0 but not differentiable there. So which direction of the implication always holds?"], r`Differentiable implies continuous.`),

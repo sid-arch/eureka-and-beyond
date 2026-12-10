@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,7 @@ export default lesson({
       [r`\mathbf{r}(3) = \langle 2, 1\rangle + \langle 3, 9\rangle = \langle 5, 10\rangle`, ""],
     ]),
     callout("application", "Where this shows up", r`Drones and submarines estimate their position by integrating measured velocity vectors from a known start (dead reckoning).`),
+    activity("vector-integral", {"title": "Add up velocity to find position", "params": {"case": "example", "b": 3, "n": 6}, "steps": [{"title": "Exact answer", "body": "v = ⟨1, 2t⟩ from r(0) = ⟨2, 1⟩: the displacement to t = 3 is ⟨3, 9⟩, so r(3) = ⟨5, 10⟩.", "params": {"case": "example", "b": 3, "n": 6}}, {"title": "More steps", "body": "With 60 steps the chain of velocity arrows lands almost exactly on ⟨5, 10⟩.", "params": {"case": "example", "b": 3, "n": 60}}, {"title": "Around a circle", "body": "v = ⟨−sin t, cos t⟩: after half a turn the displacement is ⟨−2, 0⟩ but the distance is π.", "params": {"case": "circle", "b": 3.1416, "n": 20}}]}),
   ],
   questions: [
     mc(1, r`$\int \langle 2t, \cos t\rangle\,dt$ is…`, [r`$\langle t^2, \sin t\rangle + \mathbf{C}$`, r`$\langle 2, -\sin t\rangle + \mathbf{C}$`, r`$\langle t^2, -\sin t\rangle + \mathbf{C}$`, r`$t^2 + \sin t + C$`], 0, ["Integrate a vector function one component at a time; the answer is still a vector.", "Find an antiderivative of 2t and of cos t, then add a constant vector."], r`Integrate each component.`),

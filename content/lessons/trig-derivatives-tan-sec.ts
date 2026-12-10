@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,7 @@ export default lesson({
     ]),
     def("The other four", r`With $(\sin x)' = \cos x$ and $(\cos x)' = -\sin x$, the remaining four are $(\tan x)' = \sec^2 x$, $(\cot x)' = -\csc^2 x$, $(\sec x)' = \sec x \tan x$, $(\csc x)' = -\csc x \cot x$. The "co-" functions get a minus sign.`),
     callout("application", "Where this shows up", r`If a camera tracks a car moving along a road, the car's position is often $d\tan\theta$, and the tracking speed involves $\sec^2\theta$.`),
+    activity("derivative-rules", {"title": "Derivatives of tan, sec, cot and csc", "params": {"rule": "trig", "case": "tan", "a": 0.8}, "steps": [{"title": "tan x", "body": "From the Quotient Rule: (cos² x + sin² x)/cos² x = sec² x.", "params": {"rule": "trig", "case": "tan", "a": 0.8}}, {"title": "sec x", "body": "(sec x)′ = sec x tan x: zero at x = 0, where sec has its minimum.", "params": {"rule": "trig", "case": "sec", "a": 0.8}}, {"title": "cot x", "body": "(cot x)′ = −csc² x, always negative: cot is decreasing.", "params": {"rule": "trig", "case": "cot", "a": 1}}, {"title": "csc x", "body": "(csc x)′ = −csc x cot x.", "params": {"rule": "trig", "case": "csc", "a": 1}}]}),
   ],
   questions: [
     num(1, r`Find the derivative of $\tan x$ at $x = \frac{\pi}{4}$.`, 2, {}, ["$\\frac{d}{dx}\\tan x = \\sec^2 x$.", "$\\sec\\frac{\\pi}{4} = \\frac{1}{\\cos(\\pi/4)} = \\sqrt{2}$. Square it."], r`$\sec^2\frac{\pi}{4} = (\sqrt{2})^2 = 2$.`),

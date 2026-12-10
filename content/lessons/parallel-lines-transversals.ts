@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,16 @@ export default lesson({
     callout("tip", "Only two sizes", r`When a transversal crosses two parallel lines, all eight angles come in just two sizes: four acute angles that are equal and four obtuse angles that are equal (unless the transversal is perpendicular, when all eight are 90°). Any acute one and any obtuse one are supplementary.`),
     callout("warning", "The lines must be parallel", r`These congruences and supplements hold only when the lines are parallel. If they aren't marked or given as parallel, you can't use them.`),
     callout("application", "Where this shows up", r`Railroad tracks, lane markings and staircase railings use parallel lines. Carpenters cut stair stringers using alternate interior angles so every step is level.`),
+    activity("transversal-angles", {
+      title: "Cross two parallel lines: name and compare the eight angles",
+      params: { t: 60, tilt: 0 },
+      steps: [
+        { title: "Corresponding angles", body: "∠2 and ∠6 sit in the same position at each crossing. With ℓ ∥ m they are both 60°.", params: { t: 60, tilt: 0, pair: "corresponding", which: 1 } },
+        { title: "Alternate interior", body: "∠3 and ∠6 lie between the lines on opposite sides of the transversal. They are congruent.", params: { t: 60, tilt: 0, pair: "alt-interior", which: 0 } },
+        { title: "Same-side interior", body: "∠3 and ∠5 are between the lines on the same side: 60° + 120° = 180°.", params: { t: 60, tilt: 0, pair: "same-side", which: 0 } },
+        { title: "Only two sizes", body: "Turn the transversal to 110°. Every angle is now 110° or 70°, and any acute angle plus any obtuse angle is 180°.", params: { t: 110, tilt: 0, pair: "alt-exterior", which: 0 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`Two angles lie between two parallel lines on opposite sides of the transversal. They are…`, ["Corresponding", "Alternate interior", "Alternate exterior", "Same-side interior"], 1, ["\"Interior\" means between the two lines; \"exterior\" means outside them.", "Which angle-pair name combines \"between the lines\" with \"on opposite sides of the transversal\"?"], r`Between the lines and on opposite sides: alternate interior.`),

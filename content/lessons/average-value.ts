@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,7 @@ export default lesson({
     ]),
     callout("warning", "Average value vs average rate of change", r`The average value of $f$ uses an integral. The average rate of change of $f$ is $\frac{f(b) - f(a)}{b - a}$. Note: the average value of $f'$ equals the average rate of change of $f$.`),
     callout("application", "Where this shows up", r`Average daily temperature, average concentration of a drug over a dosing interval, and average power in an AC circuit are all average values.`),
+    activity("average-value", {"title": "Level the area off into a rectangle", "params": {"case": "x2", "a": 0, "b": 3}, "steps": [{"title": "x² on [0, 3]", "body": "The integral is 9 over a width of 3, so the average value is 3. f equals 3 at c = √3 ≈ 1.73.", "params": {"case": "x2", "a": 0, "b": 3}}, {"title": "Equal areas", "body": "The part of the graph above the average line exactly fills the gap below it.", "params": {"case": "x2", "a": 1, "b": 3}}, {"title": "A daily temperature", "body": "Over a full day the sine part averages to 0, so the average temperature is 60 °F.", "params": {"case": "temp", "a": 0, "b": 24}}]}),
   ],
   questions: [
     num(1, r`Find the average value of $f(x) = 2x$ on $[1, 4]$.`, 5, {}, ["Average value is $\\frac{1}{b - a}\\int_a^b f(x)\\,dx$.", "Compute $\\frac{1}{3}\\int_1^4 2x\\,dx = \\frac{1}{3}[x^2]_1^4$."], r`$\frac{1}{3}[x^2]_1^4 = \frac{15}{3} = 5$.`),

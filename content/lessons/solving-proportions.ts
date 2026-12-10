@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -36,6 +36,7 @@ export default lesson({
     ]),
     callout("warning", "Not every linear pattern is proportional", r`A taxi that charges 3 dollars plus 2 dollars per mile has costs 5, 7, 9 for 1, 2, 3 miles. The ratios $\frac{5}{1}, \frac{7}{2}, \frac{9}{3}$ are not equal, so cost is not proportional to distance. Its graph is a line that does not go through the origin.`),
     callout("application", "Where this shows up", r`Map scales, currency exchange, dosage by body weight and converting units are all proportions. If 1 inch represents 25 miles, then 3.4 inches represents $3.4 \times 25 = 85$ miles.`),
+    activity("ratio-line", {"title": "Solve proportions on a double number line", "params": {"a": 3, "b": 12, "k": 1}, "steps": [{"title": "A ratio", "body": "3 cups of flour for 12 cookies. Equivalent ratios line up on both lines.", "params": {"a": 3, "b": 12, "k": 1}}, {"title": "Scale up", "body": "3/12 = x/36: scale both by 3 and read x = 9 cups for 36 cookies.", "params": {"a": 3, "b": 12, "k": 3}}, {"title": "Unit rate", "body": "Scale by 1/3: 1 cup makes 4 cookies, the constant of proportionality in y = 4x.", "params": {"a": 3, "b": 12, "k": 0.25}}]}),
   ],
   questions: [
     mc(1, r`Which pair of ratios forms a proportion?`, [r`$\frac{2}{3}, \frac{6}{8}$`, r`$\frac{4}{10}, \frac{6}{15}$`, r`$\frac{5}{7}, \frac{7}{9}$`, r`$\frac{3}{5}, \frac{5}{3}$`], 1,

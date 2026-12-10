@@ -1,4 +1,4 @@
-import { callout, def, example, formula, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, formula, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,16 @@ export default lesson({
     ]),
     formula(r`d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}`, "Distance formula", r`The horizontal and vertical changes between two points are the legs of a right triangle; the distance is its hypotenuse.`),
     callout("application", "Where this shows up", r`TV and monitor sizes are measured along the diagonal. A screen 48 inches wide and 27 inches tall has a diagonal of $\sqrt{48^2 + 27^2} = \sqrt{3033} \approx 55.1$ inches.`),
+    activity("pythagoras-squares", {
+      title: "Squares on the sides: a² + b² = c²",
+      params: { mode: "theorem", a: 3, b: 4 },
+      steps: [
+        { title: "3-4-5", body: "Squares of area 9 and 16 together equal the square of area 25, so c = 5.", params: { mode: "theorem", a: 3, b: 4 } },
+        { title: "Missing side", body: "Legs 5 and 12 give c = √169 = 13.", params: { mode: "theorem", a: 5, b: 12 } },
+        { title: "Converse: right", body: "Sides 6, 8, 10: 36 + 64 = 100, so the triangle is right.", params: { mode: "converse", a: 6, b: 8, c: 10 } },
+        { title: "Converse: obtuse", body: "Sides 4, 5, 7: 16 + 25 = 41 < 49, so the triangle is obtuse.", params: { mode: "converse", a: 4, b: 5, c: 7 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A right triangle has legs 6 and 8. How long is the hypotenuse?`, 10, {}, ["Pythagorean Theorem: $a^2 + b^2 = c^2$, with $c$ the hypotenuse.", "Compute $c^2 = 6^2 + 8^2$, then take the square root."], r`$c^2 = 36 + 64 = 100$, so $c = 10$.`),

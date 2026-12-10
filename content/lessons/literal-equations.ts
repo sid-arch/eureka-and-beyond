@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -38,6 +38,7 @@ export default lesson({
     callout("warning", "Never divide by an expression that could be zero", r`When you divide by a variable or an expression like $a - c$, note that it must be nonzero. If $a = c$, the equation $ax + b = cx$ becomes $b = 0$, which has no solution or every solution depending on $b$.`),
     callout("tip", "When to rearrange first", r`If you need to compute the same variable many times, rearrange the formula once and then substitute. If you need it only once, substituting numbers first and then solving is often quicker and less error-prone.`),
     callout("application", "Where this shows up", r`Science formulas are constantly rearranged: $V = IR$ for $I$, $\rho = \frac{m}{V}$ for $V$, $PV = nRT$ for $T$. Spreadsheets for loan payments and recipe scaling rely on the same skill.`),
+    activity("formula-rearranger", {"title": "Undo a formula's operations to isolate a variable", "params": {"formula": "perimeter"}, "steps": [{"title": "Forward", "body": "In P = 2l + 2w, w is doubled, then 2l is added. With w = 4 and l = 7, P = 22.", "params": {"formula": "perimeter", "w": 4, "l": 7}}, {"title": "Backward", "body": "Undo in reverse: subtract 2l, then divide by 2. That is w = (P − 2l)/2.", "params": {"formula": "perimeter", "w": 4, "l": 7}}, {"title": "Temperature", "body": "C = 5/9(F − 32) solved for F: multiply by 9/5, then add 32.", "params": {"formula": "celsius", "F": 77}}, {"title": "Factor first", "body": "A = P + Prt has P twice: factor to P(1 + rt), then divide by 1 + rt.", "params": {"formula": "interest", "P": 1000, "r": 0.05, "t": 4}}, {"title": "When it fails", "body": "t = d/r needs r ≠ 0. Set r = 0 and the undo step is impossible.", "params": {"formula": "drt", "t": 3, "r": 0}}]}),
   ],
   questions: [
     short(1, r`Solve $P = 4s$ for $s$.`, ["s=P/4", "s=p/4"], ["To isolate s, undo what is being done to it.", "s is multiplied by 4, so divide both sides by 4."], r`$s = \frac{P}{4}$.`),

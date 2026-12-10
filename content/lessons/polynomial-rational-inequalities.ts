@@ -1,4 +1,4 @@
-import { callout, example, lesson, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,15 @@ export default lesson({
     ]),
     callout("warning", "Don't multiply by the denominator", r`Multiplying both sides by $x - 4$ would require knowing its sign. Move everything to one side and use a sign chart instead.`),
     callout("application", "Where this shows up", r`Finding when profit is positive, when a projectile is above a height, or when a concentration exceeds a limit are inequality problems.`),
+    activity("sign-chart", {
+      title: "Solve inequalities with a sign chart",
+      params: { r1: -2, m1: 1, r2: 3, m2: 1, n: 0, rel: ">" },
+      steps: [
+        { title: "Polynomial", body: "(x + 2)(x − 3) > 0: critical values −2 and 3. The product is positive outside them.", params: { a: 1, r1: -2, m1: 1, r2: 3, m2: 1, n: 0, rel: ">" } },
+        { title: "Even power", body: "(x + 2)(x − 3)² ≥ 0: the squared factor doesn't change sign at 3.", params: { a: 1, r1: -2, m1: 1, r2: 3, m2: 2, n: 0, rel: "≥" } },
+        { title: "Rational", body: "(x + 2)/(x − 1) ≤ 0: x = 1 is excluded even though the inequality includes 0.", params: { a: 1, r1: -2, m1: 1, r2: 3, m2: 0, p: 1, n: 1, rel: "≤" } },
+      ],
+    }),
   ],
   questions: [
     short(2, r`Solve $x^2 - 9 \le 0$. Use interval notation like [-3,3].`, ["[-3,3]"], ["Factor $x^2 - 9$ as $(x - 3)(x + 3)$ and find where it equals zero.", "Test a point in each interval cut by those zeros. Where is the product negative or zero? Include the endpoints because of ≤."], r`$[-3, 3]$.`),

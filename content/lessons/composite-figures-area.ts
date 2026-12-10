@@ -1,4 +1,4 @@
-import { callout, example, lesson, num, text } from "../lib.ts";
+import { activity, callout, example, lesson, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,15 @@ export default lesson({
     ], "The circle fits exactly inside the square, touching all four sides."),
     callout("tip", "Label every dimension", r`Missing lengths often come from subtracting: in an L-shape, the unlabeled side is a difference of two labeled ones. Write them on the diagram before computing.`),
     callout("application", "Where this shows up", r`Flooring estimates, lawn care, painting walls with windows cut out, and fabric patterns are all composite-area problems.`),
+    activity("composite-area", {
+      title: "Add pieces and subtract holes",
+      params: { kind: "house" },
+      steps: [
+        { title: "Add pieces", body: "A rectangle 8 × 5 plus a triangle with base 8 and height 3: 40 + 12 = 52.", params: { kind: "house", k: 1 } },
+        { title: "Subtract a hole", body: "A 8 × 6 rectangle with a hole of radius 2: 48 − 4π ≈ 35.43.", params: { kind: "frame", k: 1 } },
+        { title: "Scale the figure", body: "Double every length (k = 2): the area becomes 4 × 52 = 208.", params: { kind: "house", k: 2 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A figure is a 10 by 6 rectangle with a triangle of base 6 and height 4 attached to one 6-unit side. Find its area.`, 72, {}, ["Split the figure into its two pieces and add their areas.", "Rectangle: $10 \\times 6$. Triangle: $\\frac{1}{2}(6)(4)$. Add the two."], r`$60 + \frac{1}{2}(6)(4) = 72$.`),

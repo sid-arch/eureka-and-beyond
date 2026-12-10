@@ -1,4 +1,4 @@
-import { callout, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -36,6 +36,7 @@ export default lesson({
     callout("warning", "The fraction bar covers everything", r`The $2a$ divides both $-b$ and the square root. Writing $-b \pm \frac{\sqrt{b^2 - 4ac}}{2a}$ is a common error.`),
     callout("note", "Vieta's formulas", r`Adding and multiplying the two roots from the formula gives $x_1 + x_2 = -\frac{b}{a}$ and $x_1 x_2 = \frac{c}{a}$. These are quick checks on any answer.`),
     callout("application", "Where this shows up", r`Every time software solves a quadratic, for projectile timing, optimization or graphics, it uses this formula (often in a rearranged form that avoids rounding error).`),
+    activity("complete-square", {"title": "Complete the square to derive the quadratic formula", "params": {"a": 1, "b": 6, "c": 5}, "steps": [{"title": "Start", "body": "x² + 6x + 5 = 0. Move c to the right side: x² + 6x = −5.", "params": {"a": 1, "b": 6, "c": 5, "step": 2}}, {"title": "Complete the square", "body": "Split 6x into two strips of 3x. The missing corner is 3² = 9; add it to both sides.", "params": {"a": 1, "b": 6, "c": 5, "step": 3}}, {"title": "Take square roots", "body": "(x + 3)² = 4, so x = −3 ± 2: the roots −1 and −5 sit 2 units either side of the axis x = −3.", "params": {"a": 1, "b": 6, "c": 5, "step": 5}}, {"title": "General a", "body": "With a = 2, divide by a first. The steps give x = −b/(2a) ± √(b² − 4ac)/(2a).", "params": {"a": 2, "b": -4, "c": -6, "step": 4}}, {"title": "Negative discriminant", "body": "If b² − 4ac < 0 the right side is negative, and no real number squared is negative: no real roots.", "params": {"a": 1, "b": 2, "c": 5, "step": 4}}]}),
   ],
   questions: [
     mc(1, r`Deriving the quadratic formula from $x^2 + \frac{b}{a}x = -\frac{c}{a}$, what is added to both sides to complete the square on $x^2 + \frac{b}{a}x$?`, [r`$\frac{b}{2a}$`, r`$\frac{b^2}{4a^2}$`, r`$\frac{b^2}{4a}$`, r`$\frac{b^2}{a^2}$`], 1, ["To complete the square on $x^2 + px$, add $\\left(\\frac{p}{2}\\right)^2$.", "Here $p = \\frac{b}{a}$: take half of it, then square it."], r`$\left(\frac{b}{2a}\right)^2 = \frac{b^2}{4a^2}$.`),

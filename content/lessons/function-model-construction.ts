@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,16 @@ export default lesson({
     def("Residuals", r`A residual is actual minus predicted. Small residuals with no pattern suggest a good fit; a curved pattern suggests the wrong function type.`),
     callout("warning", "Extrapolation", r`Predictions far outside the data range are risky: the pattern may not continue.`),
     callout("application", "Where this shows up", r`Epidemiologists fit models to early case counts, then check residuals each week to see whether the model still fits.`),
+    activity("model-fit", {
+      title: "Fit a model, read the residuals and predict",
+      params: { data: "phone", model: "linear" },
+      steps: [
+        { title: "Linear data", body: "Battery charge falls about 12% per hour. The residuals scatter around 0.", params: { data: "phone", model: "linear", predict: 7 } },
+        { title: "Unreasonable prediction", body: "At 9 hours the model predicts a negative charge: the context limits the domain.", params: { data: "phone", model: "linear", predict: 9 } },
+        { title: "Wrong model", body: "A line through bacteria counts leaves curved residuals. Switch to exponential and the pattern disappears.", params: { data: "bacteria", model: "linear", predict: 6 } },
+        { title: "Quadratic", body: "A thrown ball's heights fit a quadratic with a ≈ −4.9.", params: { data: "ball", model: "quadratic", predict: 3 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A linear model passes through $(2, 7)$ and $(6, 19)$. What does it predict at $x = 10$?`, 31, {}, ["Find the slope, then the equation of the line.", "Slope $= \\frac{19 - 7}{6 - 2}$; use $(2, 7)$ to find the intercept, then substitute $x = 10$."], r`Slope 3; $y = 3x + 1$; $3(10) + 1 = 31$.`),

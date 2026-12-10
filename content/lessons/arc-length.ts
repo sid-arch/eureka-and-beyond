@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     ]),
     callout("tip", "Use a calculator when needed", r`Most arc length integrals, like that of $y = x^2$, have no simple antiderivative. On the AP exam they're evaluated with a calculator.`),
     callout("application", "Where this shows up", r`The length of cable for a hanging bridge, of a curved road, or of a pipe bent along a curve is an arc length integral.`),
+    activity("arc-length", {"title": "Polygons that approach the arc length", "params": {"case": "x32", "end": 3, "n": 4}, "steps": [{"title": "A few segments", "body": "Four straight segments under-estimate the length of y = (2/3)x^(3/2) on [0, 3].", "params": {"case": "x32", "end": 3, "n": 4}}, {"title": "Many segments", "body": "With 64 segments the polygon length is almost exactly the integral, 14/3 ≈ 4.667.", "params": {"case": "x32", "end": 3, "n": 64}}, {"title": "No simple antiderivative", "body": "For y = x² on [0, 1] the integral of √(1 + 4x²) is usually found with a calculator: about 1.479.", "params": {"case": "x2", "end": 1, "n": 16}}]}),
   ],
   questions: [
     num(1, r`Find the length of $y = 2x + 1$ on $[0, 3]$, to three decimal places.`, 6.708, { tolerance: 0.002 }, ["Arc length is $\\int_a^b \\sqrt{1 + (y')^2}\\,dx$.", "Here y' = 2, so the integrand is $\\sqrt{1 + 4} = \\sqrt{5}$. Integrate from 0 to 3 and round."], r`$\int_0^3 \sqrt{5}\,dx = 3\sqrt{5}$.`),

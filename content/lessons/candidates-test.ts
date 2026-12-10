@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ]),
     callout("warning", "Only critical points inside the interval", r`Ignore critical points outside $[a, b]$, and don't forget the endpoints: they're often where the absolute extremes occur.`),
     callout("application", "Where this shows up", r`A business limited to producing between 0 and 500 units checks the profit at each critical point and at 0 and 500 to find the best plan.`),
+    activity("extrema-candidates", {"title": "Compare the candidates on a closed interval", "params": {"case": "cubic", "a": -3, "b": 5}, "steps": [{"title": "List the candidates", "body": "f(x) = x³ − 12x + 1 on [−3, 5]: endpoints −3 and 5, critical points −2 and 2.", "params": {"case": "cubic", "a": -3, "b": 5}}, {"title": "Compare values", "body": "f(−3) = 10, f(−2) = 17, f(2) = −15, f(5) = 66. Absolute max 66 at x = 5; absolute min −15 at x = 2.", "params": {"case": "cubic", "a": -3, "b": 5}}, {"title": "Shrink the interval", "body": "On [−3, 3] the endpoint value drops to 10, so the relative max at −2 (value 17) becomes the absolute max.", "params": {"case": "cubic", "a": -3, "b": 3}}]}),
   ],
   questions: [
     num(1, r`Find the absolute maximum value of $f(x) = x^2 - 4x$ on $[0, 5]$.`, 5, {}, ["Candidates test: check the critical points and both endpoints.", "$f'(x) = 2x - 4 = 0$ at $x = 2$. Evaluate $f(0)$, $f(2)$, $f(5)$ and pick the largest."], r`Candidates: $f(0) = 0$, $f(2) = -4$, $f(5) = 5$.`),

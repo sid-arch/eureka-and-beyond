@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,15 @@ export default lesson({
     ]),
     callout("tip", "Always sketch", r`Draw the horizontal line first, mark the angle from it, then label the right triangle. Most errors come from measuring the angle from the vertical instead of the horizontal.`),
     callout("application", "Where this shows up", r`Pilots use angles of descent, surveyors find heights of cliffs, astronomers measure a star's altitude, and archers and golfers judge targets uphill or downhill.`),
+    activity("elevation-depression", {
+      title: "Spot boats from a lighthouse",
+      params: { mode: "one", h: 40, a1: 30 },
+      steps: [
+        { title: "Depression equals elevation", body: "From 40 m up, the angle of depression to the boat is 30°. The angle of elevation from the boat is also 30°: they are alternate interior angles.", params: { mode: "one", h: 40, a1: 30 } },
+        { title: "Solve for distance", body: "tan 30° = 40/d, so d = 40/tan 30° ≈ 69.28 m.", params: { mode: "one", h: 40, a1: 30 } },
+        { title: "Two boats", body: "At 30° and 50°, the boats are 69.28 m and 33.56 m away, so they are 35.72 m apart.", params: { mode: "two", h: 40, a1: 30, a2: 50 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`From 25 ft away, the angle of elevation to the top of a flagpole is $60^\circ$. How tall is the pole, to the nearest tenth?`, 43.3, { unit: "ft", tolerance: 0.06 }, ["The pole's height is opposite the 60° angle; the 25 ft is adjacent. Use tangent.", "Height $= 25\\tan 60^\\circ$. Evaluate and round to tenths."], r`$25\sqrt{3} \approx 43.3$ ft.`),

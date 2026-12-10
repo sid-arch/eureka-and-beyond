@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,16 @@ export default lesson({
     ]),
     callout("tip", "Strategies", r`Work on the more complicated side. Rewrite everything in sines and cosines. Combine fractions. Look for $1 - \sin^2 x$ and similar Pythagorean patterns. Never move terms across the equals sign; transform one side only.`),
     callout("application", "Where this shows up", r`Identities simplify formulas in physics and engineering and are essential in calculus for integrals involving trig functions.`),
+    activity("six-trig-functions", {
+      title: "All six trig functions on the unit circle",
+      params: { mode: "circle", deg: 40 },
+      steps: [
+        { title: "sin² + cos² = 1", body: "The purple and green legs and radius 1 form a right triangle.", params: { mode: "circle", deg: 40, identity: "sincos" } },
+        { title: "1 + tan² = sec²", body: "Divide by cos²: the triangle on the tangent line has legs 1 and tan θ and hypotenuse sec θ.", params: { mode: "circle", deg: 40, identity: "tansec" } },
+        { title: "1 + cot² = csc²", body: "Divide by sin²: the triangle along y = 1 has legs 1 and cot θ and hypotenuse csc θ.", params: { mode: "circle", deg: 40, identity: "cotcsc" } },
+        { title: "Even and odd", body: "Read sin(−θ) and cos(−θ): sine is odd and cosine is even.", params: { mode: "circle", deg: 300, identity: "sincos" } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`Simplify $\tan\theta\cos\theta$.`, [r`$\sin\theta$`, r`$\cos\theta$`, r`$1$`, r`$\sec\theta$`], 0, ["Rewrite $\\tan\\theta$ using sine and cosine.", "Multiply $\\frac{\\sin\\theta}{\\cos\\theta}$ by $\\cos\\theta$. What cancels?"], r`$\frac{\sin\theta}{\cos\theta}\cos\theta = \sin\theta$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     ]),
     callout("tip", "Sketch from the reciprocal", r`To sketch $y = \sec x$, sketch $y = \cos x$ first. Where cosine is 0, draw asymptotes; where cosine is ±1, secant touches it; elsewhere secant is farther from the axis.`),
     callout("application", "Where this shows up", r`In surveying and optics, the secant of an angle gives the slant distance per unit of horizontal distance, for example the length of a ramp per meter of floor it covers.`),
+    activity("six-trig-functions", {
+      title: "Graph the reciprocal functions and their asymptotes",
+      params: { mode: "graph", fn: "sec" },
+      steps: [
+        { title: "Secant", body: "sec x = 1/cos x. Where cos x = 0 (π/2, 3π/2) there are vertical asymptotes.", params: { mode: "graph", fn: "sec", deg: 60 } },
+        { title: "Cosecant", body: "csc x = 1/sin x is undefined at 0, π, 2π. Its range is y ≤ −1 or y ≥ 1.", params: { mode: "graph", fn: "csc", deg: 30 } },
+        { title: "Cotangent", body: "cot x = cos x / sin x: zeros where cos x = 0, asymptotes where sin x = 0.", params: { mode: "graph", fn: "cot", deg: 45 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find $\sec 0$.`, 1, {}, ["$\\sec\\theta = \\frac{1}{\\cos\\theta}$.", "What is $\\cos 0$? Take its reciprocal."], r`$\frac{1}{\cos 0} = 1$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
     ]),
     callout("tip", "Divide first", r`If the numerator's degree is at least the denominator's, do polynomial division before decomposing.`),
     callout("application", "Where this shows up", r`The logistic differential equation is solved with partial fractions, and control engineers decompose transfer functions the same way.`),
+    activity("rational-split", {"title": "Split into partial fractions", "params": {"case": "partial", "a": 2, "b": 4}, "steps": [{"title": "Two pieces", "body": "1/((x − 1)(x + 2)) = (1/3)/(x − 1) − (1/3)/(x + 2). The dashed pieces add up to the original curve.", "params": {"case": "partial", "a": 2, "b": 4}}, {"title": "A definite integral", "body": "1/((x + 1)(x + 2)) = 1/(x + 1) − 1/(x + 2). From 0 to 1 the integral is ln(4/3) ≈ 0.288.", "params": {"case": "partial2", "a": 0, "b": 1}}]}),
   ],
   questions: [
     num(2, r`Evaluate $\int_2^3 \dfrac{dx}{x^2 - 1}$ to four decimal places.`, 0.2027, { tolerance: 0.0005 }, ["Factor $x^2 - 1 = (x - 1)(x + 1)$ and use partial fractions.", "$\\frac{1}{x^2 - 1} = \\frac{1}{2}\\left(\\frac{1}{x - 1} - \\frac{1}{x + 1}\\right)$; each piece integrates to a log.", "Combine as $\\frac{1}{2}\\ln\\frac{x - 1}{x + 1}$ and evaluate from 2 to 3."], r`$\frac{1}{2}\left[\ln\frac{x - 1}{x + 1}\right]_2^3 = \frac{1}{2}\ln\frac{3}{2} \approx 0.2027$.`),

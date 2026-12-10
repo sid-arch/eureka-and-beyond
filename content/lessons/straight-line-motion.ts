@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     callout("warning", "Speeding up isn't 'a > 0'", r`A car moving left ($v < 0$) with $a < 0$ is speeding up. Compare signs of $v$ and $a$.`),
     callout("application", "Where this shows up", r`Elevator controllers, robot arms and self-driving cars all track position, velocity and acceleration as derivatives of one another.`),
+    activity("particle-motion", {"title": "Position, velocity and acceleration of a particle", "params": {"case": "cubic", "t": 0.5}, "steps": [{"title": "Moving right, slowing", "body": "s = t³ − 6t² + 9t. At t = 0.5, v > 0 and a < 0: moving right but slowing down.", "params": {"case": "cubic", "t": 0.5}}, {"title": "At rest", "body": "At t = 1, v = 0: the particle turns around.", "params": {"case": "cubic", "t": 1}}, {"title": "Moving left, speeding up", "body": "At t = 1.5, v < 0 and a < 0: same signs, so it speeds up while moving left.", "params": {"case": "cubic", "t": 1.5}}, {"title": "Distance vs displacement", "body": "At t = 3 it is back at 0: displacement 0, distance traveled 8 m.", "params": {"case": "cubic", "t": 3}}]}),
   ],
   questions: [
     num(1, r`For $s(t) = t^3 - 6t^2 + 9t$, find the velocity at $t = 2$, in m/s.`, -3, { unit: "m/s" }, ["Velocity is the derivative of position: $v(t) = s'(t)$.", "$s'(t) = 3t^2 - 12t + 9$. Substitute $t = 2$."], r`$12 - 24 + 9 = -3$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
     ]),
     def("Properties", r`$\sum (a_k + b_k) = \sum a_k + \sum b_k$, $\sum c\,a_k = c\sum a_k$, and $\sum_{k=1}^{n} c = cn$. Also $\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}$.`),
     callout("application", "Where this shows up", r`Statistics formulas (the mean is $\frac{1}{n}\sum x_i$), spreadsheet SUM functions, and the integrals of calculus all use sigma notation.`),
+    activity("sigma-sum", {"title": "Expand and evaluate Σ notation", "params": {"f": "k", "L": 1, "U": 6}, "steps": [{"title": "Read the parts", "body": "Σ from k = 1 to 6 of k: substitute k = 1, 2, …, 6 and add: 21.", "params": {"f": "k", "L": 1, "U": 6}}, {"title": "Odd numbers", "body": "Σ(2k − 1) from 1 to 5 = 1 + 3 + 5 + 7 + 9 = 25 = 5².", "params": {"f": "odd", "L": 1, "U": 5}}, {"title": "Different lower limit", "body": "Σk² from 3 to 6 has 6 − 3 + 1 = 4 terms: 9 + 16 + 25 + 36 = 86.", "params": {"f": "sq", "L": 3, "U": 6}}, {"title": "A constant", "body": "Σ 3 from 1 to 8 adds 3 eight times: 24.", "params": {"f": "const", "L": 1, "U": 8}}]}),
   ],
   questions: [
     num(1, r`Evaluate $\sum_{k=1}^{4} k^2$.`, 30, {}, ["Substitute $k = 1, 2, 3, 4$ into $k^2$ and add the results.", "The terms are $1^2 + 2^2 + 3^2 + 4^2$. Square each and add."], r`$1 + 4 + 9 + 16 = 30$.`),

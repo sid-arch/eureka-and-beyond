@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     def("Growth rates", r`As $x \to \infty$: $\ln x$ grows slower than any positive power of $x$, which grows slower than $e^x$. So $\frac{x^{10}}{e^x} \to 0$ and $\frac{\ln x}{x} \to 0$. Also $e^{-x} \to 0$ and $\arctan x \to \frac{\pi}{2}$.`),
     callout("application", "Where this shows up", r`Long-run behavior: a drug concentration $C(t) = \frac{50t}{t^2 + 4}$ tends to 0, while a learning curve $\frac{100t}{t + 5}$ levels off at 100.`),
+    activity("end-behavior", {"title": "Zoom out to find horizontal asymptotes", "params": {"case": "equal", "zoom": 1}, "steps": [{"title": "Same degree", "body": "(3x² − x)/(5x² + 2): zoom out and the graph settles at 3/5.", "params": {"case": "equal", "zoom": 3}}, {"title": "Top degree lower", "body": "(2x + 3)/(x² + 1) approaches 0 at both ends.", "params": {"case": "lower", "zoom": 2.5}}, {"title": "Two asymptotes", "body": "(2x + 1)/√(x² + 3) approaches 2 on the right and −2 on the left, since √(x²) = |x|.", "params": {"case": "sqrt", "zoom": 2.5}}, {"title": "Growth rates", "body": "x³/eˣ → 0: the exponential wins, even though x³ is bigger for a while.", "params": {"case": "growth", "zoom": 1.5}}]}),
   ],
   questions: [
     num(1, r`Find $\lim_{x \to \infty} \dfrac{7x^3 + 1}{2x^3 - x}$.`, 3.5, { tolerance: 0.001 }, ["Numerator and denominator have the same degree (3), so the limit is the ratio of leading coefficients.", "The leading coefficients are 7 and 2. Divide them."], r`Leading coefficients: $\frac{7}{2}$.`),

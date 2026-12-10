@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -37,6 +37,7 @@ export default lesson({
     ], r`Check: $7 \div 9 = 0.777\ldots$`),
     callout("note", "Not every decimal is rational", r`Decimals that never end and never repeat, such as $\pi = 3.14159\ldots$ and $\sqrt{2} = 1.41421\ldots$, are irrational. You will meet them when you study square roots and the real number system.`),
     callout("application", "Where this shows up", r`Batting averages, sale prices and recipe scaling all switch between fractions and decimals. A player with 7 hits in 20 at-bats has an average of $7 \div 20 = 0.350$.`),
+    activity("fraction-decimal", {"title": "Long division: terminating or repeating?", "params": {"n": 1, "d": 7}, "steps": [{"title": "Terminating", "body": "3/8 = 0.375. The remainder reaches 0 after three steps; 8 = 2³.", "params": {"n": 3, "d": 8}}, {"title": "Repeating", "body": "1/3 = 0.333…: the remainder 1 comes back every step.", "params": {"n": 1, "d": 3}}, {"title": "A long cycle", "body": "1/7 = 0.142857…: six different remainders before one repeats.", "params": {"n": 1, "d": 7}}, {"title": "Delayed repeat", "body": "5/6 = 0.8333…: 6 = 2 · 3, so one digit comes before the repeating 3.", "params": {"n": 5, "d": 6}}]}),
   ],
   questions: [
     num(1, r`Write $\frac{3}{8}$ as a decimal.`, 0.375, {}, ["A fraction bar means divide: numerator ÷ denominator.", "Divide 3 by 8: write 3 as 3.000 and do long division."], r`$3 \div 8 = 0.375$.`),

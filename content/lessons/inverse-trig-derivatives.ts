@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,8 @@ export default lesson({
       [r`\frac{d}{dx}\arcsin(x^2) = \frac{2x}{\sqrt{1 - x^4}}`, ""],
     ]),
     callout("application", "Where this shows up", r`An observer watching a rocket rise from a distance $d$ sees it at angle $\theta = \arctan\frac{h}{d}$; the rate the angle changes uses $(\arctan u)'$.`),
+    activity("inverse-slopes", {"title": "From sin x to arcsin x", "params": {"case": "sin", "a": 0.5}, "steps": [{"title": "arcsin", "body": "The slope of arcsin at b = sin a is 1/cos a = 1/√(1 − b²).", "params": {"case": "sin", "a": 0.5}}, {"title": "Steep near ±1", "body": "As a approaches π/2, cos a → 0, so arcsin becomes vertical at the ends.", "params": {"case": "sin", "a": 1.4}}, {"title": "arctan", "body": "The slope of arctan at b = tan a is 1/(1 + b²).", "params": {"case": "tan", "a": 0.8}}]}),
+    activity("derivative-rules", {"title": "Check the inverse trig formulas", "params": {"rule": "invtrig", "case": "arcsin", "a": 0.5}}),
   ],
   questions: [
     num(1, r`Find the derivative of $\arctan x$ at $x = 1$.`, 0.5, { tolerance: 0.001 }, ["$\\frac{d}{dx}\\arctan x = \\frac{1}{1 + x^2}$.", "Substitute $x = 1$: compute $\\frac{1}{1 + 1}$."], r`$\frac{1}{1 + 1} = 0.5$.`),

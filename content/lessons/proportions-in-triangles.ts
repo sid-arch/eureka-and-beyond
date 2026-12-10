@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,16 @@ export default lesson({
     ]),
     callout("warning", "Segments of a side, not the whole side", r`The proportion $\frac{AD}{DB} = \frac{AE}{EC}$ uses the pieces of each side. If you want $DE$ itself, use similar triangles: $\frac{DE}{BC} = \frac{AD}{AB}$, with whole sides.`),
     callout("application", "Where this shows up", r`Parallel streets crossing two avenues divide the blocks proportionally, which surveyors use to split land. Artists use these proportions in perspective drawing.`),
+    activity("triangle-proportions", {
+      title: "Slide a parallel line through a triangle",
+      params: { mode: "parallel", t: 0.4 },
+      steps: [
+        { title: "Side Splitter", body: "DE ∥ BC with D 40% of the way down AB. AD/DB = AE/EC = 0.667.", params: { mode: "parallel", t: 0.4 } },
+        { title: "Midsegment", body: "Join the midpoints: DE ∥ BC and DE = ½ BC.", params: { mode: "midsegment" } },
+        { title: "Converse", body: "Move D and E separately. DE is parallel to BC only when AD/DB = AE/EC.", params: { mode: "converse", t: 0.3, u: 0.6 } },
+        { title: "Angle bisector", body: "The bisector of ∠A splits BC in the ratio AB : AC.", params: { mode: "bisector" } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`$\overline{DE} \parallel \overline{BC}$, $AD = 5$, $DB = 10$, $AE = 4$. Find $EC$.`, 8, {}, ["A line parallel to one side of a triangle divides the other two sides proportionally (Side-Splitter Theorem).", "Set up $\\frac{AD}{DB} = \\frac{AE}{EC}$: $\\frac{5}{10} = \\frac{4}{EC}$. Solve for $EC$."], r`$\frac{5}{10} = \frac{4}{EC}$ gives $EC = 8$.`),

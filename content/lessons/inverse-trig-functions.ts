@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,16 @@ export default lesson({
     ]),
     callout("warning", "sin(sin⁻¹ x) vs sin⁻¹(sin x)", r`$\sin(\sin^{-1} x) = x$ for $x \in [-1, 1]$, but $\sin^{-1}(\sin x) = x$ only for $x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$. For example $\sin^{-1}(\sin \pi) = 0$.`),
     callout("application", "Where this shows up", r`Navigation and robotics compute headings with arctangent (often atan2), and surveying finds angles from measured lengths.`),
+    activity("inverse-trig", {
+      title: "Restrict, reflect and evaluate inverse trig functions",
+      params: { fn: "sin", x: 0.5 },
+      steps: [
+        { title: "arcsin", body: "Restrict sine to [−π/2, π/2] and reflect over y = x. arcsin 0.5 = π/6 ≈ 0.5236.", params: { fn: "sin", x: 0.5 } },
+        { title: "arccos", body: "Cosine is restricted to [0, π], so arccos(−0.5) = 2π/3, a second-quadrant angle.", params: { fn: "cos", x: -0.5 } },
+        { title: "arctan", body: "arctan accepts any input; its outputs stay between −π/2 and π/2. arctan 1 = π/4.", params: { fn: "tan", x: 1 } },
+        { title: "A composition", body: "cos(arcsin 0.6) = √(1 − 0.36) = 0.8, from a right triangle with hypotenuse 1.", params: { fn: "sin", x: 0.6 } },
+      ],
+    }),
   ],
   questions: [
     short(1, r`Evaluate $\cos^{-1} 0$. Use the format pi/2.`, ["pi/2", "π/2"], ["$\\cos^{-1} 0$ asks: which angle in $[0, \\pi]$ has cosine 0?", "On the unit circle, cosine is the x-coordinate. Where in $[0, \\pi]$ is the x-coordinate 0?"], r`$\frac{\pi}{2}$.`),

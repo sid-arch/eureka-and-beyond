@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
     ]),
     callout("tip", "Which tool?", r`If the numerator's degree ≥ the denominator's, divide. If the denominator is an irreducible quadratic and the numerator is constant, complete the square for arctan. If the numerator is (a multiple of) the denominator's derivative, substitute to get a logarithm.`),
     callout("application", "Where this shows up", r`Integrals of $\frac{1}{x^2 + a^2}$ appear in electric field calculations for a wide charged sheet and in probability (the Cauchy distribution).`),
+    activity("rational-split", {"title": "Divide or complete the square first", "params": {"case": "division", "a": 0, "b": 2}, "steps": [{"title": "Divide", "body": "(x² + 1)/(x + 1) = x − 1 + 2/(x + 1). The two dashed pieces add up to the purple curve, and each is easy to integrate.", "params": {"case": "division", "a": 0, "b": 2}}, {"title": "Complete the square", "body": "x² + 4x + 5 = (x + 2)² + 1, so the antiderivative is arctan(x + 2).", "params": {"case": "square", "a": -3, "b": 0}}, {"title": "Arctangent form", "body": "∫ dx/(9 + x²) = (1/3) arctan(x/3). From 0 to 3 this is π/12.", "params": {"case": "arctan", "a": 0, "b": 3}}]}),
   ],
   questions: [
     num(2, r`Evaluate $\int_{-2}^{-1} \dfrac{dx}{x^2 + 4x + 5}$ to three decimal places.`, 0.785, { tolerance: 0.001 }, ["Complete the square: $x^2 + 4x + 5 = (x + 2)^2 + 1$.", "With $u = x + 2$, the antiderivative is $\\arctan(x + 2)$.", "Evaluate $\\arctan(1) - \\arctan(0)$ and give a decimal."], r`$\arctan(1) - \arctan(0) = \frac{\pi}{4}$.`),

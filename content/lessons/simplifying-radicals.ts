@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -35,6 +35,7 @@ export default lesson({
     callout("warning", "Roots don't split over sums", r`$\sqrt{9 + 16} = \sqrt{25} = 5$, but $\sqrt{9} + \sqrt{16} = 7$. The product property works for multiplication, never for addition.`),
     callout("note", "Why absolute value sometimes appears", r`$\sqrt{x^2} = |x|$ for any real $x$; for example $\sqrt{(-3)^2} = 3$. That's why problems often say "assume all variables are nonnegative."`),
     callout("application", "Where this shows up", r`Exact answers in geometry are often radicals: a square with side 5 has diagonal $5\sqrt{2}$, and an equilateral triangle with side 6 has height $3\sqrt{3}$. Simplified radicals make such answers comparable and easy to estimate.`),
+    activity("radical-squares", {"title": "Simplify √n by finding a perfect-square factor", "params": {"mode": "simplify", "n": 72}, "steps": [{"title": "Split into squares", "body": "72 = 36 · 2: a square of area 72 splits into 6 × 6 small squares of area 2, so √72 = 6√2.", "params": {"mode": "simplify", "n": 72}}, {"title": "Use the largest square", "body": "48 = 16 · 3, so √48 = 4√3. Using 4 · 12 would leave √12 still to simplify.", "params": {"mode": "simplify", "n": 48}}, {"title": "Already simplest", "body": "√30 has no square factor except 1.", "params": {"mode": "simplify", "n": 30}}, {"title": "Cube roots too", "body": "The readout shows ∛54 = 3∛2 because 54 = 27 · 2.", "params": {"mode": "simplify", "n": 54}}]}),
   ],
   questions: [
     short(1, r`Simplify $\sqrt{48}$. Use the format 2sqrt(7).`, ["4sqrt(3)", "4√3", "4sqrt3"], ["Find the largest perfect square that divides 48.", "48 = 16 · 3, so $\\sqrt{48} = \\sqrt{16} \\cdot \\sqrt{3}$."], r`$4\sqrt{3}$.`),

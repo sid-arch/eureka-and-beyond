@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,16 @@ export default lesson({
     ]),
     callout("warning", "Don't assume from a picture", r`Diagrams aren't always drawn to scale. Only use relationships that are marked or follow from given facts, not ones that "look" right.`),
     callout("application", "Where this shows up", r`Scissors and crossing roads form vertical angles; a ramp meeting flat ground forms a linear pair. Carpenters cut complementary angles to make picture-frame corners fit at $90^\circ$.`),
+    activity("measure-lab", {
+      title: "Rotate a line: vertical angles, linear pairs and complements",
+      params: { mode: "pairs", pair: "vertical", t: 55 },
+      steps: [
+        { title: "Vertical angles", body: "Two lines cross at 55°. ∠1 and ∠3 face each other across the vertex and are both 55°. Rotate the line: they always stay equal.", params: { mode: "pairs", pair: "vertical", t: 55 } },
+        { title: "Linear pair", body: "∠1 and ∠2 are adjacent and together form a straight line, so 55° + 125° = 180°.", params: { mode: "pairs", pair: "linear", t: 55 } },
+        { title: "Why vertical angles match", body: "∠1 and ∠3 are each supplementary to ∠2, so each equals 180° minus the same angle. At 120°, both vertical angles are 120° and both others are 60°.", params: { mode: "pairs", pair: "linear", t: 120 } },
+        { title: "Complementary angles", body: "Split a right angle with a ray at 35°. The other piece is 55°: complementary angles add to 90°.", params: { mode: "pairs", pair: "complementary", t: 35 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find the complement of a $37^\circ$ angle.`, 53, { unit: "°" }, ["Complementary angles add up to 90°.", "Subtract: $90 - 37$."], r`$90 - 37 = 53^\circ$.`),

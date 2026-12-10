@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -37,6 +37,7 @@ export default lesson({
       [r`-2^4 = -(2 \cdot 2 \cdot 2 \cdot 2) = -16`, "Without parentheses the exponent applies only to 2. The minus sign is applied afterwards."],
     ]),
     callout("application", "Where this shows up", r`A stock that loses 3 dollars a day for 5 days changes by $5 \times (-3) = -15$ dollars. Looking back, 4 days ago it was $(-4) \times (-3) = 12$ dollars higher than today. Negative time multiplied by a negative rate gives a positive change.`),
+    activity("integer-multiply", {"title": "Multiply and divide integers as jumps on a number line", "params": {"op": "multiply", "a": -3, "b": 4}, "steps": [{"title": "Positive times negative", "body": "3 × (−4): three jumps of −4 land on −12.", "params": {"op": "multiply", "a": 3, "b": -4}}, {"title": "The pattern continues", "body": "Fix −4 and lower the first factor: 3, 2, 1, 0 give −12, −8, −4, 0. Each step adds 4, so (−1)(−4) = 4.", "params": {"op": "multiply", "a": -1, "b": -4}}, {"title": "Negative times negative", "body": "(−3)(−4): take the opposite of three jumps of −4, landing on +12.", "params": {"op": "multiply", "a": -3, "b": -4}}, {"title": "Division", "body": "−24 ÷ 6 = −4 because −4 × 6 = −24.", "params": {"op": "divide", "p": -24, "b": 6}}, {"title": "Division by zero", "body": "5 ÷ 0: no number of jumps of size 0 reaches 5, so it is undefined.", "params": {"op": "divide", "p": 5, "b": 0}}]}),
   ],
   questions: [
     num(1, r`Evaluate $(-7)(8)$.`, -56, {}, ["Different signs give a negative product.", "Multiply $7 \\times 8$, then make it negative."], r`$7 \times 8 = 56$, negative: $-56$.`),

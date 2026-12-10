@@ -1,4 +1,4 @@
-import { callout, example, lesson, num, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -35,6 +35,7 @@ export default lesson({
       [r`x = 4`, "x = −2 is extraneous: log₂(−2) is undefined."],
     ]),
     callout("application", "Where this shows up", r`Carbon dating, half-life calculations, how long until a loan doubles, and when a population reaches a target all require solving for an exponent.`),
+    activity("graph-solve", {"title": "Solve exponential and log equations by graphing both sides", "params": {"mode": "exp", "base": 2, "c": 10}, "steps": [{"title": "Take logs", "body": "2ˣ = 10: x = log 10 / log 2 ≈ 3.32, where the curve meets the line y = 10.", "params": {"mode": "exp", "base": 2, "c": 10}}, {"title": "Doubling time", "body": "1.05ᵗ = 2 asks when 5% growth doubles: t = ln 2 / ln 1.05 ≈ 14.2.", "params": {"mode": "exp", "base": 1.05, "c": 2}}, {"title": "Log equation", "body": "log x + log(x − 3) = 1 becomes x(x − 3) = 10, with candidates 5 and −2.", "params": {"mode": "log", "la": 3, "lc": 10}}, {"title": "Reject the extraneous one", "body": "x = −2 lies only on the dashed condensed curve: log(−2) is undefined, so only x = 5 works.", "params": {"mode": "log", "la": 3, "lc": 10}}]}),
   ],
   questions: [
     num(1, r`Solve $2^{x} = 64$.`, 6, {}, ["Write 64 as a power of 2.", "Keep doubling from 2 until you reach 64 and count the factors of 2."], r`6.`),

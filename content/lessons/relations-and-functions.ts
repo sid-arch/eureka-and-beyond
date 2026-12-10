@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -34,6 +34,7 @@ export default lesson({
     ]),
     callout("warning", "Which variable is the input?", r`Unless told otherwise, $x$ is the input. $x = y^2$ is not a function of $x$, but it is a function of $y$ (each $y$ gives one $x$).`),
     callout("application", "Where this shows up", r`Each person has exactly one birthday (person → birthday is a function), but many people share a birthday (birthday → person is not). Databases depend on this idea: an ID number must determine exactly one record.`),
+    activity("vertical-line-test", {"title": "Sweep a vertical line to test for a function", "params": {"relation": "circle", "x": 1}, "steps": [{"title": "A function", "body": "y = x²/2 − 2: every vertical line meets the parabola once.", "params": {"relation": "parabola", "x": 1}}, {"title": "Not a function", "body": "A circle: at x = 1 the line meets it twice, so the input 1 has two outputs.", "params": {"relation": "circle", "x": 1}}, {"title": "Many-to-one is fine", "body": "In these points two inputs share the output 4, and each input still has one output.", "params": {"relation": "ptsfn", "x": -1}}, {"title": "One-to-many is not", "body": "The input −1 is paired with both 3 and −2: not a function.", "params": {"relation": "ptsnot", "x": -1}}]}),
   ],
   questions: [
     mc(1, r`Which relation is a function?`, [r`$\{(2, 3), (2, 5), (4, 7)\}$`, r`$\{(1, 0), (2, 0), (3, 0)\}$`, r`$\{(5, 1), (6, 2), (5, 3)\}$`, r`$\{(0, 0), (0, 1)\}$`], 1,

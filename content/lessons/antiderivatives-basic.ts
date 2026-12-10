@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     callout("tip", "Check by differentiating", r`Every antiderivative can be checked: differentiate your answer and you should get the integrand back.`),
     callout("application", "Where this shows up", r`Knowing a rocket's acceleration and its starting velocity and position, two antiderivatives with initial conditions give its position at every time.`),
+    activity("antiderivative-family", {"title": "Every antiderivative is a vertical shift", "params": {"case": "poly", "x0": 1, "y0": 5}, "steps": [{"title": "The family", "body": "Antiderivatives of 6x² are 2x³ + C. Every curve fits the same slope segments, because shifting up or down doesn't change slopes.", "params": {"case": "poly", "x0": 1, "y0": 2}}, {"title": "Initial condition", "body": "f(1) = 5 picks one curve: 5 = 2 + C, so C = 3 and f(x) = 2x³ + 3.", "params": {"case": "poly", "x0": 1, "y0": 5}}, {"title": "Cosine", "body": "The antiderivatives of cos x are sin x + C. The curve through (0, 1) is sin x + 1.", "params": {"case": "cos", "x0": 0, "y0": 1}}, {"title": "1/x", "body": "ln|x| + C works on both sides of 0, where 1/x is defined.", "params": {"case": "recip", "x0": 1, "y0": 0}}]}),
   ],
   questions: [
     num(2, r`$f'(x) = 3x^2 + 2$ and $f(0) = -1$. Find $f(2)$.`, 11, {}, ["Antidifferentiate: $f(x) = x^3 + 2x + C$.", "Use $f(0) = -1$ to find $C$, then evaluate $f(2)$."], r`$f = x^3 + 2x - 1$; $f(2) = 8 + 4 - 1 = 11$.`),

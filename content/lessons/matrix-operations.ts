@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     ], r`In the other order: $\begin{bmatrix} 5 & 0 \\ -1 & 2 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix} = \begin{bmatrix} 5 & 10 \\ 5 & 6 \end{bmatrix}$: a different result.`),
     callout("warning", "Not commutative", r`$AB$ and $BA$ are usually different, and one may be defined while the other isn't.`),
     callout("application", "Where this shows up", r`Graphics engines rotate and scale images with matrix multiplication, spreadsheets of prices times quantities are matrix products, and neural networks are built from matrix multiplications.`),
+    activity("matrix-lab", {"title": "Matrix arithmetic and row-by-column products", "params": {"mode": "arith", "op": "AB"}, "steps": [{"title": "Add entry by entry", "body": "A + B adds matching positions.", "params": {"mode": "arith", "op": "add"}}, {"title": "Scalar multiple", "body": "2A doubles every entry.", "params": {"mode": "arith", "op": "scale", "k": 2}}, {"title": "Row times column", "body": "Each entry of AB is a row of A dotted with a column of B.", "params": {"mode": "arith", "op": "AB"}}, {"title": "AB ≠ BA", "body": "Swap the order: BA is a different matrix here.", "params": {"mode": "arith", "op": "BA"}}]}),
   ],
   questions: [
     mc(1, r`A matrix has 3 rows and 4 columns. Its dimensions are…`, ["4 × 3", "3 × 4", "7", "12 × 1"], 1, ["Matrix dimensions are always written as rows × columns, in that order."], r`Rows × columns: 3 × 4.`),

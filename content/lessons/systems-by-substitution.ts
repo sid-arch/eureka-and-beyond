@@ -1,4 +1,4 @@
-import { callout, example, lesson, mc, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, mc, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -37,6 +37,7 @@ export default lesson({
     ], r`If instead you got a false statement like $4 = 9$, there would be no solution (parallel lines).`),
     callout("warning", "Finish the job", r`After finding $x$, you still need $y$. A solution of a system is an ordered pair. Substitute into the simpler equation, then check both.`),
     callout("application", "Where this shows up", r`A concert sold 500 tickets: adult tickets at 15 dollars and student tickets at 9 dollars, for 6,300 dollars in all. With $a + s = 500$ and $15a + 9s = 6300$, substituting $s = 500 - a$ gives $6a + 4500 = 6300$, so $a = 300$ and $s = 200$.`),
+    activity("systems-graph", {"title": "Check substitution answers on the graph", "params": {"m1": 2, "b1": -1, "m2": -1, "b2": 5}, "steps": [{"title": "One solution", "body": "y = 2x − 1 and y = −x + 5: substituting gives 2x − 1 = −x + 5, so x = 2 and y = 3.", "params": {"m1": 2, "b1": -1, "m2": -1, "b2": 5}}, {"title": "No solution", "body": "y = 2x + 1 and y = 2x − 3: substitution gives 1 = −3, false. The lines are parallel.", "params": {"m1": 2, "b1": 1, "m2": 2, "b2": -3}}, {"title": "Infinitely many", "body": "y = 0.5x + 2 twice: substitution gives 2 = 2, always true. Same line.", "params": {"m1": 0.5, "b1": 2, "m2": 0.5, "b2": 2}}]}),
   ],
   questions: [
     short(1, r`Solve $y = x + 3$ and $2x + y = 12$. Enter as (x,y).`, ["(3,6)"], ["Substitute x + 3 for y.", "$2x + (x + 3) = 12$. Solve for x, then use $y = x + 3$."], r`$2x + x + 3 = 12$, $x = 3$, $y = 6$.`),

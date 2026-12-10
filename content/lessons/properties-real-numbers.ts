@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -38,6 +38,7 @@ export default lesson({
       [r`0 + 10 = 10`, "Additive inverse, then additive identity."],
     ]),
     callout("application", "Where this shows up", r`Cashiers group coins to make round numbers, and spreadsheets and computer algebra systems rearrange expressions using exactly these rules. Computer floating-point arithmetic rounds every result, so it is not perfectly associative, and it is why typing 0.1 + 0.2 can give 0.30000000000000004.`),
+    activity("real-properties", {"title": "See the properties of real numbers", "params": {"mode": "distributive", "a": 3, "b": 4, "c": 5}, "steps": [{"title": "Commutative", "body": "3 rows of 5 and 5 rows of 3 are the same dots turned: 3 × 5 = 5 × 3.", "params": {"mode": "commutative", "a": 3, "b": 5}}, {"title": "Associative", "body": "(2 + 3) + 4 and 2 + (3 + 4) are the same total length.", "params": {"mode": "associative", "a": 2, "b": 3, "c": 4}}, {"title": "Distributive", "body": "3(4 + 5) = 3 · 4 + 3 · 5: one rectangle split into two. Handy for mental math.", "params": {"mode": "distributive", "a": 3, "b": 4, "c": 5}}, {"title": "Identity and inverse", "body": "Adding 0 and multiplying by 1 change nothing; a + (−a) = 0 and a · (1/a) = 1.", "params": {"mode": "identity", "a": 4}}, {"title": "Not for subtraction", "body": "8 − 3 ≠ 3 − 8: subtraction is not commutative.", "params": {"mode": "counter", "a": 8, "b": 3}}]}),
   ],
   questions: [
     mc(1, r`Which property is shown by $7 \cdot (2 \cdot x) = (7 \cdot 2) \cdot x$?`, ["Commutative", "Associative", "Distributive", "Identity"], 1,

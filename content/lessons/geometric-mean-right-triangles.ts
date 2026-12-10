@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
     text(r`These relationships prove the Pythagorean theorem: $a^2 = nc$ and $b^2 = mc$, so $a^2 + b^2 = (m + n)c = c^2$.`),
     callout("tip", "Draw the three triangles separately", r`Redraw the two small triangles and the large one in the same orientation, with right angles matching. The proportions are then easy to read off.`),
     callout("application", "Where this shows up", r`Geometric means appear in average growth rates (the geometric mean of yearly growth factors), in camera f-stops and in the classic construction of $\sqrt{n}$ with a semicircle.`),
+    activity("altitude-hypotenuse", {
+      title: "The altitude to the hypotenuse and geometric means",
+      params: { p: 4, q: 9 },
+      steps: [
+        { title: "Three similar triangles", body: "The altitude splits the hypotenuse into 4 and 9. All three right triangles in the bottom row have the same shape.", params: { p: 4, q: 9 } },
+        { title: "Altitude rule", body: "CD = √(4 · 9) = 6, the geometric mean of the two segments.", params: { p: 4, q: 9 } },
+        { title: "Leg rule", body: "With segments 2 and 6, hypotenuse 8: AC = √(2 · 8) = 4 and BC = √(6 · 8) ≈ 6.93. And 4² + 6.93² = 64 = 8².", params: { p: 2, q: 6 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find the geometric mean of 3 and 27.`, 9, {}, ["The geometric mean of $a$ and $b$ is $\\sqrt{ab}$.", "Multiply 3 × 27, then take the square root."], r`$\sqrt{81} = 9$.`),

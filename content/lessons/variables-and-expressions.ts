@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,7 @@ export default lesson({
     ], r`Writing $-3^2$ without parentheses would give $-9$, a common error. The square applies to $-3$ as a whole because we substituted it in parentheses.`),
     callout("application", "Where this shows up", r`A phone plan charges 25 dollars a month plus 2 dollars per gigabyte. The monthly cost is $25 + 2g$ for $g$ gigabytes. Evaluating at $g = 8$ gives $25 + 16 = 41$ dollars.`),
     callout("note", "Coming next", r`Once two expressions are set equal to each other, you have an equation. Solving equations is the next step and builds directly on evaluating expressions.`),
+    activity("expression-tree", {"title": "Substitute values into algebraic expressions", "params": {"expr": "linear", "n": 5}, "steps": [{"title": "Terms and coefficients", "body": "4n + 3 has two terms: 4n (coefficient 4) and the constant 3. With n = 5 it is 23.", "params": {"expr": "linear", "n": 5}}, {"title": "Negative values", "body": "With n = −2 the substituted value goes in parentheses: 4(−2) + 3 = −5.", "params": {"expr": "linear", "n": -2}}, {"title": "Two variables", "body": "3x − 2y with x = 4 and y = −5: 12 − (−10) = 22.", "params": {"expr": "twovar", "x": 4, "y": -5}}, {"title": "Squares", "body": "x² − 3x + 2 at x = −2: 4 + 6 + 2 = 12.", "params": {"expr": "quad", "x": -2}}]}),
   ],
   questions: [
     mc(1, r`Which expression means "7 less than a number $x$"?`, [r`$7 - x$`, r`$x - 7$`, r`$7x$`, r`$x + 7$`], 1,

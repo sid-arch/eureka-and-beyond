@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,19 @@ export default lesson({
     ]),
     callout("warning", "Every model has a domain", r`A linear model of a child's height breaks down at adulthood; an exponential model of a population ignores limited resources. Say where the model applies.`),
     callout("application", "Where this shows up", r`Scientists, economists and engineers choose models by matching data patterns and the mechanism behind the data, then check residuals to see if the model fits.`),
+    activity("difference-table", {
+      title: "Which model fits? Differences, ratios and repetition",
+      params: { source: "dataA" },
+      steps: [
+        { title: "Constant differences", body: "Taxi fares rise by 2.50 dollars per mile: linear.", params: { source: "dataA" } },
+        { title: "Constant ratios", body: "Followers multiply by 1.5 each month: exponential.", params: { source: "dataC" } },
+        { title: "Repeating values", body: "Tide heights repeat every 4 steps: a periodic (sinusoidal) model.", params: { source: "dataD" } },
+      ],
+    }),
+    activity("model-fit", {
+      title: "Compare models on real data",
+      params: { data: "bacteria", model: "linear" },
+    }),
   ],
   questions: [
     mc(1, r`Data have outputs that double each step. Which model fits?`, ["Linear", "Quadratic", "Exponential", "Sinusoidal"], 2, ["Doubling means each output is the previous one multiplied by 2.", "Which model has a constant ratio between consecutive outputs, rather than a constant difference?"], r`Constant ratio.`),

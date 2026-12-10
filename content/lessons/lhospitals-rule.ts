@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,7 @@ export default lesson({
     ]),
     callout("warning", "Two common errors", r`Differentiate the top and bottom separately: this is not the Quotient Rule. And don't use it on $\frac{\sin x}{x + 1}$ as $x \to 0$: that's $\frac{0}{1} = 0$, not indeterminate.`),
     callout("application", "Where this shows up", r`Comparing growth rates, such as whether an algorithm's running time $n\log n$ grows slower than $n^{1.1}$, comes down to limits that L'Hospital's Rule settles.`),
+    activity("lhopital-zoom", {"title": "Zoom in on a 0/0 limit", "params": {"case": "exp", "zoom": 0}, "steps": [{"title": "Both are 0", "body": "eˣ − 1 and x are both 0 at x = 0. Zoomed in, both look like straight lines with slope 1.", "params": {"case": "exp", "zoom": 1.5}}, {"title": "Ratio of slopes", "body": "sin 3x has slope 3 at 0 and x has slope 1, so the ratio approaches 3.", "params": {"case": "sin3x", "zoom": 1.5}}, {"title": "Apply it twice", "body": "1 − cos x and x² both have flat tangents at 0: still 0/0. Applying the rule again gives cos x/2 → 1/2.", "params": {"case": "cos", "zoom": 1}}]}),
   ],
   questions: [
     num(1, r`Find $\lim_{x \to 0} \dfrac{e^{2x} - 1}{x}$.`, 2, {}, ["Substituting $x = 0$ gives $\\frac{0}{0}$, so L'Hospital's Rule applies.", "Differentiate top and bottom: $\\frac{2e^{2x}}{1}$. Now substitute $x = 0$."], r`$\frac{2e^{2x}}{1} \to 2$.`),

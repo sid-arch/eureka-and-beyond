@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,7 @@ export default lesson({
       [r`\text{no sign change at } 1`, "(x − 1)² ≥ 0: no extremum at x = 1."],
     ]),
     callout("application", "Where this shows up", r`Reading a speed graph: when a runner's velocity changes from positive to negative, they've reached their farthest point and turned around, a relative maximum of position.`),
+    activity("sign-charts", {"title": "Watch f′ change sign at critical points", "params": {"case": "cubic", "a": -2}, "steps": [{"title": "Plus to minus", "body": "For x³ − 12x + 1, f′ goes from positive to negative at x = −2: a relative maximum, f(−2) = 17.", "params": {"case": "cubic", "a": -2}}, {"title": "Minus to plus", "body": "At x = 2 the sign goes from negative to positive: a relative minimum, f(2) = −15.", "params": {"case": "cubic", "a": 2}}, {"title": "No sign change", "body": "f′ = (x − 1)²(x + 3) changes sign at −3 (a minimum) but not at 1: no extremum there.", "params": {"case": "fdt", "a": 1}}]}),
   ],
   questions: [
     num(1, r`$f'$ changes from negative to positive at $x = 3$ and $f(3) = -4$. What is the relative minimum value?`, -4, {}, ["$f'$ going from negative to positive means $f$ falls then rises: a relative minimum at $x = 3$.", "The minimum value is the $y$-value of $f$ at that $x$. What is $f(3)$?"], r`A relative minimum at 3 with value $f(3) = -4$.`),

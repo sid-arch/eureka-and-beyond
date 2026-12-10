@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,7 @@ export default lesson({
     ], r`Check: $7^2 = 49$, so a value just over 2 makes sense.`),
     callout("warning", "No rule for sums", r`$\log(M + N) \ne \log M + \log N$, and $\frac{\log M}{\log N} \ne \log \frac{M}{N}$.`),
     callout("application", "Where this shows up", r`An earthquake one magnitude higher releases about 32 times as much energy, because magnitude is a logarithm; doubling a sound's intensity adds about 3 decibels ($10\log 2$).`),
+    activity("log-ruler", {"title": "Logarithm rules as lengths on a log scale", "params": {"mode": "product", "M": 3, "N": 4}, "steps": [{"title": "Product", "body": "log(3 · 4) = log 3 + log 4: slide the lower scale so its 1 sits at 3, and read 12 above 4.", "params": {"mode": "product", "M": 3, "N": 4}}, {"title": "Quotient", "body": "log(12/4) = log 12 − log 4 = log 3.", "params": {"mode": "quotient", "M": 3, "N": 4}}, {"title": "Power", "body": "log 2³ = 3 log 2: three equal lengths end at 8.", "params": {"mode": "power", "M": 2, "p": 3}}, {"title": "Change of base", "body": "log₂ 32 = log 32 / log 2 = 5: five lengths of log 2 fit in log 32.", "params": {"mode": "base", "b": 2, "x": 32}}]}),
   ],
   questions: [
     short(2, r`Expand $\log(100x^3)$. Use the format 2+3log(x).`, ["2+3log(x)", "2+3logx"], ["Use the product rule, then the power rule: $\\log(ab) = \\log a + \\log b$ and $\\log x^3 = 3\\log x$.", "Write $\\log 100 + 3\\log x$, then evaluate $\\log 100$ (10 to what power is 100?)."], r`$\log 100 + 3\log x = 2 + 3\log x$.`),

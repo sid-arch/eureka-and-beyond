@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,7 @@ export default lesson({
       [r`= e^x(x^2 - 2x + 2) + C`, ""],
     ]),
     callout("application", "Where this shows up", r`Expected values in probability ($\int x e^{-x}\,dx$) and work done by a varying force often need integration by parts.`),
+    activity("parts-area", {"title": "See ∫u dv + ∫v du = uv", "params": {"case": "xex", "b": 1.2}, "steps": [{"title": "x eˣ", "body": "With u = x and v = eˣ, the purple area is ∫x eˣ dx and the orange area is ∫eˣ dx. Together they fill the rectangle uv.", "params": {"case": "xex", "b": 1.2}}, {"title": "ln x", "body": "With u = ln x and v = x, ∫ln x dx = x ln x − ∫1 dx = x ln x − x.", "params": {"case": "lnx", "b": 4}}, {"title": "x cos x", "body": "With u = x and v = sin x, ∫x cos x dx = x sin x − ∫sin x dx = x sin x + cos x.", "params": {"case": "xcos", "b": 1.4}}]}),
   ],
   questions: [
     num(1, r`Evaluate $\int_0^1 xe^x\,dx$.`, 1, {}, ["Use integration by parts with u = x and dv = $e^x\\,dx$, so du = dx and v = $e^x$.", "That gives $\\int xe^x\\,dx = xe^x - e^x = e^x(x - 1)$. Evaluate from 0 to 1."], r`$[e^x(x - 1)]_0^1 = 0 - (-1) = 1$.`),

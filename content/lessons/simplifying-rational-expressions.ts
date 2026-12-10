@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,7 @@ export default lesson({
     ]),
     callout("warning", "Cancel factors, never terms", r`In $\frac{x + 5}{x}$ nothing cancels: the $x$ in the numerator is a term, not a factor. Only factors of the entire numerator and denominator can be divided out.`),
     callout("application", "Where this shows up", r`Average cost $\frac{C(x)}{x}$, rates of work, and lens and circuit formulas are rational expressions; simplifying makes them easier to evaluate and analyze.`),
+    activity("rational-holes", {"title": "Cancel common factors, keep the excluded values", "params": {"degN": 2, "degD": 2, "n1": 1, "n2": -2, "d1": 1, "d2": 3}, "steps": [{"title": "Excluded values", "body": "(x − 1)(x + 2)/((x − 1)(x − 3)) is undefined at x = 1 and x = 3.", "params": {"degN": 2, "degD": 2, "n1": 1, "n2": -2, "d1": 1, "d2": 3}}, {"title": "Cancel and keep the hole", "body": "It simplifies to (x + 2)/(x − 3) with x ≠ 1: the graph has a hole at x = 1.", "params": {"degN": 2, "degD": 2, "n1": 1, "n2": -2, "d1": 1, "d2": 3}}, {"title": "Nothing cancels", "body": "(x − 2)/(x + 1): no common factor, so the expression is already simplest.", "params": {"degN": 1, "degD": 1, "n1": 2, "d1": -1}}, {"title": "Opposite factors", "body": "(2 − x)/(x − 2) = −1: set k = −1 to model the minus sign, and see a constant graph with a hole.", "params": {"degN": 1, "degD": 1, "n1": 2, "d1": 2, "k": -1}}]}),
   ],
   questions: [
     short(1, r`Simplify $\dfrac{6x^3}{9x}$ for $x \ne 0$. Use the format 2x^2/3.`, ["2x^2/3", "(2/3)x^2"], ["Simplify the numbers and the powers of x separately.", "Reduce $\\frac{6}{9}$, and use $\\frac{x^3}{x} = x^{3-1}$."], r`$\frac{2x^2}{3}$.`),

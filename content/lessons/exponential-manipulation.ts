@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,15 @@ export default lesson({
       [r`5 \cdot 4^{-1} \cdot 4^x = 1.25 \cdot 4^x`, ""],
     ]),
     callout("application", "Where this shows up", r`Banks quote annual rates but compound monthly; drug labels give half-lives in hours while doses are daily. Rewriting exponentials converts between these units.`),
+    activity("exponent-rewrite", {
+      title: "Shifts are stretches, and growth rates change units",
+      params: { mode: "shift", b: 2, k: 1 },
+      steps: [
+        { title: "Shift = stretch", body: "2^(x + 1) = 2 · 2^x: shifting left 1 doubles every output.", params: { mode: "shift", b: 2, k: 1 } },
+        { title: "Negative shift", body: "2^(x − 2) = ¼ · 2^x.", params: { mode: "shift", b: 2, k: -2 } },
+        { title: "Yearly to monthly", body: "8% a year is a monthly factor of 1.08^(1/12) ≈ 1.00643, about 0.643% a month, not 8/12 ≈ 0.667%.", params: { mode: "rates", annual: 1.08, n: 12 } },
+      ],
+    }),
   ],
   questions: [
     short(1, r`Rewrite $3^{x + 2}$ in the form a·3^x. Use the format 9*3^x.`, ["9*3^x", "9·3^x", "9(3^x)"], ["Use the product rule backwards: $3^{x + 2} = 3^x \\cdot 3^2$.", "Evaluate $3^2$ and write it as the coefficient in front of $3^x$."], r`$3^2 \cdot 3^x = 9 \cdot 3^x$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,7 @@ export default lesson({
       [r`35 \cdot 8x^3 = 280x^3`, ""],
     ]),
     callout("application", "Where this shows up", r`Binomial probabilities (exactly k successes in n trials), approximations like $(1.01)^{10} \approx 1 + 10(0.01) + 45(0.0001) = 1.1045$, and counting paths on a grid all use binomial coefficients.`),
+    activity("pascal-binomial", {"title": "Expand (ax + b)ⁿ with Pascal's triangle", "params": {"n": 4, "k": 1, "a": 1, "b": 1}, "steps": [{"title": "Row 4", "body": "(x + 1)⁴ has coefficients 1, 4, 6, 4, 1: row 4 of Pascal's triangle.", "params": {"n": 4, "k": 2, "a": 1, "b": 1}}, {"title": "Each entry from the two above", "body": "6 = 3 + 3. The highlighted pair above any entry adds to it, because C(n, k) = C(n − 1, k − 1) + C(n − 1, k).", "params": {"n": 4, "k": 2, "a": 1, "b": 1}}, {"title": "A specific term", "body": "In (2x − 3)⁵, the x³ term uses k = 2: C(5, 2)(2x)³(−3)² = 10 · 8 · 9 = 720x³.", "params": {"n": 5, "k": 2, "a": 2, "b": -3}}, {"title": "Signs alternate", "body": "With a negative constant, odd k terms are negative. The row sum 2ⁿ counts all the ways to choose.", "params": {"n": 5, "k": 3, "a": 2, "b": -3}}]}),
   ],
   questions: [
     num(1, r`Evaluate $\binom{6}{2}$.`, 15, {}, ["$\\binom{6}{2} = \\frac{6!}{2!\\,4!}$, the number of ways to choose 2 items from 6.", "Simplify to $\\frac{6 \\cdot 5}{2 \\cdot 1}$."], r`15.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     callout("tip", "Check the structure", r`$\sin^2 x$ means $(\sin x)^2$ (power outside), while $\sin(x^2)$ has the power inside. Their derivatives are $2\sin x\cos x$ and $2x\cos(x^2)$.`),
     callout("application", "Where this shows up", r`Real models combine pieces: a damped vibration $e^{-0.1t}\cos(2t)$ needs both the Product and Chain Rules to find its velocity.`),
+    activity("derivative-rules", {"title": "Find the outermost operation", "params": {"rule": "mixed", "case": "x2e3x", "a": -0.5}, "steps": [{"title": "Product outside", "body": "x²e^(3x): a product, with the Chain Rule inside the second factor.", "params": {"rule": "mixed", "case": "x2e3x", "a": -0.5}}, {"title": "Rewrite with log rules", "body": "ln(x²/√(x + 1)) = 2 ln x − ½ ln(x + 1): differentiate term by term.", "params": {"rule": "mixed", "case": "logq", "a": 1}}, {"title": "Power outside", "body": "sin² x = (sin x)²: the power is outermost, giving 2 sin x cos x.", "params": {"rule": "mixed", "case": "sin2", "a": 0.6}}, {"title": "Sine outside", "body": "sin(x²): the sine is outermost, giving cos(x²)·2x.", "params": {"rule": "mixed", "case": "sinx2", "a": 0.6}}]}),
   ],
   questions: [
     num(1, r`Find $\frac{d}{dx}\ln(x^2 + 1)$ at $x = 1$.`, 1, {}, ["Chain rule: $\\frac{d}{dx}\\ln u = \\frac{u'}{u}$ with $u = x^2 + 1$.", "The derivative is $\\frac{2x}{x^2 + 1}$. Substitute $x = 1$."], r`$\frac{2x}{x^2 + 1} = 1$.`),

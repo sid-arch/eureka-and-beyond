@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,7 @@ export default lesson({
     callout("warning", "Extrapolation is risky", r`Predicting far outside the range of the data, such as a score for 20 hours of studying ($6 \cdot 20 + 56 = 176$ out of 100), can give nonsense. The trend may not continue.`),
     callout("note", "Residuals", r`A residual is actual minus predicted: $y - \hat{y}$. A student who studied 4 hours and scored 85 has residual $85 - 80 = 5$, doing better than the line predicts. Residuals that show a pattern suggest a line isn't the right model.`),
     callout("application", "Where this shows up", r`Doctors relate height to weight, economists relate income to spending, and scientists relate temperature to chirp rates of crickets. A line of fit turns a cloud of data into a usable prediction rule.`),
+    activity("scatter-line-fit", {"title": "Fit a line by eye, then compare with least squares", "params": {"dataset": "study"}, "steps": [{"title": "Describe the pattern", "body": "Study hours and scores: positive, linear and strong (r near 0.97).", "params": {"dataset": "study"}}, {"title": "Negative association", "body": "Warmer days sell less cocoa: r is close to −1.", "params": {"dataset": "cocoa"}}, {"title": "No association", "body": "Shoe size tells you nothing about quiz scores: r is near 0.", "params": {"dataset": "none"}}, {"title": "An outlier", "body": "One student who studied 7.5 hours scored 40. It pulls the line down and weakens r.", "params": {"dataset": "outlier"}}]}),
   ],
   questions: [
     mc(1, r`As the outside temperature rises, heating costs fall. What kind of correlation is this?`, ["Positive", "Negative", "None", "Causation"], 1,

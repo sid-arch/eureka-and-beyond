@@ -1,4 +1,4 @@
-import { callout, def, example, figure, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, figure, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,7 @@ export default lesson({
       [r`2 = \frac{9\pi}{4}\frac{dh}{dt} \Rightarrow \frac{dh}{dt} = \frac{8}{9\pi} \approx 0.283`, "ft/min"],
     ]),
     callout("application", "Where this shows up", r`Reservoir engineers convert inflow (volume per minute) into how fast the water level rises, which depends on the reservoir's shape at that depth.`),
+    activity("related-rates", {"title": "The sliding ladder and the filling cone", "params": {"case": "ladder", "rate": 1, "t": 4}, "steps": [{"title": "The ladder", "body": "The foot slides away at 1 ft/s. When x = 6 ft, y = 8 ft and dy/dt = −6(1)/8 = −0.75 ft/s.", "params": {"case": "ladder", "rate": 1, "t": 4}}, {"title": "Near the floor", "body": "With the foot at 9.5 ft the top is falling more than 3 ft/s.", "params": {"case": "ladder", "rate": 1, "t": 7.5}}, {"title": "The cone", "body": "Water enters at 2 ft³/min. When the depth is about 3 ft, dh/dt = 8/(9π) ≈ 0.283 ft/min.", "params": {"case": "cone", "rate": 2, "t": 3.52}}]}),
   ],
   questions: [
     num(2, r`A 10-ft ladder's foot slides away from the wall at 1 ft/s. How fast is the top sliding down when the foot is 8 ft from the wall, in ft/s? Give a positive number.`, 1.333, { tolerance: 0.002, unit: "ft/s" }, ["Differentiate $x^2 + y^2 = 100$ in t: $2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0$.", "When $x = 8$, $y = 6$. Substitute with $\\frac{dx}{dt} = 1$ and solve for $\\frac{dy}{dt}$."], r`$8(1) + 6\frac{dy}{dt} = 0 \Rightarrow \frac{dy}{dt} = -\frac{4}{3}$.`),

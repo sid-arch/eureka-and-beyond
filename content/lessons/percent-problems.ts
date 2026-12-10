@@ -1,4 +1,4 @@
-import { callout, def, example, formula, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, formula, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -38,6 +38,7 @@ export default lesson({
       [r`w = 20.70 \div 1.15 = 18`, ""],
     ], r`Check: $18 \times 1.15 = 20.70$. ✓ Subtracting 15% of 20.70 instead would give 17.60, which is wrong because the 15% was of the old wage.`),
     callout("application", "Where this shows up", r`Receipts (tax and tips), store sales, interest on savings, grade changes and news reports ("prices rose 3.2% this year") all use percent change. Simple interest is $I = Prt$: 500 dollars at 4% per year for 3 years earns $500 \times 0.04 \times 3 = 60$ dollars.`),
+    activity("percent-bar", {"title": "Percent problems on a double bar", "params": {"find": "part", "whole": 80, "pct": 25}, "steps": [{"title": "Find the part", "body": "25% of 80 = 0.25 × 80 = 20.", "params": {"find": "part", "whole": 80, "pct": 25}}, {"title": "Find the whole", "body": "30 is 40% of what? 30 = 0.4w, so w = 75.", "params": {"find": "whole", "part": 30, "pct": 40}}, {"title": "Tax and discount", "body": "A $60 item, 25% off then 8% tax: × 0.75 × 1.08 = $48.60.", "params": {"find": "change", "whole": 60, "p1": -25, "p2": 8}}, {"title": "Changes don't add", "body": "+20% then −20% leaves 96%: a 4% loss.", "params": {"find": "change", "whole": 100, "p1": 20, "p2": -20}}]}),
   ],
   questions: [
     num(1, r`What is 35% of 240?`, 84, {}, ["Change the percent to a decimal and multiply.", "$35\\% = 0.35$. Compute $0.35 \\times 240$."], r`$0.35 \times 240 = 84$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,15 @@ export default lesson({
     ], "Because the disease is rare, most positives are false positives. This is why doctors confirm with a second test."),
     callout("warning", "The confusion of the inverse", r`$P(\text{positive} \mid \text{disease}) = 0.95$ is not $P(\text{disease} \mid \text{positive})$, which here is about 0.088. Mixing them up is one of the most common errors in medicine, law and the news.`),
     callout("application", "Where this shows up", r`Spam filters, medical diagnosis, insurance pricing and weather forecasts ("chance of rain given these clouds") are all conditional probabilities.`),
+    activity("probability-tree", {
+      title: "Trees and area models for conditional probability",
+      params: { mode: "general" },
+      steps: [
+        { title: "Multiply along branches", body: "P(A) = 0.3 and P(B | A) = 0.8, so P(A and B) = 0.24.", params: { mode: "general", pA: 0.3, pBgA: 0.8, pBgNA: 0.2 } },
+        { title: "Reverse the condition", body: "P(B) = 0.24 + 0.14 = 0.38, so P(A | B) = 0.24/0.38 ≈ 0.632, not 0.8.", params: { mode: "general", pA: 0.3, pBgA: 0.8, pBgNA: 0.2 } },
+        { title: "Independent", body: "If P(B | A) = P(B | not A) = 0.5, knowing A tells you nothing about B.", params: { mode: "general", pA: 0.3, pBgA: 0.5, pBgNA: 0.5 } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`$P(A) = 0.5$ and $P(A \text{ and } B) = 0.2$. Find $P(B \mid A)$.`, 0.4, {}, ["Use $P(B \\mid A) = \\frac{P(A \\text{ and } B)}{P(A)}$.", "Substitute: $\\frac{0.2}{0.5}$."], r`$0.2 / 0.5 = 0.4$.`),

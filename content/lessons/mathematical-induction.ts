@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,7 @@ export default lesson({
     ]),
     callout("warning", "Both steps are required", r`Without a base case, you could "prove" $n = n + 1$ (the inductive step works, but no domino ever falls). Without the inductive step, checking examples proves nothing in general.`),
     callout("application", "Where this shows up", r`Computer scientists prove loops and recursive algorithms correct by induction, and it underlies formulas used everywhere, such as the sums in sigma notation.`),
+    activity("induction-dominoes", {"title": "Base case plus inductive step: the domino proof", "params": {"mode": "dominoes"}, "steps": [{"title": "Both parts", "body": "Push the first domino. The base case starts it and each one knocks the next, so all fall.", "params": {"mode": "dominoes", "gap": 0}}, {"title": "A gap in the step", "body": "If P(5) does not lead to P(6), dominoes after 5 stay standing. The step must hold for every k.", "params": {"mode": "dominoes", "gap": 5}}, {"title": "The sum 1 + … + n", "body": "Adding the column n + 1 turns n(n + 1)/2 into (n + 1)(n + 2)/2: the inductive step in pictures.", "params": {"mode": "sum", "n": 5}}, {"title": "Odd numbers make squares", "body": "Each L of 2k + 1 squares turns k² into (k + 1)².", "params": {"mode": "odd", "n": 6}}]}),
   ],
   questions: [
     mc(1, r`What is the first step of an induction proof?`, ["Assume P(k)", "Prove the base case", "Prove P(k + 1)", "Check many examples"], 1, ["Induction works like dominoes: before the step from k to k + 1 can do anything, what must you show first?"], r`Establish the base case.`),

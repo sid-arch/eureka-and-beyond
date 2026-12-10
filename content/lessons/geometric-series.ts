@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
       [r`\approx 100 \cdot 15.917 \approx 1591.71`, ""],
     ]),
     callout("application", "Where this shows up", r`Loan payment formulas, annuities, the total number of ancestors over generations and chain-letter growth all sum geometric series.`),
+    activity("sequence-series", {"title": "Multiply by r: geometric sequences and sums", "params": {"mode": "geo", "a1": 1, "r": 2, "n": 8}, "steps": [{"title": "Doubling", "body": "1, 2, 4, 8, …: each term is 2 times the last. S₈ = (1 − 2⁸)/(1 − 2) = 255.", "params": {"mode": "geo", "a1": 1, "r": 2, "n": 8}}, {"title": "Shrinking terms", "body": "With r = 0.5 each term is half the last and the sum grows more and more slowly.", "params": {"mode": "geo", "a1": 8, "r": 0.5, "n": 8}}, {"title": "Negative ratio", "body": "r = −0.5 alternates signs; the partial sums zigzag.", "params": {"mode": "geo", "a1": 8, "r": -0.5, "n": 8}}, {"title": "Savings growth", "body": "Depositing 5 each year at 5%: S₁₀ = 5(1 − 1.05¹⁰)/(1 − 1.05) ≈ 62.9.", "params": {"mode": "geo", "a1": 5, "r": 1.05, "n": 10}}]}),
   ],
   questions: [
     num(1, r`Find the 6th term of 2, 6, 18, …`, 486, {}, ["A geometric sequence has $a_n = a_1 r^{n-1}$. Find the ratio $r$ first.", "$r = 6 \\div 2 = 3$, so $a_6 = 2 \\cdot 3^5$."], r`486.`),

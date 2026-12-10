@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -34,6 +34,7 @@ export default lesson({
     ]),
     callout("warning", "The exponent fraction is not a multiplier", r`$8^{1/3}$ is $2$, not $\frac{8}{3}$. And $25^{-1/2} = \frac{1}{5}$, not $-5$.`),
     callout("application", "Where this shows up", r`Kepler's third law relates a planet's orbital period to its distance by $T \propto a^{3/2}$, and animal metabolic rate scales roughly as mass to the $\frac{3}{4}$ power. Musical pitches step by a factor of $2^{1/12}$ per semitone.`),
+    activity("exponent-tiles", {"title": "Why a^(1/n) is the nth root", "params": {"mode": "rational", "base": 8, "m": 2, "n": 3}, "steps": [{"title": "Equal factors", "body": "8 = 2 · 2 · 2, so 8^(1/3) = 2: three equal factors multiply to 8.", "params": {"mode": "rational", "base": 8, "m": 1, "n": 3}}, {"title": "Then a power", "body": "8^(2/3) takes two of those factors: 2² = 4.", "params": {"mode": "rational", "base": 8, "m": 2, "n": 3}}, {"title": "Square roots", "body": "16^(1/2) = 4 and 16^(3/2) = 4³ = 64.", "params": {"mode": "rational", "base": 16, "m": 3, "n": 2}}, {"title": "Irrational roots", "body": "2^(1/2) ≈ 1.414: still the number that times itself gives 2.", "params": {"mode": "rational", "base": 2, "m": 1, "n": 2}}]}),
   ],
   questions: [
     num(1, r`Evaluate $49^{1/2}$.`, 7, {}, ["An exponent of $\\frac{1}{2}$ means square root.", "What number squared gives 49?"], r`$\sqrt{49} = 7$.`),

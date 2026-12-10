@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
     ]),
     callout("warning", "Traced twice?", r`If the parameter interval traces part of the curve twice (like $0 \le t \le 4\pi$ for a circle), the integral counts it twice: that's distance traveled, not the length of the curve.`),
     callout("application", "Where this shows up", r`A car's odometer reports the arc length of its path, while the displacement shown by GPS is the straight-line change in position.`),
+    activity("arc-length", {"title": "Length of a parametric path", "params": {"case": "param", "end": 1, "n": 8}, "steps": [{"title": "x = t², y = (2/3)t³", "body": "The speed is 2t√(1 + t²); its integral from 0 to 1 is about 1.219.", "params": {"case": "param", "end": 1, "n": 32}}, {"title": "A circle", "body": "x = cos t, y = sin t has speed 1, so the length up to 2π is the circumference 2π.", "params": {"case": "circle", "end": 6.2832, "n": 32}}, {"title": "Traced twice", "body": "Go past 2π and the integral counts the circle again: distance traveled, not the curve's length.", "params": {"case": "circle", "end": 12.5, "n": 64}}]}),
   ],
   questions: [
     num(1, r`Find the length of $x = 3t$, $y = 4t$ for $0 \le t \le 2$.`, 10, {}, ["Parametric length is $\\int \\sqrt{(dx/dt)^2 + (dy/dt)^2}\\,dt$.", "dx/dt = 3 and dy/dt = 4, so the speed is constant at $\\sqrt{9 + 16}$. Multiply by the time interval."], r`Speed 5, time 2.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
       [r`[0, 3) \cup (3, \infty)`, ""],
     ]),
     callout("application", "Where this shows up", r`Profit is revenue minus cost, $P(x) = R(x) - C(x)$; average cost is total cost divided by units, $\frac{C(x)}{x}$. Business models are built by combining functions.`),
+    activity("function-operations", {"title": "Combine two functions point by point", "params": {"pair": "linlin", "op": "add", "x": 2}, "steps": [{"title": "Sum", "body": "f(x) = 2x − 1 and g(x) = x + 3. At x = 2, the bars stack: 3 + 5 = 8 = (f + g)(2).", "params": {"pair": "linlin", "op": "add", "x": 2}}, {"title": "Product", "body": "(fg)(x) = 2x² + 5x − 3, a parabola made from two lines.", "params": {"pair": "linlin", "op": "mul", "x": 2}}, {"title": "Quotient and domain", "body": "(f/g)(x) is undefined at x = −3, where g(x) = 0.", "params": {"pair": "linlin", "op": "div", "x": -2}}, {"title": "Square root", "body": "With f(x) = √x, every combination needs x ≥ 0.", "params": {"pair": "sqrtlin", "op": "add", "x": 4}}]}),
   ],
   questions: [
     short(1, r`$f(x) = 3x + 1$, $g(x) = x^2$. Find $(f + g)(x)$ in standard form.`, ["x^2+3x+1"], ["$(f + g)(x)$ means $f(x) + g(x)$.", "Write $3x + 1 + x^2$, then reorder the terms from highest power to lowest."], r`$x^2 + 3x + 1$.`),

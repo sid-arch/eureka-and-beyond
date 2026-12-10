@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -31,6 +31,14 @@ export default lesson({
     def("Proving a quadrilateral is a parallelogram", r`It's enough to show any one of: both pairs of opposite sides parallel; both pairs of opposite sides congruent; both pairs of opposite angles congruent; the diagonals bisect each other; or one pair of opposite sides both parallel and congruent.`),
     callout("warning", "One pair isn't enough (usually)", r`One pair of parallel sides makes a trapezoid. One pair of congruent sides proves nothing by itself. The exception: one pair that is both parallel and congruent.`),
     callout("application", "Where this shows up", r`Scissor lifts, folding gates and car-jack linkages are parallelograms: as they move, opposite sides stay parallel, which keeps a platform level.`),
+    activity("quadrilateral-lab", {
+      title: "Reshape a parallelogram and test its properties",
+      params: { kind: "parallelogram" },
+      steps: [
+        { title: "Opposite sides and angles", body: "Opposite sides are congruent and opposite angles are equal; consecutive angles add to 180°.", params: { kind: "parallelogram" } },
+        { title: "Diagonals bisect each other", body: "The diagonals meet at their shared midpoint (the black dot), whatever the shape.", params: { kind: "parallelogram" } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`In a parallelogram one angle measures $65^\circ$. What is the measure of a consecutive angle?`, 115, { unit: "°" }, ["Consecutive angles of a parallelogram are supplementary: they add up to 180°.", "Compute $180 - 65$."], r`$180 - 65 = 115^\circ$.`),

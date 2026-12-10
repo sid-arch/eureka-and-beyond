@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ]),
     callout("tip", "Explain an integral expression", r`For $\int_2^5 R(t)\,dt$ with $R$ in people per hour: "the number of people who entered between hour 2 and hour 5." Name the quantity, the time interval and the units.`),
     callout("application", "Where this shows up", r`Hospitals track patients in and out per hour, cities track traffic on and off a highway, and pharmacists track drug absorbed versus eliminated: all in-minus-out accumulations.`),
+    activity("tank-flow", {"title": "Fill and drain a tank: in minus out", "params": {"case": "drain", "t": 0}, "steps": [{"title": "Start", "body": "The tank holds 100 L. Water enters at 20 L/min and drains at 2t L/min. Early on, more comes in than goes out (green gap).", "params": {"case": "drain", "t": 3}}, {"title": "In equals out", "body": "At t = 10 min both rates are 20 L/min. The amount stops rising and peaks at 200 L.", "params": {"case": "drain", "t": 10}}, {"title": "Draining", "body": "After t = 10 the outflow wins (orange gap) and the amount falls, to 175 L at t = 15. The Candidates Test confirms the maximum is 200 L at t = 10.", "params": {"case": "drain", "t": 15}}, {"title": "A varying inflow", "body": "Here the inflow oscillates around the steady outflow. The amount rises and falls, peaking whenever the inflow drops back below the outflow.", "params": {"case": "wave", "t": 24}}]}),
   ],
   questions: [
     num(1, r`A tank holds 100 L at $t = 0$. Water enters at 20 L/min and drains at $2t$ L/min, for $0 \le t \le 15$. Find the amount $A(15)$ in liters.`, 175, { unit: "L" }, ["$A(15) = 100 + \\int_0^{15} (20 - 2t)\\,dt$: start amount plus net change.", "An antiderivative is $20t - t^2$. Evaluate at 15 and 0, subtract, and add 100."], r`$100 + [20t - t^2]_0^{15} = 100 + 300 - 225 = 175$.`),

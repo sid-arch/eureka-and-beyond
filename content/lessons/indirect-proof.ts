@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,15 @@ export default lesson({
     ], r`This fact is the key step in the classic proof that $\sqrt{2}$ is irrational, also an indirect proof.`),
     callout("warning", "Negate carefully", r`The negation of "at most one" is "two or more." The negation of "$\overline{AB} \parallel \overline{CD}$" is "$\overline{AB}$ is not parallel to $\overline{CD}$" (in a plane, their lines intersect). A wrong negation makes the whole proof invalid.`),
     callout("application", "Where this shows up", r`Detectives and doctors reason this way ("if it were X, we'd see Y, but we don't, so it isn't X"). Computer scientists prove some problems are unsolvable by contradiction.`),
+    activity("congruence-builder", {
+      title: "Assume the opposite: can a triangle have two obtuse angles?",
+      params: { crit: "ASA", A: 100, B: 95, c: 5 },
+      steps: [
+        { title: "Temporary assumption", body: "Assume a triangle has two obtuse angles, 100° and 95°. Draw them on both ends of a base.", params: { crit: "ASA", A: 100, B: 95, c: 5 } },
+        { title: "Contradiction", body: "The two angles already add to 195° > 180°, so the rays never meet. That contradicts the Triangle Angle Sum Theorem.", params: { crit: "ASA", A: 100, B: 95, c: 5 } },
+        { title: "Conclusion", body: "So the assumption is false: a triangle has at most one obtuse angle. With 100° and 40°, a triangle exists.", params: { crit: "ASA", A: 100, B: 40, c: 5 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`What is the first step of an indirect proof of "∠A is acute"?`, ["Assume ∠A is acute", "Assume ∠A is not acute", "Assume ∠A is 90°", "Measure ∠A"], 1, ["An indirect proof begins by assuming the opposite of what you want to prove.", "Write the negation of \"∠A is acute.\" The assumption should cover every other possibility."], r`Assume the negation of the conclusion: ∠A is not acute (it's right or obtuse).`),

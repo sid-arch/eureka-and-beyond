@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,8 @@ export default lesson({
     ]),
     callout("tip", "Simplify first", r`$\int (x + 1)^2\,dx$ works by substitution, but expanding to $x^2 + 2x + 1$ is just as quick, and both answers differ only by a constant.`),
     callout("application", "Where this shows up", r`Computer algebra systems follow a similar checklist: they try simplifications and pattern matches before more expensive methods.`),
+    activity("rational-split", {"title": "Rewrite before you integrate", "params": {"case": "split", "a": 1, "b": 3}, "steps": [{"title": "Split the fraction", "body": "(x² + 1)/x = x + 1/x, two basic integrals.", "params": {"case": "split", "a": 1, "b": 3}}, {"title": "Arctangent form", "body": "1/(9 + x²) integrates to (1/3) arctan(x/3).", "params": {"case": "arctan", "a": 0, "b": 3}}, {"title": "Divide first", "body": "When the top's degree is at least the bottom's, long division comes first.", "params": {"case": "division", "a": 0, "b": 2}}]}),
+    activity("u-substitution", {"title": "Spot a function and its derivative", "params": {"case": "cos"}}),
   ],
   questions: [
     mc(1, r`Best first step for $\int \frac{x^3 - x}{x}\,dx$?`, ["Substitution", "Divide term by term to get x² − 1", "Completing the square", "Integration by parts"], 1, ["The denominator is a single term, $x$. Can you simplify the fraction first?", "Divide each term of the numerator by $x$: $\\frac{x^3}{x} - \\frac{x}{x}$."], r`$\int (x^2 - 1)\,dx$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,7 @@ export default lesson({
     ]),
     callout("warning", "0/0 is not an answer", r`$\frac{0}{0}$ is called an indeterminate form: the limit could be anything. It tells you to do more work, not that the limit fails to exist.`),
     callout("application", "Where this shows up", r`Every derivative from the definition is a 0/0 limit, so these rewriting skills are used constantly in the rest of the course.`),
+    activity("limits", {"title": "Try substitution, then choose a method", "params": {"case": "hole"}, "steps": [{"title": "0/0: rewrite", "body": "(x² − 1)/(x − 1) gives 0/0 at 1. Factor and cancel: the limit is 2.", "params": {"case": "hole"}}, {"title": "A special limit", "body": "sin x / x gives 0/0 at 0; its limit is 1, the basis of limits like sin 3x / x = 3.", "params": {"case": "sinx"}}, {"title": "Nonzero over 0", "body": "1/(x − 2)² gives 1/0: the limit is infinite on both sides.", "params": {"case": "vertical"}}, {"title": "One-sided limits differ", "body": "For a piecewise jump, check each side: different values mean no limit.", "params": {"case": "jump"}}]}),
   ],
   questions: [
     num(1, r`Find $\lim_{x \to 2} (x^3 - x)$.`, 6, {}, ["$x^3 - x$ is a polynomial, so direct substitution works.", "Evaluate $2^3 - 2$."], r`Substitute: $8 - 2 = 6$.`),

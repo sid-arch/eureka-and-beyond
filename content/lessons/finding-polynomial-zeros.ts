@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,7 @@ export default lesson({
     ]),
     callout("tip", "Let the graph narrow the list", r`A quick graph shows roughly where the real zeros are, so you test only the nearby candidates.`),
     callout("application", "Where this shows up", r`Solving for when a box reaches a target volume, or when a polynomial cost model breaks even, means finding polynomial zeros. Software uses numerical methods, but exact rational zeros come from these theorems.`),
+    activity("synthetic-division", {"title": "Test rational-root candidates and find every zero", "params": {"poly": "p2", "c": 1}, "steps": [{"title": "List candidates", "body": "For 2x³ + 3x² − 8x + 3, candidates are ±1, ±3, ±1/2, ±3/2 (factors of 3 over factors of 2).", "params": {"poly": "p2", "c": -1}}, {"title": "Use the graph to choose", "body": "The graph crosses near 1: testing c = 1 gives remainder 0, so x − 1 is a factor.", "params": {"poly": "p2", "c": 1}}, {"title": "Solve the quotient", "body": "The quotient 2x² + 5x − 3 = (2x − 1)(x + 3) gives the other zeros 1/2 and −3.", "params": {"poly": "p2", "c": 0.5}}, {"title": "Complex zeros", "body": "x³ − 2x² + x − 2 = (x − 2)(x² + 1): one real zero, 2, and the complex pair ±i.", "params": {"poly": "p4", "c": 2}}]}),
   ],
   questions: [
     mc(1, r`Which is NOT a possible rational zero of $3x^3 + x - 4$?`, ["1", "4/3", "3", "−1/3"], 2, ["Rational Root Theorem: possible zeros are $\\pm\\frac{p}{q}$, where $p$ divides the constant 4 and $q$ divides the leading coefficient 3.", "List $p$: 1, 2, 4 and $q$: 1, 3. Which option can't be written as $\\frac{p}{q}$?"], r`Candidates are $\pm 1, \pm 2, \pm 4, \pm \frac{1}{3}, \pm \frac{2}{3}, \pm \frac{4}{3}$. 3 isn't on the list because 3 doesn't divide 4.`),

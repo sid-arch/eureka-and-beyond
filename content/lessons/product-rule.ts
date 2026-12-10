@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,8 @@ export default lesson({
     ]),
     callout("warning", "Not the product of derivatives", r`For $x \cdot x = x^2$, multiplying derivatives would give $1 \cdot 1 = 1$, but the derivative is $2x$.`),
     callout("application", "Where this shows up", r`Revenue = price × quantity. If both change over time, the rate of change of revenue uses the Product Rule.`),
+    activity("product-rule-area", {"title": "The Product Rule as a growing rectangle", "params": {"case": "xx", "x": 1.5, "dx": 0.3}, "steps": [{"title": "Two strips and a corner", "body": "For x · x, growing x adds two strips of area x·Δx and a tiny corner Δx².", "params": {"case": "xx", "x": 1.5, "dx": 0.3}}, {"title": "Shrink the step", "body": "With a small Δx the corner is negligible: ΔA/Δx ≈ 2x, while f′g′ would give 1.", "params": {"case": "xx", "x": 1.5, "dx": 0.02}}, {"title": "x² sin x", "body": "The strips are sin x·Δ(x²) and x²·Δ(sin x): the derivative is 2x sin x + x² cos x.", "params": {"case": "x2sin", "x": 1, "dx": 0.05}}]}),
+    activity("derivative-rules", {"title": "Check the Product Rule on the graph", "params": {"rule": "product", "case": "xex", "a": -1}}),
   ],
   questions: [
     num(1, r`Find $\frac{d}{dx}[x^3 \ln x]$ at $x = 1$.`, 1, {}, ["Use the product rule with $f = x^3$ and $g = \\ln x$: $f'g + fg'$.", "The derivative is $3x^2\\ln x + x^3 \\cdot \\frac{1}{x}$. Evaluate at $x = 1$, remembering $\\ln 1 = 0$."], r`$3x^2\ln x + x^2 = 0 + 1$.`),

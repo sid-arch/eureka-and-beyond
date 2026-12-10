@@ -1,4 +1,4 @@
-import { callout, def, example, figure, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, figure, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,7 @@ export default lesson({
       [r`\int_{-2}^{1} (2 - x - x^2)\,dx = \tfrac{7}{6} + \tfrac{10}{3} = 4.5`, ""],
     ]),
     callout("application", "Where this shows up", r`Economists measure consumer surplus as the area between a demand curve and a price line; engineers find cross-sectional areas of beams between two boundary curves.`),
+    activity("area-between", {"title": "Slice the region into vertical strips", "params": {"case": "linequad", "strips": "vertical", "n": 8}, "steps": [{"title": "Top minus bottom", "body": "Between y = x and y = x² the curves meet at 0 and 1, and y = x is on top. Each strip has height x − x².", "params": {"case": "linequad", "strips": "vertical", "n": 8, "pos": 0.5}}, {"title": "More strips", "body": "With 40 strips the sum is close to the exact area, 1/6.", "params": {"case": "linequad", "strips": "vertical", "n": 40, "pos": 0.5}}, {"title": "Another region", "body": "4 − x² and x + 2 meet at x = −2 and 1. The area is the integral of (2 − x − x²), which is 4.5.", "params": {"case": "parabolaline", "strips": "vertical", "n": 12, "pos": 0.4}}]}),
   ],
   questions: [
     num(1, r`Find the area between $y = x^2$ and $y = 4$.`, 10.667, { tolerance: 0.002 }, ["Solve $x^2 = 4$ to find the limits of integration.", "Intersections at $\\pm 2$; integrate top minus bottom: $\\int_{-2}^2 (4 - x^2)\\,dx$."], r`$\int_{-2}^{2} (4 - x^2)\,dx = \frac{32}{3}$.`),

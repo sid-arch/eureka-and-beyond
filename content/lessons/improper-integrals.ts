@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
     ]),
     def("p-integrals", r`$\int_1^\infty \frac{dx}{x^p}$ converges exactly when $p > 1$; $\int_0^1 \frac{dx}{x^p}$ converges exactly when $p < 1$.`),
     callout("application", "Where this shows up", r`The escape velocity of a rocket comes from the work $\int_R^\infty \frac{GMm}{x^2}\,dx$, an improper integral that converges.`),
+    activity("improper-integral", {"title": "Push the limit to infinity (or to 0)", "params": {"mode": "infinity", "p": 2, "e": 1}, "steps": [{"title": "Converges", "body": "∫ from 1 to b of 1/x² is 1 − 1/b, which approaches 1 as b grows.", "params": {"mode": "infinity", "p": 2, "e": 3}}, {"title": "Diverges", "body": "For 1/x the area is ln b: it keeps growing, slowly, without bound.", "params": {"mode": "infinity", "p": 1, "e": 4}}, {"title": "An asymptote at 0", "body": "∫ from t to 1 of 1/√x is 2 − 2√t, which approaches 2 as t → 0⁺, despite the vertical asymptote.", "params": {"mode": "zero", "p": 0.5, "e": 4}}, {"title": "p-integrals", "body": "Near 0 the rule flips: 1/x² diverges on (0, 1].", "params": {"mode": "zero", "p": 2, "e": 2}}]}),
   ],
   questions: [
     num(1, r`Evaluate $\int_1^\infty \dfrac{dx}{x^3}$.`, 0.5, { tolerance: 0.001 }, ["Write it as $\\lim_{b \\to \\infty} \\int_1^b x^{-3}\\,dx$; the antiderivative is $-\\frac{1}{2x^2}$.", "Evaluate $-\\frac{1}{2b^2} + \\frac{1}{2}$ and let b → ∞."], r`$\left[-\frac{1}{2x^2}\right]_1^\infty = \frac{1}{2}$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -36,6 +36,16 @@ export default lesson({
     ]),
     callout("warning", "Don't assume extra properties", r`If the theorem is about any parallelogram, your coordinates must describe a general one. Using a rectangle or square would prove a weaker result.`),
     callout("application", "Where this shows up", r`Computer graphics, CAD and robotics do geometry entirely in coordinates. Analytic geometry, Descartes's idea of merging algebra with geometry, underpins calculus.`),
+    activity("coordinate-proof", {
+      title: "Prove theorems with variable coordinates",
+      params: { kind: "midsegment" },
+      steps: [
+        { title: "Midsegment", body: "With vertices O(0, 0), B(2a, 0), C(2b, 2c), the midsegment has slope 0 and length a: parallel to OB and half as long.", params: { kind: "midsegment" } },
+        { title: "Rectangle diagonals", body: "Both diagonals have length √(a² + b²).", params: { kind: "rectangle" } },
+        { title: "Parallelogram diagonals", body: "Both diagonals have midpoint ((a + b)/2, c/2), so they bisect each other.", params: { kind: "parallelogram" } },
+        { title: "Hypotenuse midpoint", body: "M(a, b) is √(a² + b²) from all three vertices of a right triangle.", params: { kind: "hypotenuse" } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`Which is the most convenient placement for a general rectangle?`, [r`$(0, 0), (a, 0), (a, b), (0, b)$`, r`$(1, 2), (5, 2), (5, 7), (1, 7)$`, r`$(0, 0), (a, 0), (b, c), (0, c)$`, r`$(a, b), (c, d), (e, f), (g, h)$`], 0, ["Good placements use the origin and the axes so that many coordinates are 0.", "A rectangle has right angles, so two sides can lie along the x- and y-axes. Which option does that with the fewest variables?"], r`One vertex at the origin, sides on the axes, only two variables.`),

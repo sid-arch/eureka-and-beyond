@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,7 @@ export default lesson({
     callout("warning", "Exponents don't change when combining", r`$4x^2 + 3x^2 = 7x^2$, not $7x^4$. You add the coefficients; the variable part stays the same. Also, $x + x = 2x$, while $x \cdot x = x^2$.`),
     callout("tip", "Check by substituting", r`Pick an easy value like $x = 2$ and evaluate both the original and your simplified expression. If they disagree, there is an error. (If they agree, you are very likely right.)`),
     callout("application", "Where this shows up", r`A rectangle with length $2x + 5$ and width $x - 1$ has perimeter $2(2x + 5) + 2(x - 1) = 4x + 10 + 2x - 2 = 6x + 8$. Simplifying makes formulas easier to use and compare.`),
+    activity("algebra-tiles", {"title": "Combine like terms with tiles: 7x + 4 − 2x + 9", "params": {"op": "add", "p2": 0, "p1": 7, "p0": 4, "q2": 0, "q1": -2, "q0": 9}, "steps": [{"title": "Tiles for each term", "body": "7x + 4 and −2x + 9. Long bars are x-terms, small squares are constants, red is negative.", "params": {"stage": "written", "p2": 0, "p1": 7, "p0": 4, "q2": 0, "q1": -2, "q0": 9}}, {"title": "Group like terms", "body": "x-bars go with x-bars and squares with squares. Two positive and two negative x-bars make zero pairs.", "params": {"stage": "grouped", "p2": 0, "p1": 7, "p0": 4, "q2": 0, "q1": -2, "q0": 9}}, {"title": "Simplified", "body": "5x + 13: add the coefficients, keep the variable part.", "params": {"stage": "simplified", "p2": 0, "p1": 7, "p0": 4, "q2": 0, "q1": -2, "q0": 9}}, {"title": "Unlike terms stay apart", "body": "3x² + 2x cannot become 5x³ or 5x²: different shapes never combine.", "params": {"stage": "simplified", "p2": 3, "p1": 2, "p0": 0, "q2": 0, "q1": 0, "q0": 0}}]}),
   ],
   questions: [
     short(1, r`Simplify $9m + 4m - 3m$.`, ["10m"], ["All three terms are like terms; combine their coefficients.", "Compute $9 + 4 - 3$ and keep the $m$."], r`$(9 + 4 - 3)m = 10m$.`),

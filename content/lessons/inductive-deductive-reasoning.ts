@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -34,6 +34,20 @@ export default lesson({
     ]),
     callout("warning", "Affirming the conclusion is invalid", r`"If it rains, the grass is wet. The grass is wet." doesn't let you conclude it rained; a sprinkler might be on. Detachment works only when the hypothesis is known to be true.`),
     callout("application", "Where this shows up", r`Scientists use induction to form hypotheses and deduction to test their consequences. Lawyers, programmers debugging code and doctors making diagnoses all switch between the two.`),
+    activity("conjecture-tester", {
+      title: "Find the counterexample: test patterns case by case",
+      params: { mode: "circle", n: 5 },
+      steps: [
+        { title: "A tempting pattern", body: "With 1 to 5 points on a circle, the regions are 1, 2, 4, 8, 16. Inductive reasoning suggests they double each time.", params: { mode: "circle", n: 5 } },
+        { title: "The counterexample", body: "With 6 points there are only 31 regions, not 32. One counterexample disproves the conjecture.", params: { mode: "circle", n: 6 } },
+        { title: "Primes that run out", body: "n² + n + 41 is prime from n = 0 to 39, but at n = 40 it is 1681 = 41 × 41.", params: { mode: "euler", n: 40 } },
+        { title: "A pattern that holds", body: "1 + 3 + 5 + … gives perfect squares. Each new L-shaped layer turns a k × k square into a (k + 1) × (k + 1) square: a deductive reason it always works.", params: { mode: "odds", n: 6 } },
+      ],
+    }),
+    activity("conditional-venn", {
+      title: "Chain conditionals with the Law of Syllogism",
+      params: { statement: "rain" },
+    }),
   ],
   questions: [
     num(1, r`Find the next term by inductive reasoning: 3, 7, 11, 15, …`, 19, {}, ["Find the difference between consecutive terms.", "Each term is 4 more than the one before. Add that to 15."], r`$15 + 4 = 19$.`),

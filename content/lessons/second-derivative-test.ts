@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
       [r`\text{min, max and neither}`, "Use the First Derivative Test instead."],
     ]),
     callout("application", "Where this shows up", r`In physics, an equilibrium is stable if the potential energy has a minimum there: $U'(x) = 0$ and $U''(x) > 0$.`),
+    activity("sign-charts", {"title": "Concavity at a critical point", "params": {"case": "cubic", "a": 2}, "steps": [{"title": "Concave down: max", "body": "f″(−2) = −12 < 0, so x = −2 is a relative maximum.", "params": {"case": "cubic", "a": -2}}, {"title": "Concave up: min", "body": "f″(2) = 12 > 0, so x = 2 is a relative minimum.", "params": {"case": "cubic", "a": 2}}, {"title": "The test fails", "body": "x⁴, −x⁴ and x³ all have f′(0) = f″(0) = 0, but they give a min, a max and neither. Use the first derivative test.", "params": {"case": "x4", "a": 0}}, {"title": "Neither", "body": "x³: f″(0) = 0 and f′ doesn't change sign, so there's no extremum.", "params": {"case": "x3", "a": 0}}]}),
   ],
   questions: [
     mc(1, r`$f'(3) = 0$ and $f''(3) = -5$. At $x = 3$, $f$ has…`, ["a relative min", "a relative max", "an inflection point", "no conclusion"], 1, ["At a critical point, the sign of $f''$ tells you the shape of the graph there.", "$f''(3) < 0$ means concave down. Is a critical point at the top or bottom of a concave-down curve?"], r`Concave down at a critical point.`),

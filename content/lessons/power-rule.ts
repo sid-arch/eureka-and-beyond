@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,7 @@ export default lesson({
     ]),
     callout("warning", "Rewrite first", r`$\frac{1}{x^3}$ is not differentiated as $\frac{1}{3x^2}$. Convert to $x^{-3}$ first.`),
     callout("application", "Where this shows up", r`The area of a circle $A = \pi r^2$ has $\frac{dA}{dr} = 2\pi r$, the circumference: a thin ring added to a circle has area about circumference × thickness.`),
+    activity("derivative-rules", {"title": "Check the Power Rule on the graph", "params": {"rule": "power", "case": "cube", "a": 1}, "steps": [{"title": "x³", "body": "The rule gives 3x². At x = 1 the tangent slope is 3.", "params": {"rule": "power", "case": "cube", "a": 1}}, {"title": "Rewrite first", "body": "1/x² = x⁻², so the derivative is −2x⁻³, not 1/(2x).", "params": {"rule": "power", "case": "recip", "a": 1}}, {"title": "A root", "body": "√x = x^(1/2): at x = 4 the slope is 1/4.", "params": {"rule": "power", "case": "sqrt", "a": 4}}, {"title": "A cusp", "body": "x^(2/3) has derivative (2/3)x^(−1/3), undefined at 0.", "params": {"rule": "power", "case": "twothirds", "a": 1}}]}),
   ],
   questions: [
     num(1, r`If $f(x) = x^{-2}$, find $f'(1)$.`, -2, {}, ["Power rule: $\\frac{d}{dx}x^n = nx^{n-1}$, with $n = -2$.", "$f'(x) = -2x^{-3}$. Evaluate it at $x = 1$."], r`$-2x^{-3}$ at 1 is $-2$.`),

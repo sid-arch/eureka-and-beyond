@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,15 @@ export default lesson({
       [r`AD = \sqrt{6^2 + 4.5^2} = 7.5`, "So the kite's sides are 10, 10, 7.5, 7.5."],
     ]),
     callout("application", "Where this shows up", r`Bridge supports, handbag shapes and the sides of a lampshade viewed head-on are trapezoids; the midsegment rule finds the width of a shelf placed halfway up a tapered bookcase. Kites (the toy) have perpendicular spars because of the kite's diagonal property.`),
+    activity("quadrilateral-lab", {
+      title: "Trapezoids, midsegments and kites",
+      params: { kind: "trapezoid" },
+      steps: [
+        { title: "Trapezoid midsegment", body: "Bases 8 and 4: the green midsegment is (8 + 4)/2 = 6 long.", params: { kind: "trapezoid" } },
+        { title: "Isosceles trapezoid", body: "Legs are congruent, base angles are equal, and the diagonals are congruent.", params: { kind: "isosceles" } },
+        { title: "Kite", body: "Two pairs of consecutive sides are equal and the diagonals are perpendicular.", params: { kind: "kite" } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A trapezoid has bases 9 and 15. Find the length of its midsegment.`, 12, {}, ["The midsegment of a trapezoid is the average of the two bases.", "Compute $\\frac{9 + 15}{2}$."], r`$(9 + 15) / 2 = 12$.`),

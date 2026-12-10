@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
       [r`C'(200) = 11 \text{ dollars per item}`, "Marginal cost at 200 items."],
     ]),
     callout("application", "Where this shows up", r`Pharmacologists track how fast a drug level falls; climate scientists report warming in °C per decade; both are derivatives.`),
+    activity("rate-in-context", {"title": "Rates of change beyond motion", "params": {"case": "circle", "a": 5}, "steps": [{"title": "Area per unit radius", "body": "For A = πr², dA/dr = 2πr. At r = 5 cm that is about 31.4 cm² per cm, equal to the circumference.", "params": {"case": "circle", "a": 5}}, {"title": "Population growth", "body": "N(t) = 500e^(0.2t): at t = 5 h the population grows by about 272 bacteria per hour.", "params": {"case": "bacteria", "a": 5}}, {"title": "Marginal cost", "body": "C(q) = 2000 + 15q − 0.01q²: at q = 200 items the marginal cost C′(200) = 11 dollars per item.", "params": {"case": "cost", "a": 200}}]}),
   ],
   questions: [
     num(1, r`For $C(q) = 2000 + 15q - 0.01q^2$, find $C'(500)$ in dollars per item.`, 5, { unit: "dollars per item" }, ["Differentiate $C(q)$ term by term.", "$C'(q) = 15 - 0.02q$. Substitute $q = 500$."], r`$15 - 10 = 5$.`),

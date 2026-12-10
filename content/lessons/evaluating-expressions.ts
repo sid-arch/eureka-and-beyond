@@ -1,4 +1,4 @@
-import { callout, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -38,6 +38,7 @@ export default lesson({
     ], "After 2 seconds the ball is 37 feet above the ground."),
     callout("warning", "Implied multiplication", r`$3xy$ means $3 \cdot x \cdot y$, and $2(x + 1)$ means 2 times the whole sum. With $x = 4$, $2(x + 1) = 2(5) = 10$, not $2 \cdot 4 + 1 = 9$.`),
     callout("application", "Where this shows up", r`Formulas are expressions waiting for values: area $A = lw$, distance $d = rt$, simple interest $I = Prt$, and spreadsheet cells like =B2*C2+D2 all work by substitution.`),
+    activity("expression-tree", {"title": "Substitute and evaluate, one operation at a time", "params": {"expr": "negsq", "x": -3}, "steps": [{"title": "Parentheses protect signs", "body": "−x² with x = −3 is −(−3)² = −9. The exponent applies first, then the opposite.", "params": {"expr": "negsq", "x": -3}}, {"title": "Compare (−x)²", "body": "(−x)² with x = −3 squares 3, giving 9.", "params": {"expr": "negsq2", "x": -3}}, {"title": "A real formula", "body": "C = 5(F − 32)/9 at 68 °F: subtract, multiply, then divide, giving 20 °C.", "params": {"expr": "celsius", "F": 68}}, {"title": "Height of a ball", "body": "h = −16t² + 48t + 5 at t = 1.5 s gives 41 ft: the peak of the throw.", "params": {"expr": "height", "t": 1.5}}]}),
   ],
   questions: [
     num(1, r`Evaluate $4x - 7$ when $x = -2$.`, -15, {}, ["Substitute (−2) for x, then multiply before subtracting.", "$4(-2) = -8$. Now compute $-8 - 7$."], r`$4(-2) - 7 = -8 - 7 = -15$.`),

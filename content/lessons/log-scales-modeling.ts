@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
       [r`\ln y = 1.099 + 0.693x \Rightarrow y = e^{1.099}e^{0.693x} = 3 \cdot 2^x`, ""],
     ]),
     callout("application", "Where this shows up", r`Scientists plot exponential data on log-scale (semi-log) graphs, where it appears as a straight line; this is how epidemic curves, Moore's law and radioactive decay are often shown.`),
+    activity("log-scale-data", {"title": "Straighten exponential data with a log axis", "params": {"mode": "fit", "dataset": "bacteria"}, "steps": [{"title": "Curving data", "body": "Bacteria counts curve sharply upward on a linear axis.", "params": {"mode": "fit", "dataset": "bacteria"}}, {"title": "Take logs", "body": "Switch the vertical axis to log₁₀ and the points fall on a line. Its slope is log b.", "params": {"mode": "fit", "dataset": "bacteria"}}, {"title": "Decay", "body": "Caffeine decays: b is about 0.85 per hour, a half-life of about 4.3 hours.", "params": {"mode": "fit", "dataset": "caffeine"}}, {"title": "Decibels", "body": "60 dB and 90 dB differ by 30 dB: 10³ = 1000 times the intensity.", "params": {"mode": "decibel", "db1": 60, "db2": 90}}]}),
   ],
   questions: [
     num(1, r`What is the pH of a solution with $[\text{H}^+] = 10^{-5}$?`, 5, {}, ["$\\text{pH} = -\\log[\\text{H}^+]$.", "Compute $-\\log(10^{-5})$, using $\\log(10^n) = n$."], r`5.`),

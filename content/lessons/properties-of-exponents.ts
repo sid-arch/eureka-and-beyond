@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -39,6 +39,7 @@ export default lesson({
       [r`2.4 \times 10^4`, "Adjust so the leading number is from 1 to 10."],
     ]),
     callout("application", "Where this shows up", r`Scientists use these rules constantly: light travels about $3 \times 10^8$ m/s, so in $5 \times 10^2$ seconds it goes $15 \times 10^{10} = 1.5 \times 10^{11}$ m, about the distance from the Sun to Earth.`),
+    activity("exponent-tiles", {"title": "Exponent rules by counting factors", "params": {"mode": "product", "base": 2, "m": 3, "n": 2}, "steps": [{"title": "Product rule", "body": "2³ · 2² is 3 + 2 = 5 factors of 2.", "params": {"mode": "product", "base": 2, "m": 3, "n": 2}}, {"title": "Quotient rule", "body": "3⁵ / 3² cancels 2 pairs, leaving 3³.", "params": {"mode": "quotient", "base": 3, "m": 5, "n": 2}}, {"title": "Power of a power", "body": "(2³)² is 2 groups of 3 factors: 2⁶.", "params": {"mode": "powerpower", "base": 2, "m": 3, "n": 2}}, {"title": "Powers of ten", "body": "Scientific notation uses 10ⁿ; the same rules multiply 10³ · 10⁴ = 10⁷.", "params": {"mode": "product", "base": 10, "m": 3, "n": 4}}]}),
   ],
   questions: [
     short(1, r`Simplify $x^5 \cdot x^3$.`, ["x^8"], ["Add the exponents."], r`$x^8$.`),

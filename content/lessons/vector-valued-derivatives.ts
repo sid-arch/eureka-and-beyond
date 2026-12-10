@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
       [r`|\mathbf{v}(0)| = |\langle 0, 1\rangle| = 1`, "Speed at t = 0."],
     ]),
     callout("application", "Where this shows up", r`Flight trackers display an aircraft's velocity vector: its direction is the heading and its length is the ground speed.`),
+    activity("parametric-motion", {"title": "Velocity and acceleration vectors", "params": {"case": "vector", "focus": "vectors", "t": 0}, "steps": [{"title": "r(t) = ⟨t², sin t⟩", "body": "v(t) = ⟨2t, cos t⟩. At t = 0, v = ⟨0, 1⟩ and the speed is 1.", "params": {"case": "vector", "focus": "vectors", "t": 0}}, {"title": "Later", "body": "At t = 1.5 the velocity points mostly right: x is changing much faster than y.", "params": {"case": "vector", "focus": "vectors", "t": 1.5}}, {"title": "An ellipse", "body": "For ⟨3 cos t, 2 sin t⟩ the acceleration always points toward the center.", "params": {"case": "ellipse", "focus": "vectors", "t": 0.8}}]}),
   ],
   questions: [
     num(1, r`$\mathbf{r}(t) = \langle 3t, t^2\rangle$. Find the speed at $t = 2$.`, 5, {}, ["Velocity is $\\mathbf{r}'(t)$ and speed is its magnitude.", "$\\mathbf{v}(t) = \\langle 3, 2t \\rangle$, so $\\mathbf{v}(2) = \\langle 3, 4 \\rangle$. Find its length."], r`$\mathbf{v}(2) = \langle 3, 4\rangle$.`),

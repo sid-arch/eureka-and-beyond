@@ -1,4 +1,4 @@
-import { callout, def, example, figure, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, figure, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,7 @@ export default lesson({
     ]),
     callout("note", "The famous one", r`A geometric argument with areas on the unit circle gives $\cos x \le \frac{\sin x}{x} \le 1$ near 0, so $\lim_{x \to 0} \frac{\sin x}{x} = 1$ (in radians).`),
     callout("application", "Where this shows up", r`The limit $\frac{\sin x}{x} \to 1$ is why $\sin x \approx x$ for small angles, the approximation behind the simple-pendulum formula in physics.`),
+    activity("squeeze-theorem", {"title": "Trap a function between two bounds", "params": {"case": "x2sin", "zoom": 0}, "steps": [{"title": "x² sin(1/x)", "body": "The function wiggles faster and faster near 0, but always stays between −x² and x², which both go to 0.", "params": {"case": "x2sin", "zoom": 0}}, {"title": "Zoom in", "body": "The bounds keep their shape while the wiggles speed up: the limit is 0.", "params": {"case": "x2sin", "zoom": 2}}, {"title": "sin x / x near 0", "body": "cos x ≤ sin x / x ≤ 1, and both bounds approach 1.", "params": {"case": "sinc", "zoom": 1}}, {"title": "At infinity", "body": "−1/x ≤ sin x / x ≤ 1/x, so sin x / x → 0 as x → ∞.", "params": {"case": "infinity", "zoom": 1.5}}]}),
   ],
   questions: [
     num(1, r`$2 - x^2 \le f(x) \le 2 + x^2$ for all $x$. Find $\lim_{x \to 0} f(x)$.`, 2, {}, ["$f$ is trapped between two functions. Find what each bound approaches as $x \\to 0$.", "Evaluate $\\lim_{x \\to 0}(2 - x^2)$ and $\\lim_{x \\to 0}(2 + x^2)$. If they match, $f$ is squeezed to that value."], r`Both bounds approach 2.`),

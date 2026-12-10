@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
     ]),
     callout("warning", "Not every equation separates", r`$\frac{dy}{dx} = x + y$ can't be written as $g(x)h(y)$; separation doesn't apply.`),
     callout("application", "Where this shows up", r`Radioactive decay, Newton's cooling, and drug elimination are all separable, which is why they have tidy exponential solutions.`),
+    activity("solution-family", {"title": "Families from separating variables", "params": {"case": "xy", "x0": 0, "y0": 1}, "steps": [{"title": "dy/dx = xy", "body": "Separating gives ln|y| = x²/2 + C, so y = Ae^(x²/2): a family of curves that fit the slope field.", "params": {"case": "xy", "x0": 0, "y0": 1}}, {"title": "dy/dx = x/y", "body": "y dy = x dx gives y² = x² + K: hyperbolas.", "params": {"case": "xovery", "x0": 0, "y0": 1}}, {"title": "K < 0", "body": "Start at (2, 1): K = −3, and the solution exists only for x > √3.", "params": {"case": "xovery", "x0": 2, "y0": 1}}]}),
   ],
   questions: [
     mc(1, r`Which equation is separable?`, [r`$\frac{dy}{dx} = x + y$`, r`$\frac{dy}{dx} = x^2 y^3$`, r`$\frac{dy}{dx} = \sin(xy)$`, r`$\frac{dy}{dx} = x - y^2 + 1$`], 1, ["Separable means $\\frac{dy}{dx}$ can be written as $g(x) \\cdot h(y)$, a product.", "Sums like $x + y$ can't be split into a product. Look for a right side that is already a product of an $x$-part and a $y$-part."], r`$g(x) = x^2$, $h(y) = y^3$.`),

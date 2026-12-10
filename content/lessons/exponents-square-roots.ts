@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -37,6 +37,8 @@ export default lesson({
     ]),
     callout("note", "Negative numbers under the root", r`$\sqrt{-9}$ is not a real number: no real number squared gives a negative. (In Algebra 2 you'll meet the imaginary number $i$, which handles this.)`),
     callout("application", "Where this shows up", r`A square garden with area 50 square meters has sides $\sqrt{50} \approx 7.07$ m. Bacteria that double every hour multiply by $2^{10} = 1024$ in ten hours.`),
+    activity("exponent-tiles", {"title": "Powers as repeated factors, and where the negative sign goes", "params": {"mode": "power", "base": -3, "n": 4}, "steps": [{"title": "Repeated multiplication", "body": "2⁵ is five factors of 2: 32.", "params": {"mode": "power", "base": 2, "n": 5}}, {"title": "(−3)⁴ versus −3⁴", "body": "(−3)⁴ = 81 multiplies four negatives. −3⁴ = −81 is the opposite of 3⁴.", "params": {"mode": "power", "base": -3, "n": 4}}, {"title": "Odd powers keep the sign", "body": "(−3)³ = −27: an odd number of negative factors.", "params": {"mode": "power", "base": -3, "n": 3}}]}),
+    activity("radical-squares", {"title": "Estimate square roots between perfect squares", "params": {"mode": "estimate", "n": 50}}),
   ],
   questions: [
     num(1, r`Evaluate $3^4$.`, 81, {}, ["$3^4$ means four factors of 3 multiplied together.", "$3 \\cdot 3 = 9$ and $9 \\cdot 3 = 27$. Multiply by 3 once more."], r`$3 \cdot 3 \cdot 3 \cdot 3 = 81$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, figure, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, figure, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     callout("warning", "Check the hypotheses", r`$f(x) = |x|$ on $[-1, 1]$ has average rate 0, but $f'(c)$ is never 0: $f$ isn't differentiable at 0, so the MVT doesn't apply.`),
     callout("application", "Where this shows up", r`Average-speed cameras on highways use the MVT's logic: if your average speed between two cameras exceeded the limit, you were going faster than the limit at some instant.`),
+    activity("mvt-explorer", {"title": "Find a tangent parallel to the secant", "params": {"case": "cubic", "a": 0, "b": 2}, "steps": [{"title": "x³ − 3x on [0, 2]", "body": "The average rate is 1. The tangent at c = 2/√3 ≈ 1.155 has slope 1 too.", "params": {"case": "cubic", "a": 0, "b": 2, "probe": 1.155}}, {"title": "A car trip", "body": "120 miles in 2 hours averages 60 mph, so at some instant the speed was exactly 60 mph.", "params": {"case": "car", "a": 0, "b": 2, "probe": 0.5}}, {"title": "Hypotheses fail", "body": "|x| on [−1, 1] has average rate 0, but no tangent is flat: f isn't differentiable at 0.", "params": {"case": "abs", "a": -1, "b": 1, "probe": 0.5}}]}),
   ],
   questions: [
     num(1, r`For $f(x) = x^2$ on $[1, 3]$, find the $c$ guaranteed by the MVT.`, 2, {}, ["The MVT says $f'(c)$ equals the average rate of change on $[1, 3]$.", "The average rate is $\\frac{9 - 1}{3 - 1} = 4$ and $f'(c) = 2c$. Solve $2c = 4$."], r`Average rate $\frac{9 - 1}{2} = 4 = 2c$.`),

@@ -1,4 +1,4 @@
-import { callout, example, lesson, num, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,7 @@ export default lesson({
     ]),
     callout("warning", "Square the whole side", r`$(\sqrt{x} + 1)^2 = x + 2\sqrt{x} + 1$, not $x + 1$. Forgetting the middle term is the most common error.`),
     callout("application", "Where this shows up", r`Pendulum periods ($T = 2\pi\sqrt{L/g}$), stopping distance from speed, and the time for an object to fall all lead to radical equations when you solve for the length or distance.`),
+    activity("graph-solve", {"title": "Squaring can add a fake solution: check by graphing", "params": {"mode": "radical", "a": 4, "b": -2}, "steps": [{"title": "Graph both sides", "body": "√(x + 4) = x − 2. The curves meet once, at x = 5.", "params": {"mode": "radical", "a": 4, "b": -2}}, {"title": "Where the extra root comes from", "body": "Squaring gives x² − 5x = 0, with candidates 0 and 5. x = 0 lies on the dashed −√ curve: it is extraneous.", "params": {"mode": "radical", "a": 4, "b": -2}}, {"title": "Both candidates valid", "body": "√(x + 6) = x + 4 has candidates −2 and −5; only −2 works because x + 4 must be ≥ 0.", "params": {"mode": "radical", "a": 6, "b": 4}}]}),
   ],
   questions: [
     num(1, r`Solve $\sqrt{2x - 1} = 5$.`, 13, {}, ["Undo the square root by squaring both sides.", "Square to get $2x - 1 = 25$, then solve this linear equation."], r`$2x - 1 = 25$, $x = 13$.`),

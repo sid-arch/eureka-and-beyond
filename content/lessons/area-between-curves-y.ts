@@ -1,4 +1,4 @@
-import { callout, def, example, figure, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, figure, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ]),
     callout("tip", "Why switch?", r`With vertical strips, this region's bottom boundary changes from the parabola to the line at $x = 1$, which would need two integrals. With horizontal strips, right and left never switch.`),
     callout("application", "Where this shows up", r`Areas of regions like riverbanks or dam cross sections are often measured from depth (y) rather than horizontal position.`),
+    activity("area-between", {"title": "Horizontal strips: right minus left", "params": {"case": "ystrips", "strips": "horizontal", "n": 10}, "steps": [{"title": "Horizontal strips", "body": "Between x = y² and x = y + 2, each horizontal strip runs from the parabola (left) to the line (right). One integral in y gives 4.5.", "params": {"case": "ystrips", "strips": "horizontal", "n": 10, "pos": 0.5}}, {"title": "Vertical strips", "body": "With vertical strips the bottom boundary switches from the parabola to the line at x = 1, so you need two integrals.", "params": {"case": "ystrips", "strips": "vertical", "n": 10, "pos": 0.6}}, {"title": "Either way", "body": "Both setups give the same area; horizontal strips just need less work here.", "params": {"case": "ystrips", "strips": "horizontal", "n": 40, "pos": 0.3}}]}),
   ],
   questions: [
     num(2, r`Find the area between $x = 4 - y^2$ and $x = 0$, to three decimal places.`, 10.667, { tolerance: 0.002 }, ["Use horizontal strips: right curve $x = 4 - y^2$, left curve $x = 0$.", "The parabola meets $x = 0$ where $4 - y^2 = 0$, at $y = \\pm 2$. Compute $\\int_{-2}^{2} (4 - y^2)\\,dy$."], r`$\int_{-2}^{2} (4 - y^2)\,dy = \frac{32}{3}$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     callout("warning", "Check |r| first", r`The formula gives nonsense for divergent series: $1 + 2 + 4 + \cdots$ would "sum" to $\frac{1}{1 - 2} = -1$.`),
     callout("application", "Where this shows up", r`The total distance of a bouncing ball, the long-run effect of repeated drug doses, and the "multiplier effect" in economics are infinite geometric series.`),
+    activity("sequence-series", {"title": "Partial sums that settle on a₁/(1 − r)", "params": {"mode": "geo", "a1": 1, "r": 0.5, "n": 10}, "steps": [{"title": "Halves fill a whole", "body": "1/2 + 1/4 + … with a₁ = 0.5, r = 0.5: the partial sums creep up to 1.", "params": {"mode": "geo", "a1": 0.5, "r": 0.5, "n": 10}}, {"title": "Repeating decimal", "body": "0.9 + 0.09 + 0.009 + … has a₁ = 0.9, r = 0.1: the sum is 0.9/0.9 = 1, so 0.999… = 1.", "params": {"mode": "geo", "a1": 0.9, "r": 0.1, "n": 6}}, {"title": "Alternating", "body": "r = −0.5: sums jump above and below the limit 8/1.5 ≈ 5.33 and close in.", "params": {"mode": "geo", "a1": 8, "r": -0.5, "n": 12}}, {"title": "Diverges", "body": "r = 1.1: terms grow, partial sums run off. S = a₁/(1 − r) only works for |r| < 1.", "params": {"mode": "geo", "a1": 1, "r": 1.1, "n": 20}}]}),
   ],
   questions: [
     num(1, r`Find $\frac{1}{3} + \frac{1}{9} + \frac{1}{27} + \cdots$. Enter a decimal or fraction.`, 0.5, {}, ["For $|r| < 1$, the sum is $S = \\frac{a_1}{1 - r}$.", "$a_1 = \\frac{1}{3}$, $r = \\frac{1}{3}$."], r`$\frac{1/3}{2/3} = \frac{1}{2}$.`),

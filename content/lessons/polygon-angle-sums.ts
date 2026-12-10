@@ -1,4 +1,4 @@
-import { callout, def, example, formula, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, formula, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,16 @@ export default lesson({
     ]),
     callout("tip", "Use exterior angles", r`Questions about regular polygons are usually fastest with exterior angles: each is $\frac{360^\circ}{n}$, and the interior angle is $180^\circ$ minus that.`),
     callout("application", "Where this shows up", r`Among regular polygons, only equilateral triangles, squares and regular hexagons tile a floor by themselves, because only their interior angles (60°, 90°, 120°) divide $360^\circ$ evenly. Honeycombs use hexagons for this reason.`),
+    activity("polygon-angle-sum", {
+      title: "Split polygons into triangles to find angle sums",
+      params: { n: 6 },
+      steps: [
+        { title: "Hexagon", body: "Diagonals from one vertex split a hexagon into 4 triangles, so the angles add to 4 × 180° = 720°. Each angle of a regular hexagon is 120°.", params: { n: 6, view: "interior", regular: true } },
+        { title: "Any shape", body: "Make the hexagon irregular. The angles change, but the sum is still 720°.", params: { n: 6, view: "interior", regular: false } },
+        { title: "Exterior angles", body: "The exterior angles of any convex polygon add to 360°. A regular octagon has 360° ÷ 8 = 45° at each vertex.", params: { n: 8, view: "exterior", regular: true } },
+        { title: "Working backward", body: "A regular polygon with 30° exterior angles has 360 ÷ 30 = 12 sides, each interior angle 150°.", params: { n: 12, view: "exterior", regular: true } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find the interior angle sum of a hexagon.`, 720, { unit: "°" }, ["The interior angle sum of an $n$-gon is $(n - 2) \\cdot 180^\\circ$.", "A hexagon has $n = 6$: compute $(6 - 2) \\cdot 180$."], r`$720^\circ$.`),

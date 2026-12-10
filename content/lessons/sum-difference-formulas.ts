@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,15 @@ export default lesson({
       [r`= \cos x \cdot 0 + \sin x \cdot 1 = \sin x`, "∎"],
     ]),
     callout("application", "Where this shows up", r`Adding waves (sound, light, AC power) with phase differences uses these formulas, and they're how rotation matrices combine two rotations.`),
+    activity("angle-sum-formulas", {
+      title: "Rotate twice: the sum and difference formulas",
+      params: { mode: "sum", a: 45, b: 30 },
+      steps: [
+        { title: "sin 75°", body: "45° + 30°: sin 75° = sin 45° cos 30° + cos 45° sin 30° = (√6 + √2)/4 ≈ 0.9659.", params: { mode: "sum", a: 45, b: 30 } },
+        { title: "cos 15°", body: "45° − 30°: cos 15° = cos 45° cos 30° + sin 45° sin 30° = (√6 + √2)/4.", params: { mode: "difference", a: 45, b: 30 } },
+        { title: "Not additive", body: "sin(60° + 30°) = 1, but sin 60° + sin 30° ≈ 1.37.", params: { mode: "sum", a: 60, b: 30 } },
+      ],
+    }),
   ],
   questions: [
     short(2, r`Find $\cos 15^\circ$ exactly. Use the format (sqrt(6)+sqrt(2))/4.`, ["(sqrt(6)+sqrt(2))/4", "(√6+√2)/4"], ["Write 15° as a difference of known angles: $45^\\circ - 30^\\circ$.", "Use $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$ with the exact values for 45° and 30°."], r`$\frac{\sqrt{6} + \sqrt{2}}{4}$.`),

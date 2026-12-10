@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,17 @@ export default lesson({
     def("Biconditional", r`When a conditional and its converse are both true, combine them with "if and only if": $p \leftrightarrow q$. Every good definition is a true biconditional: "An angle is right if and only if it measures $90^\circ$."`),
     callout("warning", "A true statement can have a false converse", r`"If you live in Dallas, you live in Texas" is true. Its converse, "If you live in Texas, you live in Dallas," is false. Never assume a converse is true without checking.`),
     callout("application", "Where this shows up", r`Programming is built on if-then logic. Contracts and rules ("If you return the item within 30 days, then you get a refund") are conditionals, and arguing about the converse is a common source of disputes.`),
+    activity("conditional-venn", {
+      title: "Converse, inverse and contrapositive on an Euler diagram",
+      params: { statement: "square" },
+      steps: [
+        { title: "The conditional", body: "If a figure is a square, then it is a rectangle. The squares circle sits inside the rectangles circle, so it is true.", params: { statement: "square", form: "conditional" } },
+        { title: "The converse", body: "If a figure is a rectangle, then it is a square. The 2×5 rectangle is a counterexample, so it is false.", params: { statement: "square", form: "converse" } },
+        { title: "The contrapositive", body: "If a figure is not a rectangle, then it is not a square. It is true, like the original: a statement and its contrapositive always agree.", params: { statement: "square", form: "contrapositive" } },
+        { title: "A false conditional", body: "If x² = 25, then x = 5. x = −5 makes the hypothesis true and the conclusion false.", params: { statement: "square25", form: "conditional" } },
+        { title: "A biconditional", body: "A triangle has three congruent sides if and only if it has three congruent angles. Both the statement and its converse are true.", params: { statement: "equilateral", form: "converse" } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`What is the hypothesis of "If $x = 4$, then $x^2 = 16$"?`, [r`$x^2 = 16$`, r`$x = 4$`, r`$x = \pm 4$`, "If"], 1, ["In \"If p, then q,\" the hypothesis is p: the part that comes right after \"if,\" not including the word itself."], r`The hypothesis follows "if": $x = 4$.`),

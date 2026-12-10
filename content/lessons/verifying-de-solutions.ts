@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,7 @@ export default lesson({
     ]),
     def("General and particular", r`$y = Ce^{3x}$ is the general solution (a family). The condition $y(0) = 5$ picks the particular solution $y = 5e^{3x}$.`),
     callout("application", "Where this shows up", r`Engineers check a proposed vibration model by substituting it into the equation of motion before trusting its predictions.`),
+    activity("solution-family", {"title": "Check a candidate by substitution", "params": {"case": "ky", "x0": 0, "y0": 2}, "steps": [{"title": "A whole family", "body": "y = Ce^(3x) satisfies y′ = 3y for every C: each faint curve follows the slope field.", "params": {"case": "ky", "x0": 0, "y0": 2}}, {"title": "A wrong candidate", "body": "y = e^(3x) + C does not: its derivative 3e^(3x) doesn't equal 3y unless C = 0. The red curve cuts across the segments.", "params": {"case": "ky", "x0": 0, "y0": 2, "wrong": true}}, {"title": "Particular solution", "body": "y(0) = 5 picks y = 5e^(3x).", "params": {"case": "ky", "x0": 0, "y0": 5}}]}),
   ],
   questions: [
     mc(1, r`Is $y = x^2$ a solution of $xy' = 2y$?`, ["Yes", "No", "Only at x = 0", "Only for x > 0"], 0, ["Substitute $y = x^2$ and $y' = 2x$ into both sides of $xy' = 2y$.", "Compare $x(2x)$ with $2(x^2)$. Are they equal for all $x$?"], r`$x(2x) = 2x^2 = 2y$.`),

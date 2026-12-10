@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,8 @@ export default lesson({
       [r`= 50 + 27 = 77 \text{ L}`, ""],
     ]),
     callout("application", "Where this shows up", r`Every physical "total from a rate" calculation, from distance traveled to drug absorbed, uses FTC part 2 to replace a limit of sums with two function values.`),
+    activity("accumulation", {"title": "Net change from an antiderivative", "params": {"fn": "sin", "x": 3.15}, "steps": [{"title": "Area under sin x", "body": "F(x) = ∫ from 0 to x of sin t equals 1 − cos x. At x = π it is 2, which is F(π) − F(0) computed with −cos.", "params": {"fn": "sin", "x": 3.15}}, {"title": "Signed area", "body": "Past π the sine is negative and the total starts to fall again.", "params": {"fn": "sin", "x": 5}}, {"title": "A parabola", "body": "For t² − 1 the area below the axis (0 to 1) is subtracted from the area above it.", "params": {"fn": "parabola", "x": 2}}]}),
+    activity("tank-flow", {"title": "Start value plus net change", "params": {"case": "fill", "t": 3}}),
   ],
   questions: [
     num(1, r`Evaluate $\int_0^2 (3x^2 - 2x)\,dx$.`, 4, {}, ["Find an antiderivative term by term with the power rule.", "An antiderivative is $x^3 - x^2$. Evaluate it at 2 and subtract its value at 0."], r`$[x^3 - x^2]_0^2 = 8 - 4 = 4$.`),

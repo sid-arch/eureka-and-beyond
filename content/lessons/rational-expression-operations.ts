@@ -1,4 +1,4 @@
-import { callout, example, lesson, short, text } from "../lib.ts";
+import { activity, callout, example, lesson, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,7 @@ export default lesson({
     ]),
     callout("warning", "Subtract the whole numerator", r`When subtracting, put parentheses around the second numerator before distributing the minus sign.`),
     callout("application", "Where this shows up", r`Combined work rates ($\frac{1}{a} + \frac{1}{b}$), resistors in parallel and average speeds over round trips all add rational expressions.`),
+    activity("function-operations", {"title": "Add, multiply and divide rational expressions", "params": {"pair": "rational", "op": "add", "x": 2}, "steps": [{"title": "Common denominator", "body": "1/(x − 1) + 2/(x + 1) = (3x − 1)/((x − 1)(x + 1)). The green curve matches the sum of the bars at every x.", "params": {"pair": "rational", "op": "add", "x": 2}}, {"title": "Subtract", "body": "Distribute the minus to the whole second numerator: (3 − x)/((x − 1)(x + 1)).", "params": {"pair": "rational", "op": "sub", "x": 2}}, {"title": "Divide", "body": "Multiply by the reciprocal: (x + 1)/(2(x − 1)). Both x = 1 and x = −1 stay excluded.", "params": {"pair": "rational", "op": "div", "x": -1}}]}),
   ],
   questions: [
     short(2, r`Multiply $\dfrac{2x}{x + 5} \cdot \dfrac{x + 5}{6}$. Use the format x/3.`, ["x/3"], ["Look for a factor that appears in a numerator and in a denominator.", "Cancel $x + 5$, then simplify $\\frac{2x}{6}$ by dividing top and bottom by 2."], r`$\frac{2x}{6} = \frac{x}{3}$.`),

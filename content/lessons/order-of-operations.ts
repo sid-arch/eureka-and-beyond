@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -39,6 +39,7 @@ export default lesson({
     ]),
     callout("tip", "Underline as you go", r`Rewrite the whole expression after each step, changing only one part. It is slower on paper but almost eliminates mistakes with signs and skipped terms.`),
     callout("application", "Where this shows up", r`Spreadsheets and calculators follow the same order. Typing =100-20/4 gives 95, not 20. To average three test scores you need =(85+90+77)/3; without the parentheses only 77 is divided.`),
+    activity("expression-tree", {"title": "Evaluate an expression tree from the bottom up", "params": {"expr": "basic"}, "steps": [{"title": "Multiply before adding", "body": "2 + 3 × 4 − 5: the × sits lower in the tree, so it goes first. Answer 9.", "params": {"expr": "basic"}}, {"title": "Parentheses change the tree", "body": "(2 + 3) × 4 − 5 = 15.", "params": {"expr": "grouped"}}, {"title": "Left to right", "body": "24 ÷ 4 × 2 = 12, not 3: division and multiplication are equal, so go left to right.", "params": {"expr": "divmul"}}, {"title": "Exponents and nesting", "body": "18 − 2 × (7 − 4)²: parentheses, then the exponent, then ×, then −. Answer 0.", "params": {"expr": "nested"}}, {"title": "Fraction bars and absolute value", "body": "Both group like parentheses.", "params": {"expr": "fraction"}}]}),
   ],
   questions: [
     num(1, r`Evaluate $6 + 8 \div 2$.`, 10, {}, ["Divide before adding.", "$8 \\div 2 = 4$. Now add that to 6."], r`$8 \div 2 = 4$, then $6 + 4 = 10$.`),

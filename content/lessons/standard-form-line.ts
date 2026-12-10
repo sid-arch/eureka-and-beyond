@@ -1,4 +1,4 @@
-import { callout, def, example, formula, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, formula, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -35,6 +35,7 @@ export default lesson({
     def("Horizontal and vertical lines", r`$y = k$ is horizontal with slope 0. $x = h$ is vertical and its slope is undefined. A vertical line is not a function of $x$.`),
     callout("warning", "Slope from standard form", r`The slope of $Ax + By = C$ is $-\frac{A}{B}$, not $\frac{A}{B}$ and not $A$. Rewriting in slope-intercept form is the safest way to check.`),
     callout("application", "Where this shows up", r`Budget lines: with 60 dollars to spend on 4-dollar notebooks ($n$) and 6-dollar binders ($b$), every affordable full-budget combination satisfies $4n + 6b = 60$. Its intercepts show the most of each item you could buy alone: 15 notebooks or 10 binders.`),
+    activity("standard-form-line", {"title": "Graph Ax + By = C from its intercepts", "params": {"A": 2, "B": 3, "C": 12}, "steps": [{"title": "Cover-up method", "body": "2x + 3y = 12: x-intercept 12/2 = 6, y-intercept 12/3 = 4.", "params": {"A": 2, "B": 3, "C": 12}}, {"title": "Slope from standard form", "body": "The slope is −A/B = −2/3, matching y = −(2/3)x + 4.", "params": {"A": 2, "B": 3, "C": 12}}, {"title": "Vertical line", "body": "B = 0: 3x = 6 is the vertical line x = 2 with undefined slope.", "params": {"A": 3, "B": 0, "C": 6}}, {"title": "Horizontal line", "body": "A = 0: 4y = −8 is y = −2.", "params": {"A": 0, "B": 4, "C": -8}}]}),
   ],
   questions: [
     num(1, r`What is the x-intercept of $5x + 2y = 20$?`, 4, {}, ["The x-intercept is where the line crosses the x-axis.", "Set y = 0: $5x = 20$."], r`$5x = 20$, $x = 4$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
       [r`2x = \tfrac{\pi}{2} + k\pi \Rightarrow x = \tfrac{\pi}{4} + \tfrac{k\pi}{2}`, "Asymptotes."],
     ]),
     callout("application", "Where this shows up", r`Tangent gives slope from an angle (a ramp's grade), and a rotating lighthouse beam's position along a straight shoreline follows a tangent curve.`),
+    activity("trig-reciprocal", {"title": "Graph tangent and the reciprocal functions", "params": {"fn": "tan"}, "steps": [{"title": "Tangent", "body": "tan x has period π and asymptotes at ±π/2, ±3π/2, where cos x = 0.", "params": {"fn": "tan", "A": 1, "B": 1, "C": 0}}, {"title": "Change the period", "body": "tan(2x) has period π/2: twice as many branches.", "params": {"fn": "tan", "A": 1, "B": 2, "C": 0}}, {"title": "Secant from cosine", "body": "sec x = 1/cos x: asymptotes where cos x = 0, turning points where cos x = ±1.", "params": {"fn": "sec", "A": 1, "B": 1, "C": 0}}, {"title": "Cosecant from sine", "body": "csc x has asymptotes at multiples of π and range y ≤ −1 or y ≥ 1.", "params": {"fn": "csc", "A": 1, "B": 1, "C": 0}}]}),
   ],
   questions: [
     short(1, r`What is the period of $y = \tan x$? Use pi.`, ["pi", "π"], ["$\\tan x = \\frac{\\sin x}{\\cos x}$. Think about when that ratio first repeats.", "Adding half a turn flips the signs of both sine and cosine. What does that do to their ratio?"], r`$\pi$.`),

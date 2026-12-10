@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     ]),
     callout("warning", "Disc or washer?", r`A disc needs the region to touch the axis of rotation along the whole interval. If there's a gap, the solid has a hole: use washers.`),
     callout("application", "Where this shows up", r`Designers revolve a profile about an offset line to model hollow rings and grooved wheels; the radius is always measured to the actual axis.`),
+    activity("revolve-axis", {"title": "Revolve about the line y = 2", "params": {"case": "disc", "k": 2, "x": 1}, "steps": [{"title": "Discs about y = 2", "body": "The region between y = √x and y = 2 touches the axis y = 2 all along, so each slice is a disc of radius 2 − √x. V = 8π/3.", "params": {"case": "disc", "k": 2, "x": 1}}, {"title": "Move the axis", "body": "Revolve the same region about y = 3: now there is a gap, so each slice is a washer.", "params": {"case": "disc", "k": 3, "x": 1}}, {"title": "Classic disc", "body": "The region under y = √x revolved about the x-axis gives discs of radius √x: V = 8π.", "params": {"case": "under", "k": 0, "x": 2}}, {"title": "Axis below", "body": "About y = −1 the radii become √x + 1 and 1: a washer again.", "params": {"case": "under", "k": -1, "x": 2}}]}),
   ],
   questions: [
     num(2, r`Revolve the region between $y = x^2$ and $y = 1$ about $y = 1$. Find the volume, to three decimal places.`, 3.351, { tolerance: 0.002 }, ["Discs: $V = \\pi\\int R^2\\,dx$, with R the distance from the curve to $y = 1$.", "$R = 1 - x^2$ on $[-1, 1]$: $V = \\pi\\int_{-1}^{1}(1 - x^2)^2\\,dx$."], r`$\pi\int_{-1}^{1}(1 - x^2)^2\,dx = \frac{16\pi}{15}$.`),

@@ -1,4 +1,4 @@
-import { callout, example, formula, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, example, formula, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,15 @@ export default lesson({
     ]),
     callout("warning", "Signs and the radius", r`$(x + 3)^2$ means $h = -3$. And the right side is $r^2$: $(x - 1)^2 + y^2 = 49$ has radius 7, not 49.`),
     callout("application", "Where this shows up", r`GPS locates you by intersecting circles (spheres in 3D) of known radius around satellites. Seismologists locate an earthquake's epicenter the same way, from its distance to three stations.`),
+    activity("circle-equation", {
+      title: "Move a circle and test points with the distance formula",
+      params: { h: 2, k: -1, r: 5 },
+      steps: [
+        { title: "Standard form", body: "Center (2, −1), radius 5: (x − 2)² + (y + 1)² = 25.", params: { h: 2, k: -1, r: 5, qx: 5, qy: 3 } },
+        { title: "A point on the circle", body: "Q(5, 3) is 3 across and 4 up from the center, distance 5, so it lies on the circle.", params: { h: 2, k: -1, r: 5, qx: 5, qy: 3 } },
+        { title: "General form", body: "Expanding gives x² + y² − 4x + 2y − 20 = 0. Completing the square reverses it.", params: { h: 2, k: -1, r: 5, qx: 0, qy: 0 } },
+      ],
+    }),
   ],
   questions: [
     short(1, r`Write the equation of the circle with center $(0, 0)$ and radius 6.`, ["x^2+y^2=36"], ["A circle centered at the origin with radius $r$ has equation $x^2 + y^2 = r^2$.", "Substitute $r = 6$ and square it."], r`$x^2 + y^2 = 36$.`),

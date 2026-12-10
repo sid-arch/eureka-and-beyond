@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     callout("warning", "Inequalities that prove nothing", r`Showing $\frac{1}{n^2 - 5} > \frac{1}{n^2}$ (bigger than a convergent series) proves nothing. Use limit comparison instead.`),
     callout("application", "Where this shows up", r`Engineers bound complicated error sums by simpler geometric ones to guarantee that an algorithm's total error stays finite.`),
+    activity("series-tests", {"title": "Compare a series with a benchmark", "params": {"test": "compare", "series": "plus5", "n": 30}, "steps": [{"title": "Direct comparison", "body": "1/(n² + 5) is always below 1/n², and Σ1/n² converges, so the smaller series converges too.", "params": {"test": "compare", "series": "plus5", "n": 30}}, {"title": "Limit comparison", "body": "(3n + 1)/(n³ − 2) behaves like 3/n²: the ratio aₙ/bₙ approaches 3, so both series converge.", "params": {"test": "compare", "series": "rational", "n": 40}}, {"title": "Divergent benchmark", "body": "1/(2n + 1) over 1/n approaches 1/2. Since Σ1/n diverges, so does Σ1/(2n + 1).", "params": {"test": "compare", "series": "odd", "n": 60}}, {"title": "When direct fails", "body": "1/(n² − 5) is bigger than 1/n², which proves nothing. The limit comparison (ratio → 1) shows it converges.", "params": {"test": "compare", "series": "minus5", "n": 40}}]}),
   ],
   questions: [
     mc(1, r`$\sum \frac{1}{2^n + 3}$ converges by comparison with…`, [r`$\sum \frac{1}{n}$`, r`$\sum \frac{1}{2^n}$`, r`$\sum \frac{1}{3}$`, r`$\sum 2^n$`], 1, ["For large n, $2^n + 3$ behaves like $2^n$, and $\\frac{1}{2^n + 3} < \\frac{1}{2^n}$.", "You need a convergent series that is larger term by term. Which option is a convergent geometric series?"], r`Smaller than a convergent geometric series.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -25,6 +25,7 @@ export default lesson({
     ]),
     callout("warning", "One direction only", r`The test can show divergence but never convergence. $\frac{1}{n} \to 0$, yet $\sum \frac{1}{n}$ diverges.`),
     callout("application", "Where this shows up", r`A quick first check before any harder test: if the pieces you're adding don't shrink to nothing, the total can't settle down.`),
+    activity("series-tests", {"title": "Do the terms go to 0?", "params": {"test": "nth", "series": "ratio23", "n": 30}, "steps": [{"title": "Terms approach 2/3", "body": "Adding terms near 2/3 forever makes the partial sums grow without bound: diverges.", "params": {"test": "nth", "series": "ratio23", "n": 30}}, {"title": "No limit", "body": "(−1)ⁿ keeps flipping, so the limit doesn't exist and the series diverges.", "params": {"test": "nth", "series": "alt1", "n": 20}}, {"title": "Inconclusive", "body": "1/n → 0, yet Σ1/n diverges. Terms going to 0 is necessary, not sufficient.", "params": {"test": "nth", "series": "harmonic", "n": 80}}]}),
   ],
   questions: [
     mc(1, r`$\sum_{n=1}^{\infty} \frac{n^2}{n^2 + 5}$…`, ["converges", "diverges by the nth term test", "the test is inconclusive", "converges to 1"], 1, ["The nth term test: if $a_n$ does not approach 0, the series diverges.", "Find $\\lim_{n \\to \\infty} \\frac{n^2}{n^2 + 5}$ by dividing the top and bottom by $n^2$."], r`Terms approach 1.`),

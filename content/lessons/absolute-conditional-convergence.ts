@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     ]),
     callout("note", "Why it matters", r`Rearranging the terms of an absolutely convergent series doesn't change its sum. A conditionally convergent series can be rearranged to add up to any number you like (Riemann's rearrangement theorem).`),
     callout("application", "Where this shows up", r`Numerical software prefers absolutely convergent series because adding terms in any order (or in parallel) gives the same answer.`),
+    activity("series-tests", {"title": "Compare the partial sums of Σaₙ and Σ|aₙ|", "params": {"test": "absolute", "series": "altHarm", "n": 40}, "steps": [{"title": "Absolutely convergent", "body": "For (−1)ⁿ/n² both partial-sum curves level off: Σ|aₙ| = Σ1/n² converges, so the series converges absolutely.", "params": {"test": "absolute", "series": "altP2", "n": 30}}, {"title": "Conditionally convergent", "body": "For the alternating harmonic series the signed sums settle on ln 2 ≈ 0.693, but the sums of absolute values keep climbing: conditional convergence.", "params": {"test": "absolute", "series": "altHarm", "n": 60}}, {"title": "Slower, still conditional", "body": "(−1)ⁿ⁺¹/√n: the signed sums zigzag toward a limit, while Σ1/√n (p = ½) grows without bound.", "params": {"test": "absolute", "series": "altRoot", "n": 60}}, {"title": "Divergent", "body": "(−1)ⁿ: the terms never shrink, so the partial sums just bounce between −1 and 0. The series diverges.", "params": {"test": "absolute", "series": "alt1", "n": 20}}]}),
   ],
   questions: [
     mc(1, r`$\sum \frac{(-1)^n}{3^n}$ is…`, ["absolutely convergent", "conditionally convergent", "divergent"], 0, ["Check absolute convergence first: take absolute values of the terms.", "$\\sum \\left|\\frac{(-1)^n}{3^n}\\right| = \\sum \\frac{1}{3^n}$ is geometric. Is its ratio less than 1?"], r`$\sum \frac{1}{3^n}$ converges.`),

@@ -1,4 +1,4 @@
-import { callout, example, lesson, num, text } from "../lib.ts";
+import { activity, callout, example, lesson, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -32,6 +32,7 @@ export default lesson({
       [r`a = 2,\ b = -3 \Rightarrow y = 2x^2 - 3x + 3`, ""],
     ]),
     callout("application", "Where this shows up", r`Sports analytics, bridge cables (approximately parabolic), pricing strategy and the design of satellite dishes all use quadratic models.`),
+    activity("quadratic-models", {"title": "Find the vertex in real situations", "params": {"mode": "projectile"}, "steps": [{"title": "Projectile", "body": "h(t) = −16t² + 64t + 6: peak at t = 64/32 = 2 s, height 70 ft. Press Launch.", "params": {"mode": "projectile", "v0": 64, "h0": 6}}, {"title": "Maximize area", "body": "80 ft of fence: A = w(40 − w) is largest at w = 20, a square, 400 ft².", "params": {"mode": "fence", "P": 80}}, {"title": "Maximize revenue", "body": "Selling 400 − 20p tickets at price p: R is largest at a price of 10 dollars.", "params": {"mode": "revenue", "q0": 400, "k": 20}}, {"title": "Three points", "body": "Points (1, 2), (3, 6), (5, 4) give a system of three equations with one quadratic solution.", "params": {"mode": "fit", "y1": 2, "y2": 6, "y3": 4}}]}),
   ],
   questions: [
     num(2, r`A stone is dropped from 64 ft: $h = -16t^2 + 64$. When does it hit the ground, in seconds?`, 2, { unit: "s" }, ["The stone hits the ground when the height h is 0.", "Solve $0 = -16t^2 + 64$: move the $t^2$ term over, divide by 16, then take the positive square root."], r`$16t^2 = 64$, $t = 2$.`),

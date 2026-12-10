@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -33,6 +33,15 @@ export default lesson({
     ]),
     callout("warning", "No SSA (or ASS)", r`Two sides and a non-included angle don't guarantee congruence. With sides 5 and 7 and a $30^\circ$ angle opposite the 5, two different triangles are possible, because the side of length 5 can swing to two positions.`),
     callout("application", "Where this shows up", r`Triangular bracing makes frames rigid precisely because of SSS: a triangle with fixed side lengths can't change shape, while a rectangle can collapse into a parallelogram.`),
+    activity("congruence-builder", {
+      title: "Build triangles from SSS, SAS and SSA",
+      params: { crit: "SAS" },
+      steps: [
+        { title: "SSS", body: "Three sides 5, 6 and 7 fix exactly one triangle. △DEF, built from the same sides, is congruent (shown reflected).", params: { crit: "SSS", a: 5, b: 6, c: 7 } },
+        { title: "SAS", body: "Two sides and the included angle, 6, 7 and 50°, also fix one triangle.", params: { crit: "SAS", b: 6, c: 7, A: 50 } },
+        { title: "Why SSA fails", body: "With angle A = 35°, b = 8 and a = 5, side a can reach the base in two places, making two different triangles. SSA doesn't prove congruence.", params: { crit: "SSA", A: 35, b: 8, a: 5 } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`If $\triangle PQR \cong \triangle XYZ$, which angle is congruent to $\angle Q$?`, [r`$\angle X$`, r`$\angle Y$`, r`$\angle Z$`, r`$\angle R$`], 1, ["In a congruence statement, letters in the same position correspond.", "$Q$ is the second letter of $\\triangle PQR$. Which is the second letter of $\\triangle XYZ$?"], r`$Q$ is second, so it corresponds to $Y$.`),

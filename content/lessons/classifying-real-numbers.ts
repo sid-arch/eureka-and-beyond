@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -37,6 +37,7 @@ export default lesson({
     callout("warning", "Calculators round", r`A calculator shows $\sqrt{2} \approx 1.414213562$, but the true decimal never ends or repeats. A displayed decimal is an approximation, not proof that a number is rational.`),
     callout("note", "Why √2 is irrational", r`Suppose $\sqrt{2} = \frac{a}{b}$ in lowest terms. Then $a^2 = 2b^2$, so $a^2$ is even, which makes $a$ even: $a = 2k$. Then $4k^2 = 2b^2$, so $b^2 = 2k^2$ and $b$ is even too. Both being even contradicts "lowest terms," so no such fraction exists.`),
     callout("application", "Where this shows up", r`The diagonal of a 1 m square tile is $\sqrt{2}$ m, and a circle's circumference involves $\pi$. Builders use rational approximations such as 1.414 m, but the exact lengths are irrational.`),
+    activity("real-number-sets", {"title": "Sort numbers into the real number system", "params": {"value": "sqrt2"}, "steps": [{"title": "An integer is also rational", "body": "−9/3 simplifies to −3: an integer, and therefore also rational and real, but not whole.", "params": {"value": "-9/3"}}, {"title": "Perfect squares", "body": "√16 = 4, so it sits in the innermost set: natural, whole, integer, rational.", "params": {"value": "sqrt16"}}, {"title": "Repeating decimals are rational", "body": "0.3636… repeats, so it equals the fraction 4/11.", "params": {"value": "0.36rep"}}, {"title": "Irrational numbers", "body": "√2 never ends or repeats. Estimate it between 1 and 2 on the number line: it is about 1.414.", "params": {"value": "sqrt2"}}]}),
   ],
   questions: [
     mc(1, r`Which number is irrational?`, [r`$\sqrt{81}$`, r`$-\frac{3}{4}$`, r`$\sqrt{12}$`, r`$0.\overline{3}$`], 2,

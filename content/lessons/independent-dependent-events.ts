@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,15 @@ export default lesson({
     ]),
     callout("warning", "Independent is not the same as mutually exclusive", r`Mutually exclusive events can't happen together, so $P(A \text{ and } B) = 0$. If both have positive probability, they're dependent: knowing one happened tells you the other didn't.`),
     callout("application", "Where this shows up", r`Reliability engineering (a system with backups fails only if all parts fail), medical testing, and card games all depend on whether events are independent.`),
+    activity("probability-tree", {
+      title: "Draw two balls: with and without replacement",
+      params: { mode: "draws", red: 3, blue: 2 },
+      steps: [
+        { title: "Without replacement", body: "3 red, 2 blue: P(red, red) = 3/5 · 2/4 = 0.3. The second draw depends on the first.", params: { mode: "draws", red: 3, blue: 2, replace: false } },
+        { title: "With replacement", body: "Put the ball back: P(red, red) = 3/5 · 3/5 = 0.36. The draws are independent.", params: { mode: "draws", red: 3, blue: 2, replace: true } },
+        { title: "At least one", body: "P(at least one red) = 1 − P(no red) = 1 − 2/5 · 1/4 = 0.9.", params: { mode: "draws", red: 3, blue: 2, replace: false } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`A coin is flipped and a die is rolled. What is P(heads and a 6)? Enter a fraction or decimal.`, 1 / 12, { tolerance: 1e-3 }, ["The coin and the die don't affect each other, so multiply: $P(A \\text{ and } B) = P(A) \\times P(B)$.", "P(heads) is $\\frac{1}{2}$ and P(rolling a 6) is $\\frac{1}{6}$. Multiply them."], r`$\frac{1}{2} \cdot \frac{1}{6} = \frac{1}{12}$.`),

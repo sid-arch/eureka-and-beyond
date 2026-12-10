@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -34,6 +34,15 @@ export default lesson({
     ]),
     callout("warning", "Every square is a rectangle, not vice versa", r`Think in terms of nested sets: squares ⊂ rectangles ⊂ parallelograms and squares ⊂ rhombuses ⊂ parallelograms. A property true of all rectangles is true of squares too.`),
     callout("application", "Where this shows up", r`Builders check that a frame is square by measuring both diagonals: if they're equal, the parallelogram is a rectangle. Rhombus-shaped linkages and diamond patterns use the perpendicular diagonals.`),
+    activity("quadrilateral-lab", {
+      title: "Special parallelograms and their diagonals",
+      params: { kind: "rectangle" },
+      steps: [
+        { title: "Rectangle", body: "All angles are 90° and the diagonals are congruent.", params: { kind: "rectangle" } },
+        { title: "Rhombus", body: "All sides are equal and the diagonals are perpendicular.", params: { kind: "rhombus" } },
+        { title: "Square", body: "A square is both: congruent and perpendicular diagonals.", params: { kind: "square" } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`Which quadrilateral always has perpendicular diagonals?`, ["Rectangle", "Rhombus", "Parallelogram", "Trapezoid"], 1, ["Think about which special quadrilateral has all four sides congruent.", "In that shape, each diagonal is the perpendicular bisector of the other. Which listed shape is it?"], r`Rhombus (and therefore square).`),

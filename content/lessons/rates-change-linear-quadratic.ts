@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -22,6 +22,15 @@ export default lesson({
       [r`6 = 2a \Rightarrow a = 3`, "Second difference 2a."],
     ]),
     callout("application", "Where this shows up", r`A falling object's average velocity changes by a constant amount each second (constant acceleration), which is exactly the quadratic pattern.`),
+    activity("difference-table", {
+      title: "First and second differences",
+      params: { source: "linear", p: 2, c: 1 },
+      steps: [
+        { title: "Linear", body: "y = 2x + 1: the first differences are all 2, a constant rate of change.", params: { source: "linear", p: 2, c: 1 } },
+        { title: "Quadratic", body: "y = x² − 2x + 1: the first differences change by 2 each step, so the second differences are constant (2a = 2).", params: { source: "quadratic", p: 1, q: -2, c: 1 } },
+        { title: "From data", body: "Stopping distances 2, 5, 10, 17, 26, 37 have second differences of 2: a quadratic model fits.", params: { source: "dataB" } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find the average rate of change of $g(x) = 4x - 7$ on $[2, 10]$.`, 4, {}, ["Average rate of change is $\\frac{g(10) - g(2)}{10 - 2}$.", "For a linear function, the average rate of change on any interval equals the slope. What is the slope of $4x - 7$?"], r`Linear: always 4.`),

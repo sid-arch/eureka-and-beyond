@@ -1,4 +1,4 @@
-import { callout, example, formula, lesson, short, text } from "../lib.ts";
+import { activity, callout, example, formula, lesson, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,15 @@ export default lesson({
     ]),
     callout("warning", "Ratio vs fraction", r`A ratio of $2 : 3$ means $\frac{2}{5}$ of the way, not $\frac{2}{3}$. Add the parts to get the denominator.`),
     callout("application", "Where this shows up", r`Animation interpolates positions between keyframes this way, and maps place a point a given fraction along a road. The centroid of a triangle is the point $2 : 1$ along each median.`),
+    activity("partition-segment", {
+      title: "Split a directed segment in a given ratio",
+      params: { m: 1, n: 2 },
+      steps: [
+        { title: "Ratio 1 : 2", body: "From A(−6, −4) to B(6, 5), P is 1/3 of the way: P = (−2, −1).", params: { ax: -6, ay: -4, bx: 6, by: 5, m: 1, n: 2 } },
+        { title: "Ratio 3 : 1", body: "Now P is 3/4 of the way: (3, 2.75).", params: { ax: -6, ay: -4, bx: 6, by: 5, m: 3, n: 1 } },
+        { title: "Direction matters", body: "Swap A and B with ratio 1 : 2: P is 1/3 of the way from (6, 5), at (2, 2).", params: { ax: 6, ay: 5, bx: -6, by: -4, m: 1, n: 2 } },
+      ],
+    }),
   ],
   questions: [
     short(1, r`Find the point $\frac{1}{4}$ of the way from $(0, 0)$ to $(8, 12)$. Enter as (x,y).`, ["(2,3)"], ["Move $\\frac{1}{4}$ of the total change in x and in y from the starting point $(0, 0)$.", "The changes are 8 in x and 12 in y. Compute $\\frac{1}{4} \\times 8$ and $\\frac{1}{4} \\times 12$."], r`$(2, 3)$.`),

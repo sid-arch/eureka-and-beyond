@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,16 @@ export default lesson({
     ]),
     callout("tip", "Why a three-legged stool doesn't wobble", r`Three noncollinear points determine exactly one plane, so the three feet always rest on the floor's plane. A four-legged chair wobbles when its four feet don't all lie in one plane.`),
     callout("application", "Where this shows up", r`Architects, video-game engines and CAD software describe every surface as pieces of planes and every edge as a segment. A 3D model is built from points (vertices), segments (edges) and plane regions (faces).`),
+    activity("box-points-planes", {
+      title: "Pick points on a box: lines, planes, collinear and coplanar",
+      params: { points: "A,B,G" },
+      steps: [
+        { title: "Two points, one line", body: "A and B determine exactly one line, AB, drawn through the edge.", params: { points: "A,B" } },
+        { title: "Collinear points", body: "M is the midpoint of AB, so A, M and B are collinear. They lie on one line, so they don't determine a single plane.", params: { points: "A,M,B" } },
+        { title: "Three points, one plane", body: "A, B and G are noncollinear, so they determine one plane. It cuts the box diagonally.", params: { points: "A,B,G" } },
+        { title: "Four points", body: "A, B, C and G are not coplanar: G is off the base plane ABCD.", params: { points: "A,B,C,G" } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`How many lines pass through two distinct points?`, ["None", "Exactly one", "Exactly two", "Infinitely many"], 1, ["Picture two dots on a sheet of paper and a straightedge.", "Draw a straight line through both dots. Could a second, different straight line also pass through both?"], r`Through any two points there is exactly one line.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,7 @@ export default lesson({
       [r`S_{25} = \tfrac{25(20 + 68)}{2} = 1100`, ""],
     ]),
     callout("application", "Where this shows up", r`Stacked objects (cans in a pyramid display), savings plans with steadily increasing deposits, and the distance a car travels while accelerating evenly second by second.`),
+    activity("sequence-series", {"title": "Pair the terms: why Sₙ = n(a₁ + aₙ)/2", "params": {"mode": "arith", "a1": 2, "d": 3, "n": 6}, "steps": [{"title": "Add a constant each time", "body": "Start at 2 and add 3: 2, 5, 8, 11, 14, 17. Each bar is 3 taller than the one before.", "params": {"mode": "arith", "a1": 2, "d": 3, "n": 6, "pair": false}}, {"title": "Write it backwards on top", "body": "Stack a reversed copy on each bar. Every column now has height 2 + 17 = 19, and there are 6 columns.", "params": {"mode": "arith", "a1": 2, "d": 3, "n": 6, "pair": true}}, {"title": "Halve the rectangle", "body": "Two copies of the sum fill 6 × 19 = 114, so S₆ = 57. The formula is n(a₁ + aₙ)/2.", "params": {"mode": "arith", "a1": 2, "d": 3, "n": 6, "pair": true}}, {"title": "More terms", "body": "With 12 terms the last term is 2 + 11(3) = 35 and S₁₂ = 12(2 + 35)/2 = 222.", "params": {"mode": "arith", "a1": 2, "d": 3, "n": 12, "pair": true}}]}),
   ],
   questions: [
     num(1, r`Find $1 + 2 + 3 + \cdots + 50$.`, 1275, {}, ["Pair the first and last terms: $1 + 50$, $2 + 49$, and so on. Each pair has the same sum.", "Use $S = \\frac{n(n + 1)}{2}$ with $n = 50$."], r`$\frac{50 \cdot 51}{2} = 1275$.`),

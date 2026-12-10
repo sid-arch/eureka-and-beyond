@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, short } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, short } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,20 @@ export default lesson({
       [r`= \tfrac{4}{2} = 2`, "Equal degrees."],
     ]),
     callout("application", "Where this shows up", r`The derivative is defined as a limit of difference quotients, which almost always start as 0/0 and need exactly these algebraic tricks.`),
+    activity("limits", {
+      title: "Approach a hole from both sides",
+      params: { case: "hole" },
+    }),
+    activity("sign-chart", {
+      title: "Limits at infinity: compare degrees",
+      params: { a: 2, r1: -2, m1: 1, r2: 3, m2: 0, p: 1, n: 1, rel: ">" },
+      steps: [
+        { title: "Equal degrees", body: "2(x + 2)/(x − 1): degrees 1 over 1, so y → 2 as x → ±∞.", params: { a: 2, r1: -2, m1: 1, r2: 3, m2: 0, p: 1, n: 1, rel: ">" } },
+        { title: "Bigger on top", body: "2(x + 2)(x − 3)/(x − 1): degree 2 over 1, so there is no horizontal asymptote.", params: { a: 2, r1: -2, m1: 1, r2: 3, m2: 1, p: 1, n: 1, rel: ">" } },
+        { title: "Bigger on the bottom", body: "2(x + 2)/(x − 1)²: degree 1 over 2, so y → 0.", params: { a: 2, r1: -2, m1: 1, r2: 3, m2: 0, p: 1, n: 2, rel: ">" } },
+        { title: "0/0 means a hole", body: "(x + 2)(x − 3)/(x − 3) is 0/0 at x = 3. Cancel the factor: the limit there is 3 + 2 = 5.", params: { a: 1, r1: -2, m1: 1, r2: 3, m2: 1, p: 3, n: 1, rel: ">" } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Evaluate $\lim_{x \to 2} (x^3 - 4x + 1)$.`, 1, {}, ["Polynomials are continuous, so you can substitute directly.", "Compute $2^3 - 4(2) + 1$."], r`$8 - 8 + 1 = 1$.`),

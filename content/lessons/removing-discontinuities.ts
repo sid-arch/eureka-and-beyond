@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -26,6 +26,7 @@ export default lesson({
     ]),
     callout("warning", "Not every discontinuity is removable", r`At a jump the one-sided limits differ, and at a vertical asymptote the function is unbounded. No single value fixes either one.`),
     callout("application", "Where this shows up", r`The function $\frac{\sin x}{x}$, extended with value 1 at 0, is the "sinc" function used in signal processing.`),
+    activity("continuity-lab", {"title": "Fix the hole, or find you can't", "params": {"case": "removable", "k": 4, "defined": false}, "steps": [{"title": "A hole", "body": "g(x) = (x² − 9)/(x − 3) is undefined at 3, but both sides approach 6.", "params": {"case": "removable", "k": 4, "defined": false}}, {"title": "Wrong value", "body": "Defining g(3) = 4 still leaves a discontinuity: the limit is 6.", "params": {"case": "removable", "k": 4, "defined": true}}, {"title": "Removed", "body": "Defining g(3) = 6 makes g continuous: it now equals x + 3 everywhere.", "params": {"case": "removable", "k": 6, "defined": true}}, {"title": "Not removable", "body": "At a jump the one-sided limits differ, so no single value works.", "params": {"case": "jump", "k": 1}}]}),
   ],
   questions: [
     num(1, r`What value should $h(5)$ have so $h(x) = \dfrac{x^2 - 25}{x - 5}$ is continuous at 5?`, 10, {}, ["To remove the hole, $h(5)$ must equal $\\lim_{x \\to 5} h(x)$.", "Factor $x^2 - 25 = (x - 5)(x + 5)$, cancel $x - 5$, and substitute $x = 5$."], r`$x + 5 \to 10$.`),

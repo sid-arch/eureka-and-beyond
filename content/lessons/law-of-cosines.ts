@@ -1,4 +1,4 @@
-import { callout, example, formula, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, example, formula, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,15 @@ export default lesson({
     text(r`Choosing a law: with SAS or SSS, start with the Law of Cosines. With AAS, ASA or SSA (an angle and its opposite side known), use the Law of Sines. After finding one more part with Cosines, you can switch to Sines, but find the largest angle with Cosines first to avoid the ambiguous case.`),
     callout("note", "Heron's formula", r`From three sides alone: with $s = \frac{a + b + c}{2}$, $\text{Area} = \sqrt{s(s - a)(s - b)(s - c)}$. For 7, 8, 13: $s = 14$, area $= \sqrt{14 \cdot 7 \cdot 6 \cdot 1} = \sqrt{588} \approx 24.25$.`),
     callout("application", "Where this shows up", r`Pilots compute distances when changing heading, robot arms find joint angles from link lengths, and surveyors measure lots with three known sides.`),
+    activity("oblique-triangle", {
+      title: "Solve SAS and SSS triangles with the Law of Cosines",
+      params: { case: "SAS", b: 8, c: 7, A: 40 },
+      steps: [
+        { title: "SAS", body: "b = 8, c = 7, ∠A = 40°: a² = 64 + 49 − 112 cos 40°, so a ≈ 5.22.", params: { case: "SAS", b: 8, c: 7, A: 40 } },
+        { title: "SSS", body: "Sides 6, 8, 7: cos A = (64 + 49 − 36)/112 ≈ 0.6875, so A ≈ 46.6°.", params: { case: "SSS", a: 6, b: 8, c: 7 } },
+        { title: "Pythagoras as a special case", body: "Sides 6, 8 and 10 give an angle of exactly 90°: the cosine term is 0.", params: { case: "SSS", a: 6, b: 8, c: 10 } },
+      ],
+    }),
   ],
   questions: [
     num(2, r`$a = 5$, $b = 7$, $C = 60^\circ$. Find $c$ to the nearest hundredth.`, 6.24, { tolerance: 0.006 }, ["Law of cosines: $c^2 = a^2 + b^2 - 2ab\\cos C$.", "$c^2 = 25 + 49 - 70(0.5)$. Then take the square root."], r`$c^2 = 39$, $c \approx 6.24$.`),

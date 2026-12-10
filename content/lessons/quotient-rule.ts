@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,7 @@ export default lesson({
     ]),
     callout("warning", "Order matters", r`The numerator is $f'g - fg'$, with the minus sign. Swapping the order flips the sign of the answer.`),
     callout("application", "Where this shows up", r`Average cost $\frac{C(q)}{q}$ and concentration $\frac{\text{amount}}{\text{volume}}$ are quotients; their rates of change come from the Quotient Rule.`),
+    activity("derivative-rules", {"title": "Check the Quotient Rule on the graph", "params": {"rule": "quotient", "case": "rational", "a": 2}, "steps": [{"title": "Low d-high minus high d-low", "body": "For (x² + 1)/(x − 1) at x = 2: (2·2·1 − 5·1)/1 = −1, matching the tangent slope.", "params": {"rule": "quotient", "case": "rational", "a": 2}}, {"title": "Order matters", "body": "Turn on the common mistake: swapping the order flips the sign of the derivative.", "params": {"rule": "quotient", "case": "rational", "a": 3}}, {"title": "Rewrite instead", "body": "(x³ + 4)/x = x² + 4/x, so the derivative is 2x − 4/x² without the Quotient Rule.", "params": {"rule": "quotient", "case": "split", "a": 2}}]}),
   ],
   questions: [
     num(2, r`$f(1) = 2$, $f'(1) = 3$, $g(1) = 4$, $g'(1) = -1$. Find $\left(\frac{f}{g}\right)'(1)$.`, 0.875, { tolerance: 0.001 }, ["Quotient rule: $\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$.", "Substitute: $\\frac{3 \\cdot 4 - 2(-1)}{4^2}$. Watch the double negative."], r`$\frac{3 \cdot 4 - 2(-1)}{16} = \frac{14}{16} = 0.875$.`),

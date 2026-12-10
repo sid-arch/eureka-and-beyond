@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -35,6 +35,7 @@ export default lesson({
     text(r`On a graph, $f(a)$ is the $y$-coordinate of the point above (or below) $x = a$. Solving $f(x) = k$ means finding the $x$-values where the graph has height $k$, that is, where it meets the horizontal line $y = k$.`),
     callout("tip", "Two kinds of question", r`"Find $f(5)$": you know the input, so compute the output. "Find $x$ such that $f(x) = 5$": you know the output, so solve an equation. Mixing these up is the most common error.`),
     callout("application", "Where this shows up", r`Spreadsheets and programming languages use exactly this notation: =AVERAGE(B2:B9) or area(5). A function of time, such as $h(t)$ for height, makes physics formulas easy to read.`),
+    activity("function-machine", {"title": "Read f(x) as input and output on a graph", "params": {"mode": "notation", "f": "quad", "x": 3, "k": 3}, "steps": [{"title": "Evaluate", "body": "f(x) = x² − 1: f(3) = 8. Go up from 3 to the graph, then across to the output.", "params": {"mode": "notation", "f": "quad", "x": 3, "k": 3}}, {"title": "Solve f(x) = k", "body": "f(x) = 3 has two answers, x = −2 and x = 2: the dashed line meets the graph twice.", "params": {"mode": "notation", "f": "quad", "x": 2, "k": 3}}, {"title": "Not multiplication", "body": "For f(x) = 2x + 3, f(4) = 11, not f times 4.", "params": {"mode": "notation", "f": "linear", "x": 4, "k": 7}}, {"title": "Outside the domain", "body": "f(x) = √(x + 4) has no output at x = −5.", "params": {"mode": "notation", "f": "sqrt", "x": -5, "k": 2}}]}),
   ],
   questions: [
     num(1, r`If $f(x) = 4x - 9$, find $f(3)$.`, 3, {}, ["Replace x with 3.", "$f(3) = 4(3) - 9$."], r`$4(3) - 9 = 3$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,15 @@ export default lesson({
     ]),
     callout("tip", "Write the plan first", r`For any format, start with a one-sentence plan: "Show the triangles are congruent by SAS, then use CPCTC." The plan becomes the skeleton of a paragraph proof.`),
     callout("application", "Where this shows up", r`Paragraph proofs are how mathematicians, scientists and lawyers argue in writing. Flowcharts of dependencies are how engineers plan projects and how programmers trace a bug back to its cause.`),
+    activity("proof-builder", {
+      title: "One proof in three formats: two-column, flow and paragraph",
+      params: { theorem: "vertical", format: "flow" },
+      steps: [
+        { title: "Flow proof", body: "The Vertical Angles Theorem as a flow proof: each box holds a statement with its reason below, and arrows (box numbers) show which earlier boxes it uses.", params: { theorem: "vertical", format: "flow", a: 60, complete: true } },
+        { title: "Paragraph proof", body: "The same logic written in sentences.", params: { theorem: "vertical", format: "paragraph", a: 60, complete: true } },
+        { title: "Two-column proof", body: "And as a table. The formats differ only in layout; the reasons are identical.", params: { theorem: "vertical", format: "two-column", a: 60, complete: true } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`In a flow proof, what goes under each box?`, ["A diagram", "The reason for that statement", "The next statement", "A question"], 1, ["In every proof format, each statement must be paired with something that justifies it. Where does a flow proof put that justification?"], r`Each box holds a statement, and its reason is written below it.`),

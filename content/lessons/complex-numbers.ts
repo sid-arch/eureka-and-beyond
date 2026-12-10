@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,7 @@ export default lesson({
     ]),
     callout("warning", "Simplify roots of negatives first", r`$\sqrt{-4} \cdot \sqrt{-9} = 2i \cdot 3i = 6i^2 = -6$, not $\sqrt{36} = 6$. The rule $\sqrt{a}\sqrt{b} = \sqrt{ab}$ only holds when $a, b \ge 0$.`),
     callout("application", "Where this shows up", r`Electrical engineers describe AC circuits with complex numbers, signal processing (audio, images, Wi-Fi) runs on them, and quantum mechanics is written in them.`),
+    activity("complex-plane-ops", {"title": "Complex arithmetic as arrows on the plane", "params": {"op": "mul", "a": 3, "b": 1, "c": 1, "d": 2}, "steps": [{"title": "Add tip to tail", "body": "(3 + i) + (1 + 2i) = 4 + 3i: add real parts and imaginary parts, like vectors.", "params": {"op": "add", "a": 3, "b": 1, "c": 1, "d": 2}}, {"title": "Powers of i rotate", "body": "Multiplying by i turns the arrow a quarter turn. Four turns bring it back: i⁴ = 1.", "params": {"op": "ipow", "a": 3, "b": 1, "n": 1}}, {"title": "Multiply", "body": "(3 + i)(1 + 2i) = 3 + 6i + i + 2i² = 1 + 7i, using i² = −1.", "params": {"op": "mul", "a": 3, "b": 1, "c": 1, "d": 2}}, {"title": "Divide with the conjugate", "body": "To divide by 1 + 2i, multiply top and bottom by 1 − 2i; the denominator becomes 1 + 4 = 5.", "params": {"op": "div", "a": 3, "b": 1, "c": 1, "d": 2}}]}),
   ],
   questions: [
     short(1, r`Simplify $\sqrt{-49}$.`, ["7i"], ["Split the root: $\\sqrt{-49} = \\sqrt{49} \\cdot \\sqrt{-1}$.", "Use $\\sqrt{-1} = i$ and evaluate $\\sqrt{49}$."], r`$7i$.`),

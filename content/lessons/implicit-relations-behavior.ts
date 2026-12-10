@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ]),
     callout("warning", "Both zero?", r`If the numerator and denominator are both 0 at a point, the test is inconclusive; examine the curve near that point.`),
     callout("application", "Where this shows up", r`Orbits and level curves of physical quantities are implicit; their highest and lowest points come from horizontal tangents.`),
+    activity("implicit-tangents", {"title": "Find horizontal and vertical tangents", "params": {"case": "example", "angle": 30}, "steps": [{"title": "The curve", "body": "x² + xy + y² = 3 is a tilted ellipse. dy/dx = −(2x + y)/(x + 2y).", "params": {"case": "example", "angle": 30}}, {"title": "Horizontal tangent", "body": "Where 2x + y = 0 meets the curve: at (1, −2) and (−1, 2) the tangent is flat.", "params": {"case": "example", "angle": 297}}, {"title": "Vertical tangent", "body": "Where x + 2y = 0 meets the curve: at (2, −1) and (−2, 1) the tangent is vertical.", "params": {"case": "example", "angle": 333}}, {"title": "A circle", "body": "For x² + y² = 25, dy/dx = −x/y: horizontal at the top and bottom, vertical at the sides.", "params": {"case": "circle", "angle": 90}}]}),
   ],
   questions: [
     num(1, r`For $x^2 + xy + y^2 = 3$, find $\frac{dy}{dx}$ at $(1, 1)$.`, -1, {}, ["Differentiate implicitly; $xy$ needs the product rule and $y^2$ the chain rule.", "$2x + y + xy' + 2yy' = 0$, so $y' = -\\frac{2x + y}{x + 2y}$. Substitute $(1, 1)$."], r`$-\frac{2 + 1}{1 + 2} = -1$.`),

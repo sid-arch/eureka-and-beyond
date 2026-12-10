@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     def("Estimating from a graph", r`Sketch the tangent line at the point, pick two points on it far apart, and compute its slope.`),
     callout("tip", "Units", r`The units of $f'(x)$ are (units of $f$) per (unit of $x$). Always include them.`),
     callout("application", "Where this shows up", r`Weather services estimate how fast pressure is falling from hourly readings: a derivative estimated from a table, used to forecast storms.`),
+    activity("rate-in-context", {"title": "Estimate a derivative from a table", "params": {"case": "coffee", "a": 7, "spacing": 1}, "steps": [{"title": "Between table values", "body": "To estimate T′(7), use the closest values on either side, t = 5 and 10. The blue secant is close to the orange tangent.", "params": {"case": "coffee", "a": 7, "spacing": 1}}, {"title": "A finer table", "body": "With readings every 1 minute the estimate is much closer to the exact rate.", "params": {"case": "coffee", "a": 7, "spacing": 0.2}}, {"title": "At a table value", "body": "At t = 10 the symmetric quotient uses t = 5 and 15, the best estimate the table allows.", "params": {"case": "coffee", "a": 10, "spacing": 1}}]}),
   ],
   questions: [
     num(1, r`Coffee temperature $T(t)$ in °C, $t$ in minutes: $T(0) = 90$, $T(5) = 60$, $T(10) = 52$, $T(15) = 46$. Estimate $T'(12)$ in °C per minute.`, -1.2, { tolerance: 0.001, unit: "°C/min" }, ["12 lies between the table times 10 and 15. Use the difference quotient over that interval.", "$T(10) = 52$ and $T(15) = 46$. Compute $\\frac{46 - 52}{15 - 10}$."], r`$\frac{46 - 52}{5} = -1.2$.`),

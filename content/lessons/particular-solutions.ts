@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -27,6 +27,7 @@ export default lesson({
       [r`y = -\sqrt{2x^2 + 4}`, "Negative root, to pass through (0, −2)."],
     ]),
     callout("application", "Where this shows up", r`Every real prediction (how much medicine remains after 6 hours, how hot the coffee is after 20 minutes) needs a particular solution, fixed by a measured starting value.`),
+    activity("solution-family", {"title": "Pick the solution through a point", "params": {"case": "xy", "x0": 0, "y0": 3}, "steps": [{"title": "dy/dx = xy, y(0) = 3", "body": "The general solution is Ce^(x²/2); y(0) = 3 gives C = 3, so y(2) = 3e² ≈ 22.17.", "params": {"case": "xy", "x0": 0, "y0": 3}}, {"title": "Choose the sign", "body": "dy/dx = 2x/y with y(0) = −2: y² = 2x² + 4, and the negative root passes through (0, −2).", "params": {"case": "twoxovery", "x0": 0, "y0": -2}}, {"title": "State the domain", "body": "dy/dx = y² with y(0) = 1 gives y = 1/(1 − x), valid only for x < 1.", "params": {"case": "ysq", "x0": 0, "y0": 1}}]}),
   ],
   questions: [
     num(2, r`Solve $\frac{dy}{dx} = 2y$, $y(0) = 5$, and find $y(1)$ to two decimal places.`, 36.95, { tolerance: 0.01 }, ["The general solution of $\\frac{dy}{dx} = 2y$ is $y = Ce^{2x}$.", "$y(0) = 5$ gives $C = 5$. Evaluate $5e^{2}$ and round."], r`$y = 5e^{2x}$; $5e^2 \approx 36.95$.`),

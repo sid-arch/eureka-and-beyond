@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -24,6 +24,7 @@ export default lesson({
     ]),
     def("Study types", r`A survey asks questions. An observational study measures without intervening. An experiment randomly assigns treatments, which is the only design that can show cause and effect.`),
     callout("application", "Where this shows up", r`Election polls, product reviews, medical trials and census planning all depend on good sampling. A large biased sample is worse than a small random one.`),
+    activity("sampling-school", {"title": "Compare sampling methods on a school of 100", "params": {"method": "random", "n": 20}, "steps": [{"title": "Parameter and statistic", "body": "The red line is the true proportion p for all 100 students; one sample gives p̂.", "params": {"method": "random", "n": 20}}, {"title": "Random samples", "body": "Draw 50 random samples: the p̂ values center on p.", "params": {"method": "random", "n": 20}}, {"title": "Convenience bias", "body": "Asking the students nearest the cafeteria over-samples 9th graders: p̂ is too low every time.", "params": {"method": "convenience", "n": 20}}, {"title": "Stratified", "body": "Sampling each grade equally keeps the center right and narrows the spread.", "params": {"method": "stratified", "n": 20}}]}),
   ],
   questions: [
     mc(1, r`A poll of 1,000 voters finds 52% support. The 52% is a…`, ["parameter", "statistic", "population", "census"], 1, ["Does the 52% describe everyone, or only the 1,000 people who were asked?", "A number computed from a sample has a different name from a number describing the whole population."], r`It describes the sample.`),

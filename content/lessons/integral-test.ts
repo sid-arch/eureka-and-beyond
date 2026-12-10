@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     ]),
     def("Remainder estimate", r`If the test applies, the error after $n$ terms satisfies $\int_{n+1}^\infty f(x)\,dx \le S - S_n \le \int_n^\infty f(x)\,dx$.`),
     callout("application", "Where this shows up", r`Computer scientists bound sums like $\sum \frac{1}{k}$ (the cost of some algorithms) by integrals, which is how $\ln n$ appears in running times.`),
+    activity("series-tests", {"title": "Compare a series with an integral", "params": {"test": "integral", "series": "p2", "n": 20}, "steps": [{"title": "Boxes and a curve", "body": "Each box has width 1 and height 1/n²; the curve 1/x² runs under the boxes. The integral converges, so the series converges.", "params": {"test": "integral", "series": "p2", "n": 20}}, {"title": "Remainder bounds", "body": "After n terms, the error lies between the integral from n + 1 to ∞ and the integral from n to ∞.", "params": {"test": "integral", "series": "p2", "n": 50}}, {"title": "Divergent", "body": "For 1/n the integral is ln b, unbounded, so the harmonic series diverges.", "params": {"test": "integral", "series": "harmonic", "n": 60}}, {"title": "Very slow divergence", "body": "Σ1/(n ln n) diverges like ln(ln n): after 80 terms the sum has barely moved.", "params": {"test": "integral", "series": "nlogn", "n": 80}}]}),
   ],
   questions: [
     mc(1, r`Which hypothesis is NOT required for the integral test?`, ["f is positive", "f is decreasing", "f is continuous", "f(n) is an integer"], 3, ["The integral test compares $\\sum f(n)$ with $\\int f(x)\\,dx$; recall the conditions f must meet.", "The required conditions describe the function's sign, its continuity and its trend. Which option is not one of those?"], r`Only positivity, continuity and decrease.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -28,6 +28,15 @@ export default lesson({
       [r`\text{by the IVT, a zero lies in } (0, 1)`, "It's about 0.682."],
     ]),
     callout("application", "Where this shows up", r`Root-finding algorithms (bisection) rely on the IVT, and physical quantities like temperature are modeled as continuous: to go from 10° to 20°, it must pass through 15°.`),
+    activity("limits", {
+      title: "Removable, jump and infinite discontinuities",
+      params: { case: "hole" },
+      steps: [
+        { title: "Removable", body: "The limit exists but the function has a hole (or a wrong value) there: redefine one point to fix it.", params: { case: "hole" } },
+        { title: "Jump", body: "The one-sided limits differ, so the limit doesn't exist.", params: { case: "jump" } },
+        { title: "Infinite", body: "Values grow without bound near a vertical asymptote.", params: { case: "vertical" } },
+      ],
+    }),
   ],
   questions: [
     mc(1, r`$f(x) = \frac{x^2 - 1}{x - 1}$ has what kind of discontinuity at $x = 1$?`, ["Removable", "Jump", "Infinite", "None"], 0, ["Check two things at x = 1: is f(1) defined, and does the limit exist?", "Factor: $\\frac{(x - 1)(x + 1)}{x - 1}$. After canceling for x ≠ 1, what does f approach as x → 1?"], r`The limit is 2 but $f(1)$ is undefined: a hole.`),

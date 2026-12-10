@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,15 @@ export default lesson({
     ]),
     callout("warning", "Never include the denominator's zeros", r`Even with $\ge$ or $\le$, an input that makes the denominator 0 is never part of the solution.`),
     callout("application", "Where this shows up", r`Lens and circuit formulas are rational. Asking "when is the output positive?" (a real image, a positive current) is a rational inequality.`),
+    activity("sign-chart", {
+      title: "Zeros, holes and sign changes of rational functions",
+      params: { r1: -2, m1: 1, r2: 3, m2: 1, p: 1, n: 1, rel: ">" },
+      steps: [
+        { title: "Zeros from the numerator", body: "(x + 2)(x − 3)/(x − 1) has zeros −2 and 3, and an asymptote at x = 1.", params: { a: 1, r1: -2, m1: 1, r2: 3, m2: 1, p: 1, n: 1, rel: ">" } },
+        { title: "A hole", body: "Move the denominator zero to 3. The factor cancels: x = 3 is a hole, not a zero.", params: { a: 1, r1: -2, m1: 1, r2: 3, m2: 1, p: 3, n: 1, rel: ">" } },
+        { title: "Sign chart", body: "Test one point per interval to solve r(x) < 0.", params: { a: 1, r1: -2, m1: 1, r2: 3, m2: 1, p: 1, n: 1, rel: "<" } },
+      ],
+    }),
   ],
   questions: [
     num(1, r`Find the zero of $\dfrac{x^2 - 9}{x + 3}$.`, 3, {}, ["Factor the numerator: $x^2 - 9 = (x - 3)(x + 3)$.", "A factor that cancels with the denominator gives a hole, not a zero."], r`$\frac{(x - 3)(x + 3)}{x + 3}$: $x = -3$ is a hole, so the only zero is $x = 3$.`),

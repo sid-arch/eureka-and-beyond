@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, num, short, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, num, short, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,7 @@ export default lesson({
     ]),
     callout("warning", "Use c, not −c", r`For $x + 3$, use $c = -3$ in synthetic division. Synthetic division only works for divisors of the form $x - c$.`),
     callout("application", "Where this shows up", r`Division simplifies rational functions, finds slant asymptotes, and factors polynomials once one zero is known. Error-checking codes in digital communication use polynomial division too.`),
+    activity("synthetic-division", {"title": "Synthetic division, step by step", "params": {"poly": "p123", "c": 4}, "steps": [{"title": "Set up", "body": "Divide x³ − 6x² + 11x − 6 by x − 4: write c = 4 and the coefficients 1, −6, 11, −6.", "params": {"poly": "p123", "c": 4}}, {"title": "Read the result", "body": "Bottom row 1, −2, 3 | 6: quotient x² − 2x + 3, remainder 6. So P(x) = (x − 4)(x² − 2x + 3) + 6.", "params": {"poly": "p123", "c": 4}}, {"title": "Zero remainder", "body": "With c = 3 the remainder is 0: x − 3 divides evenly, leaving x² − 3x + 2.", "params": {"poly": "p123", "c": 3}}, {"title": "Missing terms need zeros", "body": "x⁴ − 5x² + 4 has no x³ or x term, so write 1, 0, −5, 0, 4 before dividing.", "params": {"poly": "p5", "c": 2}}]}),
   ],
   questions: [
     short(2, r`Divide $x^2 + 7x + 12$ by $x + 3$.`, ["x+4"], ["Try factoring the dividend first: two numbers multiply to 12 and add to 7.", "Write $x^2 + 7x + 12$ as $(x + 3)(\\ldots)$, then cancel the $x + 3$."], r`$x + 4$, remainder 0.`),

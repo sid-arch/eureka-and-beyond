@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -35,6 +35,7 @@ export default lesson({
     ], r`Check: $0.24 \times 32 = 7.68$.`),
     callout("warning", "Dividing by a decimal less than 1", r`Dividing a positive number by a number between 0 and 1 makes the result larger, and multiplying by one makes it smaller. $6 \div 0.5 = 12$ but $6 \times 0.5 = 3$. If your answer goes the wrong way, recheck the decimal point.`),
     callout("application", "Where this shows up", r`Gas costs 3.49 dollars per gallon and you buy 11.2 gallons: $3.49 \times 11.2 = 39.088$, about 39.09 dollars. A 2.5-liter bottle poured into 0.25-liter cups fills $2.5 \div 0.25 = 10$ cups.`),
+    activity("decimal-ops", {"title": "See decimal operations on grids and place-value charts", "params": {"op": "multiply", "a": 1.3, "b": 0.6}, "steps": [{"title": "Line up the points", "body": "12.5 + 3.75: tenths add to tenths and hundredths to hundredths, giving 16.25.", "params": {"op": "add", "a": 12.5, "b": 3.75}}, {"title": "Multiply as area", "body": "1.3 × 0.6: 13 tenths by 6 tenths is 78 hundredths, 0.78. Two decimal places in all.", "params": {"op": "multiply", "a": 1.3, "b": 0.6}}, {"title": "Products can be smaller", "body": "0.4 × 0.5 = 0.2: multiplying by a number less than 1 shrinks.", "params": {"op": "multiply", "a": 0.4, "b": 0.5}}, {"title": "Divide by a decimal", "body": "4.5 ÷ 1.5 = 45 ÷ 15 = 3: three groups of 1.5 fit in 4.5.", "params": {"op": "divide", "a": 4.5, "b": 1.5}}]}),
   ],
   questions: [
     num(1, r`Evaluate $8.4 - 3.75$.`, 4.65, {}, ["Line up the decimal points before subtracting.", "Write 8.4 as 8.40, then subtract 3.75 column by column, borrowing as needed."], r`$8.40 - 3.75 = 4.65$.`),

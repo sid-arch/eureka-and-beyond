@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -23,6 +23,7 @@ export default lesson({
     ]),
     callout("warning", "The pole", r`Two curves can both pass through the pole at different θ-values; setting them equal won't find that intersection. Sketch first.`),
     callout("application", "Where this shows up", r`The area covered by one antenna but not another, both with polar coverage patterns, is an area between polar curves.`),
+    activity("polar-area", {"title": "Sweep the region between two polar curves", "params": {"case": "example", "sweep": 0.5}, "steps": [{"title": "Find the limits", "body": "3 sin θ = 1 + sin θ when sin θ = 1/2: θ = π/6 and 5π/6.", "params": {"case": "example", "sweep": 0}}, {"title": "Sweep", "body": "Each wedge adds ½(R² − r²) dθ. The full region has area π.", "params": {"case": "example", "sweep": 1}}, {"title": "Beware the pole", "body": "r = sin θ and r = cos θ also meet at the pole, which setting them equal doesn't reveal.", "params": {"case": "pole", "sweep": 1}}]}),
   ],
   questions: [
     num(1, r`Find the area inside $r = 2$ and outside $r = 1$, to three decimal places.`, 9.425, { tolerance: 0.002 }, ["Area between polar curves is $\\frac{1}{2}\\int (R^2 - r^2)\\,d\\theta$, with R the outer curve.", "Here R = 2 and r = 1 for the full circle: compute $\\frac{1}{2}\\int_0^{2\\pi}(4 - 1)\\,d\\theta$."], r`$\frac{1}{2}\int_0^{2\pi}(4 - 1)\,d\theta = 3\pi$.`),

@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -29,6 +29,7 @@ export default lesson({
     ]),
     callout("warning", "Signed integrals cancel", r`$\int_{-1}^{1} (x - x^3)\,dx = 0$, but the area is $\frac{1}{2}$. Without splitting, positive and negative pieces cancel.`),
     callout("application", "Where this shows up", r`The total gap between a planned and actual budget over a year is an area between curves that cross several times.`),
+    activity("area-between", {"title": "Split where the curves cross", "params": {"case": "cubic", "strips": "vertical", "n": 16}, "steps": [{"title": "Two pieces", "body": "y = x³ and y = x cross at −1, 0 and 1. The top curve switches at 0, so split there.", "params": {"case": "cubic", "strips": "vertical", "n": 16, "pos": 0.25}}, {"title": "Signed integrals cancel", "body": "Without splitting, the integral of (x − x³) over [−1, 1] is 0. The area is 1/2.", "params": {"case": "cubic", "strips": "vertical", "n": 16, "pos": 0.75}}, {"title": "sin and cos", "body": "On [0, π] the curves cross at π/4. The total area is 2√2 ≈ 2.83, but the unsplit integral is 2.", "params": {"case": "sincos", "strips": "vertical", "n": 20, "pos": 0.5}}]}),
   ],
   questions: [
     num(2, r`Find the area between $y = x^3$ and $y = 4x$.`, 8, {}, ["Solve $x^3 = 4x$ to find where the curves cross.", "Crossings at −2, 0, 2. On $[0, 2]$, $4x \\ge x^3$; by symmetry the area is $2\\int_0^2 (4x - x^3)\\,dx$."], r`$2\int_0^2 (4x - x^3)\,dx = 2(8 - 4) = 8$.`),

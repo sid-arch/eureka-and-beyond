@@ -1,4 +1,4 @@
-import { callout, def, example, lesson, mc, num, text } from "../lib.ts";
+import { activity, callout, def, example, lesson, mc, num, text } from "../lib.ts";
 const r = String.raw;
 
 export default lesson({
@@ -30,6 +30,7 @@ export default lesson({
     def("Identity", r`An equation that is true for every value of the variable, such as $2(x + 3) = 2x + 6$. Simplifying leads to a true statement like $6 = 6$, so there are infinitely many solutions.`),
     def("Contradiction", r`An equation that is never true, such as $x + 4 = x + 7$. Simplifying leads to a false statement like $4 = 7$, so there is no solution.`),
     callout("application", "Where this shows up", r`Plan A costs 40 dollars plus 5 dollars per class; plan B costs 10 dollars per class. Setting $40 + 5c = 10c$ gives $c = 8$: at 8 classes the plans cost the same, and beyond that plan A is cheaper.`),
+    activity("two-sided-balance", {"title": "Balance an equation with x on both sides", "params": {"a": 5, "b": -3, "c": 2, "d": 9}, "steps": [{"title": "Test values", "body": "5x − 3 = 2x + 9. Slide the test x: the scale balances only at x = 4.", "params": {"a": 5, "b": -3, "c": 2, "d": 9}}, {"title": "Collect the x-terms", "body": "Subtract 2x from both sides, then add 3, then divide by 3. Each step keeps the scale balanced.", "params": {"a": 5, "b": -3, "c": 2, "d": 9}}, {"title": "No solution", "body": "3x + 2 = 3x − 5: subtracting 3x leaves 2 = −5, false for every x. The scale never balances.", "params": {"a": 3, "b": 2, "c": 3, "d": -5}}, {"title": "Infinitely many", "body": "2x + 4 = 2x + 4 is true for every x: the scale stays level wherever you test.", "params": {"a": 2, "b": 4, "c": 2, "d": 4}}]}),
   ],
   questions: [
     num(1, r`Solve $7x + 2 = 3x + 18$.`, 4, {}, ["Collect the x-terms on one side by subtracting $3x$ from both sides.", "$4x + 2 = 18$. Now subtract 2, then divide by 4."], r`$4x + 2 = 18$, $4x = 16$, $x = 4$.`),
